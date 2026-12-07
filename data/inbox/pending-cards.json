@@ -1,12 +1,12 @@
 {
   "meta": {
-    "generatedAt": "2026-12-07T10:49:26.122Z",
+    "generatedAt": "2026-12-07T11:04:05.862Z",
     "gpuSnapshotFetchedAt": "2026-12-07T09:37:04.327075Z",
     "llmSnapshotFetchedAt": "2026-12-07T09:36:58.121Z",
     "latestRadarDate": "2026-12-07",
-    "existingCardDeckCount": 2,
+    "existingCardDeckCount": 3,
     "totalCandidates": 7,
-    "pendingCount": 4,
+    "pendingCount": 3,
     "allowedThemes": [
       "cyber-emerald",
       "midnight-amber",
@@ -173,7 +173,7 @@
     {
       "slug": "h100-80gb-vs-h200-141gb-cloud-training-cost-cards",
       "targetFile": "data/curated/cards/h100-80gb-vs-h200-141gb-cloud-training-cost-cards.json",
-      "status": "pending",
+      "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
       "suggestedTheme": "midnight-amber",

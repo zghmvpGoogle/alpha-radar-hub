@@ -1,11 +1,11 @@
 {
   "meta": {
     "schemaVersion": "1.0",
-    "generatedAt": "2026-12-07T10:51:00.339Z",
+    "generatedAt": "2026-12-07T11:03:44.177Z",
     "repo": "zghmvpGoogle/alpha-radar-hub",
     "releaseTag": "social-card-decks",
     "releaseUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/tag/social-card-decks",
-    "deckCount": 2
+    "deckCount": 3
   },
   "decks": [
     {
@@ -19,7 +19,20 @@
       "zipFilename": "deepseek-v3-vs-gpt4o-api-bill-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/deepseek-v3-vs-gpt4o-api-bill-cards-cards.zip",
       "bytes": 3547933,
-      "sha256": "b3ca4e2449ac175ed71cd708b9aed88a8f370f3f836df121216a182e25c3170e"
+      "sha256": "474387c608be21cab4af8aaf68f43a56a571bd70d83d41f9a6de565553fa7f93"
+    },
+    {
+      "slug": "h100-80gb-vs-h200-141gb-cloud-training-cost-cards",
+      "date": "2026-12-07",
+      "title": "H100 80GB vs H200 141GB 旗舰云算力按需月账单 3:4 视觉套卡",
+      "theme": "midnight-amber",
+      "slideCount": 5,
+      "width": 1800,
+      "height": 2400,
+      "zipFilename": "h100-80gb-vs-h200-141gb-cloud-training-cost-cards-cards.zip",
+      "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/h100-80gb-vs-h200-141gb-cloud-training-cost-cards-cards.zip",
+      "bytes": 3528754,
+      "sha256": "f252549588fd23f5351cf171ad7ca4c4b53e5f04f80ffc97200082ec39a52c57"
     },
     {
       "slug": "rtx4090-vs-a100-and-rust-alpha-cards",
@@ -32,7 +45,7 @@
       "zipFilename": "rtx4090-vs-a100-and-rust-alpha-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/rtx4090-vs-a100-and-rust-alpha-cards-cards.zip",
       "bytes": 3586244,
-      "sha256": "83906e7231ed3c9b535617b1a17e775ce9a8160e21cf3f4b66f788916255bd16"
+      "sha256": "94d2eb8fd002fb911b5c9885337f6ea93056393fedb5075b1b4f30bd27ae9083"
     }
   ]
 }
