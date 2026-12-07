@@ -1,0 +1,113 @@
+{
+  "slug": "rtx-4090-vs-a100-80gb-cloud-pricing",
+  "title": "RTX 4090 vs A100 80GB 云算力按需与竞价成本深度对比",
+  "subtitle": "24GB 消费级算力之王与 80GB 数据中心主力卡在推理、LoRA 微调与长上下文场景下的真实云租用账单拆解",
+  "category": "gpu-vs-gpu",
+  "updatedAt": "2026-12-07",
+  "summary": "基于最新多云 gpuhunt 快照：RTX 4090 最低按需 $0.38/h（月约 $277.4），竞价低至 $0.31/h；A100 80GB 最低按需 $1.12/h（月约 $817.6），竞价低至 $0.59/h。预算敏感的中小模型推理选 4090，单卡 70B 量化或大 Batch 微调首选 A100 80GB。",
+  "verdict": "如果你的模型权重加 KV Cache 能稳定压进 24GB 显存（例如 7B–14B 推理、SDXL/Flux 出图或轻度 LoRA 微调），RTX 4090 的按需月成本仅为 A100 80GB 的约三分之一（$277.4 vs $817.6），性价比压倒性领先；一旦需要单卡承载 32B/70B INT4 模型、超长 64K+ 上下文或依赖 HBM2e 2TB/s 显存带宽吞吐，A100 80GB 的单位显存成本反而更低（约 $0.01/GB·h），能避免多卡并行通信开销。",
+  "primaryProviders": ["tensordock", "vastai", "runpod"],
+  "verifiedMetrics": [
+    {
+      "key": "rtx4090_ondemand_hourly",
+      "label": "RTX 4090 最低按需时租",
+      "value": 0.38,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "tensordock-rtx-4090-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "rtx4090_ondemand_monthly",
+      "label": "RTX 4090 按需月成本 (730h)",
+      "value": 277.4,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "tensordock-rtx-4090-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_ondemand_hourly",
+      "label": "A100 80GB 最低按需时租",
+      "value": 1.12,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_ondemand_monthly",
+      "label": "A100 80GB 按需月成本 (730h)",
+      "value": 817.6,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "rtx4090_spot_hourly",
+      "label": "RTX 4090 最低竞价时租",
+      "value": 0.31,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "runpod-rtx-4090-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_spot_hourly",
+      "label": "A100 80GB 最低竞价时租",
+      "value": 0.59,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "RTX 4090 (24GB)", "A100 80GB (SXM/PCIe)", "胜出与说明"],
+    "rows": [
+      ["单卡显存容量", "24 GB GDDR6X", "80 GB HBM2e", "A100 显存为 4090 的 3.33 倍"],
+      ["最低按需时租", "$0.38 / hr", "$1.12 / hr", "RTX 4090 按需成本仅为 A100 的 34%"],
+      ["满载按需月成本 (730h)", "$277.40 / mo", "$817.60 / mo", "单卡 4090 每月可省 $540.20"],
+      ["最低竞价 (Spot) 时租", "$0.31 / hr", "$0.59 / hr", "A100 竞价折扣幅度高达 47%"],
+      ["每 GB 显存时租单价", "$0.0158 / GB·h", "$0.0140 / GB·h", "A100 单位显存租金更优"],
+      ["典型适用模型上限 (INT4)", "14B–32B 低并发", "70B 高并发 / 32B FP16", "A100 无需多卡通信即可跑 70B"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "按 730 小时/月满载运行，比较单卡 RTX 4090 与单卡 A100 80GB 在云市场最低按需与竞价档位的总拥有成本。",
+    "highlights": [
+      "按需全月成本：RTX 4090 为 $277.40/月，A100 80GB 为 $817.60/月，两者价差约 2.95 倍。",
+      "竞价弹性批处理：离线微调或数据清洗任务若使用 Checkpoint 断点续训，A100 80GB Spot 低至 $0.59/h，可将大显存任务预算几乎腰斩；RTX 4090 Spot 为 $0.31/h，较按需再降约 18.4%。",
+      "双卡 4090 vs 单卡 A100：若为了跑 32B/70B 强行租用 2× RTX 4090（48GB，$0.76/h），虽比单卡 A100 80GB 便宜，但受 PCIe 带宽与 48GB 显存天花板限制，高并发 KV Cache 极易 OOM，此时单卡 A100 80GB 更省心。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "选 RTX 4090：中小模型推理、文生图与极速原型验证",
+      "audience": "独立开发者 / 创业团队 / 低预算推理",
+      "reason": "单卡 $0.38/h 的按需门槛极低，非常适合部署 Qwen 7B/14B、Llama 3 8B、Whisper 语音识别与 Flux/SDXL 生成任务，开机即用无需承担企业级硬件溢价。",
+      "providerId": "tensordock"
+    },
+    {
+      "title": "选 A100 80GB：70B 量化服务、长上下文与生产微调",
+      "audience": "AI 应用研发团队 / 高吞吐私有化部署",
+      "reason": "80GB HBM2e 大显存配合 $1.12/h 按需与 $0.59/h 竞价，可单卡流畅部署 70B INT4 模型并预留充足 KV Cache，规避跨卡张量并行的延迟抖动。",
+      "providerId": "vastai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "RTX 4090 能否运行 70B 大模型？",
+      "answer": "单张 24GB RTX 4090 无法容纳 70B 模型（即使 INT4 量化权重也需约 40.6GB 以上显存，不含 KV Cache）。若要运行 70B 模型，建议直接使用单卡 A100 80GB，或至少 2 张 48GB L40S 显卡。"
+    },
+    {
+      "question": "A100 80GB 竞价实例（Spot）适合线上 API 吗？",
+      "answer": "竞价实例可能因高出价任务被随时抢占，不建议作为唯一生产节点。最佳实践是将 Spot（低至 $0.59/h）用于离线批量推理、模型微调与评测，线上核心流量使用按需实例或做多云自动故障转移。"
+    },
+    {
+      "question": "为什么云市场不同平台的 RTX 4090 价格差异很大？",
+      "answer": "核心差异在于机房合规等级（Community 个人/矿场托管 vs Secure Cloud 企业级数据中心）、网络带宽、磁盘 IO 以及是否含 SLA。生产业务建议优先选择具备高可用保障的云厂商节点。"
+    }
+  ]
+}

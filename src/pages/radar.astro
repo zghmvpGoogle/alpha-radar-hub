@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/data';
+---
+
+<BaseLayout
+  title="开源黑马雷达（阶段二预告）"
+  description="Alpha Radar Hub 阶段二预告：每日追踪高增速 AI Infra、推理引擎与开源工具黑马。"
+  currentPath="/radar/"
+>
+  <section class="page-hero">
+    <span class="eyebrow">Stage 2 Roadmap · 即将上线</span>
+    <h1>开源黑马雷达（Early-Alpha Open-Source Radar）</h1>
+    <p class="lead">
+      自动化捕捉早期高潜力的开源 AI 推理引擎、量化工具链、Agent 框架与开发者基础设施，结合 GitHub Star 增速、Commit 活跃度与实际硬件成本给出客观评估。
+    </p>
+  </section>
+
+  <section class="card-grid cols-3" style="margin-bottom: 24px;">
+    <article class="card">
+      <span class="badge badge-accent" style="margin-bottom: 8px;">信号源 01</span>
+      <h3>Star 增速异动监测</h3>
+      <p class="text-muted" style="font-size: 0.88rem; margin: 0;">
+        过滤纯营销项目，锁定 500–10,000 Star 区间内真实技术驱动的高成长仓库。
+      </p>
+    </article>
+    <article class="card">
+      <span class="badge badge-accent" style="margin-bottom: 8px;">信号源 02</span>
+      <h3>部署门槛与显存标签</h3>
+      <p class="text-muted" style="font-size: 0.88rem; margin: 0;">
+        自动关联阶段一的显存计算器，标注每个开源项目最低可运行显卡（24G/48G/80G）。
+      </p>
+    </article>
+    <article class="card">
+      <span class="badge badge-accent" style="margin-bottom: 8px;">信号源 03</span>
+      <h3>每日结构化雷达简报</h3>
+      <p class="text-muted" style="font-size: 0.88rem; margin: 0;">
+        与阶段三微播客联动，每天 3 分钟掌握最新 AI 开源生态动向。
+      </p>
+    </article>
+  </section>
+
+  <div class="card">
+    <h3>先体验已上线的阶段一算力工具</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
+      <a class="btn btn-primary btn-sm" href={withBase('/gpu/')}>多云 GPU 算力榜</a>
+      <a class="btn btn-secondary btn-sm" href={withBase('/llm/')}>LLM API 账单计算器</a>
+      <a class="btn btn-secondary btn-sm" href={withBase('/tools/vram-calculator/')}>显存与回本计算器</a>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,409 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getGpuSnapshot, getLlmSnapshot, withBase } from '../../lib/data';
+import { calculateBreakeven } from '../../lib/vram';
+
+const gpuSnap = getGpuSnapshot();
+const llmSnap = getLlmSnapshot();
+
+const initialInput = {
+  paramsBillions: 70,
+  quantization: 'INT4' as const,
+  contextLength: 16384,
+  concurrency: 4,
+};
+
+const initialResult = calculateBreakeven(initialInput, gpuSnap.offers, llmSnap.models, {
+  preferredPricing: 'on-demand',
+});
+---
+
+<BaseLayout
+  title="大模型显存占用 & 自建 GPU vs API 盈亏平衡点计算器"
+  description="选择 7B/14B/32B/70B/671B 参数量、FP16/INT8/INT4 量化、上下文长度与并发数，自动计算所需显存与 KV Cache，并联动快照推荐最便宜云 GPU vs LLM API 回本阈值。"
+  currentPath="/tools/vram-calculator/"
+>
+  <section class="page-hero">
+    <span class="eyebrow">私有化决策器 · 联动 GPU &amp; LLM 实时快照</span>
+    <h1>大模型显存占用 &amp; 自建 GPU vs API 盈亏平衡点计算器</h1>
+    <p class="lead">
+      输入模型参数规模、量化精度、上下文窗口与并发槽位数，即时测算模型权重、KV Cache 与框架开销，并自动匹配{' '}
+      <a href={withBase('/gpu/')}>GPU 算力榜</a> 中最便宜的云显卡方案 vs{' '}
+      <a href={withBase('/llm/')}>LLM 价格榜</a> 同级别最低价 API 的盈亏平衡点。
+    </p>
+  </section>
+
+  <section class="controls-panel" aria-label="显存与回本参数配置" data-pagefind-ignore>
+    <div class="controls-grid cols-5">
+      <div class="field">
+        <label for="vram-params">模型参数量</label>
+        <select id="vram-params">
+          <option value="7">7B / 8B（轻量主力）</option>
+          <option value="14">14B（中量级推理）</option>
+          <option value="32">32B（高性价比代码/对话）</option>
+          <option value="70" selected>70B（旗舰开源 Dense）</option>
+          <option value="671">671B（DeepSeek V3/R1 MoE）</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="vram-quant">量化精度</label>
+        <select id="vram-quant">
+          <option value="FP16">FP16 / BF16（全精度）</option>
+          <option value="INT8">INT8 / FP8（无损压缩）</option>
+          <option value="INT4" selected>INT4 / AWQ / GGUF Q4</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="vram-ctx">上下文长度（Context）</label>
+        <select id="vram-ctx">
+          <option value="4096">4K Tokens</option>
+          <option value="8192">8K Tokens</option>
+          <option value="16384" selected>16K Tokens</option>
+          <option value="32768">32K Tokens</option>
+          <option value="65536">64K Tokens</option>
+          <option value="131072">128K Tokens</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="vram-conc">
+          <span>并发数（Concurrency）</span>
+          <span id="vram-conc-label" class="mono">4</span>
+        </label>
+        <input id="vram-conc" type="range" min="1" max="64" step="1" value="4" />
+      </div>
+
+      <div class="field">
+        <label for="vram-pricing">云 GPU 计费策略</label>
+        <select id="vram-pricing">
+          <option value="on-demand" selected>按需稳定（On-Demand）</option>
+          <option value="spot">竞价低价（Spot）</option>
+          <option value="all">全量最低价（不限模式）</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Primary KPI Outputs -->
+  <section class="kpi-grid" aria-live="polite">
+    <div class="kpi-card">
+      <div class="kpi-label">总需显存（Total VRAM）</div>
+      <div class="kpi-value" id="out-total-vram">{initialResult.vram.totalVramGb.toFixed(2)} GB</div>
+      <div class="kpi-sub" id="out-vram-breakdown">
+        权重 {initialResult.vram.weightsGb}GB + KV {initialResult.vram.kvCacheGb}GB + 缓冲 {initialResult.vram.overheadGb}GB
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">推荐最便宜自建 GPU</div>
+      <div class="kpi-value text-success" id="out-gpu-setup">
+        {
+          initialResult.gpuRecommendation
+            ? `${initialResult.gpuRecommendation.gpuCount}× ${initialResult.gpuRecommendation.offer.gpuModel}`
+            : '—'
+        }
+      </div>
+      <div class="kpi-sub" id="out-gpu-cost">
+        {
+          initialResult.gpuRecommendation
+            ? `${initialResult.gpuRecommendation.offer.providerName} · $${initialResult.gpuRecommendation.hourlyCostUsd}/h ($${initialResult.gpuRecommendation.monthlyCostUsd}/mo)`
+            : '—'
+        }
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">对标最低价同级 API</div>
+      <div class="kpi-value" id="out-api-price">${initialResult.blendedApiPer1M.toFixed(2)}/1M</div>
+      <div class="kpi-sub" id="out-api-name">
+        {initialResult.cheapestApi?.name ?? '—'}（3:1 输入输出混合价）
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">日均回本阈值（Breakeven）</div>
+      <div class="kpi-value" style="color: var(--accent);" id="out-breakeven-daily">
+        {initialResult.breakevenDailyMillionsTokens?.toFixed(2) ?? '—'}M tok/天
+      </div>
+      <div class="kpi-sub" id="out-breakeven-monthly">
+        月均 {initialResult.breakevenMonthlyMillionsTokens?.toFixed(0) ?? '—'}M tok · 约{' '}
+        {initialResult.breakevenDailyRequests?.toLocaleString() ?? '—'} 次请求/天
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual VRAM Composition Bar -->
+  <section class="card" style="margin-bottom: 18px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+      <strong>显存组成拆解（权重 / KV Cache / 运行时开销）</strong>
+      <span class="mono text-muted" style="font-size: 0.8rem;" id="out-capacity-fit">
+        {
+          initialResult.gpuRecommendation
+            ? `推荐配置总显存 ${initialResult.gpuRecommendation.totalVramGb} GB`
+            : ''
+        }
+      </span>
+    </div>
+    <div class="bar-track" aria-hidden="true">
+      <div id="bar-weights" class="bar-seg-weights" style="width: 70%;"></div>
+      <div id="bar-kv" class="bar-seg-kv" style="width: 20%;"></div>
+      <div id="bar-overhead" class="bar-seg-overhead" style="width: 10%;"></div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; font-size: 0.8rem;">
+      <span><strong style="color: var(--accent);">■</strong> 模型权重：<span id="legend-weights" class="mono">{initialResult.vram.weightsGb} GB</span></span>
+      <span><strong style="color: var(--accent-2);">■</strong> KV Cache：<span id="legend-kv" class="mono">{initialResult.vram.kvCacheGb} GB</span></span>
+      <span><strong style="color: var(--warning);">■</strong> CUDA &amp; 激活缓冲：<span id="legend-overhead" class="mono">{initialResult.vram.overheadGb} GB</span></span>
+    </div>
+  </section>
+
+  <!-- Decision & Action Cards -->
+  <section class="card-grid cols-2">
+    <article class="card">
+      <span class="badge badge-live" style="margin-bottom: 8px;">方案 A · 自建云 GPU 私有化推理</span>
+      <h3 id="card-gpu-title">
+        {
+          initialResult.gpuRecommendation
+            ? `${initialResult.gpuRecommendation.gpuCount}× ${initialResult.gpuRecommendation.offer.gpuModel}（${initialResult.gpuRecommendation.offer.providerName}）`
+            : '暂无匹配 GPU'
+        }
+      </h3>
+      <p class="text-muted" style="font-size: 0.88rem; margin: 0 0 12px;" id="card-gpu-desc">
+        提供 {initialResult.gpuRecommendation?.totalVramGb ?? 0} GB 总显存，满载月租固定约 $
+        {initialResult.gpuRecommendation?.monthlyCostUsd ?? 0}。适合高吞吐、数据隐私合规或长上下文稳定流量。
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <a
+          id="card-gpu-cta"
+          class="btn btn-primary btn-sm"
+          href={initialResult.gpuRecommendation?.offer.outboundUrl ?? withBase('/gpu/')}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          前往云平台部署 →
+        </a>
+        <a class="btn btn-secondary btn-sm" href={withBase('/gpu/')}>查看全部 GPU 报价</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="badge badge-accent" style="margin-bottom: 8px;">方案 B · 直接调用同级 LLM API</span>
+      <h3 id="card-api-title">
+        {initialResult.cheapestApi ? `${initialResult.cheapestApi.name}（${initialResult.cheapestApi.providerName}）` : '—'}
+      </h3>
+      <p class="text-muted" style="font-size: 0.88rem; margin: 0 0 12px;" id="card-api-desc">
+        按 3:1 输入输出混合计价仅需 ${initialResult.blendedApiPer1M.toFixed(2)} / 1M Tokens。当日均消耗低于回本阈值{' '}
+        {initialResult.breakevenDailyMillionsTokens?.toFixed(2) ?? '—'}M Tokens 时，直接调 API 更省钱且零运维。
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <a
+          id="card-api-cta"
+          class="btn btn-primary btn-sm"
+          href={initialResult.cheapestApi?.outboundUrl ?? withBase('/llm/')}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          查看官方 API 定价 →
+        </a>
+        <a class="btn btn-secondary btn-sm" href={withBase('/llm/')}>打开完整 API 账单计算器</a>
+      </div>
+    </article>
+  </section>
+
+  <script
+    id="vram-tool-payload"
+    type="application/json"
+    set:html={JSON.stringify({ offers: gpuSnap.offers, models: llmSnap.models })}
+  />
+
+  <script is:inline>
+    (function () {
+      var payloadNode = document.getElementById('vram-tool-payload');
+      if (!payloadNode) return;
+      var payload = JSON.parse(payloadNode.textContent || '{}');
+      var offers = payload.offers || [];
+      var models = payload.models || [];
+
+      var elParams = document.getElementById('vram-params');
+      var elQuant = document.getElementById('vram-quant');
+      var elCtx = document.getElementById('vram-ctx');
+      var elConc = document.getElementById('vram-conc');
+      var elConcLabel = document.getElementById('vram-conc-label');
+      var elPricing = document.getElementById('vram-pricing');
+
+      var outTotalVram = document.getElementById('out-total-vram');
+      var outVramBreakdown = document.getElementById('out-vram-breakdown');
+      var outGpuSetup = document.getElementById('out-gpu-setup');
+      var outGpuCost = document.getElementById('out-gpu-cost');
+      var outApiPrice = document.getElementById('out-api-price');
+      var outApiName = document.getElementById('out-api-name');
+      var outBeDaily = document.getElementById('out-breakeven-daily');
+      var outBeMonthly = document.getElementById('out-breakeven-monthly');
+      var outCapacityFit = document.getElementById('out-capacity-fit');
+
+      var barWeights = document.getElementById('bar-weights');
+      var barKv = document.getElementById('bar-kv');
+      var barOverhead = document.getElementById('bar-overhead');
+      var legWeights = document.getElementById('legend-weights');
+      var legKv = document.getElementById('legend-kv');
+      var legOverhead = document.getElementById('legend-overhead');
+
+      var cardGpuTitle = document.getElementById('card-gpu-title');
+      var cardGpuDesc = document.getElementById('card-gpu-desc');
+      var cardGpuCta = document.getElementById('card-gpu-cta');
+      var cardApiTitle = document.getElementById('card-api-title');
+      var cardApiDesc = document.getElementById('card-api-desc');
+      var cardApiCta = document.getElementById('card-api-cta');
+
+      var BYTES_PER_PARAM = { FP16: 2.0, INT8: 1.05, INT4: 0.58 };
+
+      function r2(n) {
+        return Math.round(n * 100) / 100;
+      }
+
+      function kvBytesPerToken(params, quant) {
+        var factor = quant === 'INT4' ? 0.55 : quant === 'INT8' ? 0.75 : 1.0;
+        var base =
+          params <= 8 ? 131072 :
+          params <= 16 ? 196608 :
+          params <= 36 ? 262144 :
+          params <= 80 ? 327680 :
+          143360;
+        return base * factor;
+      }
+
+      function estimateVram(params, quant, ctx, conc) {
+        var weightsGb = params * (BYTES_PER_PARAM[quant] || 1.0);
+        var kvCacheGb = (kvBytesPerToken(params, quant) * ctx * conc) / 1e9;
+        var overheadGb = Math.max(1.5, weightsGb * 0.08 + kvCacheGb * 0.12);
+        return {
+          weightsGb: r2(weightsGb),
+          kvCacheGb: r2(kvCacheGb),
+          overheadGb: r2(overheadGb),
+          totalVramGb: r2(weightsGb + kvCacheGb + overheadGb),
+        };
+      }
+
+      function findBestGpu(reqVram, pricingPref) {
+        var pool = offers.filter(function (o) {
+          return pricingPref === 'all' ? true : o.pricingType === pricingPref;
+        });
+        var usable = pool.length > 0 ? pool : offers;
+        var counts = [1, 2, 4, 8, 16];
+        var best = null;
+
+        for (var i = 0; i < usable.length; i++) {
+          var o = usable[i];
+          if (reqVram > 160 && o.vramGb < 48) continue;
+          var cnt = counts.find(function (c) { return c * o.vramGb >= reqVram; });
+          if (!cnt) continue;
+          var hr = r2(o.hourlyPriceUsd * cnt);
+          var mo = r2(hr * 730);
+          if (!best || mo < best.monthlyCostUsd) {
+            best = { offer: o, gpuCount: cnt, totalVramGb: o.vramGb * cnt, hourlyCostUsd: hr, monthlyCostUsd: mo };
+          }
+        }
+        return best;
+      }
+
+      function findBestApi(params) {
+        var pool = models.filter(function (m) {
+          if (params >= 400) return m.tier === 'frontier' || m.tier === 'open-weights';
+          if (params >= 60) return m.tier === 'open-weights' || m.tier === 'balanced' || m.tier === 'budget';
+          return true;
+        });
+        var list = pool.length > 0 ? pool : models;
+        var best = null;
+        var bestBlended = Infinity;
+        for (var i = 0; i < list.length; i++) {
+          var m = list[i];
+          var blended = m.inputPer1M * 0.75 + m.outputPer1M * 0.25;
+          if (blended > 0 && blended < bestBlended) {
+            bestBlended = blended;
+            best = m;
+          }
+        }
+        return { model: best, blended: r2(bestBlended) };
+      }
+
+      function render() {
+        var params = Number(elParams.value) || 70;
+        var quant = elQuant.value;
+        var ctx = Number(elCtx.value) || 16384;
+        var conc = Number(elConc.value) || 4;
+        var pricingPref = elPricing.value;
+
+        elConcLabel.textContent = String(conc);
+
+        var vram = estimateVram(params, quant, ctx, conc);
+        var gpuRec = findBestGpu(vram.totalVramGb, pricingPref);
+        var apiRec = findBestApi(params);
+
+        outTotalVram.textContent = vram.totalVramGb.toFixed(2) + ' GB';
+        outVramBreakdown.textContent =
+          '权重 ' + vram.weightsGb + 'GB + KV ' + vram.kvCacheGb + 'GB + 缓冲 ' + vram.overheadGb + 'GB';
+
+        var wPct = Math.round((vram.weightsGb / vram.totalVramGb) * 1000) / 10;
+        var kPct = Math.round((vram.kvCacheGb / vram.totalVramGb) * 1000) / 10;
+        var oPct = Math.max(0, Math.round((100 - wPct - kPct) * 10) / 10);
+        barWeights.style.width = wPct + '%';
+        barKv.style.width = kPct + '%';
+        barOverhead.style.width = oPct + '%';
+        legWeights.textContent = vram.weightsGb + ' GB (' + wPct + '%)';
+        legKv.textContent = vram.kvCacheGb + ' GB (' + kPct + '%)';
+        legOverhead.textContent = vram.overheadGb + ' GB (' + oPct + '%)';
+
+        if (gpuRec) {
+          outGpuSetup.textContent = gpuRec.gpuCount + '× ' + gpuRec.offer.gpuModel;
+          outGpuCost.textContent =
+            gpuRec.offer.providerName + ' (' + gpuRec.offer.pricingType + ') · $' +
+            gpuRec.hourlyCostUsd.toFixed(2) + '/h ($' + gpuRec.monthlyCostUsd.toFixed(0) + '/mo)';
+          outCapacityFit.textContent =
+            '推荐配置总显存 ' + gpuRec.totalVramGb + ' GB（余量 ' + r2(gpuRec.totalVramGb - vram.totalVramGb) + ' GB）';
+          cardGpuTitle.textContent =
+            gpuRec.gpuCount + '× ' + gpuRec.offer.gpuModel + '（' + gpuRec.offer.providerName + '）';
+          cardGpuDesc.textContent =
+            '提供 ' + gpuRec.totalVramGb + ' GB 总显存，满载 730 小时月租固定约 $' + gpuRec.monthlyCostUsd.toFixed(0) +
+            '。超过下方日均回本阈值后，每多处理 1M Token 边际成本接近 $0。';
+          cardGpuCta.href = gpuRec.offer.outboundUrl;
+          cardGpuCta.textContent = gpuRec.offer.ctaLabel + ' →';
+        } else {
+          outGpuSetup.textContent = '超出单机上限';
+          outGpuCost.textContent = '建议调低量化精度或使用多机张量并行';
+          outCapacityFit.textContent = '需要超过 16 张单卡显存';
+        }
+
+        if (apiRec.model) {
+          outApiPrice.textContent = '$' + apiRec.blended.toFixed(2) + '/1M';
+          outApiName.textContent = apiRec.model.name + '（3:1 输入输出混合价）';
+          cardApiTitle.textContent = apiRec.model.name + '（' + apiRec.model.providerName + '）';
+          cardApiCta.href = apiRec.model.outboundUrl;
+          cardApiCta.textContent = apiRec.model.ctaLabel + ' →';
+        }
+
+        if (gpuRec && apiRec.model && apiRec.blended > 0) {
+          var beMonthlyM = r2(gpuRec.monthlyCostUsd / apiRec.blended);
+          var beDailyM = r2(beMonthlyM / 30);
+          var beDailyReqs = Math.round((beDailyM * 1e6) / 2000);
+          outBeDaily.textContent = beDailyM.toFixed(2) + 'M tok/天';
+          outBeMonthly.textContent =
+            '月均 ' + beMonthlyM.toFixed(0) + 'M tok · 约 ' + beDailyReqs.toLocaleString() + ' 次请求/天（按 2K tok/次）';
+          cardApiDesc.textContent =
+            '按 3:1 输入输出混合价约 $' + apiRec.blended.toFixed(2) + ' / 1M Tokens。当日均吞吐低于 ' +
+            beDailyM.toFixed(2) + 'M Tokens（约 ' + beDailyReqs.toLocaleString() + ' 次请求）时，直接调用 API 成本更低。';
+        } else {
+          outBeDaily.textContent = '—';
+          outBeMonthly.textContent = '当前显存需求需多机集群部署';
+        }
+      }
+
+      [elParams, elQuant, elCtx, elPricing].forEach(function (el) {
+        el.addEventListener('change', render);
+      });
+      elConc.addEventListener('input', render);
+
+      render();
+    })();
+  </script>
+</BaseLayout>

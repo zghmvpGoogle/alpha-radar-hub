@@ -1,0 +1,94 @@
+{
+  "slug": "self-hosted-70b-gpu-vs-llm-api-breakeven",
+  "title": "70B 大模型自建 GPU 推理 vs 商用 API 回本阈值测算",
+  "subtitle": "租一张 A100 80GB 自己跑 vLLM，还是直接按量调用 Llama 3.3 70B 托管 API？精确算出你的日均回本 Token 线",
+  "category": "self-host-vs-api",
+  "updatedAt": "2026-12-07",
+  "summary": "基于最新快照测算：部署 70B INT4 模型（含 KV Cache 约需 46.8GB 显存）采用单卡 A100 80GB 按需月租约 $817.60（$1.12/h）；对标 Together AI 托管 Llama 3.3 70B（输入输出均 $1.04/1M），精确回本线为月消耗 786.15M Tokens（日均 26.21M Tokens）。",
+  "verdict": "在业务日均 Token 吞吐量低于 26.21M Tokens（按每次对话 2,000 Tokens 折算，约合日均 13,100 次请求）之前，直接调用托管 API 在账单与运维人力上全面占优；一旦日均吞吐稳定跨过 26.21M Tokens 门槛，或存在强数据隐私不出域与定制 LoRA 权重需求，自建单卡 A100 80GB + vLLM/SGLang 的边际成本将迅速趋近于零。",
+  "primaryProviders": ["vastai", "together"],
+  "verifiedMetrics": [
+    {
+      "key": "a100_80gb_monthly",
+      "label": "1× A100 80GB 按需月成本",
+      "value": 817.6,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_hourly",
+      "label": "1× A100 80GB 按需时租",
+      "value": 1.12,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "llama70b_input_1m",
+      "label": "Llama 3.3 70B (Together) 输入单价",
+      "value": 1.04,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "llama-3-3-70b-together",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "llama70b_output_1m",
+      "label": "Llama 3.3 70B (Together) 输出单价",
+      "value": 1.04,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "llama-3-3-70b-together",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["评估维度", "自建 1× A100 80GB (vLLM)", "托管 API (Llama 3.3 70B)", "决策参考"],
+    "rows": [
+      ["计费方式", "固定月租 $817.60 / 月 ($1.12/h)", "按量计费 $1.04 / 1M Tokens", "低流量按量省钱，高流量包卡封顶"],
+      ["70B INT4 显存余量", "80GB 可用 vs ~46.8GB 需求", "云端弹性无感扩容", "单卡剩余 ~33GB 可承接高并发 KV Cache"],
+      ["盈亏平衡月吞吐量", "≥ 786.15M Tokens / 月回本", "< 786.15M Tokens / 月更划算", "折合日均 26.21M Tokens"],
+      ["峰值弹性与运维", "需配置监控、自动重启与队列", "零运维、秒级弹性扩容", "小团队需把人力成本折算进总账单"],
+      ["隐私与微调自由度", "数据完全私有，支持自定义 LoRA", "受限于厂商数据留存条款", "金融/医疗/企业内网首选自建"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "对比 70B 模型采用 INT4/AWQ 量化部署在单张 A100 80GB（730 小时满载月租）与按 3:1 输入输出比例调用 Llama 3.3 70B 托管 API 的总成本拐点。",
+    "highlights": [
+      "显存核算：70B 模型 INT4 权重约占 40.6GB，叠加中等并发 KV Cache 与 CUDA 运行时开销后总需求约 46.8GB，一张 80GB A100 可轻松容纳且留有充足吞吐余量。",
+      "精确回本线公式：月固定卡费 $817.60 ÷ 混合 API 单价 $1.04/1M = 786.15M Tokens/月，折合日均 26.21M Tokens（约 13,100 次 2K 上下文请求）。",
+      "隐性成本提醒：实际生产自建往往需要 2 张卡做主备高可用（回本线翻倍至约 52M Tokens/天），外加对象存储与监控开销；但若在夜间低峰通过弹性伸缩停机 12 小时，单卡月成本又可压低至约 $410。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "日均 < 26M Tokens：直接调用托管 API，把精力留给产品",
+      "audience": "冷启动阶段 / 流量峰谷波动大的 AI 产品",
+      "reason": "无需为闲置 GPU 小时付费，也无需维护 vLLM 引擎、模型权重分发与扩缩容报警，Together AI 或 Fireworks AI 可按需直接提供高吞吐 70B 推理。",
+      "providerId": "together"
+    },
+    {
+      "title": "日均 > 30M Tokens 或有隐私合规要求：自建 A100 80GB 集群",
+      "audience": "成熟期高频应用 / 私有微调与数据不出域客户",
+      "reason": "跨越回本线后，自建节点每多跑一倍业务量，单位 Token 成本直接减半；配合 FP8/INT4 连续批处理，单张 A100 80GB 足以消化数千万级日吞吐。",
+      "providerId": "vastai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "为什么测算采用 INT4 而不是 FP16 跑 70B？",
+      "answer": "70B FP16 仅模型权重就高达约 140GB，必须租用 2× A100 80GB 或单卡 H200 141GB，月成本翻倍以上。实际生产中 AWQ/FP8/INT4 量化在绝大多数任务上的精度损失极小，是单卡性价比最优解。"
+    },
+    {
+      "question": "如果我的业务只工作在白天 10 小时，回本线会怎么变化？",
+      "answer": "若采用按小时计费的云 GPU 并配置定时启停（每月仅开机 300 小时），单卡 A100 80GB 月花费会从 $817.60 降至约 $336，对应回本阈值也同步下调至约日均 10.8M Tokens。"
+    },
+    {
+      "question": "除了 Llama 3.3 70B，DeepSeek V3 API 会不会让自建更难回本？",
+      "answer": "会的。若业务允许调用 DeepSeek V3 官方 API（混合单价约 $0.32/1M），同等 A100 80GB 月租的回本线会大幅抬升至约日均 85M Tokens。因此非隐私刚需场景务必先用本战的显存与回本计算器横向对比。"
+    }
+  ]
+}

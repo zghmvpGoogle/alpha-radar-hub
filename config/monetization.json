@@ -1,0 +1,253 @@
+{
+  "utmSource": "alpha-radar-hub",
+  "providers": {
+    "runpod": {
+      "id": "runpod",
+      "name": "RunPod",
+      "category": "gpu",
+      "officialUrl": "https://www.runpod.io/console/gpu-cloud",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "前往 RunPod 租用"
+    },
+    "vastai": {
+      "id": "vastai",
+      "name": "Vast.ai",
+      "category": "gpu",
+      "officialUrl": "https://cloud.vast.ai/",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "前往 Vast.ai 竞价"
+    },
+    "lambdalabs": {
+      "id": "lambdalabs",
+      "name": "Lambda",
+      "category": "gpu",
+      "officialUrl": "https://lambdalabs.com/service/gpu-cloud",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "前往 Lambda Cloud"
+    },
+    "vultr": {
+      "id": "vultr",
+      "name": "Vultr",
+      "category": "gpu",
+      "officialUrl": "https://www.vultr.com/products/cloud-gpu/",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "前往 Vultr GPU"
+    },
+    "hetzner": {
+      "id": "hetzner",
+      "name": "Hetzner",
+      "category": "gpu",
+      "officialUrl": "https://www.hetzner.com/dedicated-rootserver/matrix-gpu/",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "前往 Hetzner 算力"
+    },
+    "tensordock": {
+      "id": "tensordock",
+      "name": "TensorDock",
+      "category": "gpu",
+      "officialUrl": "https://marketplace.tensordock.com/",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "前往 TensorDock"
+    },
+    "digitalocean": {
+      "id": "digitalocean",
+      "name": "DigitalOcean",
+      "category": "gpu",
+      "officialUrl": "https://www.digitalocean.com/products/gpu-droplets",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "前往 DigitalOcean GPU"
+    },
+    "nebius": {
+      "id": "nebius",
+      "name": "Nebius",
+      "category": "gpu",
+      "officialUrl": "https://nebius.com/prices",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "前往 Nebius Cloud"
+    },
+    "verda": {
+      "id": "verda",
+      "name": "Verda (DataCrunch)",
+      "category": "gpu",
+      "officialUrl": "https://datacrunch.io/products",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "前往 Verda GPU"
+    },
+    "aws": {
+      "id": "aws",
+      "name": "AWS",
+      "category": "gpu",
+      "officialUrl": "https://aws.amazon.com/ec2/instance-types/#Accelerated_Computing",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "查看 AWS EC2 GPU"
+    },
+    "gcp": {
+      "id": "gcp",
+      "name": "Google Cloud",
+      "category": "gpu",
+      "officialUrl": "https://cloud.google.com/compute/gpus-pricing",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "查看 GCP GPU 定价"
+    },
+    "azure": {
+      "id": "azure",
+      "name": "Azure",
+      "category": "gpu",
+      "officialUrl": "https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux/",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "查看 Azure GPU"
+    },
+    "oci": {
+      "id": "oci",
+      "name": "Oracle Cloud",
+      "category": "gpu",
+      "officialUrl": "https://www.oracle.com/cloud/compute/gpu/",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "查看 OCI GPU"
+    },
+    "crusoe": {
+      "id": "crusoe",
+      "name": "Crusoe",
+      "category": "gpu",
+      "officialUrl": "https://www.crusoe.ai/cloud/pricing",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "前往 Crusoe Cloud"
+    },
+    "openrouter": {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "category": "llm",
+      "officialUrl": "https://openrouter.ai/models",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "通过 OpenRouter 调用"
+    },
+    "together": {
+      "id": "together",
+      "name": "Together AI",
+      "category": "llm",
+      "officialUrl": "https://www.together.ai/pricing",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "前往 Together AI"
+    },
+    "fireworks": {
+      "id": "fireworks",
+      "name": "Fireworks AI",
+      "category": "llm",
+      "officialUrl": "https://fireworks.ai/pricing",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "前往 Fireworks AI"
+    },
+    "openai": {
+      "id": "openai",
+      "name": "OpenAI",
+      "category": "llm",
+      "officialUrl": "https://openai.com/api/pricing/",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "前往 OpenAI API"
+    },
+    "anthropic": {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "category": "llm",
+      "officialUrl": "https://www.anthropic.com/pricing",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "前往 Anthropic API"
+    },
+    "google": {
+      "id": "google",
+      "name": "Google Gemini",
+      "category": "llm",
+      "officialUrl": "https://ai.google.dev/pricing",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "前往 Gemini API"
+    },
+    "deepseek": {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "category": "llm",
+      "officialUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "前往 DeepSeek API"
+    },
+    "groq": {
+      "id": "groq",
+      "name": "Groq",
+      "category": "llm",
+      "officialUrl": "https://groq.com/pricing/",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "前往 Groq API"
+    },
+    "xai": {
+      "id": "xai",
+      "name": "xAI",
+      "category": "llm",
+      "officialUrl": "https://docs.x.ai/docs/models",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "前往 xAI API"
+    },
+    "mistral": {
+      "id": "mistral",
+      "name": "Mistral",
+      "category": "llm",
+      "officialUrl": "https://mistral.ai/pricing/",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "前往 Mistral API"
+    },
+    "appsumo": {
+      "id": "appsumo",
+      "name": "AppSumo",
+      "category": "deals",
+      "officialUrl": "https://appsumo.com/",
+      "affiliateUrl": "",
+      "referralParam": "",
+      "ctaLabel": "探索 AppSumo 终身优惠"
+    }
+  },
+  "sponsors": [
+    {
+      "id": "buymeacoffee",
+      "name": "Buy Me a Coffee",
+      "label": "BuyMeACoffee 请喝咖啡",
+      "url": "https://buymeacoffee.com/",
+      "enabled": true
+    },
+    {
+      "id": "afdian",
+      "name": "爱发电",
+      "label": "爱发电赞助支持",
+      "url": "https://afdian.com/",
+      "enabled": true
+    },
+    {
+      "id": "github_sponsors",
+      "name": "GitHub Sponsors",
+      "label": "GitHub Sponsors",
+      "url": "https://github.com/sponsors/zghmvpGoogle",
+      "enabled": true
+    }
+  ]
+}

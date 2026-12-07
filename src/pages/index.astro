@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PagefindSearch from '../components/PagefindSearch.astro';
+import {
+  formatUtcDate,
+  getCuratedComparisons,
+  getGpuSnapshot,
+  getLlmSnapshot,
+  withBase,
+} from '../lib/data';
+
+const gpuSnap = getGpuSnapshot();
+const llmSnap = getLlmSnapshot();
+const comparisons = getCuratedComparisons();
+
+const cheapest4090 = gpuSnap.summaryByGpu.find((g) => g.gpuModel === 'RTX 4090');
+const cheapestA100 = gpuSnap.summaryByGpu.find((g) => g.gpuModel === 'A100 80GB');
+const cheapestH100 = gpuSnap.summaryByGpu.find((g) => g.gpuModel === 'H100 80GB');
+const cheapestLlm = [...llmSnap.models].sort(
+  (a, b) => a.inputPer1M + a.outputPer1M - (b.inputPer1M + b.outputPer1M),
+)[0];
+const deepseekV3 = llmSnap.models.find((m) => m.id === 'deepseek-chat') ?? cheapestLlm;
+---
+
+<BaseLayout
+  title="云算力 GPU 与 AI API 性价比总览"
+  description="实时追踪多云 GPU 按需/竞价时租与主流 LLM API 单价，提供显存占用、月度账单与自建回本测算工具。"
+  currentPath="/"
+>
+  <section class="page-hero">
+    <span class="eyebrow">阶段一 · 确定性算力与 API 情报底座</span>
+    <h1>云算力 GPU 与 AI API 实时性价比雷达</h1>
+    <p class="lead">
+      聚合 {gpuSnap.meta.totalOffers} 条多云 GPU 报价（{gpuSnap.meta.liveProvidersSucceeded.length} 家云厂商实时拉取）与{' '}
+      {llmSnap.meta.selectedCount} 款主流 LLM API 官方价格，用确定性数学模型帮你算出每一分钱的算力最优解。
+    </p>
+  </section>
+
+  <section class="kpi-grid" aria-label="核心指标总览">
+    <div class="kpi-card">
+      <div class="kpi-label">RTX 4090 最低按需 / 竞价</div>
+      <div class="kpi-value">
+        ${cheapest4090?.cheapestOnDemandUsd?.toFixed(2) ?? '0.38'}/h
+      </div>
+      <div class="kpi-sub">
+        按需 {cheapest4090?.cheapestOnDemandProvider ?? 'TensorDock'} · 竞价最低 $
+        {cheapest4090?.cheapestSpotUsd?.toFixed(2) ?? '0.24'}/h
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">A100 80GB 最低按需 / 竞价</div>
+      <div class="kpi-value">
+        ${cheapestA100?.cheapestOnDemandUsd?.toFixed(2) ?? '0.93'}/h
+      </div>
+      <div class="kpi-sub">
+        按需 {cheapestA100?.cheapestOnDemandProvider ?? 'Vast.ai'} · 竞价最低 $
+        {cheapestA100?.cheapestSpotUsd?.toFixed(2) ?? '0.19'}/h
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">H100 80GB 最低按需 / 竞价</div>
+      <div class="kpi-value">
+        ${cheapestH100?.cheapestOnDemandUsd?.toFixed(2) ?? '2.69'}/h
+      </div>
+      <div class="kpi-sub">
+        按需 {cheapestH100?.cheapestOnDemandProvider ?? 'RunPod'} · 竞价最低 $
+        {cheapestH100?.cheapestSpotUsd?.toFixed(2) ?? '0.79'}/h
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">{deepseekV3?.name ?? '最低价 LLM API'}</div>
+      <div class="kpi-value">${deepseekV3?.inputPer1M.toFixed(2) ?? '0.28'}/1M</div>
+      <div class="kpi-sub">
+        输入 ${deepseekV3?.inputPer1M} · 输出 ${deepseekV3?.outputPer1M} · 缓存 $
+        {deepseekV3?.cacheReadPer1M ?? '—'}
+      </div>
+    </div>
+  </section>
+
+  <PagefindSearch />
+
+  <div class="section-header">
+    <div>
+      <h2>核心交互微工具矩阵</h2>
+      <p>纯静态毫秒响应 · 全量联动最新价格快照</p>
+    </div>
+    <span class="badge badge-live">
+      数据快照更新：{formatUtcDate(gpuSnap.meta.fetchedAt)}
+    </span>
+  </div>
+
+  <section class="card-grid cols-3">
+    <article class="card card-interactive">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <span class="badge badge-accent">GPU 实时榜</span>
+        <span class="mono text-muted" style="font-size: 0.78rem;">{gpuSnap.meta.totalOffers} 条报价</span>
+      </div>
+      <h3>多云 GPU 实时性价比筛选器</h3>
+      <p class="text-muted" style="font-size: 0.88rem; margin: 0 0 14px;">
+        按显存（24G–141G）、卡型（4090 / L40S / A100 / H100 / H200）、按需或 Spot、云厂商与小时/包月预算即时排序。
+      </p>
+      <a class="btn btn-primary btn-sm" href={withBase('/gpu/')}>打开 GPU 筛选器 →</a>
+    </article>
+
+    <article class="card card-interactive">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <span class="badge badge-accent">API 账单</span>
+        <span class="mono text-muted" style="font-size: 0.78rem;">{llmSnap.meta.selectedCount} 款模型</span>
+      </div>
+      <h3>LLM API 月度账单交互计算器</h3>
+      <p class="text-muted" style="font-size: 0.88rem; margin: 0 0 14px;">
+        自定义日请求量、平均输入/输出 Token 与 Prompt Cache 命中率，实时输出月度费用排名、节省比例与最优平替建议。
+      </p>
+      <a class="btn btn-primary btn-sm" href={withBase('/llm/')}>测算 API 月账单 →</a>
+    </article>
+
+    <article class="card card-interactive">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <span class="badge badge-accent">自建 vs API</span>
+        <span class="mono text-muted" style="font-size: 0.78rem;">7B – 671B</span>
+      </div>
+      <h3>大模型显存与私有化回本计算器</h3>
+      <p class="text-muted" style="font-size: 0.88rem; margin: 0 0 14px;">
+        一键估算模型权重 + KV Cache 显存占用，自动匹配最便宜云 GPU 方案 vs 最低价 API 的日均/月均回本阈值。
+      </p>
+      <a class="btn btn-primary btn-sm" href={withBase('/tools/vram-calculator/')}>计算回本阈值 →</a>
+    </article>
+  </section>
+
+  <div class="section-header">
+    <div>
+      <h2>精选深度对比指南</h2>
+      <p>所有关键数字均通过 Zod + 快照一致性校验，拒绝凭空编造</p>
+    </div>
+    <a href={withBase('/compare/')} style="font-size: 0.86rem; font-weight: 600;">查看全部对比 →</a>
+  </div>
+
+  <section class="card-grid cols-3">
+    {
+      comparisons.map((item) => (
+        <article class="card card-interactive" style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px;">
+              <span class="badge badge-live">{item.category}</span>
+              <span class="text-muted" style="font-size: 0.75rem;">{item.updatedAt}</span>
+            </div>
+            <h3 style="margin-bottom: 8px;">
+              <a href={withBase(`/compare/${item.slug}/`)} style="color: var(--text);">
+                {item.title}
+              </a>
+            </h3>
+            <p class="text-muted" style="font-size: 0.85rem; margin: 0;">
+              {item.summary}
+            </p>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--border);">
+            <span class="mono" style="font-size: 0.76rem; color: var(--success);">
+              {item.verifiedMetrics.length} 项校验指标
+            </span>
+            <a class="btn btn-secondary btn-sm" href={withBase(`/compare/${item.slug}/`)}>
+              阅读对比 →
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <div class="section-header">
+    <div>
+      <h2>路线图预告（阶段二 &amp; 阶段三）</h2>
+      <p>持续扩展面向开发者的开源与技术雷达生态</p>
+    </div>
+  </div>
+
+  <section class="card-grid cols-2">
+    <article class="card">
+      <span class="badge badge-spot" style="margin-bottom: 8px;">Stage 2 · 即将上线</span>
+      <h3>开源黑马雷达（Early-Alpha Open-Source Radar）</h3>
+      <p class="text-muted" style="font-size: 0.88rem; margin: 0 0 12px;">
+        每日追踪 GitHub 新锐推理引擎、量化框架与 AI Infra 项目的 Star 增速、社区活跃度与可落地性评分。
+      </p>
+      <a class="btn btn-secondary btn-sm" href={withBase('/radar/')}>查看阶段二预告 →</a>
+    </article>
+
+    <article class="card">
+      <span class="badge badge-spot" style="margin-bottom: 8px;">Stage 3 · 即将上线</span>
+      <h3>AI 算力与开源微播客（Automated Tech Micro-Podcast）</h3>
+      <p class="text-muted" style="font-size: 0.88rem; margin: 0 0 12px;">
+        每周 5 分钟结构化音频简报：汇总云 GPU 价格异动、API 降价潮与本周值得关注的开源工具。
+      </p>
+      <a class="btn btn-secondary btn-sm" href={withBase('/podcast/')}>查看阶段三预告 →</a>
+    </article>
+  </section>
+</BaseLayout>
