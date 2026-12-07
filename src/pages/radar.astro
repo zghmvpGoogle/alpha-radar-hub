@@ -1,51 +1,368 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { withBase } from '../lib/data';
+import {
+  formatUtcDate,
+  getRadarIssues,
+  getRadarSnapshotMeta,
+  withBase,
+  type RadarKind,
+  type RadarVerdictTag,
+} from '../lib/data';
+import { getTelegramChannelUrl } from '../lib/monetization';
+
+const issues = getRadarIssues();
+const snapshotMeta = getRadarSnapshotMeta();
+const telegramUrl = getTelegramChannelUrl();
+const rssHref = withBase('/radar/rss.xml');
+
+const allEntries = issues.flatMap((issue) => issue.entries);
+const hardcoreCount = allEntries.filter((e) => e.verdictTag === 'hardcore-alpha').length;
+const practicalCount = allEntries.filter((e) => e.verdictTag === 'practical-tool').length;
+const warningCount = allEntries.filter((e) => e.verdictTag === 'wrapper-warning').length;
+const latestDate = issues[0]?.date ?? '—';
+
+const verdictMeta: Record<RadarVerdictTag, { label: string; badgeClass: string }> = {
+  'hardcore-alpha': { label: '硬核黑马', badgeClass: 'badge-live' },
+  'practical-tool': { label: '实用利器', badgeClass: 'badge-accent' },
+  'watch-only': { label: '观望观察', badgeClass: 'badge-seed' },
+  'wrapper-warning': { label: '套壳排雷', badgeClass: 'badge-danger' },
+};
+
+const kindMeta: Record<RadarKind, { label: string }> = {
+  'github-alpha': { label: 'GitHub 早期黑马' },
+  'show-hn-tool': { label: 'Show HN 新工具' },
+  'deal-alert': { label: '限免优惠' },
+};
+
+function riskBadgeClass(score: number): string {
+  if (score <= 3) return 'badge-live';
+  if (score <= 6) return 'badge-seed';
+  return 'badge-danger';
+}
+
+function riskTierLabel(score: number): string {
+  if (score <= 3) return '硬核原创';
+  if (score <= 6) return '实用封装';
+  return '套壳预警';
+}
 ---
 
 <BaseLayout
-  title="开源黑马雷达（阶段二预告）"
-  description="Alpha Radar Hub 阶段二预告：每日追踪高增速 AI Infra、推理引擎与开源工具黑马。"
+  title="早期开源黑马与限免工具雷达"
+  description="每日自动抓取 GitHub 早期高增速开源项目与 Show HN 热门工具，结合顶层代码树进行防套壳审计，提供官方 RSS 订阅与零风控 Telegram 推送。"
   currentPath="/radar/"
 >
   <section class="page-hero">
-    <span class="eyebrow">Stage 2 Roadmap · 即将上线</span>
-    <h1>开源黑马雷达（Early-Alpha Open-Source Radar）</h1>
+    <span class="eyebrow">Stage 2 · 官方零风控采集 · 防套壳代码审计</span>
+    <h1>早期开源黑马与限免工具雷达</h1>
     <p class="lead">
-      自动化捕捉早期高潜力的开源 AI 推理引擎、量化工具链、Agent 框架与开发者基础设施，结合 GitHub Star 增速、Commit 活跃度与实际硬件成本给出客观评估。
+      基于 GitHub 官方 REST API（近 7 日高增速仓库）与 Hacker News 官方 Algolia API（近 72 小时 Show HN），对顶层目录结构、测试与构建清单逐项做防套壳审计，拒绝空壳营销与编造数据。
     </p>
   </section>
 
-  <section class="card-grid cols-3" style="margin-bottom: 24px;">
-    <article class="card">
-      <span class="badge badge-accent" style="margin-bottom: 8px;">信号源 01</span>
-      <h3>Star 增速异动监测</h3>
-      <p class="text-muted" style="font-size: 0.88rem; margin: 0;">
-        过滤纯营销项目，锁定 500–10,000 Star 区间内真实技术驱动的高成长仓库。
+  <section class="radar-sub-bar" aria-label="订阅与推送通道">
+    <div style="min-width: 0; flex: 1 1 280px;">
+      <strong style="display: block; font-size: 0.94rem; color: var(--text);">
+        零风控实时订阅：官方 RSS 2.0 &amp; Telegram Bot 频道
+      </strong>
+      <p class="text-muted" style="margin: 4px 0 0; font-size: 0.82rem;">
+        {
+          telegramUrl
+            ? '支持标准 RSS 阅读器与 Telegram 官方频道实时推送，第一时间接收防套壳审计结果。'
+            : 'Telegram 实时频道接入就绪：当前可直接订阅官方 RSS 源，待配置 config/monetization.json 的 channels.telegramUrl 后自动开启频道一键直达。'
+        }
       </p>
-    </article>
-    <article class="card">
-      <span class="badge badge-accent" style="margin-bottom: 8px;">信号源 02</span>
-      <h3>部署门槛与显存标签</h3>
-      <p class="text-muted" style="font-size: 0.88rem; margin: 0;">
-        自动关联阶段一的显存计算器，标注每个开源项目最低可运行显卡（24G/48G/80G）。
-      </p>
-    </article>
-    <article class="card">
-      <span class="badge badge-accent" style="margin-bottom: 8px;">信号源 03</span>
-      <h3>每日结构化雷达简报</h3>
-      <p class="text-muted" style="font-size: 0.88rem; margin: 0;">
-        与阶段三微播客联动，每天 3 分钟掌握最新 AI 开源生态动向。
-      </p>
-    </article>
+    </div>
+    <div class="radar-sub-actions">
+      <a class="btn btn-primary btn-sm" href={rssHref}>
+        订阅 RSS 2.0 源
+      </a>
+      {
+        telegramUrl ? (
+          <a
+            class="btn btn-secondary btn-sm"
+            href={telegramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            加入 Telegram 实时频道 →
+          </a>
+        ) : (
+          <span class="badge badge-accent" data-testid="telegram-ready-badge">
+            Telegram 实时频道接入就绪
+          </span>
+        )
+      }
+    </div>
   </section>
 
-  <div class="card">
-    <h3>先体验已上线的阶段一算力工具</h3>
-    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
-      <a class="btn btn-primary btn-sm" href={withBase('/gpu/')}>多云 GPU 算力榜</a>
-      <a class="btn btn-secondary btn-sm" href={withBase('/llm/')}>LLM API 账单计算器</a>
-      <a class="btn btn-secondary btn-sm" href={withBase('/tools/vram-calculator/')}>显存与回本计算器</a>
+  <section class="kpi-grid" aria-label="雷达统计指标">
+    <div class="kpi-card">
+      <div class="kpi-label">已审计归档项目</div>
+      <div class="kpi-value">{allEntries.length}</div>
+      <div class="kpi-sub">共 {issues.length} 期雷达 · 最新 {latestDate}</div>
     </div>
+    <div class="kpi-card">
+      <div class="kpi-label">硬核原创黑马</div>
+      <div class="kpi-value" style="color: var(--success);">{hardcoreCount}</div>
+      <div class="kpi-sub">防套壳指数 1–3 · 完整源码骨架</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">实用开发利器</div>
+      <div class="kpi-value" style="color: var(--accent);">{practicalCount}</div>
+      <div class="kpi-sub">开箱即用 · 工程封装清晰</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">套壳 / 高危排雷</div>
+      <div class="kpi-value" style="color: var(--danger);">{warningCount}</div>
+      <div class="kpi-sub">
+        {snapshotMeta ? `快照 ${formatUtcDate(snapshotMeta.fetchedAt)}` : '快照实时校验'}
+      </div>
+    </div>
+  </section>
+
+  <section class="controls-panel" aria-label="雷达前端即时筛选器">
+    <div class="filter-group">
+      <span class="filter-group-label">按防套壳结论筛选</span>
+      <div class="filter-pills" role="group" aria-label="结论标签筛选">
+        <button type="button" class="filter-pill active" data-filter-verdict="all">
+          全部 ({allEntries.length})
+        </button>
+        <button type="button" class="filter-pill" data-filter-verdict="hardcore-alpha">
+          硬核黑马 ({hardcoreCount})
+        </button>
+        <button type="button" class="filter-pill" data-filter-verdict="practical-tool">
+          实用利器 ({practicalCount})
+        </button>
+        <button type="button" class="filter-pill" data-filter-verdict="watch-only">
+          观望 ({allEntries.filter((e) => e.verdictTag === 'watch-only').length})
+        </button>
+        <button type="button" class="filter-pill" data-filter-verdict="wrapper-warning">
+          套壳排雷 ({warningCount})
+        </button>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <span class="filter-group-label">按信号来源类别筛选</span>
+      <div class="filter-pills" role="group" aria-label="类别筛选">
+        <button type="button" class="filter-pill active" data-filter-kind="all">
+          全部类别
+        </button>
+        <button type="button" class="filter-pill" data-filter-kind="github-alpha">
+          GitHub 早期黑马 ({allEntries.filter((e) => e.kind === 'github-alpha').length})
+        </button>
+        <button type="button" class="filter-pill" data-filter-kind="show-hn-tool">
+          Show HN 新工具 ({allEntries.filter((e) => e.kind === 'show-hn-tool').length})
+        </button>
+        <button type="button" class="filter-pill" data-filter-kind="deal-alert">
+          限免优惠 ({allEntries.filter((e) => e.kind === 'deal-alert').length})
+        </button>
+      </div>
+    </div>
+
+    <div
+      style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.8rem;"
+    >
+      <span class="text-muted">
+        当前匹配：<strong id="radar-match-count" style="color: var(--text);">{allEntries.length}</strong> /{' '}
+        {allEntries.length} 条审计记录
+      </span>
+      <button type="button" id="radar-reset-filters" class="btn btn-secondary btn-sm">
+        重置筛选
+      </button>
+    </div>
+  </section>
+
+  <div id="radar-empty-state" class="card radar-hidden" style="text-align: center; padding: 28px;">
+    <h3 style="margin-bottom: 6px;">当前筛选条件下暂无匹配条目</h3>
+    <p class="text-muted" style="margin: 0 0 14px; font-size: 0.88rem;">
+      尝试切换结论标签或来源类别，或点击下方按钮恢复全部审计归档。
+    </p>
+    <button type="button" id="radar-empty-reset" class="btn btn-primary btn-sm">
+      显示全部条目
+    </button>
   </div>
+
+  {
+    issues.map((issue) => (
+      <section class="radar-issue-block" data-radar-issue={issue.date}>
+        <div class="radar-issue-header">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+            <h2 style="margin: 0;">雷达归档 · {issue.date}</h2>
+            <span class="badge badge-live">{issue.entries.length} 条已校验</span>
+          </div>
+          <p class="text-muted" style="margin: 0; font-size: 0.9rem;">
+            {issue.dailySummary}
+          </p>
+        </div>
+
+        <div class="radar-cards">
+          {issue.entries.map((entry) => {
+            const vInfo = verdictMeta[entry.verdictTag];
+            const kInfo = kindMeta[entry.kind];
+            return (
+              <article
+                class="card radar-card"
+                data-radar-card
+                data-verdict={entry.verdictTag}
+                data-kind={entry.kind}
+                data-entry-id={entry.id}
+              >
+                <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0;">
+                  <div class="radar-card-top">
+                    <div class="radar-badges">
+                      <span class={`badge ${vInfo.badgeClass}`}>{vInfo.label}</span>
+                      <span class="badge">{kInfo.label}</span>
+                      <span class={`badge ${riskBadgeClass(entry.wrapperRiskScore)}`}>
+                        防套壳指数 {entry.wrapperRiskScore}/10 · {riskTierLabel(entry.wrapperRiskScore)}
+                      </span>
+                    </div>
+                    <span class="badge badge-spot mono">{entry.verifiedStats.label}</span>
+                  </div>
+
+                  <h3 class="radar-title">
+                    <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
+                      {entry.title}
+                    </a>
+                  </h3>
+
+                  <p class="text-muted" style="margin: 0; font-size: 0.88rem;">
+                    {entry.oneLinePitch}
+                  </p>
+
+                  <div class="radar-audit-box">
+                    <div class="radar-audit-label">防套壳代码特征审计</div>
+                    <div>{entry.codeAuditNotes}</div>
+                  </div>
+
+                  <div class="radar-tags">
+                    {entry.tags.map((tag) => (
+                      <span class="radar-tag">#{tag}</span>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="radar-cta-box">
+                  <div class="radar-cta-actions">
+                    <a
+                      class="btn btn-secondary btn-sm"
+                      href={entry.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      查看原项目 ↗
+                    </a>
+                    {entry.outboundCta && (
+                      <a
+                        class="btn btn-primary btn-sm"
+                        href={entry.outboundCta.outboundUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-monetization-provider={entry.outboundCta.providerId}
+                      >
+                        {entry.outboundCta.ctaText} →
+                      </a>
+                    )}
+                  </div>
+                  {entry.outboundCta && (
+                    <p class="radar-cta-reason">
+                      关联算力/API 建议（{entry.outboundCta.providerName}）：{entry.outboundCta.reason}
+                    </p>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    ))
+  }
+
+  <script is:inline>
+    (function () {
+      var activeVerdict = 'all';
+      var activeKind = 'all';
+      var verdictButtons = Array.prototype.slice.call(
+        document.querySelectorAll('[data-filter-verdict]'),
+      );
+      var kindButtons = Array.prototype.slice.call(document.querySelectorAll('[data-filter-kind]'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('[data-radar-card]'));
+      var issueBlocks = Array.prototype.slice.call(document.querySelectorAll('[data-radar-issue]'));
+      var countEl = document.getElementById('radar-match-count');
+      var emptyEl = document.getElementById('radar-empty-state');
+      var resetBtn = document.getElementById('radar-reset-filters');
+      var emptyResetBtn = document.getElementById('radar-empty-reset');
+
+      function applyFilters() {
+        var visibleTotal = 0;
+        cards.forEach(function (card) {
+          var v = card.getAttribute('data-verdict');
+          var k = card.getAttribute('data-kind');
+          var matchVerdict = activeVerdict === 'all' || v === activeVerdict;
+          var matchKind = activeKind === 'all' || k === activeKind;
+          if (matchVerdict && matchKind) {
+            card.classList.remove('radar-hidden');
+            visibleTotal += 1;
+          } else {
+            card.classList.add('radar-hidden');
+          }
+        });
+
+        issueBlocks.forEach(function (block) {
+          var visibleInIssue = block.querySelectorAll('[data-radar-card]:not(.radar-hidden)').length;
+          if (visibleInIssue === 0) {
+            block.classList.add('radar-hidden');
+          } else {
+            block.classList.remove('radar-hidden');
+          }
+        });
+
+        if (countEl) countEl.textContent = String(visibleTotal);
+        if (emptyEl) {
+          if (visibleTotal === 0) {
+            emptyEl.classList.remove('radar-hidden');
+          } else {
+            emptyEl.classList.add('radar-hidden');
+          }
+        }
+
+        verdictButtons.forEach(function (btn) {
+          var isAct = btn.getAttribute('data-filter-verdict') === activeVerdict;
+          btn.classList.toggle('active', isAct);
+          btn.setAttribute('aria-pressed', String(isAct));
+        });
+        kindButtons.forEach(function (btn) {
+          var isAct = btn.getAttribute('data-filter-kind') === activeKind;
+          btn.classList.toggle('active', isAct);
+          btn.setAttribute('aria-pressed', String(isAct));
+        });
+      }
+
+      verdictButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeVerdict = btn.getAttribute('data-filter-verdict') || 'all';
+          applyFilters();
+        });
+      });
+
+      kindButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeKind = btn.getAttribute('data-filter-kind') || 'all';
+          applyFilters();
+        });
+      });
+
+      function resetAll() {
+        activeVerdict = 'all';
+        activeKind = 'all';
+        applyFilters();
+      }
+
+      if (resetBtn) resetBtn.addEventListener('click', resetAll);
+      if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAll);
+
+      applyFilters();
+    })();
+  </script>
 </BaseLayout>

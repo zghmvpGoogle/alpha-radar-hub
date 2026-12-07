@@ -27,7 +27,7 @@ const navItems = [
   { label: 'LLM 价格计算器', href: withBase('/llm/'), match: '/llm/' },
   { label: '显存与回本', href: withBase('/tools/vram-calculator/'), match: '/tools/vram-calculator/' },
   { label: '深度对比', href: withBase('/compare/'), match: '/compare/' },
-  { label: '开源雷达', href: withBase('/radar/'), match: '/radar/', soon: true },
+  { label: '开源雷达', href: withBase('/radar/'), match: '/radar/' },
   { label: '微播客', href: withBase('/podcast/'), match: '/podcast/', soon: true },
 ];
 
@@ -48,6 +48,12 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="description" content={description} />
     <meta name="theme-color" content="#070b14" />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Alpha Radar Hub — 开源黑马与限免工具雷达"
+      href={withBase('/radar/rss.xml')}
+    />
     <script is:inline>
       (function () {
         try {
@@ -147,6 +153,8 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
               <a href={withBase('/llm/')}>LLM API 月度账单计算器</a>
               <a href={withBase('/tools/vram-calculator/')}>大模型显存与回本计算器</a>
               <a href={withBase('/compare/')}>长尾算力与 API 深度对比</a>
+              <a href={withBase('/radar/')}>早期开源黑马与限免雷达</a>
+              <a href={withBase('/radar/rss.xml')}>雷达官方 RSS 订阅源</a>
             </div>
           </div>
 

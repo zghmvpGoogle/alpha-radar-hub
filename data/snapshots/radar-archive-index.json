@@ -1,0 +1,294 @@
+{
+  "meta": {
+    "updatedAt": "2026-12-07T08:39:02.767Z",
+    "totalIndexed": 22
+  },
+  "candidates": [
+    {
+      "id": "gh-wrong-nebula-forma",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/wrong-nebula/forma",
+      "verifiedStats": {
+        "primaryValue": 11818,
+        "primaryUnit": "stars",
+        "secondaryValue": 2569.1,
+        "secondaryUnit": "stars/day",
+        "label": "★ 11,818 · 2569.1/day"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "gh-larpcity-larp",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/larpcity/larp",
+      "verifiedStats": {
+        "primaryValue": 7034,
+        "primaryUnit": "stars",
+        "secondaryValue": 3702.1,
+        "secondaryUnit": "stars/day",
+        "label": "★ 7,034 · 3702.1/day"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "gh-mxhm11cr-wsm",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/mxhm11cr/WSM",
+      "verifiedStats": {
+        "primaryValue": 4674,
+        "primaryUnit": "stars",
+        "secondaryValue": 934.8,
+        "secondaryUnit": "stars/day",
+        "label": "★ 4,674 · 934.8/day"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "gh-openai-mcpfs",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/openai/mcpfs",
+      "verifiedStats": {
+        "primaryValue": 2729,
+        "primaryUnit": "stars",
+        "secondaryValue": 505.4,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,729 · 505.4/day"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "gh-ibelick-skills",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/ibelick/skills",
+      "verifiedStats": {
+        "primaryValue": 2094,
+        "primaryUnit": "stars",
+        "secondaryValue": 299.1,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,094 · 299.1/day"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "gh-luka0x12-lyra",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/luka0x12/Lyra",
+      "verifiedStats": {
+        "primaryValue": 1752,
+        "primaryUnit": "stars",
+        "secondaryValue": 389.3,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,752 · 389.3/day"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "gh-okimesem1983-blender-ai-mcp-addon",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/okimesem1983/blender-ai-mcp-addon",
+      "verifiedStats": {
+        "primaryValue": 1580,
+        "primaryUnit": "stars",
+        "secondaryValue": 585.2,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,580 · 585.2/day"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "gh-futureppo-fuck-baidunetdisk",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/Futureppo/fuck_baidunetdisk",
+      "verifiedStats": {
+        "primaryValue": 1326,
+        "primaryUnit": "stars",
+        "secondaryValue": 192.2,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,326 · 192.2/day"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "gh-paipiange-uncensored-nsfw-ai-zh",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/paipiange/uncensored-nsfw-ai-zh",
+      "verifiedStats": {
+        "primaryValue": 1312,
+        "primaryUnit": "stars",
+        "secondaryValue": 222.4,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,312 · 222.4/day"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "gh-hkuds-game-anything",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/HKUDS/Game-Anything",
+      "verifiedStats": {
+        "primaryValue": 1305,
+        "primaryUnit": "stars",
+        "secondaryValue": 1186.4,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,305 · 1186.4/day"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "gh-seearms-keystone",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/seeARMS/keystone",
+      "verifiedStats": {
+        "primaryValue": 1232,
+        "primaryUnit": "stars",
+        "secondaryValue": 224,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,232 · 224/day"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "gh-echostretch-kstuff-ng",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/EchoStretch/kstuff-ng",
+      "verifiedStats": {
+        "primaryValue": 1229,
+        "primaryUnit": "stars",
+        "secondaryValue": 168.4,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,229 · 168.4/day"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "gh-lumineresearch-lumine2",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/LumineResearch/Lumine2",
+      "verifiedStats": {
+        "primaryValue": 1161,
+        "primaryUnit": "stars",
+        "secondaryValue": 170.7,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,161 · 170.7/day"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "gh-wangdev0-ebti",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/Wangdev0/ebti",
+      "verifiedStats": {
+        "primaryValue": 1150,
+        "primaryUnit": "stars",
+        "secondaryValue": 171.6,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,150 · 171.6/day"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "hn-50762625-weavon-99-93-pandoc-in-9-3-mb",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://github.com/weavon/weavon",
+      "verifiedStats": {
+        "primaryValue": 348,
+        "primaryUnit": "points",
+        "secondaryValue": 168,
+        "secondaryUnit": "comments",
+        "label": "▲ 348 pts · 168 comments"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "hn-50788058-german-enigma-machine-walkthroug",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://raemond.com/enigma/",
+      "verifiedStats": {
+        "primaryValue": 126,
+        "primaryUnit": "points",
+        "secondaryValue": 10,
+        "secondaryUnit": "comments",
+        "label": "▲ 126 pts · 10 comments"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "hn-50772972-post-quantum-secure-boot-for-the",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://github.com/microtun/microtun-boot",
+      "verifiedStats": {
+        "primaryValue": 91,
+        "primaryUnit": "points",
+        "secondaryValue": 31,
+        "secondaryUnit": "comments",
+        "label": "▲ 91 pts · 31 comments"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "hn-50765469-plastic-disk-force-chain-simulat",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://forcechains.jkool.dev/",
+      "verifiedStats": {
+        "primaryValue": 49,
+        "primaryUnit": "points",
+        "secondaryValue": 15,
+        "secondaryUnit": "comments",
+        "label": "▲ 49 pts · 15 comments"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "hn-50766754-ai-tools-that-run-in-browser-via",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://offlaneai.com/",
+      "verifiedStats": {
+        "primaryValue": 39,
+        "primaryUnit": "points",
+        "secondaryValue": 18,
+        "secondaryUnit": "comments",
+        "label": "▲ 39 pts · 18 comments"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "hn-50778122-d20-bench-code-graded-benchmar",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://d20bench.com",
+      "verifiedStats": {
+        "primaryValue": 33,
+        "primaryUnit": "points",
+        "secondaryValue": 2,
+        "secondaryUnit": "comments",
+        "label": "▲ 33 pts · 2 comments"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "hn-50784033-rootbar-a-bar-above-the-macos",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://rootbar.app/",
+      "verifiedStats": {
+        "primaryValue": 32,
+        "primaryUnit": "points",
+        "secondaryValue": 20,
+        "secondaryUnit": "comments",
+        "label": "▲ 32 pts · 20 comments"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    },
+    {
+      "id": "hn-50785564-opsh-a-terminal-ai-assistant-f",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://opsh.dev/",
+      "verifiedStats": {
+        "primaryValue": 30,
+        "primaryUnit": "points",
+        "secondaryValue": 18,
+        "secondaryUnit": "comments",
+        "label": "▲ 30 pts · 18 comments"
+      },
+      "firstCapturedAt": "2026-12-07T08:39:02.767Z"
+    }
+  ]
+}

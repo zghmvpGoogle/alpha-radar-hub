@@ -2,12 +2,21 @@
 /**
  * Strict curated data validator (`pnpm run validate`).
  *
- * Uses Zod to verify every JSON file under `data/curated/` for:
- * 1. Schema completeness & strict types
- * 2. Minimum copy lengths (prevents stub/thin SEO pages)
- * 3. Forbidden placeholder patterns (TODO, TBD, Lorem ipsum, XXX, 待补充, etc.)
- * 4. Slug-to-filename consistency
- * 5. Exact numerical reconciliation of `verifiedMetrics` against `data/snapshots/`
+ * Uses Zod to verify every JSON file under `data/curated/`:
+ * - `data/curated/comparisons/<slug>.json`:
+ *   1. Schema completeness & strict types
+ *   2. Minimum copy lengths (prevents stub/thin SEO pages)
+ *   3. Forbidden placeholder patterns (TODO, TBD, Lorem ipsum, XXX, 待补充, etc.)
+ *   4. Slug-to-filename consistency
+ *   5. Exact numerical reconciliation of `verifiedMetrics` against `data/snapshots/`
+ * - `data/curated/radar/<YYYY-MM-DD>.json`:
+ *   1. Schema completeness & strict types (date, dailySummary >= 40, entries >= 4)
+ *   2. Anti-wrapper fields: wrapperRiskScore (int 1..10), verdictTag, oneLinePitch (>=18),
+ *      codeAuditNotes (>=45), tags (2..5)
+ *   3. Exact cross-check of `id`, `kind`, `sourceUrl`, and `verifiedStats` against
+ *      `data/snapshots/radar-candidates.json` (or known historical archive)
+ *   4. Optional `monetizationHook.providerId` verified against `config/monetization.json`
+ *   5. Forbidden placeholder scan & filename-to-date consistency
  */
 
 import fs from 'node:fs';
@@ -83,6 +92,44 @@ export const CuratedComparisonSchema = z.object({
       }),
     )
     .min(2),
+});
+
+export const RadarVerifiedStatsSchema = z.object({
+  primaryValue: z.number().finite().nonnegative(),
+  primaryUnit: z.string().min(1),
+  secondaryValue: z.number().finite().nonnegative().nullable().optional(),
+  secondaryUnit: z.string().min(1).nullable().optional(),
+  label: z.string().min(3),
+});
+
+export const RadarMonetizationHookSchema = z.object({
+  providerId: z.string().min(2),
+  ctaText: z.string().min(4),
+  reason: z.string().min(12),
+});
+
+export const CuratedRadarEntrySchema = z.object({
+  id: z.string().min(2),
+  kind: z.enum(['github-alpha', 'show-hn-tool', 'deal-alert']),
+  title: z.string().min(2),
+  sourceUrl: z.string().url('sourceUrl must be a valid URL'),
+  verifiedStats: RadarVerifiedStatsSchema,
+  wrapperRiskScore: z
+    .number()
+    .int('wrapperRiskScore must be an integer')
+    .min(1, 'wrapperRiskScore must be between 1 and 10')
+    .max(10, 'wrapperRiskScore must be between 1 and 10'),
+  verdictTag: z.enum(['hardcore-alpha', 'practical-tool', 'watch-only', 'wrapper-warning']),
+  oneLinePitch: z.string().min(18, 'oneLinePitch too short (min 18 chars)'),
+  codeAuditNotes: z.string().min(45, 'codeAuditNotes too short (min 45 chars)'),
+  monetizationHook: RadarMonetizationHookSchema.optional(),
+  tags: z.array(z.string().min(1)).min(2, 'At least 2 tags required').max(5, 'At most 5 tags allowed'),
+});
+
+export const CuratedRadarIssueSchema = z.object({
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be YYYY-MM-DD'),
+  dailySummary: z.string().min(40, 'dailySummary too short (min 40 chars)'),
+  entries: z.array(CuratedRadarEntrySchema).min(4, 'At least 4 radar entries required'),
 });
 
 export function findPlaceholders(obj, pathPrefix = '') {
@@ -168,6 +215,106 @@ export function validateComparisonAgainstSnapshots(data, expectedSlug, gpuSnapsh
   return errors;
 }
 
+export function validateRadarIssueAgainstSnapshot(
+  data,
+  expectedDate,
+  radarSnapshot,
+  monetizationConfig,
+  options = {},
+) {
+  const errors = [];
+  const parsed = CuratedRadarIssueSchema.safeParse(data);
+  if (!parsed.success) {
+    for (const issue of parsed.error.issues) {
+      errors.push(`Schema error at ${issue.path.join('.') || '<root>'}: ${issue.message}`);
+    }
+    return errors;
+  }
+
+  const doc = parsed.data;
+
+  if (expectedDate && doc.date !== expectedDate) {
+    errors.push(`Date mismatch: file expects "${expectedDate}" but JSON has "${doc.date}"`);
+  }
+
+  errors.push(...findPlaceholders(doc));
+
+  const snapshotById = new Map((radarSnapshot?.candidates || []).map((c) => [c.id, c]));
+  const archiveById = new Map(
+    (options.knownArchiveCandidates || []).map((c) => [c.id, c]),
+  );
+  const validProviders = new Set(Object.keys(monetizationConfig?.providers || {}));
+  const seenIds = new Set();
+
+  for (const entry of doc.entries) {
+    if (seenIds.has(entry.id)) {
+      errors.push(`Duplicate radar entry id "${entry.id}" within issue ${doc.date}`);
+      continue;
+    }
+    seenIds.add(entry.id);
+
+    const record = snapshotById.get(entry.id) || archiveById.get(entry.id);
+    if (!record) {
+      errors.push(`Entry "${entry.id}" not found in radar snapshot or known archive`);
+    } else {
+      if (record.kind && entry.kind !== record.kind) {
+        errors.push(
+          `Entry "${entry.id}" kind mismatch: curated="${entry.kind}", snapshot="${record.kind}"`,
+        );
+      }
+      if (record.sourceUrl && entry.sourceUrl !== record.sourceUrl) {
+        errors.push(
+          `Entry "${entry.id}" sourceUrl mismatch: curated="${entry.sourceUrl}", snapshot="${record.sourceUrl}"`,
+        );
+      }
+      if (record.verifiedStats) {
+        const expected = record.verifiedStats;
+        const actual = entry.verifiedStats;
+        if (Math.abs(actual.primaryValue - expected.primaryValue) > 0.01) {
+          errors.push(
+            `Entry "${entry.id}" verifiedStats.primaryValue drift: curated=${actual.primaryValue}, snapshot=${expected.primaryValue}`,
+          );
+        }
+        if (actual.primaryUnit !== expected.primaryUnit) {
+          errors.push(
+            `Entry "${entry.id}" verifiedStats.primaryUnit mismatch: curated="${actual.primaryUnit}", snapshot="${expected.primaryUnit}"`,
+          );
+        }
+        if (
+          typeof expected.secondaryValue === 'number' &&
+          (typeof actual.secondaryValue !== 'number' ||
+            Math.abs(actual.secondaryValue - expected.secondaryValue) > 0.05)
+        ) {
+          errors.push(
+            `Entry "${entry.id}" verifiedStats.secondaryValue drift: curated=${actual.secondaryValue}, snapshot=${expected.secondaryValue}`,
+          );
+        }
+        if (expected.secondaryUnit && actual.secondaryUnit !== expected.secondaryUnit) {
+          errors.push(
+            `Entry "${entry.id}" verifiedStats.secondaryUnit mismatch: curated="${actual.secondaryUnit}", snapshot="${expected.secondaryUnit}"`,
+          );
+        }
+        if (actual.label !== expected.label) {
+          errors.push(
+            `Entry "${entry.id}" verifiedStats.label mismatch: curated="${actual.label}", snapshot="${expected.label}"`,
+          );
+        }
+      }
+    }
+
+    if (entry.monetizationHook) {
+      const pid = entry.monetizationHook.providerId;
+      if (!validProviders.has(pid)) {
+        errors.push(
+          `Entry "${entry.id}" monetizationHook.providerId "${pid}" does not exist in config/monetization.json`,
+        );
+      }
+    }
+  }
+
+  return errors;
+}
+
 function collectJsonFiles(dir) {
   if (!fs.existsSync(dir)) return [];
   const out = [];
@@ -185,7 +332,12 @@ function collectJsonFiles(dir) {
 export function runValidation(rootDir = ROOT_DIR) {
   const gpuPath = path.join(rootDir, 'data', 'snapshots', 'gpu-pricing.json');
   const llmPath = path.join(rootDir, 'data', 'snapshots', 'llm-pricing.json');
+  const radarSnapPath = path.join(rootDir, 'data', 'snapshots', 'radar-candidates.json');
+  const radarArchiveIndexPath = path.join(rootDir, 'data', 'snapshots', 'radar-archive-index.json');
+  const monetizationPath = path.join(rootDir, 'config', 'monetization.json');
   const curatedDir = path.join(rootDir, 'data', 'curated');
+  const comparisonsDir = path.join(curatedDir, 'comparisons');
+  const radarDir = path.join(curatedDir, 'radar');
 
   if (!fs.existsSync(gpuPath) || !fs.existsSync(llmPath)) {
     throw new Error('Missing pricing snapshots. Run "pnpm run fetch:pricing" first.');
@@ -193,6 +345,15 @@ export function runValidation(rootDir = ROOT_DIR) {
 
   const gpuSnapshot = JSON.parse(fs.readFileSync(gpuPath, 'utf8'));
   const llmSnapshot = JSON.parse(fs.readFileSync(llmPath, 'utf8'));
+  const monetizationConfig = fs.existsSync(monetizationPath)
+    ? JSON.parse(fs.readFileSync(monetizationPath, 'utf8'))
+    : { providers: {} };
+  const radarSnapshot = fs.existsSync(radarSnapPath)
+    ? JSON.parse(fs.readFileSync(radarSnapPath, 'utf8'))
+    : null;
+  const knownArchiveCandidates = fs.existsSync(radarArchiveIndexPath)
+    ? JSON.parse(fs.readFileSync(radarArchiveIndexPath, 'utf8')).candidates || []
+    : [];
 
   const files = collectJsonFiles(curatedDir);
   if (files.length === 0) {
@@ -201,7 +362,7 @@ export function runValidation(rootDir = ROOT_DIR) {
 
   const allErrors = [];
   for (const file of files) {
-    const rel = path.relative(rootDir, file);
+    const rel = path.relative(rootDir, file).replace(/\\/g, '/');
     let parsedJson;
     try {
       parsedJson = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -209,10 +370,36 @@ export function runValidation(rootDir = ROOT_DIR) {
       allErrors.push(`${rel}: Invalid JSON (${err.message})`);
       continue;
     }
-    const expectedSlug = path.basename(file, '.json');
-    const errs = validateComparisonAgainstSnapshots(parsedJson, expectedSlug, gpuSnapshot, llmSnapshot);
-    for (const e of errs) {
-      allErrors.push(`${rel}: ${e}`);
+
+    if (file.startsWith(comparisonsDir + path.sep)) {
+      const expectedSlug = path.basename(file, '.json');
+      const errs = validateComparisonAgainstSnapshots(
+        parsedJson,
+        expectedSlug,
+        gpuSnapshot,
+        llmSnapshot,
+      );
+      for (const e of errs) {
+        allErrors.push(`${rel}: ${e}`);
+      }
+    } else if (file.startsWith(radarDir + path.sep)) {
+      if (!radarSnapshot && knownArchiveCandidates.length === 0) {
+        allErrors.push(`${rel}: Missing radar snapshot (data/snapshots/radar-candidates.json). Run "pnpm run fetch:radar" first.`);
+        continue;
+      }
+      const expectedDate = path.basename(file, '.json');
+      const errs = validateRadarIssueAgainstSnapshot(
+        parsedJson,
+        expectedDate,
+        radarSnapshot,
+        monetizationConfig,
+        { knownArchiveCandidates },
+      );
+      for (const e of errs) {
+        allErrors.push(`${rel}: ${e}`);
+      }
+    } else {
+      allErrors.push(`${rel}: Unexpected curated JSON outside data/curated/comparisons/ or data/curated/radar/`);
     }
   }
 

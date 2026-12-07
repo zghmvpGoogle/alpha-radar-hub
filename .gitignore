@@ -25,3 +25,4 @@ __pycache__/
 # Temporary test outputs
 .playwright/
 test-results/
+.cache/

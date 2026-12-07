@@ -1,0 +1,185 @@
+{
+  "date": "2026-12-07",
+  "dailySummary": "本期雷达共扫描 22 个近 7 日 GitHub 高增速开源项目与近 72 小时 Show HN 热门发布，精选 8 个具备代表性的工程样本：Rust 底层重构浪潮显著（Forma 无头 3D 引擎、OpenAI mcpfs、Weavon 文档引擎均呈现完整多 Crate 工程骨架），同时拦截到一个日增 585 Star 但仓库零源码的高危空壳项目。",
+  "entries": [
+    {
+      "id": "gh-wrong-nebula-forma",
+      "kind": "github-alpha",
+      "title": "wrong-nebula/forma — 面向 AI Agent 的纯 Rust 无头 3D 建模引擎与 MCP 服务",
+      "sourceUrl": "https://github.com/wrong-nebula/forma",
+      "verifiedStats": {
+        "primaryValue": 11818,
+        "primaryUnit": "stars",
+        "secondaryValue": 2569.1,
+        "secondaryUnit": "stars/day",
+        "label": "★ 11,818 · 2569.1/day"
+      },
+      "wrapperRiskScore": 1,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "用约 1.7 MB 纯 Rust 二进制与 WASM 替代 953 MB 无头 Blender，原生提供声明式管道语言、流形布尔运算与 MCP 协议。",
+      "codeAuditNotes": "顶层包含 29 个规范工程项：Cargo.toml、Cargo.lock、crates/、lib/、wasm/、grammar/、bench/、tests/、Dockerfile 与 .github/ CI，同时配套 clippy.toml 与沙箱目录 sandbox/。属于高壁垒纯 Rust 几何引擎自研项目，绝非调用 bpy 脚本的薄壳封装。",
+      "monetizationHook": {
+        "providerId": "runpod",
+        "ctaText": "在 RunPod 部署 Agent 3D 渲染节点",
+        "reason": "配合多模态视觉模型与 Forma 无头渲染流水线批量生成 3D 资产时，按需 GPU 节点性价比极高。"
+      },
+      "tags": ["Rust", "MCP", "3D-Engine", "AI-Agent", "WASM"]
+    },
+    {
+      "id": "gh-openai-mcpfs",
+      "kind": "github-alpha",
+      "title": "openai/mcpfs — 将 MCP Server 挂载为本地只读文件系统（FUSE / virtio-fs）",
+      "sourceUrl": "https://github.com/openai/mcpfs",
+      "verifiedStats": {
+        "primaryValue": 2729,
+        "primaryUnit": "stars",
+        "secondaryValue": 505.4,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,729 · 505.4/day"
+      },
+      "wrapperRiskScore": 1,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "OpenAI 官方开源的 Rust 工具链，可将多个 MCP 服务挂载为 Linux FUSE 或 virtio-fs 文件系统并像 Unix 命令般直接调用。",
+      "codeAuditNotes": "仓库采用标准 Rust 工作区结构（Cargo.toml、Cargo.lock），顶层清晰划分为 fusefs/、virtiofs/、vfs/、ioctl/、src/、tests/ 与 examples/ 共 14 个目录与文件。直接涉及内核态 FUSE 与 vhost-user 虚拟化文件协议，原创系统工程含量极高。",
+      "monetizationHook": {
+        "providerId": "openrouter",
+        "ctaText": "通过 OpenRouter 接入多模型 MCP 工作流",
+        "reason": "将 mcpfs 暴露的 Unix 工具链同时接入多款支持工具调用的前沿大模型时，OpenRouter 统一路由最为省心。"
+      },
+      "tags": ["Rust", "OpenAI", "MCP", "FUSE", "Linux"]
+    },
+    {
+      "id": "hn-50762625-weavon-99-93-pandoc-in-9-3-mb",
+      "kind": "show-hn-tool",
+      "title": "Weavon — 9.3 MB 单文件 Rust 版 Pandoc 平替，自带免 TeX PDF 引擎",
+      "sourceUrl": "https://github.com/weavon/weavon",
+      "verifiedStats": {
+        "primaryValue": 348,
+        "primaryUnit": "points",
+        "secondaryValue": 168,
+        "secondaryUnit": "comments",
+        "label": "▲ 348 pts · 168 comments"
+      },
+      "wrapperRiskScore": 1,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "Show HN 高赞工具：用 9.3 MB 安全 Rust 二进制替代 195 MB Pandoc 与数 GB TeX Live，宣称转换提速 15–50 倍。",
+      "codeAuditNotes": "顶层多达 40 个工程文件与目录，含 Cargo.toml、crates/、conformance/ 一致性测试集、benchmarks/、plugins/、bindings/、Dockerfile、deny.toml 及 .github/ CI。具备严格的兼容性校验与基准测试体系，是扎实的底层文档编译器工程。",
+      "monetizationHook": {
+        "providerId": "digitalocean",
+        "ctaText": "在 DigitalOcean 轻量容器部署文档转换服务",
+        "reason": "9.3 MB 无 TeX 依赖的极简二进制非常适合跑在低配容器节点上承接自动化报表与 PDF 批量导出。"
+      },
+      "tags": ["Rust", "Pandoc", "PDF", "Show-HN", "CLI"]
+    },
+    {
+      "id": "gh-luka0x12-lyra",
+      "kind": "github-alpha",
+      "title": "luka0x12/Lyra — 单卡 RTX 3060 Ti 从零预训练 326M 参数 Transformer 全链路",
+      "sourceUrl": "https://github.com/luka0x12/Lyra",
+      "verifiedStats": {
+        "primaryValue": 1752,
+        "primaryUnit": "stars",
+        "secondaryValue": 389.3,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,752 · 389.3/day"
+      },
+      "wrapperRiskScore": 2,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "仅用单张 8GB 显存 RTX 3060 Ti 在 6.4B Token 上完成从零预训练与 SFT 微调，并开源完整训练与推理脚本。",
+      "codeAuditNotes": "顶层虽然精简但全为可复现手写 Python 核心源码：model.py、train.py、data.py、sft_data.py、instruct.py、generate.py、chat.py 及 pretrain_test.py，并附带已发布的 HuggingFace Base/Instruct 权重。无冗余依赖堆砌，适合作为小模型预训练教学与基线复现。",
+      "monetizationHook": {
+        "providerId": "runpod",
+        "ctaText": "在 RunPod 租用 RTX 4090 加速预训练复现",
+        "reason": "使用云端 24GB RTX 4090 按需复现 Lyra 的 6.4B Token 预训练流程，可将单卡训练周期大幅压缩。"
+      },
+      "tags": ["Python", "Transformer", "Pretraining", "LLM"]
+    },
+    {
+      "id": "gh-seearms-keystone",
+      "kind": "github-alpha",
+      "title": "seeARMS/keystone — UniFi Protect 开源本地视觉 AI Key / AI Port 替代方案",
+      "sourceUrl": "https://github.com/seeARMS/keystone",
+      "verifiedStats": {
+        "primaryValue": 1232,
+        "primaryUnit": "stars",
+        "secondaryValue": 224,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,232 · 224/day"
+      },
+      "wrapperRiskScore": 3,
+      "verdictTag": "practical-tool",
+      "oneLinePitch": "免费开源替代官方昂贵硬件，使用本地模型为 UniFi 监控提供自然语言检索、事件描述与第三方摄像头识别。",
+      "codeAuditNotes": "顶层包含 34 个生产级文件：pyproject.toml、src/、tests/、web/ 前端面板、home-assistant/ 集成、unraid/ 模板、.github/ CI 以及覆盖 CUDA/Intel/OpenVINO CPU 的多套 docker-compose.*.yml。部署文档与工程测试齐全，实用性极强。",
+      "monetizationHook": {
+        "providerId": "vastai",
+        "ctaText": "在 Vast.ai 测试低价云端视觉推理 GPU",
+        "reason": "若本地缺少 CUDA 显卡，可先在 Vast.ai 按小时租用入门级显卡验证多路视频流视觉检索效果。"
+      },
+      "tags": ["Python", "Computer-Vision", "Self-Hosted", "Docker"]
+    },
+    {
+      "id": "hn-50766754-ai-tools-that-run-in-browser-via",
+      "kind": "show-hn-tool",
+      "title": "OfflaneAI — 基于 WebGPU 的 50 款纯浏览器离线免费 AI 多媒体工具箱",
+      "sourceUrl": "https://offlaneai.com/",
+      "verifiedStats": {
+        "primaryValue": 39,
+        "primaryUnit": "points",
+        "secondaryValue": 18,
+        "secondaryUnit": "comments",
+        "label": "▲ 39 pts · 18 comments"
+      },
+      "wrapperRiskScore": 5,
+      "verdictTag": "practical-tool",
+      "oneLinePitch": "商船工程师打造的纯端侧离线工具站：支持抠图、字幕、语音转文字、音视频与 PDF 处理，文件零上传且永久免费。",
+      "codeAuditNotes": "该条目为闭源 Web 工具（无公开 Git 仓库目录），但实测定位明确：依托浏览器 WebGPU / 本地模型首次缓存后即可在弱网或离线环境运行，解决了敏感文件不愿上传云端 SaaS 的真实痛点；因无法审计前端模型权重加载源码，归类为中度实用封装。",
+      "monetizationHook": {
+        "providerId": "appsumo",
+        "ctaText": "探索 AppSumo 更多开发者限时工具优惠",
+        "reason": "若需批量企业级音视频或文档自动化处理能力，可对比 AppSumo 上的买断制开发者效率工具。"
+      },
+      "tags": ["WebGPU", "Offline-AI", "Privacy", "Show-HN"]
+    },
+    {
+      "id": "gh-ibelick-skills",
+      "kind": "github-alpha",
+      "title": "ibelick/skills — 面向前端与设计品味的 Coding Agent 技能包集合",
+      "sourceUrl": "https://github.com/ibelick/skills",
+      "verifiedStats": {
+        "primaryValue": 2094,
+        "primaryUnit": "stars",
+        "secondaryValue": 299.1,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,094 · 299.1/day"
+      },
+      "wrapperRiskScore": 6,
+      "verdictTag": "watch-only",
+      "oneLinePitch": "面向 Claude Code / OpenCode 的设计审美与产品录屏工作流 Skill 集合，支持一行 npx 命令快速装入现有 Agent。",
+      "codeAuditNotes": "顶层仅包含 .claude-plugin/、opencode.json、skills/、assets/ 与 README.md 共 7 项，主语言为 Markdown，无任何编译源码目录、包构建清单或自动化测试目录。本质属于高质量 Prompt/工作流规范封装，适合作为团队提示词参考而非底层基础设施。",
+      "monetizationHook": {
+        "providerId": "anthropic",
+        "ctaText": "前往 Anthropic 配置 Claude Code 算力额度",
+        "reason": "该技能包主要面向 Claude 插件体系设计，搭配 Claude Sonnet 系列模型执行 UI 还原效果最稳定。"
+      },
+      "tags": ["Agent-Skills", "Markdown", "UI-Design", "Claude"]
+    },
+    {
+      "id": "gh-okimesem1983-blender-ai-mcp-addon",
+      "kind": "github-alpha",
+      "title": "okimesem1983/blender-ai-mcp-addon — 高 Star 异动但仓库零源码的 Blender AI 插件预警",
+      "sourceUrl": "https://github.com/okimesem1983/blender-ai-mcp-addon",
+      "verifiedStats": {
+        "primaryValue": 1580,
+        "primaryUnit": "stars",
+        "secondaryValue": 585.2,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,580 · 585.2/day"
+      },
+      "wrapperRiskScore": 9,
+      "verdictTag": "wrapper-warning",
+      "oneLinePitch": "宣称支持多模型与 MCP 的 Blender AI 视觉聊天插件，日增 585 Star，但仓库内未公开任何可执行源代码，存在显著安全与套壳风险。",
+      "codeAuditNotes": "防套壳审计命中高危特征（isLikelyDocsOrListOnly=true）：顶层仅有 LICENSE、README.md、docs/ 三项，无 src/、无 pyproject.toml 或 Python 插件源码、无 tests/、无 CI 工作流，README 直接引导下载闭源 Windows x64 安装包。强烈建议开发者切勿盲目下载运行，优先关注同类开源可审计的 Forma。",
+      "tags": ["Wrapper-Alert", "Security-Warning", "Blender", "MCP"]
+    }
+  ]
+}
