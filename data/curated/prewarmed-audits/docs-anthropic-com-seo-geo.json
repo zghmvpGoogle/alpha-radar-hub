@@ -1,0 +1,87 @@
+{
+  "slug": "docs-anthropic-com-seo-geo",
+  "kind": "seo-geo",
+  "target": "https://docs.anthropic.com/",
+  "title": "Anthropic Claude 开发者文档站 AI-SEO 与 GEO 预热体检",
+  "updatedAt": "2026-12-07",
+  "overallScore": 65,
+  "grade": "C",
+  "summary": "Anthropic 官方文档站（跳转至 platform.claude.com/docs/en/home）已部署 113 KB 的 /llms.txt 索引与含 Sitemap 的 /robots.txt，技术 SEO 拿到满分 30/30；但首页缺少 Schema.org JSON-LD 结构化实体、llms.txt 缺少引用块与带描述链接格式、robots.txt 未显式列出主流 AI 爬虫策略，综合得分 65/100（C）。",
+  "highlights": [
+    "已提供 113,378 字节的 /llms.txt 导航索引，但缺少顶部 blockquote 摘要与标准带冒号描述链接",
+    "robots.txt 存在并声明了 Sitemap，但未针对 GPTBot、ClaudeBot、PerplexityBot 等写出显式 Allow 规则",
+    "落地页 HTML 中检测到 0 个有效 Schema.org JSON-LD 块，补充 TechArticle/WebSite 实体可立增 18-20 分"
+  ],
+  "recommendedProviderId": "anthropic",
+  "auditPayload": {
+    "targetUrl": "https://docs.anthropic.com/",
+    "finalUrl": "https://platform.claude.com/docs/en/home",
+    "httpStatus": 200,
+    "overallScore": 65,
+    "grade": "C",
+    "categoryScores": {
+      "llmsManifest": { "score": 20, "max": 30 },
+      "aiCrawlers": { "score": 15, "max": 20 },
+      "structuredData": { "score": 0, "max": 20 },
+      "technicalSeo": { "score": 30, "max": 30 }
+    },
+    "signals": {
+      "isHttps": true,
+      "hasOpenGraph": true,
+      "hasTwitterCard": true,
+      "hasLlmsFull": false,
+      "llmsTxt": {
+        "present": true,
+        "bytes": 113378,
+        "hasH1": true,
+        "hasBlockquote": false,
+        "h2Count": 5,
+        "describedLinkCount": 0,
+        "url": "https://platform.claude.com/llms.txt"
+      },
+      "robotsTxt": {
+        "present": true,
+        "hasSitemap": true,
+        "allowedCount": 0,
+        "blockedCount": 0,
+        "url": "https://platform.claude.com/robots.txt"
+      },
+      "jsonLd": {
+        "validCount": 0,
+        "invalidCount": 0,
+        "types": []
+      }
+    },
+    "issues": [
+      {
+        "severity": "high",
+        "area": "json-ld",
+        "message": "No valid Schema.org JSON-LD structured data found on landing page."
+      },
+      {
+        "severity": "medium",
+        "area": "llms.txt",
+        "message": "llms.txt lacks top-level blockquote summary and described markdown links."
+      }
+    ]
+  },
+  "remediationTemplates": {
+    "llmsTxt": "# Claude Developer Platform\n\n> Official API documentation, SDK guides, model pricing, and tool-use references for Anthropic Claude.\n\n## Core Docs\n- [Documentation Home](https://platform.claude.com/docs/en/home): Primary API quickstart and model overview.\n- [API Pricing](https://www.anthropic.com/pricing): Official per-million token input, output, and prompt caching rates.",
+    "robotsTxt": "User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: https://platform.claude.com/sitemap.xml",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Anthropic",
+          "url": "https://www.anthropic.com"
+        },
+        {
+          "@type": "WebSite",
+          "name": "Claude Developer Documentation",
+          "url": "https://platform.claude.com/docs/en/home"
+        }
+      ]
+    }
+  }
+}

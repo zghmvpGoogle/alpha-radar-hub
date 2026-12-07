@@ -25,6 +25,8 @@ export interface ChannelsConfig {
   skillPayUrl?: string;
   gumroadUrl?: string;
   apifyActorUrl?: string;
+  liveApiBaseUrl?: string;
+  rapidApiUrl?: string;
 }
 
 export interface MonetizationConfig {
@@ -85,6 +87,8 @@ export interface DistributionChannels {
   skillPayUrl: string;
   gumroadUrl: string;
   apifyActorUrl: string;
+  liveApiBaseUrl: string;
+  rapidApiUrl: string;
 }
 
 export function getDistributionChannels(
@@ -96,11 +100,21 @@ export function getDistributionChannels(
     skillPayUrl: (config.channels?.skillPayUrl || '').trim(),
     gumroadUrl: (config.channels?.gumroadUrl || '').trim(),
     apifyActorUrl: (config.channels?.apifyActorUrl || '').trim(),
+    liveApiBaseUrl: (config.channels?.liveApiBaseUrl || '').trim(),
+    rapidApiUrl: (config.channels?.rapidApiUrl || '').trim(),
   };
 }
 
 export function getApifyActorUrl(config: MonetizationConfig = DEFAULT_CONFIG): string {
   return (config.channels?.apifyActorUrl || '').trim();
+}
+
+export function getLiveApiBaseUrl(config: MonetizationConfig = DEFAULT_CONFIG): string {
+  return (config.channels?.liveApiBaseUrl || '').trim().replace(/\/+$/, '');
+}
+
+export function getRapidApiUrl(config: MonetizationConfig = DEFAULT_CONFIG): string {
+  return (config.channels?.rapidApiUrl || '').trim();
 }
 
 /**

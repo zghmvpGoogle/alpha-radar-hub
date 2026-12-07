@@ -120,7 +120,7 @@ const deepseekV3 = llmSnap.models.find((m) => m.id === 'deepseek-chat') ?? cheap
     </span>
   </div>
 
-  <section class="card-grid cols-3">
+  <section class="card-grid cols-2">
     <article class="card card-interactive">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
         <span class="badge badge-accent">GPU 实时榜</span>
@@ -155,6 +155,18 @@ const deepseekV3 = llmSnap.models.find((m) => m.id === 'deepseek-chat') ?? cheap
         一键估算模型权重 + KV Cache 显存占用，自动匹配最便宜云 GPU 方案 vs 最低价 API 的日均/月均回本阈值。
       </p>
       <a class="btn btn-primary btn-sm" href={withBase('/tools/vram-calculator/')}>计算回本阈值 →</a>
+    </article>
+
+    <article class="card card-interactive">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <span class="badge badge-live">Live API · 远程 MCP</span>
+        <span class="mono text-muted" style="font-size: 0.78rem;">/v1/* &amp; /mcp</span>
+      </div>
+      <h3>在线体检 API 与远程 MCP 控制台</h3>
+      <p class="text-muted" style="font-size: 0.88rem; margin: 0 0 14px;">
+        输入任意公网网址实时测 AI-SEO/GEO 得分、输入 GitHub <code>owner/repo</code> 测防套壳风险，一键复制 <code>curl</code> 与远程 <code>mcpServers</code> 接入配置。
+      </p>
+      <a class="btn btn-primary btn-sm" href={withBase('/live-audit/')}>进入在线体检 API →</a>
     </article>
   </section>
 

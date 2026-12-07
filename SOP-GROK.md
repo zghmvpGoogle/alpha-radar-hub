@@ -1,4 +1,4 @@
-# SOP-GROK：Alpha Radar Hub 五模块内容填空与定时自动化流水线手册
+# SOP-GROK：Alpha Radar Hub 六模块内容填空与定时自动化流水线手册
 
 > **给 Grok（如 `Grok 4.7 Fast (xhigh)`）的铁律（严禁违背）：**
 > 1. **写权限严格限定在 `data/curated/`、`data/inbox/` 与 `data/snapshots/` 三个目录内。**
@@ -17,17 +17,18 @@
 每日定时唤醒 Grok 后，按以下三步零失误跑通：
 
 ```bash
-# 1. 一次性刷新价格与开源快照，并生成当日全部五类待填工单
+# 1. 一次性刷新价格与开源快照，并生成当日全部六类待填工单
 pnpm run grok:daily-init
 ```
 
 ```text
-# 2. Grok 阅读 data/inbox/ 下的工单，按下方五大模块 Schema 填空：
+# 2. Grok 阅读 data/inbox/ 下的工单，按下方六大模块 Schema 填空：
 #    - data/inbox/pending-radar.json       -> 写入 data/curated/radar/<YYYY-MM-DD>.json
 #    - data/inbox/pending-podcast.json     -> 写入 data/curated/podcasts/<YYYY-MM-DD>.json
 #    - data/inbox/pending-comparisons.json -> 择优挑 1~2 篇 pending 写入 data/curated/comparisons/<slug>.json
 #    - data/inbox/pending-extensions.json  -> 如有 pending / needs-refresh 条目，写入 data/curated/extensions/<slug>.json
 #    - data/inbox/pending-cards.json       -> 择优挑 1 套 pending 写入 data/curated/cards/<slug>.json
+#    - data/inbox/pending-prewarm.json     -> 择优挑 1~2 个热门目标写入 data/curated/prewarmed-audits/<slug>.json
 ```
 
 ```bash
@@ -299,6 +300,44 @@ pnpm run grok:publish
       "<第 3 条推文，20~270 字符>"
     ],
     "devtoMarkdown": "<不少于 120 字的 Dev.to 英文/双语深度拆解 Markdown>"
+  }
+}
+```
+
+---
+
+## 模块六：高频热门目标离线预热缓存库规范（Live Gateway 毫秒级命中）
+
+- **工单来源**：`data/inbox/pending-prewarm.json`（由 `pnpm run grok:prepare-prewarm` 生成，已自动接入 `grok:daily-init` 与 `grok:batch-init`）。
+- **输出路径**：`data/curated/prewarmed-audits/<slug>.json`（文件名必须与 `slug` 及工单 `lockedFields.slug` 一致）。
+- **核心用途**：`packages/live-gateway/` 启动时自动将所有预热档案同步至本地 `node:sqlite` `prewarmed_audits` 表，公网 API 与远程 MCP 命中即毫秒级返回，同时作为主站 `/live-audit/` 在公网穿透未配置时的真实演示数据。
+- **关键校验红线**：
+  1. `kind` 仅允许 `seo-geo`（`target` 必须为公网 `https://` URL，严禁指向私网/回环）或 `github-repo`（`target` 必须为 `owner/repo`）；
+  2. `overallScore` 为 `0..100` 整数，`grade` 为 `A+ | A | B | C | D | F`，`summary` 不少于 40 字，`highlights` 为 `2..6` 条；
+  3. `recommendedProviderId` 必须存在于 `config/monetization.json`；
+  4. `remediationTemplates` 必须为纯声明式文本/JSON 对象（JSON-LD 必须以纯对象放入 `jsonLdObject`，**严禁包含 `<script>`、`javascript:`、`eval(`、`innerHTML` 或任何占位符**）。
+
+```json
+{
+  "slug": "<与文件名一致的 kebab-case slug>",
+  "kind": "seo-geo | github-repo",
+  "target": "https://example.com/ 或 owner/repo",
+  "title": "<不少于 8 字的预热体检档案标题>",
+  "updatedAt": "YYYY-MM-DD",
+  "overallScore": 88,
+  "grade": "A",
+  "summary": "<不少于 40 字的真实审计结论摘要>",
+  "highlights": [
+    "<至少 2 条核心发现，每条不少于 10 字>"
+  ],
+  "recommendedProviderId": "<必须来自 config/monetization.json>",
+  "auditPayload": {
+    "categoryScores": {},
+    "signals": {}
+  },
+  "remediationTemplates": {
+    "llmsTxt": "# Site Name...",
+    "robotsTxt": "User-agent: GPTBot\nAllow: /"
   }
 }
 ```

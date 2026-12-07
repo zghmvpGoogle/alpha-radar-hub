@@ -1,0 +1,28 @@
+{
+  "name": "@alpha-radar-hub/live-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local Mac + NPS tunneled dynamic SaaS API, remote Streamable HTTP MCP server, and credit-metered billing gateway for Alpha Radar Hub.",
+  "main": "./src/server.mjs",
+  "exports": {
+    ".": "./src/app.mjs",
+    "./server": "./src/server.mjs",
+    "./ssrf": "./src/security/ssrf.mjs",
+    "./seo-geo": "./src/auditors/seo-geo.mjs",
+    "./github-repo": "./src/auditors/github-repo.mjs",
+    "./compute": "./src/auditors/compute.mjs",
+    "./ledger": "./src/db/ledger.mjs",
+    "./grok-sandbox": "./src/grok-sandbox.mjs",
+    "./mcp": "./src/mcp.mjs"
+  },
+  "scripts": {
+    "start": "node ./src/server.mjs"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.1",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "hono": "^4.7.7",
+    "zod": "^3.24.4"
+  }
+}

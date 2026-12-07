@@ -323,6 +323,24 @@ export const CuratedCardDeckSchema = z.object({
   socialCopy: CardSocialCopySchema,
 });
 
+export const CuratedPrewarmedAuditSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug must be lowercase kebab-case'),
+  kind: z.enum(['seo-geo', 'github-repo']),
+  target: z.string().min(3, 'target must be a valid public URL or owner/repo'),
+  title: z.string().min(8, 'Title too short (min 8 chars)'),
+  updatedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'updatedAt must be YYYY-MM-DD'),
+  overallScore: z.number().int('overallScore must be an integer').min(0).max(100),
+  grade: z.enum(['A+', 'A', 'B', 'C', 'D', 'F']),
+  summary: z.string().min(40, 'Summary too short (min 40 chars)'),
+  highlights: z
+    .array(z.string().min(10, 'Each highlight must be at least 10 chars'))
+    .min(2, 'At least 2 highlights required')
+    .max(6, 'At most 6 highlights allowed'),
+  recommendedProviderId: z.string().min(2, 'recommendedProviderId is required'),
+  auditPayload: z.record(z.unknown()),
+  remediationTemplates: z.record(z.unknown()),
+});
+
 export function findForbiddenCodeSnippets(obj, pathPrefix = '') {
   const hits = [];
   if (typeof obj === 'string') {
@@ -775,6 +793,78 @@ export function validateCardDeck(
   return errors;
 }
 
+export function validatePrewarmedAudit(doc, expectedSlug, monetizationConfig) {
+  const errors = [];
+  const parsed = CuratedPrewarmedAuditSchema.safeParse(doc);
+  if (!parsed.success) {
+    for (const issue of parsed.error.issues) {
+      errors.push(`Schema error at "${issue.path.join('.')}": ${issue.message}`);
+    }
+    return errors;
+  }
+
+  if (expectedSlug && doc.slug !== expectedSlug) {
+    errors.push(`Slug "${doc.slug}" does not match filename "${expectedSlug}.json"`);
+  }
+
+  // Validate target format & reject private/local targets
+  if (doc.kind === 'seo-geo') {
+    let parsedUrl;
+    try {
+      parsedUrl = new URL(doc.target);
+    } catch {
+      errors.push(`target "${doc.target}" is not a valid URL for seo-geo prewarmed audit`);
+    }
+    if (parsedUrl) {
+      if (parsedUrl.protocol !== 'https:') {
+        errors.push(`target "${doc.target}" must use https:// protocol`);
+      }
+      const host = parsedUrl.hostname.toLowerCase();
+      if (
+        host === 'localhost' ||
+        host.endsWith('.local') ||
+        host.startsWith('127.') ||
+        host.startsWith('10.') ||
+        host.startsWith('192.168.') ||
+        host.startsWith('169.254.') ||
+        host === '[::1]'
+      ) {
+        errors.push(`target "${doc.target}" points to a private or loopback host`);
+      }
+    }
+    if (!doc.auditPayload?.categoryScores || !doc.auditPayload?.signals) {
+      errors.push('seo-geo auditPayload must include categoryScores and signals');
+    }
+  } else if (doc.kind === 'github-repo') {
+    if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(doc.target)) {
+      errors.push(`target "${doc.target}" must be in "owner/repo" format for github-repo audit`);
+    }
+    const risk = doc.auditPayload?.wrapperRiskScore;
+    if (typeof risk !== 'number' || !Number.isInteger(risk) || risk < 1 || risk > 10) {
+      errors.push('github-repo auditPayload.wrapperRiskScore must be an integer between 1 and 10');
+    }
+    if (!doc.auditPayload?.signals) {
+      errors.push('github-repo auditPayload must include signals');
+    }
+  }
+
+  if (Object.keys(doc.remediationTemplates || {}).length === 0) {
+    errors.push('remediationTemplates must contain at least one template entry');
+  }
+
+  const validProviders = new Set(Object.keys(monetizationConfig?.providers || {}));
+  if (validProviders.size > 0 && !validProviders.has(doc.recommendedProviderId)) {
+    errors.push(
+      `recommendedProviderId "${doc.recommendedProviderId}" does not exist in config/monetization.json`,
+    );
+  }
+
+  errors.push(...findPlaceholders(doc));
+  errors.push(...findForbiddenCodeSnippets(doc));
+
+  return errors;
+}
+
 function collectJsonFiles(dir) {
   if (!fs.existsSync(dir)) return [];
   const out = [];
@@ -804,6 +894,7 @@ export function runValidation(rootDir = ROOT_DIR, options = {}) {
   const podcastsDir = path.join(curatedDir, 'podcasts');
   const extensionsDir = path.join(curatedDir, 'extensions');
   const cardsDir = path.join(curatedDir, 'cards');
+  const prewarmedDir = path.join(curatedDir, 'prewarmed-audits');
 
   if (!fs.existsSync(gpuPath) || !fs.existsSync(llmPath)) {
     throw new Error('Missing pricing snapshots. Run "pnpm run fetch:pricing" first.');
@@ -933,9 +1024,15 @@ export function runValidation(rootDir = ROOT_DIR, options = {}) {
       for (const e of errs) {
         allErrors.push(`${rel}: ${e}`);
       }
+    } else if (file.startsWith(prewarmedDir + path.sep)) {
+      const expectedSlug = path.basename(file, '.json');
+      const errs = validatePrewarmedAudit(parsedJson, expectedSlug, monetizationConfig);
+      for (const e of errs) {
+        allErrors.push(`${rel}: ${e}`);
+      }
     } else {
       allErrors.push(
-        `${rel}: Unexpected curated JSON outside data/curated/comparisons/, data/curated/radar/, data/curated/podcasts/, data/curated/extensions/, or data/curated/cards/`,
+        `${rel}: Unexpected curated JSON outside data/curated/comparisons/, data/curated/radar/, data/curated/podcasts/, data/curated/extensions/, data/curated/cards/, or data/curated/prewarmed-audits/`,
       );
     }
   }

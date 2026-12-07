@@ -47,6 +47,7 @@ const navItems = [
   { label: '微播客', href: withBase('/podcast/'), match: '/podcast/' },
   { label: '微插件与技能', href: withBase('/extensions/'), match: '/extensions/' },
   { label: '视觉图卡', href: withBase('/cards/'), match: '/cards/' },
+  { label: '在线体检 API', href: withBase('/live-audit/'), match: '/live-audit/' },
 ];
 
 function isActive(match: string): boolean {
@@ -199,6 +200,7 @@ const jsonLdList = [globalJsonLd, ...pageJsonLdList];
               <a href={withBase('/podcast.xml')}>微播客标准 RSS 2.0 源</a>
               <a href={withBase('/extensions/')}>微插件、油猴脚本与 Agent Skills</a>
               <a href={withBase('/cards/')}>3:4 视觉情报套卡画廊</a>
+              <a href={withBase('/live-audit/')}>在线体检 API 与远程 MCP 控制台</a>
               {apifyActorUrl && (
                 <a href={apifyActorUrl} target="_blank" rel="noopener noreferrer">
                   AI-SEO &amp; GEO Auditor Actor ↗

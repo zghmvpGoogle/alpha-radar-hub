@@ -689,3 +689,32 @@ export function getCuratedCardDecks(): EnrichedCardDeck[] {
     return a.slug.localeCompare(b.slug);
   });
 }
+
+export interface CuratedPrewarmedAudit {
+  slug: string;
+  kind: 'seo-geo' | 'github-repo';
+  target: string;
+  title: string;
+  updatedAt: string;
+  overallScore: number;
+  grade: 'A+' | 'A' | 'B' | 'C' | 'D' | 'F';
+  summary: string;
+  highlights: string[];
+  recommendedProviderId: string;
+  auditPayload: Record<string, unknown>;
+  remediationTemplates: Record<string, unknown>;
+}
+
+export function getPrewarmedAudits(): CuratedPrewarmedAudit[] {
+  const dir = path.resolve(process.cwd(), 'data', 'curated', 'prewarmed-audits');
+  if (!fs.existsSync(dir)) {
+    return [];
+  }
+  const files = fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith('.json'))
+    .sort();
+  return files.map(
+    (file) => JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) as CuratedPrewarmedAudit,
+  );
+}

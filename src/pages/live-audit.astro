@@ -1,0 +1,1265 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPrewarmedAudits, withBase } from '../lib/data';
+import { getDistributionChannels, getLiveApiBaseUrl, getRapidApiUrl } from '../lib/monetization';
+
+const liveApiBaseUrl = getLiveApiBaseUrl();
+const rapidApiUrl = getRapidApiUrl();
+const channels = getDistributionChannels();
+const prewarmedAudits = getPrewarmedAudits();
+
+const defaultDisplayApiBase = liveApiBaseUrl || 'http://127.0.0.1:18787';
+
+const initialCurlSnippet = `curl -sS -X POST "${defaultDisplayApiBase}/v1/audit/seo-geo" \\
+  -H "Content-Type: application/json" \\
+  -d '{"url":"https://zghmvpgoogle.github.io/alpha-radar-hub/"}' | jq`;
+
+const initialMcpConfig = JSON.stringify(
+  {
+    mcpServers: {
+      'alpha-radar-live': {
+        type: 'streamable-http',
+        url: `${defaultDisplayApiBase}/mcp`,
+        headers: {
+          Authorization: 'Bearer ak_live_REPLACE_OR_REMOVE_FOR_FREE_TIER',
+        },
+      },
+    },
+  },
+  null,
+  2,
+);
+
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebAPI',
+  name: 'Alpha Radar Hub Live AI-SEO, Anti-Wrapper & Remote MCP Gateway',
+  description:
+    'Dynamic SaaS API and remote Streamable HTTP MCP server providing real-time website AI-SEO/GEO audits, GitHub repository anti-wrapper scoring, and multi-cloud GPU vs LLM breakeven advice.',
+  documentation: 'https://zghmvpgoogle.github.io/alpha-radar-hub/live-audit/',
+  provider: {
+    '@type': 'Organization',
+    name: 'Alpha Radar Hub',
+  },
+};
+---
+
+<BaseLayout
+  title="在线体检 API 与远程 MCP 控制台"
+  description="实时检测任意公网网址的 AI-SEO/GEO 得分、GitHub 仓库防套壳风险与算力部署方案，提供一键复制 curl、远程 Streamable HTTP MCP 配置及 API Key 额度查询。"
+  currentPath="/live-audit/"
+  jsonLd={pageJsonLd}
+>
+  <section class="page-hero">
+    <span class="eyebrow">Live SaaS API · Remote Streamable HTTP MCP · DNS SSRF 防线 · node:sqlite 按次计费</span>
+    <h1>在线体检 API 与远程 MCP 控制台</h1>
+    <p class="lead">
+      输入任意公网网址即可实时诊断 <code>/llms.txt</code>、AI 爬虫策略与 Schema.org JSON-LD；输入 <code>owner/repo</code> 即刻核查 GitHub 防套壳指数并匹配最便宜云 GPU。支持直接复制 <code>curl</code> 与标准远程 <code>mcpServers</code> 接入 Claude / Cursor / Codex。
+    </p>
+  </section>
+
+  <!-- Gateway Connection & Mode Banner -->
+  <section class="card la-gateway-bar" aria-label="网关连接状态与端点配置">
+    <div class="la-status-row">
+      <div class="la-status-left">
+        <span id="gw-status-badge" class="badge badge-seed">检测中…</span>
+        <span id="gw-status-text" class="text-muted" style="font-size: 0.85rem;">
+          正在探测可用网关端点（优先读取公网配置，本机访问自动检测 <code>http://127.0.0.1:18787</code>）
+        </span>
+      </div>
+      <div class="la-status-actions">
+        <button id="btn-probe-local" type="button" class="btn btn-secondary btn-sm">
+          检测本机 127.0.0.1:18787
+        </button>
+        {rapidApiUrl && (
+          <a class="btn btn-primary btn-sm" href={rapidApiUrl} target="_blank" rel="noopener noreferrer">
+            RapidAPI 订阅 ↗
+          </a>
+        )}
+      </div>
+    </div>
+
+    <div class="la-config-grid">
+      <label class="la-field">
+        <span class="la-label">网关地址（Live API Base URL）</span>
+        <input
+          id="gw-base-url"
+          class="la-input mono"
+          type="url"
+          value={defaultDisplayApiBase}
+          placeholder="https://api.your-domain.com 或 http://127.0.0.1:18787"
+          autocomplete="off"
+        />
+      </label>
+      <label class="la-field">
+        <span class="la-label">API Key（可选，留空走每日 3 次免费额度）</span>
+        <input
+          id="gw-api-key"
+          class="la-input mono"
+          type="password"
+          placeholder="ak_live_..."
+          autocomplete="off"
+        />
+      </label>
+    </div>
+  </section>
+
+  <!-- Interactive Live Audit Console -->
+  <section class="la-console-grid" aria-label="在线实时体检交互控制台">
+    <!-- Left: Forms -->
+    <div class="card la-panel">
+      <div class="la-tabs" role="tablist" aria-label="体检工具切换">
+        <button
+          id="tab-seo"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-seo"
+          class="la-tab active"
+        >
+          AI-SEO &amp; GEO 网址体检
+        </button>
+        <button
+          id="tab-repo"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-repo"
+          class="la-tab"
+        >
+          GitHub 仓库防套壳体检
+        </button>
+      </div>
+
+      <!-- SEO Form -->
+      <form id="form-seo-audit" class="la-form" aria-labelledby="tab-seo">
+        <label class="la-field">
+          <span class="la-label">待体检公网网址（仅允许 http / https，自动拦截内网 SSRF）</span>
+          <input
+            id="seo-url-input"
+            class="la-input mono"
+            type="url"
+            required
+            value="https://zghmvpgoogle.github.io/alpha-radar-hub/"
+            placeholder="https://example.com/"
+          />
+        </label>
+
+        <div class="la-checkbox-row">
+          <label class="la-checkbox">
+            <input id="seo-bypass-cache" type="checkbox" />
+            <span>绕过预热缓存强制实时抓取</span>
+          </label>
+          <label class="la-checkbox">
+            <input id="seo-deep-ai" type="checkbox" />
+            <span>启用沙箱 Grok 深度点评（仅付费 Key，消耗 3 点）</span>
+          </label>
+        </div>
+
+        <div class="la-quick-chips">
+          <span class="text-muted" style="font-size: 0.78rem;">快捷体验：</span>
+          <button type="button" class="la-chip" data-seo-sample="https://zghmvpgoogle.github.io/alpha-radar-hub/">
+            alpha-radar-hub
+          </button>
+          <button type="button" class="la-chip" data-seo-sample="https://docs.anthropic.com/">
+            docs.anthropic.com
+          </button>
+        </div>
+
+        <button id="btn-run-seo" type="submit" class="btn btn-primary">
+          立即运行 AI-SEO / GEO 体检 →
+        </button>
+      </form>
+
+      <!-- GitHub Repo Form -->
+      <form id="form-repo-audit" class="la-form" aria-labelledby="tab-repo" hidden>
+        <label class="la-field">
+          <span class="la-label">GitHub 仓库（<code>owner/repo</code> 或完整 GitHub 链接）</span>
+          <input
+            id="repo-input"
+            class="la-input mono"
+            type="text"
+            required
+            value="vllm-project/vllm"
+            placeholder="owner/repo"
+          />
+        </label>
+
+        <div class="la-quick-chips">
+          <span class="text-muted" style="font-size: 0.78rem;">热门仓库：</span>
+          <button type="button" class="la-chip" data-repo-sample="vllm-project/vllm">
+            vllm-project/vllm
+          </button>
+          <button type="button" class="la-chip" data-repo-sample="ggml-org/llama.cpp">
+            ggml-org/llama.cpp
+          </button>
+        </div>
+
+        <button id="btn-run-repo" type="submit" class="btn btn-primary">
+          立即核查防套壳风险与算力方案 →
+        </button>
+      </form>
+    </div>
+
+    <!-- Right: Result Renderer -->
+    <div class="card la-panel la-result-panel" aria-live="polite">
+      <div class="la-result-header">
+        <div>
+          <span id="result-mode-badge" class="badge badge-accent">预热示范结果</span>
+          <h2 id="result-title" style="margin: 8px 0 4px; font-size: 1.15rem;">
+            点击左侧「立即运行」或下方预热档案查看实时体检报告
+          </h2>
+          <p id="result-meta" class="text-muted mono" style="margin: 0; font-size: 0.78rem;">
+            准备就绪 · 支持毫秒级 SQLite 预热命中与实时抓取
+          </p>
+        </div>
+        <div id="result-score-box" class="la-score-box">
+          <div id="result-score-num" class="la-score-num">100</div>
+          <div id="result-score-grade" class="la-score-grade">A+</div>
+        </div>
+      </div>
+
+      <div id="result-body" class="la-result-body">
+        <p class="text-muted" style="margin: 0; font-size: 0.9rem;">
+          当前已预载 {prewarmedAudits.length} 份真实预热审计档案。若你在本机启动了常驻网关（<code>127.0.0.1:18787</code>）或已配置公网穿透地址，提交表单将直接调用真实 HTTP API 返回实时诊断结果。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 6 Prewarmed Showcase -->
+  <section style="margin-top: 28px;" aria-label="高频热门目标预热体检库">
+    <div class="section-header">
+      <div>
+        <h2>高频热门目标预热体检档案（Module 6 毫秒级缓存池）</h2>
+        <p>即使公网穿透尚未配置，也能立刻预览真实审计结构；网关启动时自动同步至本地 SQLite</p>
+      </div>
+      <span class="badge badge-live">{prewarmedAudits.length} 份已校验预热档案</span>
+    </div>
+
+    <div class="card-grid cols-3">
+      {prewarmedAudits.map((item) => (
+        <article class="card card-interactive la-prewarm-card">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+              <span class={`badge ${item.kind === 'seo-geo' ? 'badge-accent' : 'badge-live'}`}>
+                {item.kind === 'seo-geo' ? 'AI-SEO / GEO' : 'GitHub 防套壳'}
+              </span>
+              <span class="mono" style="font-weight: 700; color: var(--success);">
+                {item.overallScore}/100 ({item.grade})
+              </span>
+            </div>
+            <h3 style="margin: 0 0 6px; font-size: 1rem;">{item.title}</h3>
+            <p class="mono text-muted" style="margin: 0 0 8px; font-size: 0.76rem; overflow-wrap: anywhere;">
+              {item.target}
+            </p>
+            <p class="text-muted" style="margin: 0 0 12px; font-size: 0.84rem;">
+              {item.summary}
+            </p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm la-load-prewarm"
+            data-prewarm-slug={item.slug}
+          >
+            在控制台预览此报告 →
+          </button>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Developer Integration: curl + Remote MCP Config -->
+  <section style="margin-top: 28px;" aria-label="curl 与远程 Streamable HTTP MCP 接入配置">
+    <div class="section-header">
+      <div>
+        <h2>一键复制 curl 与远程 MCP Server 接入配置</h2>
+        <p>单端口同时提供 REST API（<code>/v1/*</code>）与标准 Streamable HTTP MCP（<code>/mcp</code>，暴露 4 个实用工具）</p>
+      </div>
+      <span class="badge badge-accent">4 个 MCP 工具就绪</span>
+    </div>
+
+    <div class="la-code-grid">
+      <div class="card la-code-card">
+        <div class="la-code-header">
+          <strong>REST API 调用示例（curl）</strong>
+          <button id="btn-copy-curl" type="button" class="btn btn-secondary btn-sm">复制 curl</button>
+        </div>
+        <pre id="snippet-curl" class="la-pre mono"><code>{initialCurlSnippet}</code></pre>
+        <div class="la-endpoint-list mono">
+          <span>POST /v1/audit/seo-geo</span>
+          <span>POST /v1/audit/github-repo</span>
+          <span>POST /v1/advisor/compute</span>
+          <span>GET /v1/meta · /v1/quota · /healthz</span>
+        </div>
+      </div>
+
+      <div class="card la-code-card">
+        <div class="la-code-header">
+          <strong>远程 Streamable HTTP <code>mcpServers</code> JSON</strong>
+          <button id="btn-copy-mcp" type="button" class="btn btn-secondary btn-sm">复制 MCP JSON</button>
+        </div>
+        <pre id="snippet-mcp" class="la-pre mono"><code>{initialMcpConfig}</code></pre>
+        <div class="la-endpoint-list mono">
+          <span>audit_website_ai_seo</span>
+          <span>audit_github_repo_authenticity</span>
+          <span>recommend_cheapest_gpu_or_llm</span>
+          <span>list_latest_alpha_radar</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quota & API Key Panel -->
+  <section style="margin-top: 28px;" aria-label="API Key 额度查询与兑换">
+    <div class="section-header">
+      <div>
+        <h2>API Key 额度查询、兑换码充值与计费梯度</h2>
+        <p>免费层每日每 IP 3 次实时体检；付费 Key（<code>ak_live_</code>）与 RapidAPI 解锁全量修复模板与沙箱 Grok 深度点评</p>
+      </div>
+    </div>
+
+    <div class="la-code-grid">
+      <div class="card la-panel">
+        <h3 style="margin: 0 0 10px;">查询当前额度与密钥余额</h3>
+        <p class="text-muted" style="margin: 0 0 12px; font-size: 0.85rem;">
+          调用 <code>GET /v1/quota</code> 查看当前 IP 今日剩余免费次数，或查询上方已填入的 <code>ak_live_</code> 密钥点数余额。
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+          <button id="btn-check-quota" type="button" class="btn btn-primary btn-sm">
+            查询当前额度
+          </button>
+          <a class="btn btn-secondary btn-sm" href={withBase('/tools/vram-calculator/')}>
+            打开显存与算力回本计算器 →
+          </a>
+        </div>
+        <pre id="quota-output" class="la-pre mono" style="min-height: 76px;">点击「查询当前额度」连接网关获取实时账本状态…</pre>
+      </div>
+
+      <div class="card la-panel">
+        <h3 style="margin: 0 0 10px;">兑换点数码 / 付费渠道</h3>
+        <form id="form-redeem" class="la-form" style="gap: 10px;">
+          <label class="la-field">
+            <span class="la-label">SkillPay / Gumroad / LemonSqueezy 兑换码</span>
+            <input
+              id="redeem-code-input"
+              class="la-input mono"
+              type="text"
+              placeholder="ALPH-XXXX-XXXX-XXXX-XXXX"
+              autocomplete="off"
+            />
+          </label>
+          <button id="btn-redeem" type="submit" class="btn btn-secondary btn-sm">
+            兑换并生成 / 充值 ak_live_ Key
+          </button>
+        </form>
+        <div id="redeem-output" class="text-muted mono" style="margin-top: 10px; font-size: 0.8rem;"></div>
+
+        <div class="la-tier-table">
+          <div class="la-tier-row">
+            <strong>免费匿名层</strong>
+            <span>3 次/天/IP · 评分摘要 + 问题列表</span>
+          </div>
+          <div class="la-tier-row">
+            <strong>付费 API Key (<code>ak_live_</code>)</strong>
+            <span>1 点/标准体检 · 全量修复模板 · 3 点/Grok 沙箱点评</span>
+          </div>
+          <div class="la-tier-row">
+            <strong>RapidAPI 代理通道</strong>
+            <span><code>X-RapidAPI-Proxy-Secret</code> 自动鉴权放行全量返回</span>
+          </div>
+        </div>
+
+        {(channels.skillPayUrl || channels.gumroadUrl || rapidApiUrl) && (
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+            {channels.skillPayUrl && (
+              <a class="btn btn-primary btn-sm" href={channels.skillPayUrl} target="_blank" rel="noopener noreferrer">
+                SkillPay 购买点数 ↗
+              </a>
+            )}
+            {channels.gumroadUrl && (
+              <a class="btn btn-secondary btn-sm" href={channels.gumroadUrl} target="_blank" rel="noopener noreferrer">
+                Gumroad 套餐 ↗
+              </a>
+            )}
+            {rapidApiUrl && (
+              <a class="btn btn-secondary btn-sm" href={rapidApiUrl} target="_blank" rel="noopener noreferrer">
+                RapidAPI Hub ↗
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <script
+    id="prewarmed-audits-data"
+    type="application/json"
+    set:html={JSON.stringify({
+      configuredLiveApiBaseUrl: liveApiBaseUrl,
+      prewarmedAudits,
+    })}
+  />
+
+  <script is:inline>
+    (function () {
+      var dataEl = document.getElementById('prewarmed-audits-data');
+      var bootstrap = { configuredLiveApiBaseUrl: '', prewarmedAudits: [] };
+      try {
+        bootstrap = JSON.parse(dataEl ? dataEl.textContent || '{}' : '{}');
+      } catch (e) {}
+
+      var prewarmedList = Array.isArray(bootstrap.prewarmedAudits) ? bootstrap.prewarmedAudits : [];
+      var gwUrlInput = document.getElementById('gw-base-url');
+      var gwKeyInput = document.getElementById('gw-api-key');
+      var gwStatusBadge = document.getElementById('gw-status-badge');
+      var gwStatusText = document.getElementById('gw-status-text');
+      var btnProbeLocal = document.getElementById('btn-probe-local');
+
+      var tabSeo = document.getElementById('tab-seo');
+      var tabRepo = document.getElementById('tab-repo');
+      var formSeo = document.getElementById('form-seo-audit');
+      var formRepo = document.getElementById('form-repo-audit');
+      var seoUrlInput = document.getElementById('seo-url-input');
+      var seoBypassCheck = document.getElementById('seo-bypass-cache');
+      var seoDeepAiCheck = document.getElementById('seo-deep-ai');
+      var repoInput = document.getElementById('repo-input');
+
+      var resultModeBadge = document.getElementById('result-mode-badge');
+      var resultTitle = document.getElementById('result-title');
+      var resultMeta = document.getElementById('result-meta');
+      var resultScoreNum = document.getElementById('result-score-num');
+      var resultScoreGrade = document.getElementById('result-score-grade');
+      var resultBody = document.getElementById('result-body');
+
+      var snippetCurl = document.getElementById('snippet-curl');
+      var snippetMcp = document.getElementById('snippet-mcp');
+      var btnCopyCurl = document.getElementById('btn-copy-curl');
+      var btnCopyMcp = document.getElementById('btn-copy-mcp');
+
+      var btnCheckQuota = document.getElementById('btn-check-quota');
+      var quotaOutput = document.getElementById('quota-output');
+      var formRedeem = document.getElementById('form-redeem');
+      var redeemCodeInput = document.getElementById('redeem-code-input');
+      var redeemOutput = document.getElementById('redeem-output');
+
+      var gatewayOnline = false;
+
+      function cleanBaseUrl(raw) {
+        return String(raw || '').trim().replace(/\/+$/, '');
+      }
+
+      function getActiveBaseUrl() {
+        return cleanBaseUrl(gwUrlInput ? gwUrlInput.value : '') || 'http://127.0.0.1:18787';
+      }
+
+      function getAuthHeaders() {
+        var headers = { 'Content-Type': 'application/json' };
+        var key = String(gwKeyInput ? gwKeyInput.value : '').trim();
+        if (key) {
+          headers['Authorization'] = 'Bearer ' + key;
+        }
+        return headers;
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function syncSnippets() {
+        var base = getActiveBaseUrl();
+        var key = String(gwKeyInput ? gwKeyInput.value : '').trim();
+        var authLine = key ? ' \\\n  -H "Authorization: Bearer ' + key + '"' : '';
+        if (snippetCurl) {
+          snippetCurl.textContent =
+            'curl -sS -X POST "' +
+            base +
+            '/v1/audit/seo-geo" \\\n  -H "Content-Type: application/json"' +
+            authLine +
+            ' \\\n  -d \'{"url":"https://zghmvpgoogle.github.io/alpha-radar-hub/"}\' | jq';
+        }
+        if (snippetMcp) {
+          var mcpObj = {
+            mcpServers: {
+              'alpha-radar-live': {
+                type: 'streamable-http',
+                url: base + '/mcp',
+                headers: key
+                  ? { Authorization: 'Bearer ' + key }
+                  : { Authorization: 'Bearer ak_live_OPTIONAL_FOR_PRO_TIER' },
+              },
+            },
+          };
+          snippetMcp.textContent = JSON.stringify(mcpObj, null, 2);
+        }
+      }
+
+      async function probeGateway(baseUrl) {
+        var target = cleanBaseUrl(baseUrl);
+        if (!target) return false;
+        if (gwStatusBadge) {
+          gwStatusBadge.className = 'badge badge-seed';
+          gwStatusBadge.textContent = '连接中…';
+        }
+        try {
+          var controller = new AbortController();
+          var timer = setTimeout(function () {
+            controller.abort();
+          }, 3500);
+          var res = await fetch(target + '/healthz', { signal: controller.signal });
+          clearTimeout(timer);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          var data = await res.json();
+          gatewayOnline = Boolean(data && data.ok);
+          if (gwStatusBadge) {
+            gwStatusBadge.className = 'badge badge-live';
+            gwStatusBadge.textContent = '网关在线 (' + target.replace(/^https?:\/\//, '') + ')';
+          }
+          if (gwStatusText) {
+            gwStatusText.textContent =
+              '已连接动态网关 · 预热缓存 ' +
+              (data.prewarmedAuditsCount || 0) +
+              ' 份 · GPU 快照 ' +
+              ((data.snapshots && data.snapshots.gpuOffers) || 0) +
+              ' 条 · 远程 /mcp 就绪';
+          }
+          return true;
+        } catch (err) {
+          gatewayOnline = false;
+          if (gwStatusBadge) {
+            gwStatusBadge.className = 'badge badge-spot';
+            gwStatusBadge.textContent = '静态预热演示模式';
+          }
+          if (gwStatusText) {
+            gwStatusText.textContent =
+              '当前未能直连 ' +
+              target +
+              '（若未开启本机常驻网关或公网 NPS 穿透属正常现象），下方将优雅展示真实预热体检结果。';
+          }
+          return false;
+        }
+      }
+
+      function renderSeoResult(audit, metaInfo) {
+        var score = Number(audit.overallScore || 0);
+        var grade = audit.grade || 'C';
+        if (resultModeBadge) {
+          resultModeBadge.className = metaInfo.live ? 'badge badge-live' : 'badge badge-accent';
+          resultModeBadge.textContent = metaInfo.badgeLabel;
+        }
+        if (resultTitle) resultTitle.textContent = audit.finalUrl || audit.targetUrl || 'AI-SEO 体检结果';
+        if (resultMeta) resultMeta.textContent = metaInfo.metaLine;
+        if (resultScoreNum) resultScoreNum.textContent = String(score);
+        if (resultScoreGrade) resultScoreGrade.textContent = String(grade);
+
+        var cats = audit.categoryScores || {};
+        var catItems = [
+          ['llmsManifest', 'AI 索引清单 (/llms.txt)'],
+          ['aiCrawlers', 'AI 爬虫权限 (robots.txt)'],
+          ['structuredData', '结构化数据 (JSON-LD)'],
+          ['technicalSeo', '技术 SEO 与可引用性'],
+        ];
+
+        var html = '';
+        if (audit.summary) {
+          html += '<p style="margin: 0 0 12px; font-size: 0.88rem;">' + escapeHtml(audit.summary) + '</p>';
+        }
+
+        html += '<div class="la-bars">';
+        catItems.forEach(function (pair) {
+          var c = cats[pair[0]];
+          if (!c) return;
+          var pct = c.max ? Math.round((c.score / c.max) * 100) : 0;
+          html +=
+            '<div class="la-bar-item">' +
+            '<div class="la-bar-label"><span>' +
+            escapeHtml(pair[1]) +
+            '</span><strong class="mono">' +
+            c.score +
+            ' / ' +
+            c.max +
+            '</strong></div>' +
+            '<div class="la-bar-track"><div class="la-bar-fill" style="width:' +
+            pct +
+            '%"></div></div>' +
+            '</div>';
+        });
+        html += '</div>';
+
+        var signals = audit.signals || {};
+        html += '<div class="la-signal-grid mono">';
+        html +=
+          '<div class="la-signal-pill">/llms.txt: ' +
+          (signals.llmsTxt && signals.llmsTxt.present ? '✓ 已部署' : '✕ 缺失') +
+          '</div>';
+        html +=
+          '<div class="la-signal-pill">AI 爬虫放行: ' +
+          ((signals.robotsTxt && signals.robotsTxt.allowedCount) || 0) +
+          '/6</div>';
+        html +=
+          '<div class="la-signal-pill">JSON-LD 块: ' +
+          ((signals.jsonLd && signals.jsonLd.validCount) || 0) +
+          '</div>';
+        html +=
+          '<div class="la-signal-pill">HTTPS: ' + (signals.isHttps ? '✓' : '✕') + '</div>';
+        html += '</div>';
+
+        var issues = Array.isArray(audit.issues) ? audit.issues : [];
+        if (issues.length > 0) {
+          html += '<div style="margin-top: 12px;"><strong style="font-size: 0.84rem;">待修复项 (' + issues.length + ')</strong><ul class="la-list">';
+          issues.forEach(function (iss) {
+            html +=
+              '<li><span class="mono">[' +
+              escapeHtml(iss.area || 'seo') +
+              ']</span> ' +
+              escapeHtml(iss.message || '') +
+              '</li>';
+          });
+          html += '</ul></div>';
+        } else {
+          html += '<p style="margin: 12px 0 0; color: var(--success); font-size: 0.86rem;">✓ 未检测到高危 AI-SEO / GEO 缺失项。</p>';
+        }
+
+        if (audit.remediationTemplates) {
+          html +=
+            '<details style="margin-top: 12px;"><summary style="cursor:pointer; font-size:0.84rem; font-weight:600;">查看已解锁修复模板 JSON</summary>' +
+            '<pre class="la-pre mono" style="margin-top:8px;">' +
+            escapeHtml(JSON.stringify(audit.remediationTemplates, null, 2)) +
+            '</pre></details>';
+        } else if (metaInfo.unlockHint) {
+          html +=
+            '<div class="la-unlock-box">' +
+            escapeHtml(metaInfo.unlockHint) +
+            '</div>';
+        }
+
+        if (resultBody) resultBody.innerHTML = html;
+      }
+
+      function renderRepoResult(audit, metaInfo) {
+        var risk = Number(audit.wrapperRiskScore || 5);
+        var score = Number(audit.overallScore || Math.max(10, (11 - risk) * 10));
+        if (resultModeBadge) {
+          resultModeBadge.className = metaInfo.live ? 'badge badge-live' : 'badge badge-accent';
+          resultModeBadge.textContent = metaInfo.badgeLabel;
+        }
+        if (resultTitle) resultTitle.textContent = audit.repo || 'GitHub 仓库防套壳报告';
+        if (resultMeta) resultMeta.textContent = metaInfo.metaLine;
+        if (resultScoreNum) resultScoreNum.textContent = risk + '/10';
+        if (resultScoreGrade) resultScoreGrade.textContent = audit.verdictTag || 'audit';
+
+        var stats = audit.stats || {};
+        var signals = audit.signals || {};
+        var html = '';
+        if (audit.summary) {
+          html += '<p style="margin: 0 0 12px; font-size: 0.88rem;">' + escapeHtml(audit.summary) + '</p>';
+        }
+
+        html += '<div class="la-signal-grid mono">';
+        html += '<div class="la-signal-pill">Stars: ' + (stats.stars || 0) + '</div>';
+        html += '<div class="la-signal-pill">Forks: ' + (stats.forks || 0) + '</div>';
+        html += '<div class="la-signal-pill">增速: ' + (stats.starsPerDay || 0) + '/day</div>';
+        html += '<div class="la-signal-pill">源码目录: ' + (signals.hasSourceDir ? '✓' : '✕') + '</div>';
+        html += '<div class="la-signal-pill">测试目录: ' + (signals.hasTests ? '✓' : '✕') + '</div>';
+        html += '<div class="la-signal-pill">构建清单: ' + (signals.hasBuildManifest ? '✓' : '✕') + '</div>';
+        html += '</div>';
+
+        var gpus = Array.isArray(audit.gpuRecommendations) ? audit.gpuRecommendations : [];
+        if (gpus.length > 0) {
+          html += '<div style="margin-top: 12px;"><strong style="font-size: 0.84rem;">推荐低价云 GPU 部署方案</strong><ul class="la-list">';
+          gpus.forEach(function (g) {
+            html +=
+              '<li><span class="mono">' +
+              escapeHtml(g.gpuModel) +
+              ' · ' +
+              escapeHtml(g.providerName || g.provider) +
+              ' (' +
+              escapeHtml(g.pricingType) +
+              ')</span> — <strong>$' +
+              escapeHtml(g.hourlyPriceUsd) +
+              '/h</strong> · <a href="' +
+              escapeHtml(g.outboundUrl) +
+              '" target="_blank" rel="noopener noreferrer">前往部署 ↗</a></li>';
+          });
+          html += '</ul></div>';
+        }
+
+        if (resultBody) resultBody.innerHTML = html;
+      }
+
+      function renderPrewarmedBySlug(slug) {
+        var found = prewarmedList.find(function (item) {
+          return item.slug === slug;
+        });
+        if (!found) return;
+        var payload = Object.assign({}, found.auditPayload || {}, {
+          overallScore: found.overallScore,
+          grade: found.grade,
+          summary: found.summary,
+          remediationTemplates: found.remediationTemplates,
+        });
+        var meta = {
+          live: false,
+          badgeLabel: '预热缓存档案 (' + found.updatedAt + ')',
+          metaLine: 'slug: ' + found.slug + ' · target: ' + found.target,
+        };
+        if (found.kind === 'github-repo') {
+          renderRepoResult(payload, meta);
+        } else {
+          renderSeoResult(payload, meta);
+        }
+      }
+
+      // Tabs
+      function switchTab(mode) {
+        var isSeo = mode === 'seo';
+        if (tabSeo) {
+          tabSeo.classList.toggle('active', isSeo);
+          tabSeo.setAttribute('aria-selected', String(isSeo));
+        }
+        if (tabRepo) {
+          tabRepo.classList.toggle('active', !isSeo);
+          tabRepo.setAttribute('aria-selected', String(!isSeo));
+        }
+        if (formSeo) formSeo.hidden = !isSeo;
+        if (formRepo) formRepo.hidden = isSeo;
+      }
+
+      if (tabSeo) tabSeo.addEventListener('click', function () { switchTab('seo'); });
+      if (tabRepo) tabRepo.addEventListener('click', function () { switchTab('repo'); });
+
+      // Quick sample chips
+      document.querySelectorAll('[data-seo-sample]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (seoUrlInput) seoUrlInput.value = btn.getAttribute('data-seo-sample') || '';
+        });
+      });
+      document.querySelectorAll('[data-repo-sample]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (repoInput) repoInput.value = btn.getAttribute('data-repo-sample') || '';
+        });
+      });
+      document.querySelectorAll('[data-prewarm-slug]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderPrewarmedBySlug(btn.getAttribute('data-prewarm-slug') || '');
+        });
+      });
+
+      // SEO live form submit
+      if (formSeo) {
+        formSeo.addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          var targetUrl = String(seoUrlInput ? seoUrlInput.value : '').trim();
+          if (!targetUrl) return;
+
+          var base = getActiveBaseUrl();
+          if (resultModeBadge) {
+            resultModeBadge.className = 'badge badge-seed';
+            resultModeBadge.textContent = '实时请求中…';
+          }
+          try {
+            var res = await fetch(base + '/v1/audit/seo-geo', {
+              method: 'POST',
+              headers: getAuthHeaders(),
+              body: JSON.stringify({
+                url: targetUrl,
+                bypassCache: Boolean(seoBypassCheck && seoBypassCheck.checked),
+                deepAiReview: Boolean(seoDeepAiCheck && seoDeepAiCheck.checked),
+              }),
+            });
+            var data = await res.json();
+            if (!res.ok || !data.ok) {
+              throw new Error((data && data.message) || 'HTTP ' + res.status);
+            }
+            var qInfo = data.quota
+              ? ' · 通道=' + data.tier + (data.quota.remaining != null ? ' · 今日余量=' + data.quota.remaining : '')
+              : '';
+            renderSeoResult(data.audit || {}, {
+              live: true,
+              badgeLabel: data.cacheHit ? 'Live Gateway · 预热命中' : 'Live Gateway · 实时扫描',
+              metaLine:
+                '端点=' +
+                base +
+                ' · 耗时=' +
+                ((data.audit && data.audit.latencyMs) || 1) +
+                'ms' +
+                qInfo,
+              unlockHint: data.unlockHint && data.unlockHint.message,
+            });
+          } catch (err) {
+            var fallback = prewarmedList.find(function (p) {
+              return p.kind === 'seo-geo' && targetUrl.toLowerCase().indexOf(p.target.replace(/^https?:\/\//, '').replace(/\/$/, '').toLowerCase()) !== -1;
+            });
+            if (fallback && !gatewayOnline) {
+              renderPrewarmedBySlug(fallback.slug);
+              return;
+            }
+            if (resultModeBadge) {
+              resultModeBadge.className = 'badge badge-danger';
+              resultModeBadge.textContent = '请求受阻 / 失败';
+            }
+            if (resultBody) {
+              resultBody.innerHTML =
+                '<p style="color: var(--danger); margin:0; font-size:0.88rem;">' +
+                escapeHtml(err.message || '无法连接网关') +
+                '</p>';
+            }
+          }
+        });
+      }
+
+      // GitHub repo live form submit
+      if (formRepo) {
+        formRepo.addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          var targetRepo = String(repoInput ? repoInput.value : '').trim();
+          if (!targetRepo) return;
+
+          var base = getActiveBaseUrl();
+          if (resultModeBadge) {
+            resultModeBadge.className = 'badge badge-seed';
+            resultModeBadge.textContent = '实时核查中…';
+          }
+          try {
+            var res = await fetch(base + '/v1/audit/github-repo', {
+              method: 'POST',
+              headers: getAuthHeaders(),
+              body: JSON.stringify({ repo: targetRepo }),
+            });
+            var data = await res.json();
+            if (!res.ok || !data.ok) {
+              throw new Error((data && data.message) || 'HTTP ' + res.status);
+            }
+            renderRepoResult(data.audit || {}, {
+              live: true,
+              badgeLabel: data.cacheHit ? 'Live Gateway · 预热命中' : 'Live Gateway · 实时 GitHub 核查',
+              metaLine:
+                '端点=' + base + ' · 耗时=' + ((data.audit && data.audit.latencyMs) || 1) + 'ms',
+            });
+          } catch (err) {
+            var fallback = prewarmedList.find(function (p) {
+              return p.kind === 'github-repo' && p.target.toLowerCase() === targetRepo.toLowerCase();
+            });
+            if (fallback && !gatewayOnline) {
+              renderPrewarmedBySlug(fallback.slug);
+              return;
+            }
+            if (resultModeBadge) {
+              resultModeBadge.className = 'badge badge-danger';
+              resultModeBadge.textContent = '请求受阻 / 失败';
+            }
+            if (resultBody) {
+              resultBody.innerHTML =
+                '<p style="color: var(--danger); margin:0; font-size:0.88rem;">' +
+                escapeHtml(err.message || '无法连接网关') +
+                '</p>';
+            }
+          }
+        });
+      }
+
+      // Copy buttons
+      function bindCopy(btn, targetEl, defaultText) {
+        if (!btn || !targetEl) return;
+        btn.addEventListener('click', async function () {
+          try {
+            await navigator.clipboard.writeText(targetEl.textContent || '');
+            btn.textContent = '已复制 ✓';
+            setTimeout(function () {
+              btn.textContent = defaultText;
+            }, 1600);
+          } catch (e) {
+            btn.textContent = '请手动选中复制';
+          }
+        });
+      }
+      bindCopy(btnCopyCurl, snippetCurl, '复制 curl');
+      bindCopy(btnCopyMcp, snippetMcp, '复制 MCP JSON');
+
+      // Quota query
+      if (btnCheckQuota) {
+        btnCheckQuota.addEventListener('click', async function () {
+          if (quotaOutput) quotaOutput.textContent = '查询中…';
+          try {
+            var res = await fetch(getActiveBaseUrl() + '/v1/quota', {
+              headers: getAuthHeaders(),
+            });
+            var data = await res.json();
+            if (quotaOutput) quotaOutput.textContent = JSON.stringify(data, null, 2);
+          } catch (err) {
+            if (quotaOutput) {
+              quotaOutput.textContent =
+                '未连接到运行中的网关：' + (err.message || 'Network error');
+            }
+          }
+        });
+      }
+
+      // Redeem form
+      if (formRedeem) {
+        formRedeem.addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          var code = String(redeemCodeInput ? redeemCodeInput.value : '').trim();
+          if (!code) return;
+          if (redeemOutput) redeemOutput.textContent = '兑换中…';
+          try {
+            var body = { code: code };
+            var existingKey = String(gwKeyInput ? gwKeyInput.value : '').trim();
+            if (existingKey) body.existingApiKey = existingKey;
+            var res = await fetch(getActiveBaseUrl() + '/v1/billing/redeem', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(body),
+            });
+            var data = await res.json();
+            if (redeemOutput) redeemOutput.textContent = JSON.stringify(data, null, 2);
+            if (data && data.ok && data.apiKey && gwKeyInput) {
+              gwKeyInput.value = data.apiKey;
+              syncSnippets();
+            }
+          } catch (err) {
+            if (redeemOutput) redeemOutput.textContent = '兑换请求失败：' + (err.message || 'Network error');
+          }
+        });
+      }
+
+      if (gwUrlInput) gwUrlInput.addEventListener('input', syncSnippets);
+      if (gwKeyInput) gwKeyInput.addEventListener('input', syncSnippets);
+      if (btnProbeLocal) {
+        btnProbeLocal.addEventListener('click', function () {
+          if (gwUrlInput) gwUrlInput.value = 'http://127.0.0.1:18787';
+          syncSnippets();
+          probeGateway('http://127.0.0.1:18787');
+        });
+      }
+
+      // Initialize: load first prewarmed showcase & auto-probe when configured or local
+      if (prewarmedList.length > 0) {
+        renderPrewarmedBySlug(prewarmedList[0].slug);
+      }
+      syncSnippets();
+
+      var isLocalOrigin =
+        location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      if (bootstrap.configuredLiveApiBaseUrl) {
+        probeGateway(bootstrap.configuredLiveApiBaseUrl);
+      } else if (isLocalOrigin) {
+        probeGateway('http://127.0.0.1:18787');
+      } else {
+        if (gwStatusBadge) {
+          gwStatusBadge.className = 'badge badge-spot';
+          gwStatusBadge.textContent = '静态预热演示模式';
+        }
+        if (gwStatusText) {
+          gwStatusText.textContent =
+            '公网 liveApiBaseUrl 尚未配置，当前展示真实预热审计档案；若你在本机启动了常驻网关，点击右侧「检测本机 127.0.0.1:18787」即可实测。';
+        }
+      }
+    })();
+  </script>
+
+  <style>
+    .la-gateway-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .la-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .la-status-left,
+    .la-status-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .la-config-grid,
+    .la-console-grid,
+    .la-code-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 860px) {
+      .la-config-grid,
+      .la-console-grid,
+      .la-code-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .la-panel,
+    .la-code-card,
+    .la-prewarm-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .la-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .la-tab {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .la-tab.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .la-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .la-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .la-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .la-input {
+      width: 100%;
+      max-width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+
+    .la-checkbox-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .la-checkbox {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .la-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .la-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .la-result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .la-result-header > div:first-child {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .la-score-box {
+      flex-shrink: 0;
+      min-width: 72px;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .la-score-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--success);
+    }
+
+    .la-score-grade {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .la-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .la-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-bottom: 3px;
+    }
+
+    .la-bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      overflow: hidden;
+    }
+
+    .la-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+    }
+
+    .la-signal-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .la-signal-pill {
+      font-size: 0.74rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+    }
+
+    .la-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .la-unlock-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: rgba(56, 189, 248, 0.08);
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .la-code-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .la-pre {
+      margin: 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      max-width: 100%;
+      white-space: pre;
+    }
+
+    .la-endpoint-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .la-endpoint-list span {
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .la-tier-table {
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .la-tier-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .la-tier-row strong {
+      color: var(--text);
+    }
+  </style>
+</BaseLayout>

@@ -1,0 +1,67 @@
+{
+  "slug": "alpha-radar-hub-seo-geo",
+  "kind": "seo-geo",
+  "target": "https://zghmvpgoogle.github.io/alpha-radar-hub/",
+  "title": "Alpha Radar Hub 官网 AI-SEO 与 GEO 满分标杆预热体检",
+  "updatedAt": "2026-12-07",
+  "overallScore": 100,
+  "grade": "A+",
+  "summary": "Alpha Radar Hub 主站完整部署了符合 llmstxt.org 规范的 /llms.txt（8,396 字节、含 6 个 H2 与 31 条带描述链接）与 /llms-full.txt，robots.txt 显式放行六大 AI 爬虫并声明 Sitemap，页面内嵌 Organization、WebSite 与 SoftwareApplication 三重 Schema.org JSON-LD，综合得分 100/100（A+）。",
+  "highlights": [
+    "/llms.txt 与 /llms-full.txt 均返回 HTTP 200，结构完整覆盖 H1、摘要引用块、6 个 H2 分类及 31 条带说明链接",
+    "robots.txt 明确 Allow GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot、Google-Extended 与 CCBot 并声明 sitemap.xml",
+    "落地页输出无语法错误的 Schema.org @graph（Organization + WebSite + SoftwareApplication）及标准 Canonical / OpenGraph 元数据"
+  ],
+  "recommendedProviderId": "runpod",
+  "auditPayload": {
+    "targetUrl": "https://zghmvpgoogle.github.io/alpha-radar-hub/",
+    "finalUrl": "https://zghmvpgoogle.github.io/alpha-radar-hub/",
+    "httpStatus": 200,
+    "overallScore": 100,
+    "grade": "A+",
+    "categoryScores": {
+      "llmsManifest": { "score": 30, "max": 30 },
+      "aiCrawlers": { "score": 20, "max": 20 },
+      "structuredData": { "score": 20, "max": 20 },
+      "technicalSeo": { "score": 30, "max": 30 }
+    },
+    "signals": {
+      "isHttps": true,
+      "hasOpenGraph": true,
+      "hasTwitterCard": true,
+      "hasLlmsFull": true,
+      "llmsTxt": {
+        "present": true,
+        "bytes": 8396,
+        "hasH1": true,
+        "hasBlockquote": true,
+        "h2Count": 6,
+        "describedLinkCount": 31,
+        "url": "https://zghmvpgoogle.github.io/alpha-radar-hub/llms.txt"
+      },
+      "robotsTxt": {
+        "present": true,
+        "hasSitemap": true,
+        "allowedCount": 6,
+        "blockedCount": 0,
+        "url": "https://zghmvpgoogle.github.io/alpha-radar-hub/robots.txt"
+      },
+      "jsonLd": {
+        "validCount": 1,
+        "invalidCount": 0,
+        "types": ["Organization", "WebSite", "SoftwareApplication"]
+      }
+    },
+    "issues": []
+  },
+  "remediationTemplates": {
+    "llmsTxt": "已达到 llmstxt.org 完整规范，新增专题页或 API 端点后保持 /llms.txt 与 /llms-full.txt 同步更新即可。",
+    "robotsTxt": "六大主流 AI 爬虫已显式 Allow，并已声明完整 Sitemap 地址。",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Alpha Radar Hub",
+      "url": "https://zghmvpgoogle.github.io/alpha-radar-hub/"
+    }
+  }
+}
