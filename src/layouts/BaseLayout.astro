@@ -29,6 +29,7 @@ const navItems = [
   { label: '深度对比', href: withBase('/compare/'), match: '/compare/' },
   { label: '开源雷达', href: withBase('/radar/'), match: '/radar/' },
   { label: '微播客', href: withBase('/podcast/'), match: '/podcast/' },
+  { label: '微插件与技能', href: withBase('/extensions/'), match: '/extensions/' },
 ];
 
 function isActive(match: string): boolean {
@@ -163,6 +164,7 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
               <a href={withBase('/radar/rss.xml')}>雷达官方 RSS 订阅源</a>
               <a href={withBase('/podcast/')}>AI 算力与开源微播客</a>
               <a href={withBase('/podcast.xml')}>微播客标准 RSS 2.0 源</a>
+              <a href={withBase('/extensions/')}>微插件、油猴脚本与 Agent Skills</a>
             </div>
           </div>
 

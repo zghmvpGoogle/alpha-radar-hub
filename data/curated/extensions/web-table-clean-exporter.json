@@ -1,0 +1,45 @@
+{
+  "slug": "web-table-clean-exporter",
+  "artifactId": "web-table-clean-exporter",
+  "kind": "userscript",
+  "title": "网页表格智能清洗与导出器（CSV / Markdown / JSON）",
+  "tagline": "自动识别网页数据表格与 ARIA 网格，一键清洗换行与货币符号并导出干净 CSV / Markdown / JSON",
+  "summary": "高频长尾通用效率油猴脚本。自动扫描当前网页中包含结构化数据的 HTML table 与 role=grid 表格（无表格页面静默隐藏、零打扰），支持多表格下拉切换、空白换行规范化、货币符号与千分位逗号清洗（如 $1,280.50 自动转为 1280.50），一键下载带 BOM 的 UTF-8 CSV 或复制标准 Markdown 表格与 JSON 数组。",
+  "version": "0.1.0",
+  "downloadUrl": "https://zghmvpgoogle.github.io/alpha-radar-hub/userscripts/web-table-clean-exporter.user.js",
+  "sha256": "342ee05b7d44385f2353a4c4f76ba640b7cd0f76e9306d83b8ecb0fddf3bb0fb",
+  "installSteps": [
+    "在浏览器安装 Tampermonkey 或 Violentmonkey 扩展。",
+    "点击下方「一键安装油猴脚本」打开托管在 GitHub Pages 的 .user.js 永久直链并确认安装。",
+    "打开任意包含价格表、财报、算力榜单或文档参数表的网页，右下角自动出现「⊞ 导出页面表格」入口，勾选清洗选项即可一键导出或复制。"
+  ],
+  "useCases": [
+    "收集各家云厂商 GPU 报价表、API 费率表或 SaaS 定价对比表，一键清洗 $ / ¥ 符号后直接导入 Excel 或 Python Pandas 分析。",
+    "撰写技术博客、Notion 笔记或 GitHub PR 评审时，将网页里的基准评测表格秒转为对齐良好的 Markdown 表格代码。",
+    "前端与数据分析师快速将网页只读数据网格转为标准 JSON 对象数组用于脚本测试或接口 Mock。"
+  ],
+  "monetizationProviderId": "appsumo",
+  "faqs": [
+    {
+      "question": "在没有表格的普通新闻或视频网站上会一直显示悬浮按钮吗？",
+      "answer": "不会。脚本在页面加载完成后仅当检测到至少一个包含 2 列及以上且含数据行的有效表格时才会挂载触发胶囊，普通阅读或视频网页完全零干扰。"
+    },
+    {
+      "question": "导出的 CSV 用 Excel 打开会出现中文乱码吗？",
+      "answer": "不会。脚本在生成 CSV 文件时自动写入 UTF-8 BOM 文件头并对含逗号、双引号或换行的单元格做 RFC 4180 标准转义，Windows Excel 与 macOS Numbers 均可直接正常打开。"
+    }
+  ],
+  "presetConfig": {
+    "supportedHosts": [
+      "*"
+    ],
+    "selectors": [
+      "table",
+      "[role=\"grid\"]"
+    ],
+    "defaultPreset": {
+      "normalizeWhitespace": true,
+      "stripCurrency": true
+    }
+  }
+}

@@ -1,0 +1,273 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  formatUtcDate,
+  getCuratedExtensions,
+  getExtensionArtifactsSnapshot,
+  withBase,
+  type ExtensionKind,
+} from '../../lib/data';
+import { getDistributionChannels, getSponsors } from '../../lib/monetization';
+
+const extensions = getCuratedExtensions();
+const snapshot = getExtensionArtifactsSnapshot();
+const channels = getDistributionChannels();
+const sponsors = getSponsors();
+
+const kindMeta: Record<ExtensionKind, { label: string; cls: string; cta: string }> = {
+  userscript: { label: '油猴脚本 (.user.js)', cls: 'badge-live', cta: '一键安装脚本 ↗' },
+  'vscode-extension': { label: 'VS Code / Cursor (.vsix)', cls: 'badge-accent', cta: '下载 .vsix 插件 ↓' },
+  'chrome-mv3-zip': { label: 'Chrome / Ego Lite MV3 (.zip)', cls: 'badge-spot', cta: '下载 MV3 离线包 ↓' },
+  'agent-skill': { label: 'Agent Skill (.zip)', cls: 'badge-seed', cta: '下载技能包 ↓' },
+};
+
+const counts = {
+  all: extensions.length,
+  userscript: extensions.filter((e) => e.filterGroup === 'userscript').length,
+  'ide-browser': extensions.filter((e) => e.filterGroup === 'ide-browser').length,
+  'agent-skill': extensions.filter((e) => e.filterGroup === 'agent-skill').length,
+};
+
+const configuredChannels = [
+  { key: 'greasyForkUrl', label: 'GreasyFork 脚本商店', url: channels.greasyForkUrl },
+  { key: 'openVsxUrl', label: 'OpenVSX 扩展商店', url: channels.openVsxUrl },
+  { key: 'skillPayUrl', label: 'SkillPay 技能市场', url: channels.skillPayUrl },
+  { key: 'gumroadUrl', label: 'Gumroad Pro 通道', url: channels.gumroadUrl },
+].filter((c) => Boolean(c.url));
+---
+
+<BaseLayout
+  title="零注册费微插件与 Agent Skills 市场"
+  description="免费获取 Alpha Radar Hub 官方出品的 3 款实用油猴脚本、VS Code / Cursor 算力扩展 (.vsix)、Chrome MV3 离线包与 2 款开箱即用 Agent Skills，全部附完整 SHA256 摘要校验。"
+  currentPath="/extensions/"
+>
+  <section class="page-hero">
+    <span class="eyebrow">Stage 4 · Zero-Fee Micro-Extensions &amp; Agent Skills Factory</span>
+    <h1>微插件与 Agent Skills 市场</h1>
+    <p class="lead">
+      所有油猴脚本通过 GitHub Pages 永久直装并自动更新，VS Code `.vsix`、Chrome MV3 离线包与 Agent Skills 发布包通过 GitHub Releases 免费分发，每份产物均附完整 SHA256 哈希校验。
+    </p>
+  </section>
+
+  <section class="kpi-grid" aria-label="微插件工厂统计">
+    <div class="kpi-card">
+      <div class="kpi-label">已发布产品总数</div>
+      <div class="kpi-value">{counts.all}</div>
+      <div class="kpi-sub">零注册费 · 100% 开源可校验</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">实用油猴脚本</div>
+      <div class="kpi-value">{counts.userscript}</div>
+      <div class="kpi-sub">GitHub Pages 永久 @updateURL</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">IDE 与浏览器扩展</div>
+      <div class="kpi-value">{counts['ide-browser']}</div>
+      <div class="kpi-sub">VS Code .vsix + Chrome MV3 .zip</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Agent Skills 技能包</div>
+      <div class="kpi-value">{counts['agent-skill']}</div>
+      <div class="kpi-sub">兼容 Antigravity / Claude / Cursor</div>
+    </div>
+  </section>
+
+  <!-- Distribution channels banner -->
+  <section class="radar-sub-bar" aria-label="零注册费分发通道">
+    <div style="min-width: 0; flex: 1;">
+      <strong style="color: var(--text);">GitHub Pages &amp; Releases 永久直装通道已就绪</strong>
+      <p class="text-muted" style="margin: 4px 0 0; font-size: 0.82rem;">
+        {
+          configuredChannels.length > 0
+            ? '已同步至外部商店分发通道，同时支持随时通过 GitHub 原始源校验 SHA256 直装。'
+            : '当前所有产物均已开放 GitHub Pages（油猴直装）与 GitHub Releases（.vsix / .zip）免登录高速下载；后续配置 GreasyFork / OpenVSX / SkillPay / Gumroad 渠道后将在此自动亮出商店按钮。'
+        }
+        {snapshot?.meta?.publishedAt && ` · 最新构建：${formatUtcDate(snapshot.meta.publishedAt)}`}
+      </p>
+    </div>
+    <div class="radar-sub-actions">
+      {
+        snapshot?.meta?.releaseUrl && (
+          <a
+            class="btn btn-secondary btn-sm"
+            href={snapshot.meta.releaseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            查看 GitHub Release 与 SHA256SUMS ↗
+          </a>
+        )
+      }
+      {
+        configuredChannels.map((ch) => (
+          <a class="btn btn-primary btn-sm" href={ch.url} target="_blank" rel="noopener noreferrer">
+            {ch.label} ↗
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Interactive Category Filter Bar -->
+  <section class="controls-panel" aria-label="按类别筛选微插件与技能">
+    <div class="filter-group">
+      <div class="filter-group-label">按产品线筛选（前端即时响应）</div>
+      <div class="filter-pills" id="ext-filter-pills" role="tablist" aria-label="插件类别筛选">
+        <button
+          type="button"
+          class="filter-pill active"
+          data-filter="all"
+          role="tab"
+          aria-selected="true"
+        >
+          全部 ({counts.all})
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          data-filter="userscript"
+          role="tab"
+          aria-selected="false"
+        >
+          油猴脚本 ({counts.userscript})
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          data-filter="ide-browser"
+          role="tab"
+          aria-selected="false"
+        >
+          IDE 与浏览器扩展 ({counts['ide-browser']})
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          data-filter="agent-skill"
+          role="tab"
+          aria-selected="false"
+        >
+          Agent Skills ({counts['agent-skill']})
+        </button>
+      </div>
+    </div>
+    <div id="ext-filter-status" class="text-muted" style="margin-top: 10px; font-size: 0.8rem;">
+      当前展示全部 {counts.all} 款微插件与技能
+    </div>
+  </section>
+
+  <!-- Extensions Cards Grid -->
+  <section class="ext-grid" id="ext-cards-grid" aria-label="微插件与技能列表">
+    {
+      extensions.map((ext) => {
+        const meta = kindMeta[ext.kind];
+        return (
+          <article
+            class="card card-interactive ext-card"
+            data-ext-group={ext.filterGroup}
+            data-ext-kind={ext.kind}
+          >
+            <div>
+              <div class="ext-card-top">
+                <span class={`badge ${meta.cls}`}>{meta.label}</span>
+                <div class="ext-meta-pills">
+                  <span class="badge mono">v{ext.version}</span>
+                  <span class="badge mono">{ext.sizeFormatted}</span>
+                </div>
+              </div>
+
+              <h2 class="ext-card-title">
+                <a href={withBase(`/extensions/${ext.slug}/`)}>{ext.title}</a>
+              </h2>
+              <p class="ext-card-tagline">{ext.tagline}</p>
+              <p class="text-muted" style="font-size: 0.84rem; margin: 0 0 12px;">
+                {ext.summary}
+              </p>
+
+              <div class="ext-sha-box">
+                <span class="ext-sha-label">SHA256</span>
+                <code class="ext-sha-code" title={ext.sha256}>
+                  {ext.sha256}
+                </code>
+              </div>
+            </div>
+
+            <div class="ext-card-actions">
+              <a
+                class="btn btn-primary btn-sm"
+                href={ext.downloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {meta.cta}
+              </a>
+              <a class="btn btn-secondary btn-sm" href={withBase(`/extensions/${ext.slug}/`)}>
+                安装指南与详情 →
+              </a>
+            </div>
+          </article>
+        );
+      })
+    }
+  </section>
+
+  <!-- Sponsor Footer Strip -->
+  <section class="card" style="margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+    <div>
+      <strong>全部微插件与 Agent Skills 免费开源发布</strong>
+      <div class="text-muted" style="font-size: 0.84rem;">
+        如果这些工具帮团队省下了云算力账单或调研时间，欢迎通过下方渠道支持持续维护与新插件开发。
+      </div>
+    </div>
+    <div class="sponsor-links" style="margin-top: 0;">
+      {
+        sponsors.map((sp) => (
+          <a class="sponsor-chip" href={sp.url} target="_blank" rel="noopener noreferrer">
+            {sp.label}
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var pills = Array.prototype.slice.call(document.querySelectorAll('#ext-filter-pills .filter-pill'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('#ext-cards-grid .ext-card'));
+      var statusEl = document.getElementById('ext-filter-status');
+
+      var labels = {
+        all: '全部类别',
+        userscript: '油猴脚本',
+        'ide-browser': 'IDE 与浏览器扩展',
+        'agent-skill': 'Agent Skills',
+      };
+
+      function applyFilter(group) {
+        var visible = 0;
+        cards.forEach(function (card) {
+          var cardGroup = card.getAttribute('data-ext-group');
+          var show = group === 'all' || cardGroup === group;
+          card.classList.toggle('radar-hidden', !show);
+          if (show) visible += 1;
+        });
+
+        pills.forEach(function (pill) {
+          var active = pill.getAttribute('data-filter') === group;
+          pill.classList.toggle('active', active);
+          pill.setAttribute('aria-selected', String(active));
+        });
+
+        if (statusEl) {
+          statusEl.textContent = '当前筛选：' + (labels[group] || group) + ' · 共显示 ' + visible + ' 款微插件与技能';
+        }
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          applyFilter(pill.getAttribute('data-filter') || 'all');
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

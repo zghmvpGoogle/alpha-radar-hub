@@ -4,11 +4,13 @@ import PagefindSearch from '../components/PagefindSearch.astro';
 import {
   formatUtcDate,
   getCuratedComparisons,
+  getCuratedExtensions,
   getGpuSnapshot,
   getLatestPodcastEpisode,
   getLatestRadarIssue,
   getLlmSnapshot,
   withBase,
+  type ExtensionKind,
   type RadarVerdictTag,
 } from '../lib/data';
 
@@ -17,7 +19,16 @@ const llmSnap = getLlmSnapshot();
 const comparisons = getCuratedComparisons();
 const latestRadar = getLatestRadarIssue();
 const latestPodcast = getLatestPodcastEpisode();
+const curatedExtensions = getCuratedExtensions();
+const featuredExtensions = curatedExtensions.slice(0, 6);
 const featuredRadarEntries = (latestRadar?.entries ?? []).slice(0, 6);
+
+const extensionKindLabels: Record<ExtensionKind, { label: string; cls: string }> = {
+  userscript: { label: '油猴脚本', cls: 'badge-live' },
+  'vscode-extension': { label: 'VS Code / Cursor', cls: 'badge-accent' },
+  'chrome-mv3-zip': { label: 'Chrome MV3 离线包', cls: 'badge-spot' },
+  'agent-skill': { label: 'Agent Skill', cls: 'badge-seed' },
+};
 
 const radarVerdictLabels: Record<RadarVerdictTag, { label: string; cls: string }> = {
   'hardcore-alpha': { label: '硬核黑马', cls: 'badge-live' },
@@ -41,11 +52,11 @@ const deepseekV3 = llmSnap.models.find((m) => m.id === 'deepseek-chat') ?? cheap
   currentPath="/"
 >
   <section class="page-hero">
-    <span class="eyebrow">阶段一 · 算力底座 / 阶段二 · 开源雷达 / 阶段三 · 全自动微播客</span>
-    <h1>云算力 GPU、AI API 性价比与开源黑马雷达</h1>
+    <span class="eyebrow">阶段一 · 算力底座 / 阶段二 · 开源雷达 / 阶段三 · 微播客 / 阶段四 · 微插件与技能</span>
+    <h1>云算力 GPU、AI API 性价比与开源微插件矩阵</h1>
     <p class="lead">
       聚合 {gpuSnap.meta.totalOffers} 条多云 GPU 报价（{gpuSnap.meta.liveProvidersSucceeded.length} 家云厂商实时拉取）、{' '}
-      {llmSnap.meta.selectedCount} 款主流 LLM API 官方价格、每日防套壳开源雷达与 5 分钟双人对谈微播客，帮你算出每一分钱的算力最优解。
+      {llmSnap.meta.selectedCount} 款主流 LLM API 官方价格、每日防套壳开源雷达、5 分钟双人微播客与 {curatedExtensions.length} 款零注册费微插件与 Agent Skills，帮你算出每一分钱的算力最优解。
     </p>
   </section>
 
@@ -330,14 +341,72 @@ const deepseekV3 = llmSnap.models.find((m) => m.id === 'deepseek-chat') ?? cheap
     )
   }
 
+  {
+    featuredExtensions.length > 0 && (
+      <>
+        <div class="section-header">
+          <div>
+            <h2>零注册费微插件与 Agent Skills 精选</h2>
+            <p>油猴脚本永久托管直装 · VS Code .vsix / Chrome MV3 / Agent Skills 附完整 SHA256 校验</p>
+          </div>
+          <a href={withBase('/extensions/')} style="font-size: 0.86rem; font-weight: 600;">
+            进入全部 {curatedExtensions.length} 款微插件与技能 →
+          </a>
+        </div>
+
+        <section class="card-grid cols-3" aria-label="精选微插件与 Agent Skills">
+          {featuredExtensions.map((ext) => {
+            const kMeta = extensionKindLabels[ext.kind];
+            return (
+              <article
+                class="card card-interactive"
+                style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;"
+              >
+                <div>
+                  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px;">
+                    <span class={`badge ${kMeta.cls}`}>{kMeta.label}</span>
+                    <span class="mono text-muted" style="font-size: 0.74rem;">
+                      v{ext.version} · {ext.sizeFormatted}
+                    </span>
+                  </div>
+                  <h3 style="margin-bottom: 8px;">
+                    <a href={withBase(`/extensions/${ext.slug}/`)} style="color: var(--text);">
+                      {ext.title}
+                    </a>
+                  </h3>
+                  <p class="text-muted" style="font-size: 0.85rem; margin: 0;">
+                    {ext.tagline}
+                  </p>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border);">
+                  <a
+                    class="btn btn-primary btn-sm"
+                    href={ext.downloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {ext.kind === 'userscript' ? '一键安装 ↗' : '直接下载 ↓'}
+                  </a>
+                  <a class="btn btn-secondary btn-sm" href={withBase(`/extensions/${ext.slug}/`)}>
+                    安装指南与详情 →
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </section>
+      </>
+    )
+  }
+
   <div class="section-header">
     <div>
       <h2>全栈开发者情报矩阵</h2>
-      <p>实时价格快照、零风控开源雷达与自动化播客订阅通道全面贯通</p>
+      <p>实时价格快照、零风控开源雷达、自动化播客与零注册费微插件工厂全面贯通</p>
     </div>
   </div>
 
-  <section class="card-grid cols-2">
+  <section class="card-grid cols-3">
     <article class="card">
       <span class="badge badge-live" style="margin-bottom: 8px;">Stage 2 · 已上线</span>
       <h3>开源黑马与限免工具雷达（静态归档 + RSS + Telegram）</h3>
@@ -359,6 +428,17 @@ const deepseekV3 = llmSnap.models.find((m) => m.id === 'deepseek-chat') ?? cheap
       <div style="display: flex; flex-wrap: wrap; gap: 8px;">
         <a class="btn btn-primary btn-sm" href={withBase('/podcast/')}>在线收听微播客 →</a>
         <a class="btn btn-secondary btn-sm" href={withBase('/podcast.xml')}>订阅播客 RSS</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="badge badge-live" style="margin-bottom: 8px;">Stage 4 · 已上线</span>
+      <h3>零注册费微插件工厂（油猴 + VSIX + MV3 + Skills）</h3>
+      <p class="text-muted" style="font-size: 0.88rem; margin: 0 0 12px;">
+        通过 GitHub Pages 与 Releases 永久托管 3 款实用油猴脚本、VS Code/Cursor 插件、Chrome MV3 离线包与 2 款开箱即用 Agent Skills。
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <a class="btn btn-primary btn-sm" href={withBase('/extensions/')}>浏览微插件市场 →</a>
       </div>
     </article>
   </section>

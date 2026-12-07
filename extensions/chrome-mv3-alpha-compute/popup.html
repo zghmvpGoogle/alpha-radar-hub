@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alpha Compute 速算器</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <div class="brand">
+        <span class="mark">α</span>
+        <span>Alpha Compute</span>
+      </div>
+      <span class="ver">v0.1.0</span>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="vram" role="tab" aria-selected="true" type="button">GPU 显存换算</button>
+      <button class="tab" data-tab="llm" role="tab" aria-selected="false" type="button">LLM API 账单</button>
+    </div>
+
+    <section id="panel-vram" class="panel active">
+      <div class="grid">
+        <label>
+          参数量 (B)
+          <input id="vram-params" type="number" min="1" max="1000" value="70" />
+        </label>
+        <label>
+          量化精度
+          <select id="vram-quant">
+            <option value="INT4" selected>INT4</option>
+            <option value="INT8">INT8 / FP8</option>
+            <option value="FP16">FP16 / BF16</option>
+          </select>
+        </label>
+        <label>
+          上下文长度
+          <select id="vram-ctx">
+            <option value="4096">4K</option>
+            <option value="8192" selected>8K</option>
+            <option value="32768">32K</option>
+            <option value="65536">64K</option>
+          </select>
+        </label>
+        <label>
+          并发数
+          <input id="vram-conc" type="number" min="1" max="64" value="2" />
+        </label>
+      </div>
+      <div class="result-card" id="vram-result"></div>
+    </section>
+
+    <section id="panel-llm" class="panel">
+      <div class="grid">
+        <label>
+          日请求量
+          <input id="llm-reqs" type="number" min="100" step="500" value="5000" />
+        </label>
+        <label>
+          缓存命中率 (%)
+          <input id="llm-cache" type="number" min="0" max="100" value="30" />
+        </label>
+        <label>
+          平均输入 Token
+          <input id="llm-in" type="number" min="50" step="100" value="2000" />
+        </label>
+        <label>
+          平均输出 Token
+          <input id="llm-out" type="number" min="50" step="100" value="600" />
+        </label>
+      </div>
+      <div class="result-card" id="llm-result"></div>
+    </section>
+
+    <footer class="foot">
+      <a class="btn primary" href="https://zghmvpgoogle.github.io/alpha-radar-hub/tools/vram-calculator/" target="_blank" rel="noopener noreferrer">打开完整显存计算器</a>
+      <a class="btn" href="https://zghmvpgoogle.github.io/alpha-radar-hub/llm/" target="_blank" rel="noopener noreferrer">实时 LLM 榜</a>
+      <a class="btn" href="https://zghmvpgoogle.github.io/alpha-radar-hub/gpu/" target="_blank" rel="noopener noreferrer">云 GPU 比价</a>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

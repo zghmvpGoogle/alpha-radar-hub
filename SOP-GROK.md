@@ -1,12 +1,13 @@
-# SOP-GROK：Alpha Radar Hub 三模块内容填空与定时自动化流水线手册
+# SOP-GROK：Alpha Radar Hub 四模块内容填空与定时自动化流水线手册
 
 > **给 Grok（如 `Grok 4.7 Fast (xhigh)`）的铁律（严禁违背）：**
 > 1. **写权限严格限定在 `data/curated/`、`data/inbox/` 与 `data/snapshots/` 三个目录内。**
-> 2. **严禁改动任何源码、配置文件、脚本、样式、工作流或测试文件**（包括 `src/`、`scripts/`、`config/`、`tests/`、`.github/`、`astro.config.mjs`、`package.json` 等）。任何越界修改都会被 `pnpm run check:grok-boundary` 直接阻断。
-> 3. **严禁心算或编造任何价格数字、Star 数、增速、雷达 ID 或项目 URL！** 所有锁死指标必须 100% 原样复制自 `data/inbox/*.json` 与 `data/snapshots/*.json`。
+> 2. **严禁改动任何源码、配置文件、脚本、样式、工作流或测试文件**（包括 `src/`、`scripts/`、`config/`、`tests/`、`extensions/`、`public/`、`.github/`、`astro.config.mjs`、`package.json` 等）。任何越界修改都会被 `pnpm run check:grok-boundary` 直接阻断。
+> 3. **严禁心算或编造任何价格数字、Star 数、增速、雷达 ID、SHA256、下载地址或项目 URL！** 所有锁死指标必须 100% 原样复制自 `data/inbox/*.json` 与 `data/snapshots/*.json`。
 > 4. **严禁出现占位符字样**（出现即校验失败）：
 >    `TODO`、`TBD`、`FIXME`、`Lorem ipsum`、`XXX`、`placeholder`、`[insert ...]`、`待补充`、`待完善`、`占位文本`、`示例文案`。
 > 5. **播客口语对白严禁包含 Markdown 符号**（`#`、`**`、`[text](url)`），确保 `edge-tts` 朗读自然干净。
+> 6. **微插件落地页 `presetConfig` 仅允许纯静态声明式 JSON 数据**，严禁包含 `<script>`、`javascript:`、`eval(`、`Function(`、`onerror=`、`onload=`、`document.write(`、`innerHTML` 等任何可执行代码片段。
 
 ---
 
@@ -21,10 +22,11 @@ pnpm run grok:daily-init
 ```
 
 ```text
-# 2. Grok 阅读 data/inbox/ 下的工单，按下方三大模块 Schema 填空：
+# 2. Grok 阅读 data/inbox/ 下的工单，按下方四大模块 Schema 填空：
 #    - data/inbox/pending-radar.json       -> 写入 data/curated/radar/<YYYY-MM-DD>.json
 #    - data/inbox/pending-podcast.json     -> 写入 data/curated/podcasts/<YYYY-MM-DD>.json
 #    - data/inbox/pending-comparisons.json -> 择优挑 1~2 篇 pending 写入 data/curated/comparisons/<slug>.json
+#    - data/inbox/pending-extensions.json  -> 如有 pending / needs-refresh 条目，写入 data/curated/extensions/<slug>.json
 ```
 
 ```bash
@@ -179,6 +181,52 @@ pnpm run grok:publish
       "text": "<不少于 20 字的自然中文口语，严禁 Markdown 符号>"
     }
   ]
+}
+```
+
+---
+
+## 模块四：微插件与技能落地页填空规范
+
+- **工单来源**：`data/inbox/pending-extensions.json`（由 `pnpm run grok:prepare-extensions` 生成，自动接入 `grok:daily-init` 与 `grok:batch-init`）。
+- **输出路径**：`data/curated/extensions/<slug>.json`（文件名必须与 `slug` 及 `artifactId` 一致）。
+- **锁死字段（`lockedFields`）**：`slug`、`artifactId`、`kind`、`version`、`downloadUrl`、`sha256` **必须 100% 原样复制自工单与 `data/snapshots/extension-artifacts.json`**。
+- **声明式安全红线（`presetConfig`）**：
+  - 仅允许静态白名单字段：`supportedHosts`（字符串数组）、`selectors`（字符串数组）、`sampleCommand`（字符串）、`defaultPreset`（仅字符串/数字/布尔键值对象）；
+  - **严禁出现任何可执行代码或脚本注入片段**（`<script>`、`javascript:`、`eval(`、`Function(`、`onerror=`、`onload=`、`document.write(`、`innerHTML`），确保 Grok 绝无可能写坏油猴脚本或扩展核心代码。
+
+```json
+{
+  "slug": "<原样复制 lockedFields.slug>",
+  "artifactId": "<原样复制 lockedFields.artifactId>",
+  "kind": "userscript | vscode-extension | chrome-mv3-zip | agent-skill",
+  "title": "<不少于 10 字的清晰中文产品标题>",
+  "tagline": "<不少于 16 字的一句话卖点>",
+  "summary": "<不少于 50 字的功能亮点与适用说明>",
+  "version": "<原样复制 lockedFields.version>",
+  "downloadUrl": "<原样复制 lockedFields.downloadUrl>",
+  "sha256": "<原样复制 lockedFields.sha256>",
+  "installSteps": [
+    "<至少 3 步，每步不少于 8 字的清晰安装指引>"
+  ],
+  "useCases": [
+    "<至少 3 条，每条不少于 12 字的真实使用场景>"
+  ],
+  "monetizationProviderId": "<必须来自 meta.allowedProviderIds>",
+  "faqs": [
+    {
+      "question": "<不少于 8 字的高频疑问>",
+      "answer": "<不少于 25 字的准确回答>"
+    }
+  ],
+  "presetConfig": {
+    "supportedHosts": ["github.com"],
+    "selectors": ["table"],
+    "sampleCommand": "code --install-extension alpha-compute-vscode-0.1.0.vsix",
+    "defaultPreset": {
+      "offlineCapable": true
+    }
+  }
 }
 ```
 

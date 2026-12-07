@@ -4,9 +4,9 @@
  *
  * Modes:
  *   1. `daily-init`  (`pnpm run grok:daily-init`):
- *      fetch:pricing -> fetch:radar -> grok:prepare-comparisons -> grok:prepare-radar -> grok:prepare-podcast
+ *      fetch:pricing -> fetch:radar -> grok:prepare-comparisons -> grok:prepare-radar -> grok:prepare-podcast -> grok:prepare-extensions
  *   2. `batch-init`  (`pnpm run grok:batch-init`):
- *      fetch:pricing -> grok:prepare-comparisons --pending-limit 15
+ *      fetch:pricing -> grok:prepare-comparisons --pending-limit 15 -> grok:prepare-extensions
  *   3. `publish`     (`pnpm run grok:publish [-- --dry-run]`):
  *      - Auto-detects any unsynthesized podcast JSON under `data/curated/podcasts/` and runs
  *        `podcast:publish-audio` (in `--dry-run`, reports status without uploading/pushing).
@@ -61,12 +61,13 @@ export function runDailyInit(cwd = ROOT_DIR) {
   runPnpm('grok:prepare-comparisons', [], cwd);
   runPnpm('grok:prepare-radar', [], cwd);
   runPnpm('grok:prepare-podcast', [], cwd);
+  runPnpm('grok:prepare-extensions', [], cwd);
   console.log('\n[grok:daily-init] DONE: All daily snapshots and inbox work orders are ready.');
 }
 
 export function runBatchInit(cwd = ROOT_DIR, pendingLimit = 15) {
   console.log(
-    `[grok:batch-init] Refreshing pricing snapshots and preparing up to ${pendingLimit} pending comparison work orders...`,
+    `[grok:batch-init] Refreshing pricing snapshots and preparing up to ${pendingLimit} pending comparison & extension work orders...`,
   );
   runPnpm('fetch:pricing', [], cwd);
   runCmd(
@@ -74,7 +75,8 @@ export function runBatchInit(cwd = ROOT_DIR, pendingLimit = 15) {
     [path.join(cwd, 'scripts', 'prepare-grok-comparisons.mjs'), '--pending-limit', String(pendingLimit)],
     cwd,
   );
-  console.log('\n[grok:batch-init] DONE: Weekend batch comparison work orders are ready in data/inbox/pending-comparisons.json.');
+  runPnpm('grok:prepare-extensions', [], cwd);
+  console.log('\n[grok:batch-init] DONE: Weekend batch comparison & extension work orders are ready in data/inbox/.');
 }
 
 export function runPublish(cwd = ROOT_DIR, options = {}) {

@@ -16,7 +16,11 @@
     "grok:prepare-comparisons": "node scripts/prepare-grok-comparisons.mjs",
     "grok:prepare-radar": "node scripts/prepare-grok-radar.mjs",
     "grok:prepare-podcast": "node scripts/prepare-grok-podcast.mjs",
+    "grok:prepare-extensions": "node scripts/prepare-grok-extensions.mjs",
     "podcast:publish-audio": "node scripts/publish-podcast-audio.mjs",
+    "extensions:build": "node scripts/build-extensions.mjs",
+    "extensions:publish-release": "node scripts/publish-extensions-release.mjs",
+    "extensions:ego-greasyfork": "node scripts/ego-assist-greasyfork.mjs",
     "grok:daily-init": "node scripts/grok-pipeline.mjs daily-init",
     "grok:batch-init": "node scripts/grok-pipeline.mjs batch-init",
     "grok:publish": "node scripts/grok-pipeline.mjs publish",
@@ -30,6 +34,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.15.3",
+    "@vscode/vsce": "^4.1.1",
     "pagefind": "^1.3.0",
     "typescript": "^5.8.3",
     "vitest": "^3.1.3"
