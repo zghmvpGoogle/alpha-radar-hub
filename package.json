@@ -15,6 +15,11 @@
     "fetch:radar": "node scripts/fetch-radar.mjs",
     "grok:prepare-comparisons": "node scripts/prepare-grok-comparisons.mjs",
     "grok:prepare-radar": "node scripts/prepare-grok-radar.mjs",
+    "grok:prepare-podcast": "node scripts/prepare-grok-podcast.mjs",
+    "podcast:publish-audio": "node scripts/publish-podcast-audio.mjs",
+    "grok:daily-init": "node scripts/grok-pipeline.mjs daily-init",
+    "grok:batch-init": "node scripts/grok-pipeline.mjs batch-init",
+    "grok:publish": "node scripts/grok-pipeline.mjs publish",
     "publish:telegram": "node scripts/publish-telegram.mjs",
     "validate": "node scripts/validate-curated.mjs",
     "check:grok-boundary": "node scripts/check-grok-boundary.mjs"

@@ -157,6 +157,47 @@ export interface RadarSnapshotMeta {
   githubAuthMode?: string;
 }
 
+export interface PodcastDialogueTurn {
+  speaker: 'host_a' | 'host_b';
+  speakerName: string;
+  text: string;
+}
+
+export interface PodcastAudioMeta {
+  url: string;
+  bytes: number;
+  durationSeconds: number;
+  format: 'audio/mpeg';
+}
+
+export interface CuratedPodcastEpisode {
+  slug: string;
+  date: string;
+  episodeNumber: number;
+  title: string;
+  subtitle: string;
+  summary: string;
+  featuredRadarIds: string[];
+  monetizationProviderIds: string[];
+  dialogue: PodcastDialogueTurn[];
+  audio: PodcastAudioMeta;
+}
+
+export interface PodcastMonetizationLink {
+  providerId: string;
+  providerName: string;
+  ctaLabel: string;
+  outboundUrl: string;
+}
+
+export interface EnrichedPodcastEpisode extends CuratedPodcastEpisode {
+  featuredRadarEntries: EnrichedRadarEntry[];
+  monetizationLinks: PodcastMonetizationLink[];
+  durationFormatted: string;
+  sizeFormatted: string;
+  dialogueCharCount: number;
+}
+
 export function withBase(routePath: string): string {
   const base = (import.meta.env.BASE_URL || '/alpha-radar-hub').replace(/\/+$/, '');
   if (!routePath || routePath === '/') {
@@ -280,4 +321,97 @@ export function formatUtcDate(iso: string): string {
   } catch {
     return iso;
   }
+}
+
+export function formatDuration(totalSeconds: number): string {
+  const safe = Math.max(0, Math.round(totalSeconds || 0));
+  const hrs = Math.floor(safe / 3600);
+  const mins = Math.floor((safe % 3600) / 60);
+  const secs = safe % 60;
+  const mm = String(mins).padStart(2, '0');
+  const ss = String(secs).padStart(2, '0');
+  if (hrs > 0) {
+    return `${String(hrs).padStart(2, '0')}:${mm}:${ss}`;
+  }
+  return `${mm}:${ss}`;
+}
+
+export function formatFileSize(bytes: number): string {
+  const safe = Math.max(0, Number(bytes || 0));
+  if (safe >= 1024 * 1024) {
+    return `${(safe / (1024 * 1024)).toFixed(2)} MB`;
+  }
+  if (safe >= 1024) {
+    return `${Math.round(safe / 1024)} KB`;
+  }
+  return `${safe} B`;
+}
+
+export function getPodcastEpisodes(): EnrichedPodcastEpisode[] {
+  const podcastsDir = path.resolve(process.cwd(), 'data', 'curated', 'podcasts');
+  if (!fs.existsSync(podcastsDir)) {
+    return [];
+  }
+
+  const allRadarIssues = getRadarIssues();
+  const radarById = new Map<string, EnrichedRadarEntry>();
+  for (const issue of allRadarIssues) {
+    for (const entry of issue.entries) {
+      if (!radarById.has(entry.id)) {
+        radarById.set(entry.id, entry);
+      }
+    }
+  }
+
+  const files = fs
+    .readdirSync(podcastsDir)
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+    .reverse();
+
+  const episodes: EnrichedPodcastEpisode[] = [];
+  for (const file of files) {
+    const raw = fs.readFileSync(path.join(podcastsDir, file), 'utf8');
+    const ep = JSON.parse(raw) as CuratedPodcastEpisode;
+    const featuredRadarEntries = (ep.featuredRadarIds || [])
+      .map((id) => radarById.get(id))
+      .filter((item): item is EnrichedRadarEntry => Boolean(item));
+
+    const monetizationLinks: PodcastMonetizationLink[] = (ep.monetizationProviderIds || []).map(
+      (providerId) => {
+        const cfg = getProviderConfig(providerId);
+        return {
+          providerId,
+          providerName: cfg?.name || providerId,
+          ctaLabel: cfg?.ctaLabel || `前往 ${cfg?.name || providerId}`,
+          outboundUrl: buildOutboundUrl(providerId, cfg?.officialUrl || ''),
+        };
+      },
+    );
+
+    const dialogueCharCount = (ep.dialogue || []).reduce(
+      (sum, turn) => sum + (turn.text || '').trim().length,
+      0,
+    );
+
+    episodes.push({
+      ...ep,
+      featuredRadarEntries,
+      monetizationLinks,
+      durationFormatted: formatDuration(ep.audio?.durationSeconds || 0),
+      sizeFormatted: formatFileSize(ep.audio?.bytes || 0),
+      dialogueCharCount,
+    });
+  }
+
+  return episodes.sort((a, b) => {
+    const dateCmp = b.date.localeCompare(a.date);
+    if (dateCmp !== 0) return dateCmp;
+    return b.episodeNumber - a.episodeNumber;
+  });
+}
+
+export function getLatestPodcastEpisode(): EnrichedPodcastEpisode | null {
+  const episodes = getPodcastEpisodes();
+  return episodes[0] ?? null;
 }

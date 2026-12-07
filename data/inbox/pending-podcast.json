@@ -1,0 +1,290 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-07T09:27:10.908Z",
+    "radarSourceType": "curated-radar",
+    "gpuSnapshotFetchedAt": "2026-12-07T09:27:01.907359Z",
+    "llmSnapshotFetchedAt": "2026-12-07T09:26:56.009Z",
+    "existingEpisodeCount": 1,
+    "existingEpisodes": [
+      {
+        "file": "2026-12-07.json",
+        "date": "2026-12-07",
+        "slug": "episode-2026-12-07",
+        "episodeNumber": 1,
+        "synthesized": true
+      }
+    ],
+    "validMonetizationProviderIds": [
+      "anthropic",
+      "appsumo",
+      "aws",
+      "azure",
+      "crusoe",
+      "deepseek",
+      "digitalocean",
+      "fireworks",
+      "gcp",
+      "google",
+      "groq",
+      "hetzner",
+      "lambdalabs",
+      "mistral",
+      "nebius",
+      "oci",
+      "openai",
+      "openrouter",
+      "runpod",
+      "tensordock",
+      "together",
+      "vastai",
+      "verda",
+      "vultr",
+      "xai"
+    ],
+    "rulesForGrok": [
+      "NEVER fabricate prices, star counts, growth rates, radar IDs, or URLs. Only cite verified facts in workOrder.factualHighlights.",
+      "Copy workOrder.lockedFields (slug, date, episodeNumber, featuredRadarIds) verbatim.",
+      "Every providerId in monetizationProviderIds MUST come from meta.validMonetizationProviderIds.",
+      "dialogue MUST contain >= 10 alternating turns between host_a and host_b, total 1000~2800 chars, each turn >= 20 chars.",
+      "dialogue text MUST be natural spoken Chinese suitable for TTS — strictly NO Markdown symbols (#, **, [text](url)) and NO placeholders (TODO, TBD, 待补充).",
+      "Save draft to data/curated/podcasts/<YYYY-MM-DD>.json, run: pnpm run validate -- --allow-unsynthesized && pnpm run podcast:publish-audio && pnpm run validate && pnpm run check:grok-boundary"
+    ]
+  },
+  "workOrder": {
+    "status": "curated",
+    "targetFile": "data/curated/podcasts/2026-12-07.json",
+    "lockedFields": {
+      "slug": "episode-2026-12-07",
+      "date": "2026-12-07",
+      "episodeNumber": 1,
+      "featuredRadarIds": [
+        "gh-wrong-nebula-forma",
+        "gh-openai-mcpfs",
+        "hn-50762625-weavon-99-93-pandoc-in-9-3-mb",
+        "gh-seearms-keystone",
+        "gh-okimesem1983-blender-ai-mcp-addon"
+      ]
+    },
+    "suggestedMonetizationProviderIds": [
+      "runpod",
+      "openrouter",
+      "digitalocean",
+      "vastai",
+      "deepseek"
+    ],
+    "dialogueSpec": {
+      "hosts": [
+        {
+          "speaker": "host_a",
+          "speakerName": "林远",
+          "voice": "zh-CN-YunxiNeural",
+          "role": "云算力架构师与成本研究员"
+        },
+        {
+          "speaker": "host_b",
+          "speakerName": "苏岚",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "role": "开源代码审计员与开发者生态观察者"
+        }
+      ],
+      "minTurns": 10,
+      "minTurnChars": 20,
+      "minTotalChars": 1000,
+      "maxTotalChars": 2800
+    },
+    "factualHighlights": {
+      "radarDate": "2026-12-07",
+      "radarDailySummary": "本期雷达共扫描 22 个近 7 日 GitHub 高增速开源项目与近 72 小时 Show HN 热门发布，精选 8 个具备代表性的工程样本：Rust 底层重构浪潮显著（Forma 无头 3D 引擎、OpenAI mcpfs、Weavon 文档引擎均呈现完整多 Crate 工程骨架），同时拦截到一个日增 585 Star 但仓库零源码的高危空壳项目。",
+      "radarItems": [
+        {
+          "id": "gh-wrong-nebula-forma",
+          "kind": "github-alpha",
+          "title": "wrong-nebula/forma — 面向 AI Agent 的纯 Rust 无头 3D 建模引擎与 MCP 服务",
+          "sourceUrl": "https://github.com/wrong-nebula/forma",
+          "verdictTag": "hardcore-alpha",
+          "wrapperRiskScore": 1,
+          "verifiedStats": {
+            "primaryValue": 11818,
+            "primaryUnit": "stars",
+            "secondaryValue": 2569.1,
+            "secondaryUnit": "stars/day",
+            "label": "★ 11,818 · 2569.1/day"
+          },
+          "oneLinePitch": "用约 1.7 MB 纯 Rust 二进制与 WASM 替代 953 MB 无头 Blender，原生提供声明式管道语言、流形布尔运算与 MCP 协议。",
+          "codeAuditNotes": "顶层包含 29 个规范工程项：Cargo.toml、Cargo.lock、crates/、lib/、wasm/、grammar/、bench/、tests/、Dockerfile 与 .github/ CI，同时配套 clippy.toml 与沙箱目录 sandbox/。属于高壁垒纯 Rust 几何引擎自研项目，绝非调用 bpy 脚本的薄壳封装。"
+        },
+        {
+          "id": "gh-openai-mcpfs",
+          "kind": "github-alpha",
+          "title": "openai/mcpfs — 将 MCP Server 挂载为本地只读文件系统（FUSE / virtio-fs）",
+          "sourceUrl": "https://github.com/openai/mcpfs",
+          "verdictTag": "hardcore-alpha",
+          "wrapperRiskScore": 1,
+          "verifiedStats": {
+            "primaryValue": 2729,
+            "primaryUnit": "stars",
+            "secondaryValue": 505.4,
+            "secondaryUnit": "stars/day",
+            "label": "★ 2,729 · 505.4/day"
+          },
+          "oneLinePitch": "OpenAI 官方开源的 Rust 工具链，可将多个 MCP 服务挂载为 Linux FUSE 或 virtio-fs 文件系统并像 Unix 命令般直接调用。",
+          "codeAuditNotes": "仓库采用标准 Rust 工作区结构（Cargo.toml、Cargo.lock），顶层清晰划分为 fusefs/、virtiofs/、vfs/、ioctl/、src/、tests/ 与 examples/ 共 14 个目录与文件。直接涉及内核态 FUSE 与 vhost-user 虚拟化文件协议，原创系统工程含量极高。"
+        },
+        {
+          "id": "hn-50762625-weavon-99-93-pandoc-in-9-3-mb",
+          "kind": "show-hn-tool",
+          "title": "Weavon — 9.3 MB 单文件 Rust 版 Pandoc 平替，自带免 TeX PDF 引擎",
+          "sourceUrl": "https://github.com/weavon/weavon",
+          "verdictTag": "hardcore-alpha",
+          "wrapperRiskScore": 1,
+          "verifiedStats": {
+            "primaryValue": 348,
+            "primaryUnit": "points",
+            "secondaryValue": 168,
+            "secondaryUnit": "comments",
+            "label": "▲ 348 pts · 168 comments"
+          },
+          "oneLinePitch": "Show HN 高赞工具：用 9.3 MB 安全 Rust 二进制替代 195 MB Pandoc 与数 GB TeX Live，宣称转换提速 15–50 倍。",
+          "codeAuditNotes": "顶层多达 40 个工程文件与目录，含 Cargo.toml、crates/、conformance/ 一致性测试集、benchmarks/、plugins/、bindings/、Dockerfile、deny.toml 及 .github/ CI。具备严格的兼容性校验与基准测试体系，是扎实的底层文档编译器工程。"
+        },
+        {
+          "id": "gh-seearms-keystone",
+          "kind": "github-alpha",
+          "title": "seeARMS/keystone — UniFi Protect 开源本地视觉 AI Key / AI Port 替代方案",
+          "sourceUrl": "https://github.com/seeARMS/keystone",
+          "verdictTag": "practical-tool",
+          "wrapperRiskScore": 3,
+          "verifiedStats": {
+            "primaryValue": 1232,
+            "primaryUnit": "stars",
+            "secondaryValue": 224,
+            "secondaryUnit": "stars/day",
+            "label": "★ 1,232 · 224/day"
+          },
+          "oneLinePitch": "免费开源替代官方昂贵硬件，使用本地模型为 UniFi 监控提供自然语言检索、事件描述与第三方摄像头识别。",
+          "codeAuditNotes": "顶层包含 34 个生产级文件：pyproject.toml、src/、tests/、web/ 前端面板、home-assistant/ 集成、unraid/ 模板、.github/ CI 以及覆盖 CUDA/Intel/OpenVINO CPU 的多套 docker-compose.*.yml。部署文档与工程测试齐全，实用性极强。"
+        },
+        {
+          "id": "gh-okimesem1983-blender-ai-mcp-addon",
+          "kind": "github-alpha",
+          "title": "okimesem1983/blender-ai-mcp-addon — 高 Star 异动但仓库零源码的 Blender AI 插件预警",
+          "sourceUrl": "https://github.com/okimesem1983/blender-ai-mcp-addon",
+          "verdictTag": "wrapper-warning",
+          "wrapperRiskScore": 9,
+          "verifiedStats": {
+            "primaryValue": 1580,
+            "primaryUnit": "stars",
+            "secondaryValue": 585.2,
+            "secondaryUnit": "stars/day",
+            "label": "★ 1,580 · 585.2/day"
+          },
+          "oneLinePitch": "宣称支持多模型与 MCP 的 Blender AI 视觉聊天插件，日增 585 Star，但仓库内未公开任何可执行源代码，存在显著安全与套壳风险。",
+          "codeAuditNotes": "防套壳审计命中高危特征（isLikelyDocsOrListOnly=true）：顶层仅有 LICENSE、README.md、docs/ 三项，无 src/、无 pyproject.toml 或 Python 插件源码、无 tests/、无 CI 工作流，README 直接引导下载闭源 Windows x64 安装包。强烈建议开发者切勿盲目下载运行，优先关注同类开源可审计的 Forma。"
+        }
+      ],
+      "gpuPricingHighlights": [
+        {
+          "gpuModel": "RTX 4090",
+          "vramGb": 24,
+          "cheapestOnDemandUsd": 0.33,
+          "cheapestOnDemandProvider": "Vast.ai",
+          "cheapestSpotUsd": 0.28,
+          "cheapestSpotProvider": "Vast.ai",
+          "offerCount": 5
+        },
+        {
+          "gpuModel": "L40S",
+          "vramGb": 48,
+          "cheapestOnDemandUsd": 0.49,
+          "cheapestOnDemandProvider": "Vast.ai",
+          "cheapestSpotUsd": 0.45,
+          "cheapestSpotProvider": "Vast.ai",
+          "offerCount": 12
+        },
+        {
+          "gpuModel": "A100 80GB",
+          "vramGb": 80,
+          "cheapestOnDemandUsd": 0.57,
+          "cheapestOnDemandProvider": "Vast.ai",
+          "cheapestSpotUsd": 0.23,
+          "cheapestSpotProvider": "Vast.ai",
+          "offerCount": 15
+        },
+        {
+          "gpuModel": "H100 80GB",
+          "vramGb": 80,
+          "cheapestOnDemandUsd": 2.21,
+          "cheapestOnDemandProvider": "Vast.ai",
+          "cheapestSpotUsd": 0.79,
+          "cheapestSpotProvider": "Nebius",
+          "offerCount": 14
+        },
+        {
+          "gpuModel": "H200 141GB",
+          "vramGb": 141,
+          "cheapestOnDemandUsd": 3.59,
+          "cheapestOnDemandProvider": "RunPod",
+          "cheapestSpotUsd": 0.9,
+          "cheapestSpotProvider": "Nebius",
+          "offerCount": 12
+        }
+      ],
+      "llmPricingHighlights": [
+        {
+          "id": "openrouter-deepseek-v4-flash",
+          "name": "DeepSeek V4 Flash (OpenRouter)",
+          "provider": "openrouter",
+          "providerName": "OpenRouter",
+          "inputPer1M": 0.09,
+          "outputPer1M": 0.18,
+          "cacheReadPer1M": 0.018
+        },
+        {
+          "id": "deepseek-chat",
+          "name": "DeepSeek V3 (Chat)",
+          "provider": "deepseek",
+          "providerName": "DeepSeek",
+          "inputPer1M": 0.28,
+          "outputPer1M": 0.42,
+          "cacheReadPer1M": 0.028
+        },
+        {
+          "id": "gpt-4o-mini",
+          "name": "GPT-4o mini",
+          "provider": "openai",
+          "providerName": "OpenAI",
+          "inputPer1M": 0.15,
+          "outputPer1M": 0.6,
+          "cacheReadPer1M": 0.075
+        },
+        {
+          "id": "gemini-2.5-flash",
+          "name": "Gemini 2.5 Flash",
+          "provider": "google",
+          "providerName": "Google Gemini",
+          "inputPer1M": 0.3,
+          "outputPer1M": 2.5,
+          "cacheReadPer1M": 0.03
+        },
+        {
+          "id": "gpt-4o",
+          "name": "GPT-4o",
+          "provider": "openai",
+          "providerName": "OpenAI",
+          "inputPer1M": 2.5,
+          "outputPer1M": 10,
+          "cacheReadPer1M": 1.25
+        },
+        {
+          "id": "claude-sonnet-4-6",
+          "name": "Claude Sonnet 4.6",
+          "provider": "anthropic",
+          "providerName": "Anthropic",
+          "inputPer1M": 3,
+          "outputPer1M": 15,
+          "cacheReadPer1M": 0.3
+        }
+      ]
+    }
+  }
+}

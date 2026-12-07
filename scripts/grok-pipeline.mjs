@@ -1,0 +1,190 @@
+#!/usr/bin/env node
+/**
+ * Fixed automated Grok pipeline runner (`scripts/grok-pipeline.mjs`).
+ *
+ * Modes:
+ *   1. `daily-init`  (`pnpm run grok:daily-init`):
+ *      fetch:pricing -> fetch:radar -> grok:prepare-comparisons -> grok:prepare-radar -> grok:prepare-podcast
+ *   2. `batch-init`  (`pnpm run grok:batch-init`):
+ *      fetch:pricing -> grok:prepare-comparisons --pending-limit 15
+ *   3. `publish`     (`pnpm run grok:publish [-- --dry-run]`):
+ *      - Auto-detects any unsynthesized podcast JSON under `data/curated/podcasts/` and runs
+ *        `podcast:publish-audio` (in `--dry-run`, reports status without uploading/pushing).
+ *      - Strictly runs `validate` -> `check:grok-boundary` -> `test` -> `build`.
+ *      - In live mode: stages ONLY `data/` (`git add data/`), verifies `git diff --cached --name-only`
+ *        contains zero files outside `data/`, commits if changes exist, and runs `git push origin HEAD:main`.
+ */
+
+import { execFileSync } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { findUnsynthesizedPodcastFiles } from './publish-podcast-audio.mjs';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.resolve(__dirname, '..');
+
+function runCmd(cmd, args, cwd = ROOT_DIR) {
+  const printable = [cmd, ...args].join(' ');
+  console.log(`\n[grok-pipeline] >>> ${printable}`);
+  execFileSync(cmd, args, {
+    cwd,
+    stdio: 'inherit',
+  });
+}
+
+function runPnpm(scriptName, extraArgs = [], cwd = ROOT_DIR) {
+  const args = ['run', scriptName];
+  if (extraArgs.length > 0) {
+    args.push('--', ...extraArgs);
+  }
+  runCmd('pnpm', args, cwd);
+}
+
+export function verifyStagedPathsDataOnly(stagedOutput) {
+  const files = String(stagedOutput || '')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const violations = files.filter((f) => !f.replace(/\\/g, '/').startsWith('data/'));
+  return {
+    ok: violations.length === 0,
+    files,
+    violations,
+  };
+}
+
+export function runDailyInit(cwd = ROOT_DIR) {
+  console.log('[grok:daily-init] Starting full daily snapshot & work-order initialization...');
+  runPnpm('fetch:pricing', [], cwd);
+  runPnpm('fetch:radar', [], cwd);
+  runPnpm('grok:prepare-comparisons', [], cwd);
+  runPnpm('grok:prepare-radar', [], cwd);
+  runPnpm('grok:prepare-podcast', [], cwd);
+  console.log('\n[grok:daily-init] DONE: All daily snapshots and inbox work orders are ready.');
+}
+
+export function runBatchInit(cwd = ROOT_DIR, pendingLimit = 15) {
+  console.log(
+    `[grok:batch-init] Refreshing pricing snapshots and preparing up to ${pendingLimit} pending comparison work orders...`,
+  );
+  runPnpm('fetch:pricing', [], cwd);
+  runCmd(
+    'node',
+    [path.join(cwd, 'scripts', 'prepare-grok-comparisons.mjs'), '--pending-limit', String(pendingLimit)],
+    cwd,
+  );
+  console.log('\n[grok:batch-init] DONE: Weekend batch comparison work orders are ready in data/inbox/pending-comparisons.json.');
+}
+
+export function runPublish(cwd = ROOT_DIR, options = {}) {
+  const dryRun = Boolean(options.dryRun);
+  console.log(`[grok:publish] Starting publish pipeline (mode=${dryRun ? 'DRY-RUN' : 'LIVE'})...`);
+
+  // Step 1: Detect unsynthesized podcast JSON files
+  const unsynthesized = findUnsynthesizedPodcastFiles(cwd);
+  if (unsynthesized.length > 0) {
+    console.log(
+      `[grok:publish] Found ${unsynthesized.length} unsynthesized podcast file(s): ${unsynthesized
+        .map((p) => path.relative(cwd, p))
+        .join(', ')}`,
+    );
+    if (dryRun) {
+      console.log(
+        '[grok:publish] Dry-run mode: validating unsynthesized draft(s) without uploading to GitHub Releases...',
+      );
+      runCmd(
+        'node',
+        [path.join(cwd, 'scripts', 'validate-curated.mjs'), '--allow-unsynthesized'],
+        cwd,
+      );
+    } else {
+      for (const file of unsynthesized) {
+        runCmd(
+          'node',
+          [path.join(cwd, 'scripts', 'publish-podcast-audio.mjs'), '--file', file],
+          cwd,
+        );
+      }
+    }
+  } else {
+    console.log('[grok:publish] All curated podcast episodes already have valid audio metadata.');
+  }
+
+  // Step 2: Mandatory validation, boundary guardrail, unit tests, and static build
+  if (!dryRun || unsynthesized.length === 0) {
+    runPnpm('validate', [], cwd);
+  }
+  runPnpm('check:grok-boundary', [], cwd);
+  runPnpm('test', [], cwd);
+  runPnpm('build', [], cwd);
+
+  if (dryRun) {
+    console.log(
+      '\n[grok:publish] DRY-RUN PASSED: Validation, boundary check, unit tests, and build all succeeded. Skipping git add/commit/push.',
+    );
+    return { dryRun: true, pushed: false };
+  }
+
+  // Step 3: Stage ONLY `data/` and strictly double-check staged file paths
+  runCmd('git', ['add', 'data/'], cwd);
+  const stagedRaw = execFileSync('git', ['diff', '--cached', '--name-only'], {
+    cwd,
+    encoding: 'utf8',
+  });
+  const stagedCheck = verifyStagedPathsDataOnly(stagedRaw);
+  if (!stagedCheck.ok) {
+    console.error('[grok:publish] ABORT: Staged index contains files outside data/:');
+    for (const v of stagedCheck.violations) {
+      console.error(`  - ${v}`);
+    }
+    process.exit(1);
+  }
+
+  if (stagedCheck.files.length === 0) {
+    console.log('\n[grok:publish] No changes under data/ to commit. Working tree already up to date.');
+    return { dryRun: false, pushed: false, stagedCount: 0 };
+  }
+
+  const today = new Date().toISOString().slice(0, 10);
+  const commitMsg = `chore(data): automated Grok content & snapshot update (${today})`;
+  runCmd('git', ['commit', '-m', commitMsg], cwd);
+  runCmd('git', ['push', 'origin', 'HEAD:main'], cwd);
+  console.log(
+    `\n[grok:publish] SUCCESS: Committed ${stagedCheck.files.length} data file(s) and pushed to origin/main.`,
+  );
+  return { dryRun: false, pushed: true, stagedCount: stagedCheck.files.length };
+}
+
+function main() {
+  const argv = process.argv.slice(2);
+  const command = argv[0];
+  const dryRun = argv.includes('--dry-run');
+
+  let pendingLimit = 15;
+  const limitIdx = argv.indexOf('--pending-limit');
+  if (limitIdx !== -1 && argv[limitIdx + 1]) {
+    const parsed = Number.parseInt(argv[limitIdx + 1], 10);
+    if (Number.isFinite(parsed) && parsed > 0) pendingLimit = parsed;
+  }
+
+  if (command === 'daily-init') {
+    runDailyInit(ROOT_DIR);
+  } else if (command === 'batch-init') {
+    runBatchInit(ROOT_DIR, pendingLimit);
+  } else if (command === 'publish') {
+    runPublish(ROOT_DIR, { dryRun });
+  } else {
+    console.error('Usage: node scripts/grok-pipeline.mjs <daily-init|batch-init|publish> [--dry-run] [--pending-limit N]');
+    process.exit(1);
+  }
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  try {
+    main();
+  } catch (err) {
+    console.error(`[grok-pipeline] Fatal error: ${err.message}`);
+    process.exit(1);
+  }
+}

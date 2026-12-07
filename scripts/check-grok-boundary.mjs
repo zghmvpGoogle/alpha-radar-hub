@@ -4,7 +4,8 @@
  *
  * Inspects `git status --porcelain -uall` (covering tracked modifications, staged changes,
  * renames, deletions, and untracked files). If ANY changed path lies outside
- * `data/curated/` or `data/inbox/`, prints the offending file list and exits non-zero.
+ * `data/curated/`, `data/inbox/`, or `data/snapshots/`, prints the offending file list
+ * and exits non-zero.
  */
 
 import { execFileSync } from 'node:child_process';
@@ -15,7 +16,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-export const ALLOWED_PREFIXES = ['data/curated/', 'data/inbox/'];
+export const ALLOWED_PREFIXES = ['data/curated/', 'data/inbox/', 'data/snapshots/'];
 
 export function isAllowedGrokPath(filePath) {
   const normalized = String(filePath || '').replace(/\\/g, '/').replace(/^\.\//, '');
@@ -63,7 +64,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
     const result = runBoundaryCheck(ROOT_DIR);
     if (!result.ok) {
       console.error('[check:grok-boundary] VIOLATION DETECTED!');
-      console.error('Grok is ONLY allowed to modify files under data/curated/ and data/inbox/.');
+      console.error('Grok is ONLY allowed to modify files under data/curated/, data/inbox/, and data/snapshots/.');
       console.error('Forbidden changed/untracked files:');
       for (const file of result.violations) {
         console.error(`  - ${file}`);
