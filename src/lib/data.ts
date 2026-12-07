@@ -268,6 +268,87 @@ export interface EnrichedExtension extends CuratedExtension {
   };
 }
 
+export type CardDeckTheme = 'cyber-emerald' | 'midnight-amber' | 'editorial-slate';
+export type CardSlideKind = 'cover' | 'metric-battle' | 'audit-breakdown' | 'verdict-cta';
+
+export interface CardMetricRow {
+  label: string;
+  leftValue: string;
+  rightValue: string;
+  highlight?: string;
+}
+
+export interface CardSlide {
+  slideNumber: number;
+  kind: CardSlideKind;
+  kicker: string;
+  headline: string;
+  subheadline?: string;
+  bullets?: string[];
+  metricRows?: CardMetricRow[];
+  footerNote: string;
+}
+
+export interface CardSocialCopy {
+  xiaohongshuTitle: string;
+  xiaohongshuBody: string;
+  wechatMarkdown: string;
+  xThread: string[];
+  devtoMarkdown: string;
+}
+
+export interface CuratedCardDeck {
+  slug: string;
+  date: string;
+  title: string;
+  subtitle: string;
+  theme: CardDeckTheme;
+  sourceRefs?: {
+    comparisonSlugs?: string[];
+    radarIds?: string[];
+  };
+  slides: CardSlide[];
+  monetizationProviderId: string;
+  socialCopy: CardSocialCopy;
+}
+
+export interface CardDeckReleaseAsset {
+  slug: string;
+  date: string;
+  title: string;
+  theme: CardDeckTheme;
+  slideCount: number;
+  width: number;
+  height: number;
+  zipFilename: string;
+  downloadUrl: string;
+  bytes: number;
+  sha256: string;
+}
+
+export interface CardDecksSnapshot {
+  meta: {
+    schemaVersion: string;
+    generatedAt: string;
+    repo: string;
+    releaseTag: string;
+    releaseUrl: string;
+    deckCount: number;
+  };
+  decks: CardDeckReleaseAsset[];
+}
+
+export interface EnrichedCardDeck extends CuratedCardDeck {
+  releaseAsset: CardDeckReleaseAsset | null;
+  zipSizeFormatted: string;
+  monetizationCta: {
+    providerId: string;
+    providerName: string;
+    ctaLabel: string;
+    outboundUrl: string;
+  };
+}
+
 export function withBase(routePath: string): string {
   const base = (import.meta.env.BASE_URL || '/alpha-radar-hub').replace(/\/+$/, '');
   if (!routePath || routePath === '/') {
@@ -552,6 +633,59 @@ export function getCuratedExtensions(): EnrichedExtension[] {
   return items.sort((a, b) => {
     const diff = (kindOrder[a.kind] ?? 9) - (kindOrder[b.kind] ?? 9);
     if (diff !== 0) return diff;
+    return a.slug.localeCompare(b.slug);
+  });
+}
+
+export function getCardDecksSnapshot(): CardDecksSnapshot | null {
+  const snapPath = path.resolve(process.cwd(), 'data', 'snapshots', 'card-decks.json');
+  if (!fs.existsSync(snapPath)) {
+    return null;
+  }
+  try {
+    return JSON.parse(fs.readFileSync(snapPath, 'utf8')) as CardDecksSnapshot;
+  } catch {
+    return null;
+  }
+}
+
+export function getCuratedCardDecks(): EnrichedCardDeck[] {
+  const cardsDir = path.resolve(process.cwd(), 'data', 'curated', 'cards');
+  if (!fs.existsSync(cardsDir)) {
+    return [];
+  }
+
+  const snapshot = getCardDecksSnapshot();
+  const assetBySlug = new Map<string, CardDeckReleaseAsset>(
+    (snapshot?.decks || []).map((d) => [d.slug, d]),
+  );
+
+  const files = fs
+    .readdirSync(cardsDir)
+    .filter((f) => f.endsWith('.json'))
+    .sort();
+
+  const decks: EnrichedCardDeck[] = files.map((file) => {
+    const raw = JSON.parse(fs.readFileSync(path.join(cardsDir, file), 'utf8')) as CuratedCardDeck;
+    const cfg = getProviderConfig(raw.monetizationProviderId);
+    const releaseAsset = assetBySlug.get(raw.slug) ?? null;
+
+    return {
+      ...raw,
+      releaseAsset,
+      zipSizeFormatted: releaseAsset ? formatFileSize(releaseAsset.bytes) : '',
+      monetizationCta: {
+        providerId: raw.monetizationProviderId,
+        providerName: cfg?.name ?? raw.monetizationProviderId,
+        ctaLabel: cfg?.ctaLabel ?? `前往 ${cfg?.name ?? raw.monetizationProviderId}`,
+        outboundUrl: buildOutboundUrl(raw.monetizationProviderId, cfg?.officialUrl ?? ''),
+      },
+    };
+  });
+
+  return decks.sort((a, b) => {
+    const dateCmp = b.date.localeCompare(a.date);
+    if (dateCmp !== 0) return dateCmp;
     return a.slug.localeCompare(b.slug);
   });
 }

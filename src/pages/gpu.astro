@@ -221,12 +221,42 @@ const initialCheapest = gpuSnap.offers[0];
   </div>
 
   <div class="card" style="margin-top: 22px;">
-    <h3>需要估算模型需要多少显存，或对比自建 GPU 与调用 LLM API 谁更划算？</h3>
+    <h2 style="font-size: 1.15rem;">需要估算模型显存，或对比自建 GPU 与 LLM API 回本阈值？</h2>
     <p class="text-muted" style="margin: 0 0 12px; font-size: 0.88rem;">
       使用显存与回本计算器，输入 7B–671B 参数量、量化精度和并发数，系统会自动联动本页最低价显卡并测算回本点。
     </p>
     <a class="btn btn-secondary btn-sm" href={withBase('/tools/vram-calculator/')}>前往显存与回本计算器 →</a>
   </div>
+
+  <section class="geo-summary-box" aria-label="多云 GPU 价格口径与选型说明">
+    <h2>Multi-Cloud GPU Pricing Methodology &amp; Selection Guide</h2>
+    <div class="geo-summary-grid">
+      <div class="geo-summary-item">
+        <h3>Live gpuhunt Telemetry Across Cloud Providers</h3>
+        <p>
+          Every hourly and 730-hour monthly GPU quote on this page is refreshed from dstackai/gpuhunt snapshots covering RunPod, Vast.ai, Lambda, TensorDock, Nebius, Vultr, AWS, GCP, and Azure with transparent Live vs Seed source labels.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>On-Demand Reliability vs Spot Discount Economics</h3>
+        <p>
+          On-demand instances suit latency-sensitive production inference APIs, while preemptible Spot GPUs regularly cut A100 80GB and H100 training costs by 40% to 65% when paired with periodic checkpointing.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Comparing Cost per GB of VRAM</h3>
+        <p>
+          Sorting by USD per GB-hour highlights why consumer RTX 4090 24GB cards win for 7B to 14B inference while single-card A100 80GB and H100 80GB nodes eliminate multi-GPU PCIe bottlenecks for 70B models.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Deterministic Reproducibility &amp; Direct Links</h3>
+        <p>
+          All outbound cloud links preserve strict price-first ranking without pay-to-rank placement, allowing engineering teams to verify current GPU inventory and launch instances directly from official consoles.
+        </p>
+      </div>
+    </div>
+  </section>
 
   <script id="gpu-snapshot-data" type="application/json" set:html={JSON.stringify(gpuSnap.offers)} />
 

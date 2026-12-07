@@ -1,0 +1,124 @@
+{
+  "slug": "rtx4090-vs-a100-and-rust-alpha-cards",
+  "date": "2026-12-07",
+  "title": "RTX 4090 vs A100 80GB 云算力与 Rust 开源黑马 3:4 套卡",
+  "subtitle": "结合最新 gpuhunt 多云算力报价与 2026-12-07 开源防套壳审计，5 张 3:4 卡片看懂算力选型红线与高危零源码仓库排雷。",
+  "theme": "midnight-amber",
+  "sourceRefs": {
+    "comparisonSlugs": ["rtx-4090-vs-a100-80gb-cloud-pricing"],
+    "radarIds": [
+      "gh-wrong-nebula-forma",
+      "gh-openai-mcpfs",
+      "gh-okimesem1983-blender-ai-mcp-addon"
+    ]
+  },
+  "slides": [
+    {
+      "slideNumber": 1,
+      "kind": "cover",
+      "kicker": "ALPHA RADAR HUB · GPU & ALPHA BRIEF",
+      "headline": "云卡怎么租不花冤枉钱？RTX 4090 vs A100 80GB 与 Rust 黑马排雷",
+      "subheadline": "gpuhunt 多云实时报价 × 顶层源码树防套壳硬核审计",
+      "bullets": [
+        "RTX 4090 按需低至 $0.38/h（月 $277.40），仅需 A100 80GB（$817.60）的 34%",
+        "A100 80GB 竞价低至 $0.59/h，每 GB 显存单价 $0.0140 反超 4090",
+        "同期开源雷达直击 2 个纯 Rust 硬核项目，并拦截 1 个日增 585 Star 的零源码高危仓库"
+      ],
+      "footerNote": "数据源：dstackai/gpuhunt & GitHub API · 2026-12-07"
+    },
+    {
+      "slideNumber": 2,
+      "kind": "metric-battle",
+      "kicker": "SLIDE 02 · 多云 GPU 实时价格对撞",
+      "headline": "RTX 4090 (24GB) vs A100 80GB (HBM2e) 全口径成本表",
+      "subheadline": "按 730 小时/月满载测算 · 覆盖按需与 Spot 竞价最低档",
+      "metricRows": [
+        {
+          "label": "单卡显存规格",
+          "leftValue": "24 GB GDDR6X",
+          "rightValue": "80 GB HBM2e",
+          "highlight": "A100 显存大 3.33 倍"
+        },
+        {
+          "label": "最低按需时租",
+          "leftValue": "$0.38 / hr",
+          "rightValue": "$1.12 / hr",
+          "highlight": "4090 便宜 66%"
+        },
+        {
+          "label": "满载按需月成本 (730h)",
+          "leftValue": "$277.40 / mo",
+          "rightValue": "$817.60 / mo",
+          "highlight": "单卡月省 $540.20"
+        },
+        {
+          "label": "最低 Spot 竞价时租",
+          "leftValue": "$0.31 / hr",
+          "rightValue": "$0.59 / hr",
+          "highlight": "A100 竞价降幅 47%"
+        },
+        {
+          "label": "单位显存时租",
+          "leftValue": "$0.0158 / GB·h",
+          "rightValue": "$0.0140 / GB·h",
+          "highlight": "大显存 A100 更划算"
+        }
+      ],
+      "footerNote": "实时筛选器：zghmvpgoogle.github.io/alpha-radar-hub/gpu/"
+    },
+    {
+      "slideNumber": 3,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 03 · 显存红线与踩坑预警",
+      "headline": "24GB 与 80GB 的真实分界线：别为省小钱硬拼双卡 4090",
+      "subheadline": "基于 7B–70B 模型权重 + KV Cache 显存实测规律",
+      "bullets": [
+        "7B–14B 推理、Whisper 语音与 SDXL/Flux 出图：单张 RTX 4090（$0.38/h）性价比无敌",
+        "70B INT4 模型仅权重就需 40.6GB+，强行拼 2×4090（48GB/$0.76/h）在高并发下极易 OOM",
+        "离线批量推理与 LoRA 微调开启 Checkpoint 后，优先选 A100 80GB Spot（$0.59/h）成本腰斩",
+        "线上核心 API 避免裸跑 Spot，建议使用按需实例或多云自动故障转移保障 SLA"
+      ],
+      "footerNote": "显存与回本测算：/tools/vram-calculator/"
+    },
+    {
+      "slideNumber": 4,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 04 · 开源黑马防套壳审计",
+      "headline": "同期 3 个高增速开源样本：真 Rust 底座 vs 日增 585 Star 空壳预警",
+      "subheadline": "依据顶层源码树、构建清单与测试目录直接判分（1=硬核 / 10=套壳）",
+      "bullets": [
+        "硬核黑马（风险 1/10）：wrong-nebula/forma（★11,818 · 2569.1/day），1.7 MB 纯 Rust+WASM 替代 953 MB 无头 Blender，含 Cargo.toml/crates/wasm/tests",
+        "硬核黑马（风险 1/10）：openai/mcpfs（★2,729 · 505.4/day），OpenAI 官方 Rust 工作区，将 MCP 挂载为 Linux FUSE / virtio-fs",
+        "套壳排雷（风险 9/10）：okimesem1983/blender-ai-mcp-addon（★1,580 · 585.2/day），顶层仅 README/docs/LICENSE 零源码却诱导下载闭源 exe，切勿盲装"
+      ],
+      "footerNote": "完整防套壳审计报告：zghmvpgoogle.github.io/alpha-radar-hub/radar/"
+    },
+    {
+      "slideNumber": 5,
+      "kind": "verdict-cta",
+      "kicker": "SLIDE 05 · 行动清单与一键复查",
+      "headline": "用确定性快照租对每一张 GPU，用源码树挡掉每一个空壳项目",
+      "subheadline": "Alpha Radar Hub 全套免费开源工具与微插件一键直达",
+      "bullets": [
+        "中小模型与原型验证：优先 TensorDock / RunPod 的 RTX 4090（$0.38/h 按需 / $0.31/h 竞价）",
+        "70B 量化与大 Batch 微调：直接上 Vast.ai / RunPod 单卡 A100 80GB（$1.12/h 按需 / $0.59/h 竞价）",
+        "安装配套 GitHub 防套壳徽章油猴脚本，逛仓库一眼看穿零源码引流陷阱",
+        "打开官网：zghmvpgoogle.github.io/alpha-radar-hub/cards/"
+      ],
+      "footerNote": "Alpha Radar Hub · 开源透明 · 零人工拍脑袋"
+    }
+  ],
+  "monetizationProviderId": "runpod",
+  "socialCopy": {
+    "xiaohongshuTitle": "4090还是A100？云卡账单+排雷",
+    "xiaohongshuBody": "租云端 GPU 和追 GitHub 热门项目，最容易踩的两个坑我们一次性用实测数据帮你避开：\n\n🖥️ 云算力对比（gpuhunt 最新多云快照，730h/月满载）：\n• RTX 4090 (24GB)：最低按需 $0.38/h（月 $277.40），Spot 竞价 $0.31/h\n• A100 80GB (HBM2e)：最低按需 $1.12/h（月 $817.60），Spot 竞价低至 $0.59/h\n📌 选型红线：14B 以内推理和出图无脑选 4090（每月省 $540）；跑 70B INT4 或长上下文直接上单卡 A100 80GB，单位显存租金 $0.014/GB·h 反而更低！\n\n🛡️ 本期开源防套壳雷达：\n✅ 硬核闭眼追：wrong-nebula/forma（1.7MB 纯 Rust 3D 引擎，★11,818）、openai/mcpfs（Rust FUSE 挂载 MCP，★2,729）\n🚨 高危避坑：某日增 585 Star 的 Blender AI 插件仓库零源码仅引导下 exe，务必绕道！\n\n#云GPU #RTX4090 #A100 #GitHub开源 #AI工程师",
+    "wechatMarkdown": "## RTX 4090 vs A100 80GB 云算力真实账单与开源防套壳审计周报\n\n在部署私有化大模型或评估 GitHub 新晋热门仓库时，工程团队最缺的不是宣传文案，而是**经过脚本核验的真实成本账本与源码骨架审计**。\n\n### 一、RTX 4090 vs A100 80GB 多云实测对比\n\n| 对比维度 | RTX 4090 (24GB) | A100 80GB (HBM2e) | 结论 |\n| --- | --- | --- | --- |\n| 最低按需时租 | $0.38 / hr | $1.12 / hr | 4090 按需仅为 A100 的 34% |\n| 满载按需月成本 (730h) | $277.40 / mo | $817.60 / mo | 单卡 4090 每月省 $540.20 |\n| 最低 Spot 竞价时租 | $0.31 / hr | $0.59 / hr | A100 竞价折扣高达 47% |\n| 单位显存时租 | $0.0158 / GB·h | $0.0140 / GB·h | A100 大显存效率更高 |\n\n### 二、2026-12-07 开源黑马防套壳审计精选\n\n- **wrong-nebula/forma（★11,818，风险 1/10）**：1.7 MB 纯 Rust + WASM 无头 3D 引擎替代 953 MB Blender，含完整多 Crate 工程与测试目录。\n- **openai/mcpfs（★2,729，风险 1/10）**：OpenAI 官方 Rust 工具链，可将 MCP Server 挂载为本地 FUSE / virtio-fs。\n- **高危预警（风险 9/10）**：`okimesem1983/blender-ai-mcp-addon` 日增 585 Star 但仓库零源码，仅含 README 引导下载闭源安装包，严禁在生产环境运行。\n\n> 完整 GPU 实时筛选器与防套壳审计：https://zghmvpgoogle.github.io/alpha-radar-hub/compare/rtx-4090-vs-a100-80gb-cloud-pricing/",
+    "xThread": [
+      "1/ Cloud GPU pricing + open-source anti-wrapper audit (verified 2026-12-07 snapshots): RTX 4090 vs A100 80GB real bills AND a 585-stars/day GitHub repo with zero source code.",
+      "2/ Verified gpuhunt cloud prices (730h/mo):\n- RTX 4090 (24GB): $0.38/hr on-demand ($277.40/mo) | $0.31/hr spot\n- A100 80GB: $1.12/hr on-demand ($817.60/mo) | $0.59/hr spot\nPer-GB VRAM cost actually favors A100 ($0.0140 vs $0.0158/GB·hr).",
+      "3/ Hardware rule of thumb: stay on single RTX 4090 for 7B-14B inference & Flux/SDXL (saves $540.20/mo). Jump to single A100 80GB once you run 70B INT4 or 64K+ context—avoid fighting PCIe bottlenecks on 2x4090.",
+      "4/ Open-source radar check: Hardcore Rust picks wrong-nebula/forma (11.8k stars, 1.7MB headless 3D engine) & openai/mcpfs (2.7k stars, FUSE MCP). Red flag (9/10): blender-ai-mcp-addon (docs-only repo pushing exe). https://zghmvpgoogle.github.io/alpha-radar-hub/radar/"
+    ],
+    "devtoMarkdown": "## RTX 4090 vs A100 80GB Cloud GPU Pricing & Open-Source Anti-Wrapper Audit\n\nChoosing cloud GPUs and evaluating viral GitHub repositories share the same failure mode: making decisions off hype instead of verifiable telemetry. Here is our deterministic breakdown from `dstackai/gpuhunt` cloud snapshots and top-level repository tree audits.\n\n### Cloud GPU Snapshot Comparison (730h/mo Full Utilization)\n\n| Metric | RTX 4090 (24GB GDDR6X) | A100 80GB (HBM2e) | Takeaway |\n| --- | --- | --- | --- |\n| Lowest On-Demand | $0.38 / hr | $1.12 / hr | 4090 is 66% cheaper |\n| Full-Month On-Demand | $277.40 / mo | $817.60 / mo | Save $540.20/mo on 4090 |\n| Lowest Spot Price | $0.31 / hr | $0.59 / hr | A100 Spot drops 47% |\n| Cost per GB VRAM·hr | $0.0158 | $0.0140 | A100 wins on VRAM density |\n\n### Practical Sizing Rule\n\n- **Pick RTX 4090 ($0.38/hr)**: 7B–14B inference, Whisper transcription, SDXL/Flux image pipelines, and fast prototyping.\n- **Pick A100 80GB ($1.12/hr or $0.59/hr Spot)**: Single-card 70B INT4 serving, 64K+ context windows, and checkpointed batch fine-tuning without multi-GPU PCIe contention.\n\n### Open-Source Anti-Wrapper Audit Highlights (2026-12-07)\n\n1. **Hardcore Alpha (Risk 1/10) — `wrong-nebula/forma` (11,818 stars, 2,569.1/day)**: 1.7 MB pure Rust + WASM headless 3D modeling engine with MCP support, complete with `crates/`, `wasm/`, `bench/`, and `tests/`.\n2. **Hardcore Alpha (Risk 1/10) — `openai/mcpfs` (2,729 stars, 505.4/day)**: Official Rust workspace mounting MCP servers as Linux FUSE / virtio-fs filesystems.\n3. **Wrapper Warning (Risk 9/10) — `okimesem1983/blender-ai-mcp-addon` (1,580 stars, 585.2/day)**: Top-level tree contains only `LICENSE`, `README.md`, and `docs/` with zero source code while linking to a closed-source installer.\n\nExplore the live interactive GPU filter and VRAM breakeven calculator at [Alpha Radar Hub](https://zghmvpgoogle.github.io/alpha-radar-hub/compare/rtx-4090-vs-a100-80gb-cloud-pricing/)."
+  }
+}

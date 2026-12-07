@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { formatUtcDate, getLlmSnapshot } from '../lib/data';
+import { formatUtcDate, getLlmSnapshot, withBase } from '../lib/data';
 import { calculateLlmBill } from '../lib/vram';
 
 const llmSnap = getLlmSnapshot();
@@ -228,6 +228,51 @@ const bestAlt = initialRows[0];
       ))
     }
   </div>
+
+  <section class="geo-summary-box" aria-label="LLM API 月度账单测算口径">
+    <h2>LLM API Billing Formula &amp; Prompt Cache Optimization</h2>
+    <div class="geo-summary-grid">
+      <div class="geo-summary-item">
+        <h3>Official BerriAI/litellm Pricing Snapshots</h3>
+        <p>
+          All per-million-token input, output, and prompt-cache rates in this calculator are synced from BerriAI/litellm model cost snapshots across OpenAI, Anthropic, DeepSeek, Google Gemini, Groq, xAI, and OpenRouter.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Why Output Tokens Drive Production Invoices</h3>
+        <p>
+          Frontier chat models typically price output tokens 3x to 4x higher than input tokens, making long-form writing, code generation, and JSON extraction the biggest opportunity for tiered model routing.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Maximizing Prompt Cache Hit Discounts</h3>
+        <p>
+          Keeping static system prompts, schemas, and few-shot demonstrations at the prefix of every request routinely lifts cache hit rates to 50% or higher and slashes effective input rates by up to 90% on DeepSeek.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Hybrid 80/20 Routing &amp; Self-Host Breakeven</h3>
+        <p>
+          Teams can combine a low-cost default tier like DeepSeek V3 or GPT-4o-mini for routine traffic with frontier fallbacks for multimodal workloads, then verify self-hosted GPU break-even thresholds in our VRAM tool.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top: 18px;">
+    <h2 style="font-size: 1.12rem; margin-bottom: 6px;">进一步探索算力对比与 3:4 视觉速查卡</h2>
+    <p class="text-muted" style="margin: 0 0 12px; font-size: 0.86rem;">
+      查看基于相同快照生成的 DeepSeek V3 vs GPT-4o 深度拆解文章与可一键分享的 3:4 高清视觉情报套卡。
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <a class="btn btn-primary btn-sm" href={withBase('/cards/deepseek-v3-vs-gpt4o-api-bill-cards/')}>
+        查看 API 账单 3:4 视觉套卡 →
+      </a>
+      <a class="btn btn-secondary btn-sm" href={withBase('/tools/vram-calculator/')}>
+        测算自建 GPU 回本阈值 →
+      </a>
+    </div>
+  </section>
 
   <script id="llm-snapshot-data" type="application/json" set:html={JSON.stringify(llmSnap.models)} />
 

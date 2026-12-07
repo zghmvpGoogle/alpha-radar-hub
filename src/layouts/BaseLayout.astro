@@ -1,25 +1,41 @@
 ---
 import '../styles/global.css';
-import { getSponsors } from '../lib/monetization';
+import { getApifyActorUrl, getSponsors } from '../lib/monetization';
 import { formatUtcDate, getGpuSnapshot, getLlmSnapshot, withBase } from '../lib/data';
+import {
+  buildCanonicalUrl,
+  buildGlobalJsonLd,
+  DEFAULT_OG_IMAGE,
+  normalizeSeoDescription,
+  normalizeSeoTitle,
+} from '../lib/seo';
 
 interface Props {
   title: string;
   description?: string;
   currentPath?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title,
-  description = '云算力 GPU 实时比价、LLM API 月度账单测算、显存与私有化回本计算器 — 100% 基于官方公开快照数据。',
+  description = '云算力 GPU 实时比价、LLM API 月度账单测算、显存与私有化回本计算器、防套壳开源雷达、微播客、微插件与 3:4 视觉情报套卡 — 100% 基于官方公开快照数据。',
   currentPath = '/',
+  ogType = 'website',
+  ogImage = DEFAULT_OG_IMAGE,
   jsonLd,
 } = Astro.props;
 
 const sponsors = getSponsors();
+const apifyActorUrl = getApifyActorUrl();
 const gpuSnap = getGpuSnapshot();
 const llmSnap = getLlmSnapshot();
+
+const seoTitle = normalizeSeoTitle(title);
+const seoDescription = normalizeSeoDescription(description);
+const canonicalUrl = buildCanonicalUrl(currentPath);
 
 const navItems = [
   { label: '总览首页', href: withBase('/'), match: '/' },
@@ -30,6 +46,7 @@ const navItems = [
   { label: '开源雷达', href: withBase('/radar/'), match: '/radar/' },
   { label: '微播客', href: withBase('/podcast/'), match: '/podcast/' },
   { label: '微插件与技能', href: withBase('/extensions/'), match: '/extensions/' },
+  { label: '视觉图卡', href: withBase('/cards/'), match: '/cards/' },
 ];
 
 function isActive(match: string): boolean {
@@ -37,7 +54,13 @@ function isActive(match: string): boolean {
   return currentPath.startsWith(match);
 }
 
-const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const globalJsonLd = buildGlobalJsonLd({
+  pageTitle: seoTitle,
+  pageDescription: seoDescription,
+  canonicalUrl,
+});
+const pageJsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const jsonLdList = [globalJsonLd, ...pageJsonLdList];
 ---
 
 <!doctype html>
@@ -45,9 +68,21 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title} | Alpha Radar Hub</title>
-    <meta name="description" content={description} />
+    <title>{seoTitle}</title>
+    <meta name="description" content={seoDescription} />
+    <link rel="canonical" href={canonicalUrl} />
     <meta name="theme-color" content="#070b14" />
+    <meta property="og:site_name" content="Alpha Radar Hub" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={seoTitle} />
+    <meta property="og:description" content={seoDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={seoTitle} />
+    <meta name="twitter:description" content={seoDescription} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link
       rel="alternate"
@@ -91,7 +126,6 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
               navItems.map((item) => (
                 <a class={`nav-link${isActive(item.match) ? ' active' : ''}`} href={item.href}>
                   {item.label}
-                  {item.soon && <span class="pill-soon">预告</span>}
                 </a>
               ))
             }
@@ -126,7 +160,6 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
             navItems.map((item) => (
               <a class={`nav-link${isActive(item.match) ? ' active' : ''}`} href={item.href}>
                 {item.label}
-                {item.soon && <span class="pill-soon">预告</span>}
               </a>
             ))
           }
@@ -165,6 +198,14 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
               <a href={withBase('/podcast/')}>AI 算力与开源微播客</a>
               <a href={withBase('/podcast.xml')}>微播客标准 RSS 2.0 源</a>
               <a href={withBase('/extensions/')}>微插件、油猴脚本与 Agent Skills</a>
+              <a href={withBase('/cards/')}>3:4 视觉情报套卡画廊</a>
+              {apifyActorUrl && (
+                <a href={apifyActorUrl} target="_blank" rel="noopener noreferrer">
+                  AI-SEO &amp; GEO Auditor Actor ↗
+                </a>
+              )}
+              <a href={withBase('/llms.txt')}>AI 索引清单 (/llms.txt)</a>
+              <a href={withBase('/sitemap.xml')}>站点地图 (/sitemap.xml)</a>
             </div>
           </div>
 

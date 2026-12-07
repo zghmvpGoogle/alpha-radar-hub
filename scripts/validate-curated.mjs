@@ -34,6 +34,14 @@
  *   4. Declarative safety check on `presetConfig` & entire document: strictly forbids
  *      `<script>`, `javascript:`, `eval(`, `Function(`, `onerror=`, `onload=`, `document.write(`, `innerHTML`
  *   5. Forbidden placeholder scan & slug-to-filename consistency
+ * - `data/curated/cards/<slug>.json`:
+ *   1. Strict Zod schema (slug, date, title>=10, subtitle>=14, theme, slides 4..6, monetizationProviderId,
+ *      socialCopy: xiaohongshuTitle<=20, xiaohongshuBody>=60, wechatMarkdown>=100, xThread 3..6 each <=270,
+ *      devtoMarkdown>=120)
+ *   2. Sequential slide numbers (1..N) and non-empty bullets or metricRows per slide
+ *   3. `monetizationProviderId` verified against `config/monetization.json`
+ *   4. Optional `sourceRefs` cross-checked against real comparisons & radar IDs
+ *   5. Strictly forbids `<script>`, `javascript:`, executable code patterns, and TODO/placeholders
  */
 
 import fs from 'node:fs';
@@ -247,6 +255,72 @@ export const CuratedExtensionSchema = z.object({
     )
     .min(2, 'At least 2 FAQs required'),
   presetConfig: ExtensionPresetConfigSchema,
+});
+
+export const CardMetricRowSchema = z.object({
+  label: z.string().min(2, 'metricRow label too short'),
+  leftValue: z.string().min(1, 'metricRow leftValue is required'),
+  rightValue: z.string().min(1, 'metricRow rightValue is required'),
+  highlight: z.string().min(2).optional(),
+});
+
+export const CardSlideSchema = z
+  .object({
+    slideNumber: z.number().int().min(1).max(6),
+    kind: z.enum(['cover', 'metric-battle', 'audit-breakdown', 'verdict-cta']),
+    kicker: z.string().min(2, 'slide kicker too short (min 2 chars)'),
+    headline: z.string().min(6, 'slide headline too short (min 6 chars)'),
+    subheadline: z.string().min(4).optional(),
+    bullets: z.array(z.string().min(6, 'Each bullet must be at least 6 chars')).min(2).max(6).optional(),
+    metricRows: z.array(CardMetricRowSchema).min(2).max(6).optional(),
+    footerNote: z.string().min(4, 'slide footerNote too short (min 4 chars)'),
+  })
+  .refine(
+    (slide) =>
+      (Array.isArray(slide.bullets) && slide.bullets.length >= 2) ||
+      (Array.isArray(slide.metricRows) && slide.metricRows.length >= 2),
+    {
+      message: 'Each slide must provide either bullets (>=2) or metricRows (>=2)',
+    },
+  );
+
+export const CardSocialCopySchema = z.object({
+  xiaohongshuTitle: z
+    .string()
+    .min(6, 'xiaohongshuTitle too short (min 6 chars)')
+    .max(20, 'xiaohongshuTitle must be <= 20 chars'),
+  xiaohongshuBody: z.string().min(60, 'xiaohongshuBody too short (min 60 chars)'),
+  wechatMarkdown: z.string().min(100, 'wechatMarkdown too short (min 100 chars)'),
+  xThread: z
+    .array(
+      z
+        .string()
+        .min(20, 'Each xThread tweet must be at least 20 chars')
+        .max(270, 'Each xThread tweet must be <= 270 chars'),
+    )
+    .min(3, 'xThread must have 3..6 tweets')
+    .max(6, 'xThread must have 3..6 tweets'),
+  devtoMarkdown: z.string().min(120, 'devtoMarkdown too short (min 120 chars)'),
+});
+
+export const CuratedCardDeckSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug must be lowercase kebab-case'),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be YYYY-MM-DD'),
+  title: z.string().min(10, 'Title too short (min 10 chars)'),
+  subtitle: z.string().min(14, 'Subtitle too short (min 14 chars)'),
+  theme: z.enum(['cyber-emerald', 'midnight-amber', 'editorial-slate']),
+  sourceRefs: z
+    .object({
+      comparisonSlugs: z.array(z.string().min(2)).optional(),
+      radarIds: z.array(z.string().min(2)).optional(),
+    })
+    .optional(),
+  slides: z
+    .array(CardSlideSchema)
+    .min(4, 'At least 4 slides required')
+    .max(6, 'At most 6 slides allowed'),
+  monetizationProviderId: z.string().min(2, 'monetizationProviderId is required'),
+  socialCopy: CardSocialCopySchema,
 });
 
 export function findForbiddenCodeSnippets(obj, pathPrefix = '') {
@@ -633,6 +707,74 @@ export function validateExtensionAgainstSnapshot(
   return errors;
 }
 
+export function validateCardDeck(
+  data,
+  expectedSlug,
+  monetizationConfig,
+  options = {},
+) {
+  const errors = [];
+  const parsed = CuratedCardDeckSchema.safeParse(data);
+  if (!parsed.success) {
+    for (const issue of parsed.error.issues) {
+      errors.push(`Schema error at ${issue.path.join('.') || '<root>'}: ${issue.message}`);
+    }
+    return errors;
+  }
+
+  const doc = parsed.data;
+
+  if (expectedSlug && doc.slug !== expectedSlug) {
+    errors.push(`Slug mismatch: file expects "${expectedSlug}" but JSON has "${doc.slug}"`);
+  }
+
+  // Verify sequential slide numbering 1..N
+  doc.slides.forEach((slide, idx) => {
+    const expectedNum = idx + 1;
+    if (slide.slideNumber !== expectedNum) {
+      errors.push(
+        `slides[${idx}].slideNumber must be sequential (${expectedNum}), got ${slide.slideNumber}`,
+      );
+    }
+  });
+
+  // Strict placeholder & executable code injection scan across entire document
+  errors.push(...findPlaceholders(doc));
+  errors.push(...findForbiddenCodeSnippets(doc));
+
+  // Verify monetizationProviderId exists in config/monetization.json
+  const validProviders = new Set(Object.keys(monetizationConfig?.providers || {}));
+  if (!validProviders.has(doc.monetizationProviderId)) {
+    errors.push(
+      `monetizationProviderId "${doc.monetizationProviderId}" does not exist in config/monetization.json`,
+    );
+  }
+
+  // Optional source fact cross-check
+  const knownComparisonSlugs = options.knownComparisonSlugs
+    ? new Set(options.knownComparisonSlugs)
+    : null;
+  const knownRadarIds = options.knownRadarIds ? new Set(options.knownRadarIds) : null;
+
+  if (knownComparisonSlugs && doc.sourceRefs?.comparisonSlugs) {
+    for (const cmpSlug of doc.sourceRefs.comparisonSlugs) {
+      if (!knownComparisonSlugs.has(cmpSlug)) {
+        errors.push(`sourceRefs.comparisonSlugs contains unknown comparison slug "${cmpSlug}"`);
+      }
+    }
+  }
+
+  if (knownRadarIds && doc.sourceRefs?.radarIds) {
+    for (const radarId of doc.sourceRefs.radarIds) {
+      if (!knownRadarIds.has(radarId)) {
+        errors.push(`sourceRefs.radarIds contains unknown radar entry id "${radarId}"`);
+      }
+    }
+  }
+
+  return errors;
+}
+
 function collectJsonFiles(dir) {
   if (!fs.existsSync(dir)) return [];
   const out = [];
@@ -661,6 +803,7 @@ export function runValidation(rootDir = ROOT_DIR, options = {}) {
   const radarDir = path.join(curatedDir, 'radar');
   const podcastsDir = path.join(curatedDir, 'podcasts');
   const extensionsDir = path.join(curatedDir, 'extensions');
+  const cardsDir = path.join(curatedDir, 'cards');
 
   if (!fs.existsSync(gpuPath) || !fs.existsSync(llmPath)) {
     throw new Error('Missing pricing snapshots. Run "pnpm run fetch:pricing" first.');
@@ -702,6 +845,11 @@ export function runValidation(rootDir = ROOT_DIR, options = {}) {
       // Malformed radar files will be reported below during validation
     }
   }
+
+  // Collect known curated comparison slugs for card-deck fact cross-checking
+  const knownComparisonSlugs = new Set(
+    collectJsonFiles(comparisonsDir).map((f) => path.basename(f, '.json')),
+  );
 
   const files = collectJsonFiles(curatedDir);
   if (files.length === 0) {
@@ -776,9 +924,18 @@ export function runValidation(rootDir = ROOT_DIR, options = {}) {
       for (const e of errs) {
         allErrors.push(`${rel}: ${e}`);
       }
+    } else if (file.startsWith(cardsDir + path.sep)) {
+      const expectedSlug = path.basename(file, '.json');
+      const errs = validateCardDeck(parsedJson, expectedSlug, monetizationConfig, {
+        knownComparisonSlugs,
+        knownRadarIds,
+      });
+      for (const e of errs) {
+        allErrors.push(`${rel}: ${e}`);
+      }
     } else {
       allErrors.push(
-        `${rel}: Unexpected curated JSON outside data/curated/comparisons/, data/curated/radar/, data/curated/podcasts/, or data/curated/extensions/`,
+        `${rel}: Unexpected curated JSON outside data/curated/comparisons/, data/curated/radar/, data/curated/podcasts/, data/curated/extensions/, or data/curated/cards/`,
       );
     }
   }

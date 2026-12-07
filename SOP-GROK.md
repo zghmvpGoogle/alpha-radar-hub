@@ -1,4 +1,4 @@
-# SOP-GROK：Alpha Radar Hub 四模块内容填空与定时自动化流水线手册
+# SOP-GROK：Alpha Radar Hub 五模块内容填空与定时自动化流水线手册
 
 > **给 Grok（如 `Grok 4.7 Fast (xhigh)`）的铁律（严禁违背）：**
 > 1. **写权限严格限定在 `data/curated/`、`data/inbox/` 与 `data/snapshots/` 三个目录内。**
@@ -7,7 +7,7 @@
 > 4. **严禁出现占位符字样**（出现即校验失败）：
 >    `TODO`、`TBD`、`FIXME`、`Lorem ipsum`、`XXX`、`placeholder`、`[insert ...]`、`待补充`、`待完善`、`占位文本`、`示例文案`。
 > 5. **播客口语对白严禁包含 Markdown 符号**（`#`、`**`、`[text](url)`），确保 `edge-tts` 朗读自然干净。
-> 6. **微插件落地页 `presetConfig` 仅允许纯静态声明式 JSON 数据**，严禁包含 `<script>`、`javascript:`、`eval(`、`Function(`、`onerror=`、`onload=`、`document.write(`、`innerHTML` 等任何可执行代码片段。
+> 6. **微插件落地页 `presetConfig` 与视觉套卡 `cards/*.json` 均仅允许纯静态声明式 JSON 数据**，严禁包含 `<script>`、`javascript:`、`eval(`、`Function(`、`onerror=`、`onload=`、`document.write(`、`innerHTML` 等任何可执行代码片段。
 
 ---
 
@@ -17,16 +17,17 @@
 每日定时唤醒 Grok 后，按以下三步零失误跑通：
 
 ```bash
-# 1. 一次性刷新价格与开源快照，并生成当日全部三类待填工单
+# 1. 一次性刷新价格与开源快照，并生成当日全部五类待填工单
 pnpm run grok:daily-init
 ```
 
 ```text
-# 2. Grok 阅读 data/inbox/ 下的工单，按下方四大模块 Schema 填空：
+# 2. Grok 阅读 data/inbox/ 下的工单，按下方五大模块 Schema 填空：
 #    - data/inbox/pending-radar.json       -> 写入 data/curated/radar/<YYYY-MM-DD>.json
 #    - data/inbox/pending-podcast.json     -> 写入 data/curated/podcasts/<YYYY-MM-DD>.json
 #    - data/inbox/pending-comparisons.json -> 择优挑 1~2 篇 pending 写入 data/curated/comparisons/<slug>.json
 #    - data/inbox/pending-extensions.json  -> 如有 pending / needs-refresh 条目，写入 data/curated/extensions/<slug>.json
+#    - data/inbox/pending-cards.json       -> 择优挑 1 套 pending 写入 data/curated/cards/<slug>.json
 ```
 
 ```bash
@@ -39,13 +40,13 @@ pnpm run grok:publish
 用于集中消耗每周剩余 Grok 额度，持续扩充 25+ 篇高 SEO 价值算力/API 长尾对比页：
 
 ```bash
-# 1. 刷新实时价格快照，并生成至多 15 个未覆盖的 pending 对比工单
+# 1. 刷新实时价格快照，并生成至多 15 个未覆盖的 pending 对比、微插件与视觉套卡工单
 pnpm run grok:batch-init
 ```
 
 ```text
-# 2. Grok 读取 data/inbox/pending-comparisons.json 中 status === "pending" 的条目，
-#    逐篇写入 data/curated/comparisons/<slug>.json（可按需批量完成 5~15 篇）
+# 2. Grok 读取 data/inbox/pending-comparisons.json 与 data/inbox/pending-cards.json 中
+#    status === "pending" 的条目，分别写入 data/curated/comparisons/<slug>.json 与 data/curated/cards/<slug>.json
 ```
 
 ```bash
@@ -226,6 +227,78 @@ pnpm run grok:publish
     "defaultPreset": {
       "offlineCapable": true
     }
+  }
+}
+```
+
+---
+
+## 模块五：3:4 视觉情报套卡与多平台文案包填空规范
+
+- **工单来源**：`data/inbox/pending-cards.json`（由 `pnpm run grok:prepare-cards` 生成，已自动接入 `grok:daily-init` 与 `grok:batch-init`）。
+- **输出路径**：`data/curated/cards/<slug>.json`（文件名必须与 `slug` 一致）。
+- **事实锁死红线**：所有对比数值、Star 数、防套壳评分、关联 `sourceRefs`（`comparisonSlugs` / `radarIds`）与来源 URL **必须 100% 取自工单 `lockedFacts`**，严禁心算或编造外部链接。
+- **关键校验红线**：
+  1. `theme` 必须为 `cyber-emerald` | `midnight-amber` | `editorial-slate`；
+  2. `slides` 必须为 **4~6 张**顺序编号（`slideNumber: 1..N`）的 3:4 视觉卡片，每张包含 `kind`（`cover | metric-battle | audit-breakdown | verdict-cta`）、`kicker`、`headline`、`footerNote`，以及 `bullets`（>= 2 条）或 `metricRows`（>= 2 行）；
+  3. `monetizationProviderId` 必须存在于 `config/monetization.json`；
+  4. `socialCopy` 多平台分发文案包硬指标：`xiaohongshuTitle` 不超过 **20 字**、`xiaohongshuBody` **>= 60 字**、`wechatMarkdown` **>= 100 字**、`xThread` **3~6 条且单条 <= 270 字符**、`devtoMarkdown` **>= 120 字**；
+  5. 全文严禁出现 `<script>`、`javascript:`、`eval(`、`innerHTML` 等可执行代码及任何 TODO/占位符；
+  6. 写完校验通过并构建后，可在本地运行 `pnpm run cards:render-png -- --upload-release` 通过 Ego Lite 自动导出高清 3:4 PNG 套图包上传至公开 Release `social-card-decks`。
+
+```json
+{
+  "slug": "<与文件名一致的 kebab-case slug>",
+  "date": "YYYY-MM-DD",
+  "title": "<不少于 10 字的套卡主标题>",
+  "subtitle": "<不少于 14 字的套卡副标题>",
+  "theme": "cyber-emerald | midnight-amber | editorial-slate",
+  "sourceRefs": {
+    "comparisonSlugs": ["<来自 lockedFacts 的真实 comparison slug>"],
+    "radarIds": ["<来自 lockedFacts 的真实 radar entry id>"]
+  },
+  "slides": [
+    {
+      "slideNumber": 1,
+      "kind": "cover",
+      "kicker": "ALPHA RADAR HUB · BRIEFING",
+      "headline": "<不少于 6 字的卡片大标题>",
+      "bullets": ["<至少 2 条提炼要点，引用真实快照数字>"],
+      "footerNote": "数据源：公开快照"
+    },
+    {
+      "slideNumber": 2,
+      "kind": "metric-battle",
+      "kicker": "SLIDE 02 · 硬核数值对比",
+      "headline": "<核心指标对撞标题>",
+      "metricRows": [
+        {
+          "label": "对比指标",
+          "leftValue": "$0.28",
+          "rightValue": "$2.50",
+          "highlight": "便宜 88.8%"
+        },
+        {
+          "label": "月度账单",
+          "leftValue": "$154.98",
+          "rightValue": "$2,456.25",
+          "highlight": "省 93.69%"
+        }
+      ],
+      "footerNote": "zghmvpgoogle.github.io/alpha-radar-hub/"
+    }
+  ],
+  "monetizationProviderId": "<必须来自 meta.allowedProviderIds>",
+  "socialCopy": {
+    "xiaohongshuTitle": "<6~20 字小红书爆款标题>",
+    "xiaohongshuBody": "<不少于 60 字的小红书正文与标签>",
+    "wechatMarkdown": "<不少于 100 字的微信公众号深度 Markdown>",
+    "xThread": [
+      "<第 1 条推文，20~270 字符>",
+      "<第 2 条推文，20~270 字符>",
+      "<第 3 条推文，20~270 字符>"
+    ],
+    "devtoMarkdown": "<不少于 120 字的 Dev.to 英文/双语深度拆解 Markdown>"
   }
 }
 ```

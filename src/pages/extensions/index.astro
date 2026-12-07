@@ -211,6 +211,65 @@ const configuredChannels = [
     }
   </section>
 
+  <!-- Stage 5 Apify AI-SEO Auditor Cross-Link Card -->
+  {
+    channels.apifyActorUrl && (
+      <section class="apify-promo-card" style="margin-top: 26px;" aria-label="阶段五 Apify AI-SEO & GEO Auditor 联动推荐">
+        <div style="max-width: 68ch;">
+          <span class="badge badge-live" style="margin-bottom: 8px;">Stage 5 · Apify Actor 联动推荐</span>
+          <h2 style="margin: 0 0 6px; font-size: 1.18rem;">Alpha AI-SEO &amp; GEO Auditor — 面向 AI 搜索引擎的自动化体检工具</h2>
+          <p class="text-muted" style="margin: 0; font-size: 0.86rem;">
+            与微插件和 Agent Skills 配套使用：自动审计目标站点的 <code>/llms.txt</code>、<code>robots.txt</code> AI 爬虫放行策略、JSON-LD 结构化数据与技术 SEO，直接输出 0–100 分级报告与可复制修复代码。
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <a
+            class="btn btn-primary btn-sm"
+            href={channels.apifyActorUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            获取 Alpha AI-SEO Auditor ↗
+          </a>
+          <a class="btn btn-secondary btn-sm" href={withBase('/cards/')}>
+            浏览 3:4 视觉套卡画廊 →
+          </a>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- GEO Structured Reference -->
+  <section class="geo-summary-box" aria-label="微插件与 Agent Skills 安全校验说明">
+    <h2>Distribution Architecture &amp; Security Verification</h2>
+    <div class="geo-summary-grid">
+      <div class="geo-summary-item">
+        <h3>GitHub Pages Auto-Updating Userscripts</h3>
+        <p>
+          All browser userscripts ship with declarative downloadURL and updateURL headers hosted on GitHub Pages so Tampermonkey and Violentmonkey users receive verified updates without third-party store approval bottlenecks.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>SHA256-Verified VSIX, MV3 &amp; Agent Skill Releases</h3>
+        <p>
+          Binary extension archives for VS Code, Cursor, Chrome Manifest V3, and Antigravity Agent Skills are distributed via GitHub Releases with deterministic SHA256SUMS manifests validated during continuous integration.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Zero Sensitive Permissions &amp; Offline Computation</h3>
+        <p>
+          The Chrome MV3 package declares zero privileged permissions and runs VRAM and LLM token cost formulas locally inside the extension popup without sending browsing history or prompt payloads to external servers.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Seamless Pairings with AI-SEO Auditor &amp; Visual Cards</h3>
+        <p>
+          Combine these developer micro-extensions with our Apify AI-SEO &amp; GEO Auditor Actor and 3:4 visual intelligence card decks to audit technical visibility and publish verified engineering comparisons across channels.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <!-- Sponsor Footer Strip -->
   <section class="card" style="margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
     <div>

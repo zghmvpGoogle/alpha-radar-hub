@@ -1561,3 +1561,556 @@ h3 {
   white-space: pre-wrap;
   word-break: break-word;
 }
+
+/* =========================================================
+   Stage 6: 3:4 Visual Intelligence Card Decks & Capture Mode
+   ========================================================= */
+
+.vc-gallery-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+@media (min-width: 820px) {
+  .vc-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.vc-deck-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.vc-thumb-frame {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 440px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  color: #f8fafc;
+}
+
+.vc-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .vc-workspace {
+    grid-template-columns: minmax(0, 500px) minmax(0, 1fr);
+  }
+}
+
+.vc-stage-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.vc-stage-viewport {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 22px 54px rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  position: relative;
+}
+
+.vc-slide {
+  display: none;
+  width: 100%;
+  height: 100%;
+  padding: 24px 22px;
+  color: #f8fafc;
+  position: relative;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+@media (min-width: 520px) {
+  .vc-slide {
+    padding: 32px 28px;
+    gap: 18px;
+  }
+}
+
+.vc-slide.is-active {
+  display: flex;
+}
+
+/* Themes */
+.vc-theme-cyber-emerald {
+  --vc-accent: #34d399;
+  --vc-accent-2: #38bdf8;
+  --vc-accent-soft: rgba(52, 211, 153, 0.16);
+  --vc-border: rgba(52, 211, 153, 0.34);
+  background:
+    radial-gradient(circle at 86% 12%, rgba(52, 211, 153, 0.28), transparent 46%),
+    radial-gradient(circle at 12% 88%, rgba(56, 189, 248, 0.22), transparent 48%),
+    linear-gradient(155deg, #041216 0%, #071e22 52%, #050f16 100%);
+}
+
+.vc-theme-midnight-amber {
+  --vc-accent: #fbbf24;
+  --vc-accent-2: #fb923c;
+  --vc-accent-soft: rgba(251, 191, 36, 0.16);
+  --vc-border: rgba(251, 191, 36, 0.35);
+  background:
+    radial-gradient(circle at 88% 10%, rgba(251, 191, 36, 0.28), transparent 46%),
+    radial-gradient(circle at 14% 88%, rgba(251, 146, 60, 0.22), transparent 48%),
+    linear-gradient(155deg, #0b0d18 0%, #191529 52%, #0c0e17 100%);
+}
+
+.vc-theme-editorial-slate {
+  --vc-accent: #60a5fa;
+  --vc-accent-2: #a78bfa;
+  --vc-accent-soft: rgba(96, 165, 250, 0.16);
+  --vc-border: rgba(96, 165, 250, 0.35);
+  background:
+    radial-gradient(circle at 86% 10%, rgba(96, 165, 250, 0.26), transparent 46%),
+    radial-gradient(circle at 10% 88%, rgba(167, 139, 250, 0.22), transparent 48%),
+    linear-gradient(155deg, #0b1120 0%, #162138 52%, #0b1020 100%);
+}
+
+.vc-slide::before,
+.vc-thumb-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+.vc-slide > *,
+.vc-thumb-frame > * {
+  position: relative;
+  z-index: 1;
+}
+
+.vc-slide-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vc-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--vc-accent);
+  background: var(--vc-accent-soft);
+  border: 1px solid var(--vc-border);
+  max-width: 78%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vc-slide-num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: rgba(248, 250, 252, 0.72);
+  flex-shrink: 0;
+}
+
+.vc-slide-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  justify-content: center;
+  min-height: 0;
+}
+
+.vc-headline {
+  margin: 0;
+  font-size: clamp(1.18rem, 4.4vw, 1.62rem);
+  line-height: 1.26;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  overflow-wrap: break-word;
+}
+
+.vc-subheadline {
+  margin: 0;
+  font-size: clamp(0.78rem, 2.5vw, 0.92rem);
+  color: rgba(226, 232, 240, 0.84);
+  line-height: 1.45;
+}
+
+.vc-bullets {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.vc-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: clamp(0.76rem, 2.3vw, 0.88rem);
+  line-height: 1.44;
+  color: #e2e8f0;
+  overflow-wrap: break-word;
+}
+
+.vc-bullet-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--vc-accent);
+  box-shadow: 0 0 10px var(--vc-accent);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.vc-metrics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.vc-metric-row {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vc-metric-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  color: rgba(203, 213, 225, 0.85);
+}
+
+.vc-metric-highlight {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--vc-accent);
+  font-size: 0.7rem;
+}
+
+.vc-metric-vals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.78rem, 2.4vw, 0.92rem);
+  font-weight: 700;
+}
+
+.vc-metric-left {
+  color: var(--vc-accent);
+}
+
+.vc-metric-right {
+  color: #f8fafc;
+  text-align: right;
+}
+
+.vc-slide-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.72rem;
+  color: rgba(203, 213, 225, 0.85);
+}
+
+.vc-brand-pill {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--vc-accent);
+  flex-shrink: 0;
+}
+
+/* Interactive Deck Controls */
+.vc-nav-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 500px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.vc-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.vc-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vc-dot.is-active {
+  background: var(--accent);
+  color: #04101d;
+  border-color: var(--accent);
+}
+
+/* Copy Pack Panel */
+.vc-copy-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.vc-copy-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vc-copy-box {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  max-height: 380px;
+  overflow-y: auto;
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+.vc-copy-pane {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vc-copy-pane.is-active {
+  display: flex;
+}
+
+/* =========================================================
+   Pure 3:4 Capture Mode (?capture=1&slide=N) for Ego Lite PNG
+   Fixed 900x1200 edge-to-edge canvas, zero chrome/borders
+   ========================================================= */
+
+html[data-capture="1"],
+html[data-capture="1"] body {
+  width: 900px !important;
+  height: 1200px !important;
+  min-height: 1200px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #041016 !important;
+}
+
+html[data-capture="1"] .site-header,
+html[data-capture="1"] .site-footer,
+html[data-capture="1"] .vc-non-capture {
+  display: none !important;
+}
+
+html[data-capture="1"] .main-content,
+html[data-capture="1"] .main-content > .container,
+html[data-capture="1"] .vc-workspace,
+html[data-capture="1"] .vc-stage-shell {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+  width: 900px !important;
+  height: 1200px !important;
+  display: block !important;
+}
+
+html[data-capture="1"] .vc-stage-viewport {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 900px !important;
+  height: 1200px !important;
+  max-width: none !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+
+html[data-capture="1"] .vc-slide.is-active {
+  width: 900px !important;
+  height: 1200px !important;
+  padding: 60px 54px !important;
+  gap: 28px !important;
+}
+
+html[data-capture="1"] .vc-kicker {
+  font-size: 20px !important;
+  padding: 10px 20px !important;
+}
+
+html[data-capture="1"] .vc-slide-num {
+  font-size: 24px !important;
+}
+
+html[data-capture="1"] .vc-headline {
+  font-size: 46px !important;
+  line-height: 1.24 !important;
+}
+
+html[data-capture="1"] .vc-subheadline {
+  font-size: 24px !important;
+  line-height: 1.45 !important;
+}
+
+html[data-capture="1"] .vc-bullets {
+  gap: 18px !important;
+  margin-top: 10px !important;
+}
+
+html[data-capture="1"] .vc-bullet-item {
+  font-size: 24px !important;
+  line-height: 1.46 !important;
+  padding: 18px 22px !important;
+  border-radius: 16px !important;
+  gap: 16px !important;
+}
+
+html[data-capture="1"] .vc-bullet-dot {
+  width: 12px !important;
+  height: 12px !important;
+  margin-top: 11px !important;
+}
+
+html[data-capture="1"] .vc-metrics-list {
+  gap: 16px !important;
+}
+
+html[data-capture="1"] .vc-metric-row {
+  padding: 18px 22px !important;
+  border-radius: 16px !important;
+  gap: 8px !important;
+}
+
+html[data-capture="1"] .vc-metric-head {
+  font-size: 20px !important;
+}
+
+html[data-capture="1"] .vc-metric-highlight {
+  font-size: 20px !important;
+}
+
+html[data-capture="1"] .vc-metric-vals {
+  font-size: 26px !important;
+}
+
+html[data-capture="1"] .vc-slide-footer {
+  padding-top: 20px !important;
+  font-size: 20px !important;
+}
+
+/* Stage 5 Apify Cross-Link Banner */
+.apify-promo-card {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(56, 189, 248, 0.12));
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow);
+}
+
+.geo-summary-box {
+  margin-top: 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.geo-summary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 12px;
+}
+
+@media (min-width: 768px) {
+  .geo-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.geo-summary-item h3 {
+  font-size: 0.96rem;
+  margin: 0 0 6px;
+  color: var(--text);
+}
+
+.geo-summary-item p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
