@@ -20,8 +20,8 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
 export const TELEGRAM_MAX_MESSAGE_LENGTH = 4000;
-export const DEFAULT_ARCHIVE_URL = 'https://zghmvpgoogle.github.io/alpha-radar-hub/radar/';
-export const DEFAULT_RSS_URL = 'https://zghmvpgoogle.github.io/alpha-radar-hub/radar/rss.xml';
+export const DEFAULT_ARCHIVE_URL = 'https://alpha.19970128.xyz/radar/';
+export const DEFAULT_RSS_URL = 'https://alpha.19970128.xyz/radar/rss.xml';
 
 const VERDICT_DISPLAY = {
   'hardcore-alpha': '🔥 硬核黑马',

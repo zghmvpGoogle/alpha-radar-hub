@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
 import { getRadarIssues, type RadarVerdictTag } from '../../lib/data';
 
-const SITE_ORIGIN = 'https://zghmvpgoogle.github.io';
-const BASE_PATH = '/alpha-radar-hub';
+const SITE_ORIGIN = 'https://alpha.19970128.xyz';
+const BASE_PATH = '';
 
 const VERDICT_LABELS: Record<RadarVerdictTag, string> = {
   'hardcore-alpha': '硬核黑马',

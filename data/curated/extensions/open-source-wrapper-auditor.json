@@ -7,7 +7,7 @@
   "summary": "面向技术调研 Agent 与开源审计工作流的零依赖技能包，原生兼容 Antigravity、Claude Code、Cursor 与 SkillPay。内含规范 SKILL.md 与纯 Node.js CLI（scripts/wrapper_audit.mjs），支持 --path 本地目录体检与 --repo owner/name 远程 GitHub 仓库体检，依据源码目录、构建清单、测试、CI 与纯文档特征输出确定性评分与 JSON 证据清单。",
   "version": "0.1.0",
   "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/extension-assets/open-source-wrapper-auditor-0.1.0.zip",
-  "sha256": "9a59fdd7c99ce04e150044ff6057aba810e2733dac2b76028742627d84b0fe22",
+  "sha256": "5993ab8ebc6498317a26fcb2884392d1e84d13a525a7e70098ec3db7de806e6b",
   "installSteps": [
     "点击下方下载按钮从 GitHub Releases 获取 open-source-wrapper-auditor-0.1.0.zip 技能包。",
     "解压到 Agent Skills 发现目录（例如 ~/.agents/skills/），确保 open-source-wrapper-auditor/SKILL.md 与 scripts/wrapper_audit.mjs 路径完整。",

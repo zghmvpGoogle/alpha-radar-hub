@@ -22,7 +22,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 
 export const DEFAULT_REPO = 'zghmvpGoogle/alpha-radar-hub';
 export const DEFAULT_RELEASE_TAG = 'extension-assets';
-export const DEFAULT_PAGES_BASE = 'https://zghmvpgoogle.github.io/alpha-radar-hub';
+export const DEFAULT_PAGES_BASE = 'https://alpha.19970128.xyz';
 
 export const USERSCRIPT_SPECS = [
   {

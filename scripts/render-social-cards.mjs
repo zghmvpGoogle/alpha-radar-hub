@@ -26,7 +26,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 
 export const DEFAULT_REPO = 'zghmvpGoogle/alpha-radar-hub';
 export const DEFAULT_RELEASE_TAG = 'social-card-decks';
-export const DEFAULT_BASE_PATH = '/alpha-radar-hub';
+export const DEFAULT_BASE_PATH = '';
 export const TASK_SPACE_NAME = 'stage6-cards-render';
 export const CARD_CSS_WIDTH = 900;
 export const CARD_CSS_HEIGHT = 1200;
@@ -96,9 +96,9 @@ export function startStaticDistServer(distDir, basePath = DEFAULT_BASE_PATH) {
       try {
         const reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
         let pathname = decodeURIComponent(reqUrl.pathname);
-        if (pathname === normalizedBase) {
+        if (normalizedBase && pathname === normalizedBase) {
           pathname = '/';
-        } else if (pathname.startsWith(normalizedBase + '/')) {
+        } else if (normalizedBase && pathname.startsWith(normalizedBase + '/')) {
           pathname = pathname.slice(normalizedBase.length);
         }
 
@@ -225,7 +225,7 @@ function writeDeckCopyReadme(deck, deckOutDir) {
     `# ${deck.title}`,
     '',
     `Date: ${deck.date} | Theme: ${deck.theme} | Slides: ${deck.slides.length}`,
-    `Canonical URL: https://zghmvpgoogle.github.io/alpha-radar-hub/cards/${deck.slug}/`,
+    `Canonical URL: https://alpha.19970128.xyz/cards/${deck.slug}/`,
     '',
     '## 小红书标题',
     deck.socialCopy.xiaohongshuTitle,

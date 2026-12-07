@@ -46,9 +46,9 @@ export function getPublicUserscriptUrls(rootDir = ROOT_DIR) {
     }
   }
   return [
-    'https://zghmvpgoogle.github.io/alpha-radar-hub/userscripts/llm-cost-inline-estimator.user.js',
-    'https://zghmvpgoogle.github.io/alpha-radar-hub/userscripts/github-anti-wrapper-badge.user.js',
-    'https://zghmvpgoogle.github.io/alpha-radar-hub/userscripts/web-table-clean-exporter.user.js',
+    'https://alpha.19970128.xyz/userscripts/llm-cost-inline-estimator.user.js',
+    'https://alpha.19970128.xyz/userscripts/github-anti-wrapper-badge.user.js',
+    'https://alpha.19970128.xyz/userscripts/web-table-clean-exporter.user.js',
   ];
 }
 

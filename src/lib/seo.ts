@@ -9,8 +9,8 @@ import {
 } from './data';
 import { getApifyActorUrl } from './monetization';
 
-export const SITE_ORIGIN = 'https://zghmvpgoogle.github.io';
-export const BASE_PATH = '/alpha-radar-hub';
+export const SITE_ORIGIN = 'https://alpha.19970128.xyz';
+export const BASE_PATH = '';
 export const SITE_URL = `${SITE_ORIGIN}${BASE_PATH}/`;
 export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}${BASE_PATH}/podcast-cover.png`;
 
@@ -76,8 +76,8 @@ export function normalizeSeoDescription(rawDescription: string): string {
 export function buildCanonicalUrl(currentPath = '/'): string {
   const raw = String(currentPath || '/').trim();
   if (/^https?:\/\//i.test(raw)) return raw;
-  let normalized = raw.startsWith('/') ? raw : `/${raw}`;
-  if (normalized.startsWith(BASE_PATH + '/') || normalized === BASE_PATH) {
+  let normalized = (raw.startsWith('/') ? raw : `/${raw}`).replace(/^\/+/, '/');
+  if (BASE_PATH && (normalized.startsWith(BASE_PATH + '/') || normalized === BASE_PATH)) {
     normalized = normalized.slice(BASE_PATH.length) || '/';
   }
   if (!normalized.endsWith('/') && !/\.[a-z0-9]+$/i.test(normalized)) {
@@ -165,7 +165,7 @@ export function buildGlobalJsonLd({
 }
 
 /**
- * Generates the concise `/alpha-radar-hub/llms.txt` manifest for AI search & citation engines.
+ * Generates the concise `/llms.txt` manifest for AI search & citation engines.
  */
 export function buildLlmsTxtContent(): string {
   const gpuSnap = getGpuSnapshot();
@@ -225,7 +225,7 @@ export function buildLlmsTxtContent(): string {
 }
 
 /**
- * Generates the extended `/alpha-radar-hub/llms-full.txt` markdown reference for AI assistants.
+ * Generates the extended `/llms-full.txt` markdown reference for AI assistants.
  */
 export function buildLlmsFullTxtContent(): string {
   const gpuSnap = getGpuSnapshot();

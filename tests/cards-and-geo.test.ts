@@ -71,7 +71,7 @@ function makeValidCardDeck() {
             highlight: '便宜 95.8%',
           },
         ],
-        footerNote: 'zghmvpgoogle.github.io/alpha-radar-hub/llm/',
+        footerNote: 'alpha.19970128.xyz/llm/',
       },
       {
         slideNumber: 3,
@@ -106,7 +106,7 @@ function makeValidCardDeck() {
       xThread: [
         '1/ Same 10,000 daily LLM requests: DeepSeek V3 costs $154.98/mo vs GPT-4o at $2,456.25/mo (93.69% gap).',
         '2/ Output token pricing ($0.42 vs $10.00 per 1M tokens) is a 23.8x multiplier that dominates production bills.',
-        '3/ Use 80/20 hybrid routing: text & RAG on DeepSeek V3, multimodal fallbacks on GPT-4o. Live tool: https://zghmvpgoogle.github.io/alpha-radar-hub/llm/',
+        '3/ Use 80/20 hybrid routing: text & RAG on DeepSeek V3, multimodal fallbacks on GPT-4o. Live tool: https://alpha.19970128.xyz/llm/',
       ],
       devtoMarkdown:
         '## DeepSeek V3 vs OpenAI GPT-4o: Verified Monthly API Bill Breakdown\n\nUsing deterministic pricing snapshots from BerriAI/litellm, we modeled 10,000 daily requests (1,500 input / 500 output tokens with 30% prompt cache hit rate). DeepSeek V3 totals $154.98/mo versus $2,456.25/mo on GPT-4o—a $2,301.27 monthly savings (93.69%).',
@@ -205,9 +205,9 @@ describe('Dev.to publisher & Ego Lite social stager safety', () => {
 
     const payload = buildDevtoArticlePayload(deck, { published: false });
     expect(payload.article.canonical_url).toBe(
-      'https://zghmvpgoogle.github.io/alpha-radar-hub/cards/sample-visual-card-deck/',
+      'https://alpha.19970128.xyz/cards/sample-visual-card-deck/',
     );
-    expect(payload.article.body_markdown).toContain('https://zghmvpgoogle.github.io/alpha-radar-hub');
+    expect(payload.article.body_markdown).toContain('https://alpha.19970128.xyz');
     expect(payload.article.tags.length).toBeGreaterThanOrEqual(2);
     expect(payload.article.tags.length).toBeLessThanOrEqual(4);
 
@@ -260,8 +260,8 @@ describe('AI-SEO & GEO manifests: llms.txt, llms-full.txt, sitemap.xml, robots.t
     expect(llms).toMatch(/^# Alpha Radar Hub/m);
     expect(llms).toMatch(/^> .+/m);
     expect((llms.match(/^## /gm) || []).length).toBeGreaterThanOrEqual(4);
-    expect(llms).toContain('https://zghmvpgoogle.github.io/alpha-radar-hub/cards/');
-    expect(llms).toContain('https://zghmvpgoogle.github.io/alpha-radar-hub/llms-full.txt');
+    expect(llms).toContain('https://alpha.19970128.xyz/cards/');
+    expect(llms).toContain('https://alpha.19970128.xyz/llms-full.txt');
     expect(llms).toContain('https://github.com/zghmvpGoogle/alpha-seo-audit-actor');
 
     const llmsFull = buildLlmsFullTxtContent();
@@ -275,17 +275,17 @@ describe('AI-SEO & GEO manifests: llms.txt, llms-full.txt, sitemap.xml, robots.t
     const xml = buildSitemapXml();
     expect(xml).toContain('<?xml version="1.0" encoding="UTF-8"?>');
     expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
-    expect(xml).toContain('<loc>https://zghmvpgoogle.github.io/alpha-radar-hub/</loc>');
-    expect(xml).toContain('<loc>https://zghmvpgoogle.github.io/alpha-radar-hub/gpu/</loc>');
-    expect(xml).toContain('<loc>https://zghmvpgoogle.github.io/alpha-radar-hub/cards/</loc>');
+    expect(xml).toContain('<loc>https://alpha.19970128.xyz/</loc>');
+    expect(xml).toContain('<loc>https://alpha.19970128.xyz/gpu/</loc>');
+    expect(xml).toContain('<loc>https://alpha.19970128.xyz/cards/</loc>');
     expect(xml).toContain(
-      '<loc>https://zghmvpgoogle.github.io/alpha-radar-hub/cards/deepseek-v3-vs-gpt4o-api-bill-cards/</loc>',
+      '<loc>https://alpha.19970128.xyz/cards/deepseek-v3-vs-gpt4o-api-bill-cards/</loc>',
     );
     expect(xml).toContain(
-      '<loc>https://zghmvpgoogle.github.io/alpha-radar-hub/compare/deepseek-vs-openai-gpt4o-api-cost/</loc>',
+      '<loc>https://alpha.19970128.xyz/compare/deepseek-vs-openai-gpt4o-api-cost/</loc>',
     );
     expect(xml).toContain(
-      '<loc>https://zghmvpgoogle.github.io/alpha-radar-hub/extensions/llm-cost-inline-estimator/</loc>',
+      '<loc>https://alpha.19970128.xyz/extensions/llm-cost-inline-estimator/</loc>',
     );
   });
 
@@ -296,7 +296,7 @@ describe('AI-SEO & GEO manifests: llms.txt, llms-full.txt, sitemap.xml, robots.t
     for (const bot of ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) {
       expect(robots).toContain(`User-agent: ${bot}`);
     }
-    expect(robots).toContain('Sitemap: https://zghmvpgoogle.github.io/alpha-radar-hub/sitemap.xml');
+    expect(robots).toContain('Sitemap: https://alpha.19970128.xyz/sitemap.xml');
   });
 
   it('normalizes SEO title/description lengths and emits valid WebSite + SoftwareApplication + Organization JSON-LD', () => {
@@ -315,7 +315,7 @@ describe('AI-SEO & GEO manifests: llms.txt, llms-full.txt, sitemap.xml, robots.t
     expect(shortDesc.length).toBeLessThanOrEqual(160);
 
     const canonical = buildCanonicalUrl('/cards/');
-    expect(canonical).toBe('https://zghmvpgoogle.github.io/alpha-radar-hub/cards/');
+    expect(canonical).toBe('https://alpha.19970128.xyz/cards/');
 
     const jsonLd = buildGlobalJsonLd({
       pageTitle: shortTitle,

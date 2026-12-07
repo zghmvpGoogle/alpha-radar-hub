@@ -1,14 +1,14 @@
 // ==UserScript==
 // @name         Alpha Tools — Web Table Clean Exporter (CSV / Markdown / JSON)
-// @namespace    https://zghmvpgoogle.github.io/alpha-radar-hub/
+// @namespace    https://alpha.19970128.xyz/
 // @version      0.1.0
 // @description  自动识别网页中的 HTML 表格与 ARIA 网格，一键清洗多余空白与货币符号，导出或复制为干净的 CSV / Markdown / JSON 数据。
 // @author       Alpha Radar Hub
 // @license      MIT
-// @homepageURL  https://zghmvpgoogle.github.io/alpha-radar-hub/extensions/web-table-clean-exporter/
+// @homepageURL  https://alpha.19970128.xyz/extensions/web-table-clean-exporter/
 // @supportURL   https://github.com/zghmvpGoogle/alpha-radar-hub/issues
-// @downloadURL  https://zghmvpgoogle.github.io/alpha-radar-hub/userscripts/web-table-clean-exporter.user.js
-// @updateURL    https://zghmvpgoogle.github.io/alpha-radar-hub/userscripts/web-table-clean-exporter.user.js
+// @downloadURL  https://alpha.19970128.xyz/userscripts/web-table-clean-exporter.user.js
+// @updateURL    https://alpha.19970128.xyz/userscripts/web-table-clean-exporter.user.js
 // @match        https://*/*
 // @match        http://*/*
 // @grant        none
@@ -18,7 +18,7 @@
 (function (root) {
   'use strict';
 
-  const HUB_BASE = 'https://zghmvpgoogle.github.io/alpha-radar-hub';
+  const HUB_BASE = 'https://alpha.19970128.xyz';
   const MONETIZATION = /*__MONETIZATION_CONFIG__*/ {
     "sponsorUrl": "https://github.com/sponsors/zghmvpGoogle",
     "buyMeACoffeeUrl": "https://buymeacoffee.com/",

@@ -308,7 +308,7 @@ export function createMcpServerInstance({
           topGpus,
           cheapestLlms: topLlms,
         },
-        siteUrl: 'https://zghmvpgoogle.github.io/alpha-radar-hub/',
+        siteUrl: 'https://alpha.19970128.xyz/',
       });
     },
   );

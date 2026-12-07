@@ -99,7 +99,7 @@ export function auditVramAndGpus(options = {}) {
     breakevenHint: {
       referenceBlendedApiPer1MUsd: referenceBlendedApiPer1M,
       breakevenMonthlyMillionsTokens,
-      liveCalculatorUrl: 'https://zghmvpgoogle.github.io/alpha-radar-hub/tools/vram-calculator/',
+      liveCalculatorUrl: 'https://alpha.19970128.xyz/tools/vram-calculator/',
     },
   };
 }

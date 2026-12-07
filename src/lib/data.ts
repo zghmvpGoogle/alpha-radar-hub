@@ -350,7 +350,8 @@ export interface EnrichedCardDeck extends CuratedCardDeck {
 }
 
 export function withBase(routePath: string): string {
-  const base = (import.meta.env.BASE_URL || '/alpha-radar-hub').replace(/\/+$/, '');
+  const rawBase = import.meta.env?.BASE_URL ?? '/';
+  const base = rawBase === '/' ? '' : rawBase.replace(/\/+$/, '');
   if (!routePath || routePath === '/') {
     return `${base}/`;
   }

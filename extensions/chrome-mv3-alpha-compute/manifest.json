@@ -4,7 +4,7 @@
   "short_name": "Alpha Compute",
   "version": "0.1.0",
   "description": "离线即用的大模型显存换算、云 GPU 选型与 LLM API 月度账单估算扩展，零权限侵入，一键直达 Alpha Radar Hub 实时比价。",
-  "homepage_url": "https://zghmvpgoogle.github.io/alpha-radar-hub/extensions/alpha-compute-mv3/",
+  "homepage_url": "https://alpha.19970128.xyz/extensions/alpha-compute-mv3/",
   "action": {
     "default_title": "Alpha Compute 算力与显存速算器",
     "default_popup": "popup.html",

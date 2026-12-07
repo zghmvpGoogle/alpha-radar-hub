@@ -7,7 +7,7 @@
   "summary": "使用微软官方 @vscode/vsce 打包的零依赖 .vsix 扩展，全面兼容 VS Code、Cursor 与 Windsurf。写代码或调优 Agent 提示词时无需离开编辑器，按下命令面板快捷键即可完成 DeepSeek V3 / GPT-4o / Claude Sonnet 月度 API 成本测算、7B–671B 模型显存（权重 + KV Cache + 碎片开销）换算，并一键打开 Alpha Radar Hub 实时比价页。",
   "version": "0.1.0",
   "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/extension-assets/alpha-compute-vscode-0.1.0.vsix",
-  "sha256": "6c80a57a8160585bbdd15001cddc0b7759ac6c8101f20e4beef5589f14fe0ca6",
+  "sha256": "59fba7a649771981eb45b421b496685c1365c440e55aff6f28c31c6bfcf09314",
   "installSteps": [
     "点击下方下载按钮从 GitHub Releases 免费获取 alpha-compute-vscode-0.1.0.vsix 安装包，并可对照页面 SHA256 校验完整性。",
     "在终端执行 code --install-extension alpha-compute-vscode-0.1.0.vsix（Cursor 用户执行 cursor --install-extension ...），或在扩展面板右上角「...」菜单选择「从 VSIX 安装...」。",

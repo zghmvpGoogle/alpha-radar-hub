@@ -286,7 +286,7 @@ pnpm run grok:publish
           "highlight": "省 93.69%"
         }
       ],
-      "footerNote": "zghmvpgoogle.github.io/alpha-radar-hub/"
+      "footerNote": "alpha.19970128.xyz/"
     }
   ],
   "monetizationProviderId": "<必须来自 meta.allowedProviderIds>",

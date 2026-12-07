@@ -7,7 +7,7 @@
   "summary": "严格遵循 Chrome Manifest V3 规范构建的轻量级离线扩展包（permissions 为空数组，不申请任何标签页读取或主机访问权限）。内置「GPU 显存换算」与「LLM API 月账单（含 Prompt Cache 命中率）」双标签交互面板，零注册费直接解压即可在 Ego Lite、Chrome、Edge 或 Brave 开发者模式加载运行。",
   "version": "0.1.0",
   "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/extension-assets/alpha-compute-mv3-0.1.0.zip",
-  "sha256": "6d2caf55ad8ae5f40c851e2a856b63f4a76be8478f4063665f2162fa6c36ec79",
+  "sha256": "6396f8d3ca82702ff517537ff894c743b117577b8dbb06cf5e966626e06f0e00",
   "installSteps": [
     "点击下方下载按钮获取 alpha-compute-mv3-0.1.0.zip 离线包，并将其解压到本地固定文件夹（如 ~/extensions/alpha-compute-mv3）。",
     "在 Ego Lite、Chrome 或 Edge 地址栏打开 chrome://extensions/，开启右上角「开发者模式（Developer mode）」。",

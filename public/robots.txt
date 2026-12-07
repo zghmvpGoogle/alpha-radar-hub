@@ -22,4 +22,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://zghmvpgoogle.github.io/alpha-radar-hub/sitemap.xml
+Sitemap: https://alpha.19970128.xyz/sitemap.xml
