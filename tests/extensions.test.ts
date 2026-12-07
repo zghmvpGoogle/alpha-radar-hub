@@ -56,10 +56,10 @@ describe('Product Line A: Userscripts metadata & pure functions', () => {
       expect(check.ok).toBe(true);
       expect(check.meta?.grants).toContain('none');
       expect(check.meta?.fields.downloadURL).toBe(
-        `https://zghmvpgoogle.github.io/alpha-radar-hub/userscripts/${slug}.user.js`,
+        `https://alpha.19970128.xyz/userscripts/${slug}.user.js`,
       );
       expect(check.meta?.fields.updateURL).toBe(
-        `https://zghmvpgoogle.github.io/alpha-radar-hub/userscripts/${slug}.user.js`,
+        `https://alpha.19970128.xyz/userscripts/${slug}.user.js`,
       );
     }
   });

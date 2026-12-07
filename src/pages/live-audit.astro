@@ -12,7 +12,7 @@ const defaultDisplayApiBase = liveApiBaseUrl || 'http://127.0.0.1:18787';
 
 const initialCurlSnippet = `curl -sS -X POST "${defaultDisplayApiBase}/v1/audit/seo-geo" \\
   -H "Content-Type: application/json" \\
-  -d '{"url":"https://zghmvpgoogle.github.io/alpha-radar-hub/"}' | jq`;
+  -d '{"url":"https://alpha.19970128.xyz/"}' | jq`;
 
 const initialMcpConfig = JSON.stringify(
   {
@@ -36,7 +36,7 @@ const pageJsonLd = {
   name: 'Alpha Radar Hub Live AI-SEO, Anti-Wrapper & Remote MCP Gateway',
   description:
     'Dynamic SaaS API and remote Streamable HTTP MCP server providing real-time website AI-SEO/GEO audits, GitHub repository anti-wrapper scoring, and multi-cloud GPU vs LLM breakeven advice.',
-  documentation: 'https://zghmvpgoogle.github.io/alpha-radar-hub/live-audit/',
+  documentation: 'https://alpha.19970128.xyz/live-audit/',
   provider: {
     '@type': 'Organization',
     name: 'Alpha Radar Hub',
@@ -140,7 +140,7 @@ const pageJsonLd = {
             class="la-input mono"
             type="url"
             required
-            value="https://zghmvpgoogle.github.io/alpha-radar-hub/"
+            value="https://alpha.19970128.xyz/"
             placeholder="https://example.com/"
           />
         </label>
@@ -158,8 +158,8 @@ const pageJsonLd = {
 
         <div class="la-quick-chips">
           <span class="text-muted" style="font-size: 0.78rem;">快捷体验：</span>
-          <button type="button" class="la-chip" data-seo-sample="https://zghmvpgoogle.github.io/alpha-radar-hub/">
-            alpha-radar-hub
+          <button type="button" class="la-chip" data-seo-sample="https://alpha.19970128.xyz/">
+            alpha.19970128.xyz
           </button>
           <button type="button" class="la-chip" data-seo-sample="https://docs.anthropic.com/">
             docs.anthropic.com
@@ -481,7 +481,7 @@ const pageJsonLd = {
             base +
             '/v1/audit/seo-geo" \\\n  -H "Content-Type: application/json"' +
             authLine +
-            ' \\\n  -d \'{"url":"https://zghmvpgoogle.github.io/alpha-radar-hub/"}\' | jq';
+            ' \\\n  -d \'{"url":"https://alpha.19970128.xyz/"}\' | jq';
         }
         if (snippetMcp) {
           var mcpObj = {

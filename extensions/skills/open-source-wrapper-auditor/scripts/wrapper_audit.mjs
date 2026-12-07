@@ -150,7 +150,7 @@ export function auditEntryList(entries, options = {}) {
       hasCodeFiles,
       isLikelyDocsOrListOnly,
     },
-    radarUrl: 'https://zghmvpgoogle.github.io/alpha-radar-hub/radar/',
+    radarUrl: 'https://alpha.19970128.xyz/radar/',
   };
 }
 

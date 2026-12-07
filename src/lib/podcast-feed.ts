@@ -1,7 +1,7 @@
 import { formatDuration, type EnrichedPodcastEpisode } from './data';
 
-export const PODCAST_SITE_ORIGIN = 'https://zghmvpgoogle.github.io';
-export const PODCAST_BASE_PATH = '/alpha-radar-hub';
+export const PODCAST_SITE_ORIGIN = 'https://alpha.19970128.xyz';
+export const PODCAST_BASE_PATH = '';
 export const PODCAST_PAGE_URL = `${PODCAST_SITE_ORIGIN}${PODCAST_BASE_PATH}/podcast/`;
 export const PODCAST_FEED_URL = `${PODCAST_SITE_ORIGIN}${PODCAST_BASE_PATH}/podcast.xml`;
 export const PODCAST_COVER_URL = `${PODCAST_SITE_ORIGIN}${PODCAST_BASE_PATH}/podcast-cover.png`;

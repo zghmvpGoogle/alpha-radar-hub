@@ -8,7 +8,7 @@ try {
   // Running in standalone Node/Vitest unit-test context
 }
 
-const HUB_BASE = 'https://zghmvpgoogle.github.io/alpha-radar-hub';
+const HUB_BASE = 'https://alpha.19970128.xyz';
 
 const LLM_BENCHMARKS = [
   { id: 'deepseek-chat', label: 'DeepSeek V3 ($0.28 / $0.42 per 1M)', inputPer1M: 0.28, outputPer1M: 0.42 },

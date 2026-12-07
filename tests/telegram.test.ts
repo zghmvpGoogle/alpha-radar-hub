@@ -105,8 +105,8 @@ describe('Telegram HTML escaping and chunk splitting', () => {
     // OpenRouter has empty affiliateUrl/referralParam -> clean official URL
     expect(msg).toContain('href="https://openrouter.ai/models"');
     // Archive & RSS backlinks present
-    expect(msg).toContain('https://zghmvpgoogle.github.io/alpha-radar-hub/radar/');
-    expect(msg).toContain('https://zghmvpgoogle.github.io/alpha-radar-hub/radar/rss.xml');
+    expect(msg).toContain('https://alpha.19970128.xyz/radar/');
+    expect(msg).toContain('https://alpha.19970128.xyz/radar/rss.xml');
     assertBalancedHtmlTags(msg);
   });
 

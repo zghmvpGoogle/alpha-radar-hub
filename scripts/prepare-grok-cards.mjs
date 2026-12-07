@@ -22,7 +22,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-const SITE_BASE = 'https://zghmvpgoogle.github.io/alpha-radar-hub';
+const SITE_BASE = 'https://alpha.19970128.xyz';
 const CARD_THEMES = ['cyber-emerald', 'midnight-amber', 'editorial-slate'];
 
 function readJsonSafe(filePath) {

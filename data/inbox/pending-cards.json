@@ -65,7 +65,7 @@
         "radarIds": []
       },
       "lockedFacts": {
-        "canonicalSourceUrl": "https://zghmvpgoogle.github.io/alpha-radar-hub/compare/deepseek-vs-openai-gpt4o-api-cost/",
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/deepseek-vs-openai-gpt4o-api-cost/",
         "verifiedMetrics": [
           {
             "key": "deepseek_input_1m",
@@ -185,7 +185,7 @@
         "radarIds": []
       },
       "lockedFacts": {
-        "canonicalSourceUrl": "https://zghmvpgoogle.github.io/alpha-radar-hub/compare/h100-80gb-vs-h200-141gb-cloud-training-cost/",
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/h100-80gb-vs-h200-141gb-cloud-training-cost/",
         "verifiedMetrics": [
           {
             "key": "h100_ondemand_hourly",
@@ -317,7 +317,7 @@
         "radarIds": []
       },
       "lockedFacts": {
-        "canonicalSourceUrl": "https://zghmvpgoogle.github.io/alpha-radar-hub/compare/rtx-3090-vs-l40s-inference-budget-guide/",
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/rtx-3090-vs-l40s-inference-budget-guide/",
         "verifiedMetrics": [
           {
             "key": "rtx3090_ondemand_hourly",
@@ -449,7 +449,7 @@
         "radarIds": []
       },
       "lockedFacts": {
-        "canonicalSourceUrl": "https://zghmvpgoogle.github.io/alpha-radar-hub/compare/rtx-3090-vs-rtx-4090-cloud-gpu-value/",
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/rtx-3090-vs-rtx-4090-cloud-gpu-value/",
         "verifiedMetrics": [
           {
             "key": "rtx3090_ondemand_hourly",
@@ -581,7 +581,7 @@
         "radarIds": []
       },
       "lockedFacts": {
-        "canonicalSourceUrl": "https://zghmvpgoogle.github.io/alpha-radar-hub/compare/rtx-4090-vs-a100-80gb-cloud-pricing/",
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/rtx-4090-vs-a100-80gb-cloud-pricing/",
         "verifiedMetrics": [
           {
             "key": "rtx4090_ondemand_hourly",
@@ -726,7 +726,7 @@
         "radarIds": []
       },
       "lockedFacts": {
-        "canonicalSourceUrl": "https://zghmvpgoogle.github.io/alpha-radar-hub/compare/self-hosted-70b-gpu-vs-llm-api-breakeven/",
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/self-hosted-70b-gpu-vs-llm-api-breakeven/",
         "verifiedMetrics": [
           {
             "key": "a100_80gb_monthly",
@@ -849,7 +849,7 @@
         ]
       },
       "lockedFacts": {
-        "canonicalSourceUrl": "https://zghmvpgoogle.github.io/alpha-radar-hub/radar/",
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/radar/",
         "radarEntries": [
           {
             "id": "gh-wrong-nebula-forma",

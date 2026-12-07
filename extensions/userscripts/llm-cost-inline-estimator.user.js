@@ -1,14 +1,14 @@
 // ==UserScript==
 // @name         Alpha Compute — LLM Cost & GPU VRAM Inline Estimator
-// @namespace    https://zghmvpgoogle.github.io/alpha-radar-hub/
+// @namespace    https://alpha.19970128.xyz/
 // @version      0.1.0
 // @description  在 Hugging Face、OpenRouter 与 GitHub AI 项目页展示可折叠的 Token 成本速查与自建 GPU 显存估算悬浮胶囊，一键直达 Alpha Radar Hub 实时比价。
 // @author       Alpha Radar Hub
 // @license      MIT
-// @homepageURL  https://zghmvpgoogle.github.io/alpha-radar-hub/extensions/llm-cost-inline-estimator/
+// @homepageURL  https://alpha.19970128.xyz/extensions/llm-cost-inline-estimator/
 // @supportURL   https://github.com/zghmvpGoogle/alpha-radar-hub/issues
-// @downloadURL  https://zghmvpgoogle.github.io/alpha-radar-hub/userscripts/llm-cost-inline-estimator.user.js
-// @updateURL    https://zghmvpgoogle.github.io/alpha-radar-hub/userscripts/llm-cost-inline-estimator.user.js
+// @downloadURL  https://alpha.19970128.xyz/userscripts/llm-cost-inline-estimator.user.js
+// @updateURL    https://alpha.19970128.xyz/userscripts/llm-cost-inline-estimator.user.js
 // @match        https://huggingface.co/*
 // @match        https://openrouter.ai/*
 // @match        https://github.com/*
@@ -19,7 +19,7 @@
 (function (root) {
   'use strict';
 
-  const HUB_BASE = 'https://zghmvpgoogle.github.io/alpha-radar-hub';
+  const HUB_BASE = 'https://alpha.19970128.xyz';
   const MONETIZATION = /*__MONETIZATION_CONFIG__*/ {
     runpodUrl: 'https://www.runpod.io/console/gpu-cloud',
     openrouterUrl: 'https://openrouter.ai/models',

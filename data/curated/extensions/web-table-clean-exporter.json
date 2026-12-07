@@ -6,8 +6,8 @@
   "tagline": "自动识别网页数据表格与 ARIA 网格，一键清洗换行与货币符号并导出干净 CSV / Markdown / JSON",
   "summary": "高频长尾通用效率油猴脚本。自动扫描当前网页中包含结构化数据的 HTML table 与 role=grid 表格（无表格页面静默隐藏、零打扰），支持多表格下拉切换、空白换行规范化、货币符号与千分位逗号清洗（如 $1,280.50 自动转为 1280.50），一键下载带 BOM 的 UTF-8 CSV 或复制标准 Markdown 表格与 JSON 数组。",
   "version": "0.1.0",
-  "downloadUrl": "https://zghmvpgoogle.github.io/alpha-radar-hub/userscripts/web-table-clean-exporter.user.js",
-  "sha256": "342ee05b7d44385f2353a4c4f76ba640b7cd0f76e9306d83b8ecb0fddf3bb0fb",
+  "downloadUrl": "https://alpha.19970128.xyz/userscripts/web-table-clean-exporter.user.js",
+  "sha256": "8ebfca8c814e21f3ca33cc5fe477c939165ff2c16093ea661f01ff0ad24eee73",
   "installSteps": [
     "在浏览器安装 Tampermonkey 或 Violentmonkey 扩展。",
     "点击下方「一键安装油猴脚本」打开托管在 GitHub Pages 的 .user.js 永久直链并确认安装。",

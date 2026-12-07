@@ -5,6 +5,13 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startGatewayServer } from '../packages/live-gateway/src/server.mjs';
 import {
+  DEFAULT_ALLOWED_ORIGINS,
+  extractCallerIp,
+  isLoopbackClientIp,
+  isPublicClientIp,
+  normalizeClientIp,
+} from '../packages/live-gateway/src/app.mjs';
+import {
   assertSafeUrl,
   isBlockedIp,
   safeFetch,
@@ -292,7 +299,7 @@ describe('Live Gateway HTTP API, SQLite Quota Ledger, Billing & Streamable HTTP 
           'Content-Type': 'application/json',
           'X-Forwarded-For': testIp,
         },
-        body: JSON.stringify({ url: 'https://zghmvpgoogle.github.io/alpha-radar-hub/' }),
+        body: JSON.stringify({ url: 'https://alpha.19970128.xyz/' }),
       });
       expect(res.status).toBe(200);
       const data = await res.json();
@@ -583,7 +590,7 @@ describe('Live Gateway HTTP API, SQLite Quota Ledger, Billing & Streamable HTTP 
         method: 'tools/call',
         params: {
           name: 'audit_website_ai_seo',
-          arguments: { url: 'https://zghmvpgoogle.github.io/alpha-radar-hub/' },
+          arguments: { url: 'https://alpha.19970128.xyz/' },
         },
       }),
     });
@@ -712,10 +719,13 @@ describe('Grok Sandbox Isolation, Launchd/NPS Dry-Run & Module 6 Prewarmed Valid
 
     const channels = getDistributionChannels();
     expect(channels).toHaveProperty('liveApiBaseUrl');
+    expect(channels.liveApiBaseUrl).toBe('https://alpha-api.19970128.xyz');
     expect(channels).toHaveProperty('rapidApiUrl');
 
-    expect(buildSitemapXml()).toContain('/alpha-radar-hub/live-audit/');
-    expect(buildLlmsTxtContent()).toContain('/alpha-radar-hub/live-audit/');
+    expect(buildSitemapXml()).toContain('<loc>https://alpha.19970128.xyz/live-audit/</loc>');
+    expect(buildLlmsTxtContent()).toContain('https://alpha.19970128.xyz/live-audit/');
+    expect(buildSitemapXml()).not.toContain('/alpha-radar-hub/');
+    expect(buildLlmsTxtContent()).not.toContain('/alpha-radar-hub/');
 
     // Verify in-memory ledger stats & key revoke flow directly
     const memLedger = new GatewayLedger({ dbPath: ':memory:' });
@@ -723,5 +733,143 @@ describe('Grok Sandbox Isolation, Launchd/NPS Dry-Run & Module 6 Prewarmed Valid
     expect(memLedger.revokeApiKey(k.keyPrefix).revokedCount).toBe(1);
     expect(memLedger.lookupApiKey(k.apiKey)?.revoked).toBe(true);
     memLedger.close();
+  });
+
+  it('allows https://alpha.19970128.xyz in CORS and safely extracts real public visitor IP behind loopback tunnel without trusting spoofed headers from untrusted peers', async () => {
+    expect(DEFAULT_ALLOWED_ORIGINS).toContain('https://alpha.19970128.xyz');
+    expect(DEFAULT_ALLOWED_ORIGINS).toContain('https://zghmvpgoogle.github.io');
+
+    // Helper checks: loopback, IPv4-mapped IPv6, private vs public classification
+    expect(normalizeClientIp('::ffff:127.0.0.1')).toBe('127.0.0.1');
+    expect(normalizeClientIp('[2606:4700:4700::1111]:443')).toBe('2606:4700:4700::1111');
+    expect(isLoopbackClientIp('127.0.0.1')).toBe(true);
+    expect(isLoopbackClientIp('::1')).toBe(true);
+    expect(isLoopbackClientIp('::ffff:127.0.0.1')).toBe(true);
+    expect(isLoopbackClientIp('45.91.81.96')).toBe(false);
+    expect(isPublicClientIp('8.8.8.8')).toBe(true);
+    expect(isPublicClientIp('2606:4700:4700::1111')).toBe(true);
+    expect(isPublicClientIp('127.0.0.1')).toBe(false);
+    expect(isPublicClientIp('10.0.0.5')).toBe(false);
+    expect(isPublicClientIp('192.168.1.20')).toBe(false);
+    expect(isPublicClientIp('172.20.0.1')).toBe(false);
+    expect(isPublicClientIp('169.254.169.254')).toBe(false);
+    expect(isPublicClientIp('fe80::1')).toBe(false);
+    expect(isPublicClientIp('fd00::1')).toBe(false);
+
+    const makeMockCtx = (socketRemoteAddress, headers) => {
+      const normalized = new Map(
+        Object.entries(headers || {}).map(([k, v]) => [k.toLowerCase(), v]),
+      );
+      return {
+        env: { incoming: { socket: { remoteAddress: socketRemoteAddress } } },
+        req: { header: (name) => normalized.get(name.toLowerCase()) || '' },
+      };
+    };
+
+    // 1. Loopback socket (127.0.0.1 / ::1 / ::ffff:127.0.0.1) behind Nginx + npc tunnel:
+    //    Prioritizes valid public X-Real-IP over potentially spoofed X-Forwarded-For
+    expect(
+      extractCallerIp(
+        makeMockCtx('127.0.0.1', {
+          'X-Real-IP': '1.1.1.1',
+          'X-Forwarded-For': '9.9.9.9, 1.1.1.1',
+        }),
+      ),
+    ).toBe('1.1.1.1');
+
+    //    Skips private/loopback/invalid entries in X-Real-IP / X-Forwarded-For to pick first valid public IP
+    expect(
+      extractCallerIp(
+        makeMockCtx('::ffff:127.0.0.1', {
+          'X-Real-IP': '10.0.0.2',
+          'X-Forwarded-For': 'not-an-ip, 127.0.0.1, 192.168.0.10, 8.8.4.4, 45.91.81.96',
+        }),
+      ),
+    ).toBe('8.8.4.4');
+
+    //    IPv6 loopback ::1 with IPv6 public visitor
+    expect(
+      extractCallerIp(
+        makeMockCtx('::1', {
+          'X-Real-IP': '2606:4700:4700::1111',
+        }),
+      ),
+    ).toBe('2606:4700:4700::1111');
+
+    //    Falls back to loopback socket IP when forwarded headers contain only private/invalid values
+    expect(
+      extractCallerIp(
+        makeMockCtx('127.0.0.1', {
+          'X-Real-IP': '10.0.0.1',
+          'X-Forwarded-For': '192.168.1.1, 127.0.0.1',
+        }),
+      ),
+    ).toBe('127.0.0.1');
+
+    // 2. Non-loopback untrusted TCP peer: MUST IGNORE spoofed X-Real-IP / X-Forwarded-For headers
+    expect(
+      extractCallerIp(
+        makeMockCtx('198.51.100.77', {
+          'X-Real-IP': '8.8.8.8',
+          'X-Forwarded-For': '1.1.1.1',
+          'CF-Connecting-IP': '9.9.9.9',
+        }),
+      ),
+    ).toBe('198.51.100.77');
+
+    // 3. Non-loopback explicitly trusted proxy IP: accepts valid public forwarded IP
+    expect(
+      extractCallerIp(
+        makeMockCtx('45.91.81.96', { 'X-Real-IP': '8.8.8.8' }),
+        { trustedProxies: new Set(['45.91.81.96']) },
+      ),
+    ).toBe('8.8.8.8');
+
+    // 4. Live HTTP verification: CORS origin + independent per-visitor quota buckets behind 127.0.0.1 tunnel
+    const isolated = await startGatewayServer({
+      host: '127.0.0.1',
+      port: 0,
+      dbPath: ':memory:',
+      loadEnvFile: false,
+      silent: true,
+      auditOptions: {
+        fetchImpl: makeMockPublicFetch(),
+        dnsLookup: async () => [{ address: '93.184.216.34', family: 4 }],
+      },
+    });
+    try {
+      const corsAlpha = await fetch(`${isolated.baseUrl}/healthz`, {
+        headers: { Origin: 'https://alpha.19970128.xyz' },
+      });
+      expect(corsAlpha.headers.get('access-control-allow-origin')).toBe('https://alpha.19970128.xyz');
+
+      const corsLegacy = await fetch(`${isolated.baseUrl}/healthz`, {
+        headers: { Origin: 'https://zghmvpgoogle.github.io' },
+      });
+      expect(corsLegacy.headers.get('access-control-allow-origin')).toBe('https://zghmvpgoogle.github.io');
+
+      const corsEvil = await fetch(`${isolated.baseUrl}/healthz`, {
+        headers: { Origin: 'https://evil.example' },
+      });
+      expect(corsEvil.headers.get('access-control-allow-origin')).toBeFalsy();
+
+      // Visitor A consumes 1 free audit via X-Real-IP -> remaining 2
+      const vA = await fetch(`${isolated.baseUrl}/v1/audit/seo-geo`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Real-IP': '1.1.1.1' },
+        body: JSON.stringify({ url: 'https://alpha.19970128.xyz/' }),
+      });
+      expect(vA.status).toBe(200);
+      expect((await vA.json()).quota.remaining).toBe(2);
+
+      // Visitor B via same 127.0.0.1 socket with different X-Real-IP still has full 3 remaining
+      const qB = await fetch(`${isolated.baseUrl}/v1/quota`, {
+        headers: { 'X-Real-IP': '8.8.8.8' },
+      });
+      expect(qB.status).toBe(200);
+      expect((await qB.json()).remaining).toBe(3);
+    } finally {
+      await isolated.close();
+    }
   });
 });

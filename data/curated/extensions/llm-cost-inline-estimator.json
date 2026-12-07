@@ -6,8 +6,8 @@
   "tagline": "浏览 Hugging Face、OpenRouter 与 GitHub AI 项目时，一键展开显存占用与 API 月账单估算",
   "summary": "一款零侵入、纯前端运行的 Tampermonkey / Violentmonkey 油猴脚本。打开 Hugging Face 模型页、OpenRouter 模型目录或 GitHub AI 仓库时，自动识别模型参数量并在右下角呈现可折叠悬浮胶囊，即时核算权重、KV Cache 显存需求与主流 API 月度账单，直达主站实时比价与云算力入口。",
   "version": "0.1.0",
-  "downloadUrl": "https://zghmvpgoogle.github.io/alpha-radar-hub/userscripts/llm-cost-inline-estimator.user.js",
-  "sha256": "1c400eb75763e229525ac4f4aae6a8b4de52cf2b02bbda945ef856fffd9483e2",
+  "downloadUrl": "https://alpha.19970128.xyz/userscripts/llm-cost-inline-estimator.user.js",
+  "sha256": "3cb33e688db1750bcc631330c4770c534b74356c6a5841268c39574d3d40c15d",
   "installSteps": [
     "在 Chrome、Edge、Firefox 或 Ego Lite 浏览器中安装 Tampermonkey 或 Violentmonkey 扩展。",
     "点击下方「一键安装油猴脚本」直链打开 .user.js 文件，管理器会自动弹出安装确认界面。",

@@ -19,7 +19,7 @@ const HIGH_TRAFFIC_SEO_TARGETS = [
   {
     slug: 'alpha-radar-hub-seo-geo',
     kind: 'seo-geo',
-    target: 'https://zghmvpgoogle.github.io/alpha-radar-hub/',
+    target: 'https://alpha.19970128.xyz/',
     suggestedTitle: 'Alpha Radar Hub 官网 AI-SEO 与 GEO 预热体检',
     recommendedProviderId: 'runpod',
   },

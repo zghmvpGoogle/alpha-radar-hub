@@ -1,7 +1,7 @@
 {
   "slug": "alpha-radar-hub-seo-geo",
   "kind": "seo-geo",
-  "target": "https://zghmvpgoogle.github.io/alpha-radar-hub/",
+  "target": "https://alpha.19970128.xyz/",
   "title": "Alpha Radar Hub 官网 AI-SEO 与 GEO 满分标杆预热体检",
   "updatedAt": "2026-12-07",
   "overallScore": 100,
@@ -14,8 +14,8 @@
   ],
   "recommendedProviderId": "runpod",
   "auditPayload": {
-    "targetUrl": "https://zghmvpgoogle.github.io/alpha-radar-hub/",
-    "finalUrl": "https://zghmvpgoogle.github.io/alpha-radar-hub/",
+    "targetUrl": "https://alpha.19970128.xyz/",
+    "finalUrl": "https://alpha.19970128.xyz/",
     "httpStatus": 200,
     "overallScore": 100,
     "grade": "A+",
@@ -37,14 +37,14 @@
         "hasBlockquote": true,
         "h2Count": 6,
         "describedLinkCount": 31,
-        "url": "https://zghmvpgoogle.github.io/alpha-radar-hub/llms.txt"
+        "url": "https://alpha.19970128.xyz/llms.txt"
       },
       "robotsTxt": {
         "present": true,
         "hasSitemap": true,
         "allowedCount": 6,
         "blockedCount": 0,
-        "url": "https://zghmvpgoogle.github.io/alpha-radar-hub/robots.txt"
+        "url": "https://alpha.19970128.xyz/robots.txt"
       },
       "jsonLd": {
         "validCount": 1,
@@ -61,7 +61,7 @@
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Alpha Radar Hub",
-      "url": "https://zghmvpgoogle.github.io/alpha-radar-hub/"
+      "url": "https://alpha.19970128.xyz/"
     }
   }
 }

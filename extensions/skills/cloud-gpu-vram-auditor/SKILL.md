@@ -5,7 +5,7 @@ metadata:
   version: "0.1.0"
   author: "Alpha Radar Hub"
   license: "MIT"
-  homepage: "https://zghmvpgoogle.github.io/alpha-radar-hub/extensions/cloud-gpu-vram-auditor/"
+  homepage: "https://alpha.19970128.xyz/extensions/cloud-gpu-vram-auditor/"
 ---
 
 # Cloud GPU & VRAM Auditor Skill
@@ -34,4 +34,4 @@ node scripts/vram_audit.mjs --params 70 --quant INT4 --context 8192 --concurrenc
 1. Extract the model parameter count, quantization format, target context length, and expected concurrency from the user's request.
 2. Execute `node scripts/vram_audit.mjs` with `--json` to obtain deterministic VRAM breakdown (`weightsGb`, `kvCacheGb`, `overheadGb`, `totalVramGb`) and ranked GPU recommendations.
 3. Present the exact VRAM breakdown, cheapest single/multi-GPU configuration, monthly cost estimate, and API breakeven guidance.
-4. For live real-time multi-cloud pricing across 10+ providers, link the user to `https://zghmvpgoogle.github.io/alpha-radar-hub/tools/vram-calculator/`.
+4. For live real-time multi-cloud pricing across 10+ providers, link the user to `https://alpha.19970128.xyz/tools/vram-calculator/`.

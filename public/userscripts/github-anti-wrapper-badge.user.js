@@ -1,14 +1,14 @@
 // ==UserScript==
 // @name         Alpha Radar — GitHub Anti-Wrapper Skeleton Badge
-// @namespace    https://zghmvpgoogle.github.io/alpha-radar-hub/
+// @namespace    https://alpha.19970128.xyz/
 // @version      0.1.0
 // @description  在 GitHub 仓库页纯前端读取页面可见文件目录与结构信号，即时显示工程骨架完整度 / 防套壳参考评分徽章，并直达 Alpha Radar 雷达与云端 GPU 试跑。
 // @author       Alpha Radar Hub
 // @license      MIT
-// @homepageURL  https://zghmvpgoogle.github.io/alpha-radar-hub/extensions/github-anti-wrapper-badge/
+// @homepageURL  https://alpha.19970128.xyz/extensions/github-anti-wrapper-badge/
 // @supportURL   https://github.com/zghmvpGoogle/alpha-radar-hub/issues
-// @downloadURL  https://zghmvpgoogle.github.io/alpha-radar-hub/userscripts/github-anti-wrapper-badge.user.js
-// @updateURL    https://zghmvpgoogle.github.io/alpha-radar-hub/userscripts/github-anti-wrapper-badge.user.js
+// @downloadURL  https://alpha.19970128.xyz/userscripts/github-anti-wrapper-badge.user.js
+// @updateURL    https://alpha.19970128.xyz/userscripts/github-anti-wrapper-badge.user.js
 // @match        https://github.com/*/*
 // @grant        none
 // @run-at       document-idle
@@ -17,7 +17,7 @@
 (function (root) {
   'use strict';
 
-  const HUB_BASE = 'https://zghmvpgoogle.github.io/alpha-radar-hub';
+  const HUB_BASE = 'https://alpha.19970128.xyz';
   const MONETIZATION = /*__MONETIZATION_CONFIG__*/ {
     "runpodUrl": "https://www.runpod.io/console/gpu-cloud",
     "vastaiUrl": "https://cloud.vast.ai/"

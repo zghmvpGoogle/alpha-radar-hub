@@ -6,8 +6,8 @@
   "tagline": "打开任意 GitHub 仓库首页，纯前端秒读顶层目录结构并输出工程完整度与防套壳风险评分",
   "summary": "面向技术选型与开源淘金者的防套壳辅助脚本。在 GitHub 仓库根目录页面直接解析页面可见文件树，自动检测源码目录、构建清单、测试套件、CI 工作流与纯文档特征，实时展示 0–100 骨架评分与 1–10 防套壳风险值，并提供一键前往 Alpha Radar 开源雷达与云端 GPU 试跑的快捷入口。",
   "version": "0.1.0",
-  "downloadUrl": "https://zghmvpgoogle.github.io/alpha-radar-hub/userscripts/github-anti-wrapper-badge.user.js",
-  "sha256": "a3b4b1ad435084e05d48434d095393172a1a7060c2770874378d0120430b0023",
+  "downloadUrl": "https://alpha.19970128.xyz/userscripts/github-anti-wrapper-badge.user.js",
+  "sha256": "febdb99e5c14447e21972ff973d24e0e7a95f9e1d52ee555f3f5490b3be90f31",
   "installSteps": [
     "确保浏览器已启用 Tampermonkey 或 Violentmonkey 油猴脚本管理器。",
     "点击下方「一键安装油猴脚本」链接，在弹出的脚本管理器界面确认 @match 范围为 https://github.com/*/* 并点击安装。",

@@ -21,7 +21,7 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
 export const DEVTO_API_URL = 'https://dev.to/api/articles';
-export const SITE_BASE_URL = 'https://zghmvpgoogle.github.io/alpha-radar-hub';
+export const SITE_BASE_URL = 'https://alpha.19970128.xyz';
 
 export function validateDevtoMarkdown(markdown) {
   const errors = [];

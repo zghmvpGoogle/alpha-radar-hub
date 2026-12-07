@@ -7,7 +7,7 @@
   "summary": "一款专为 AI 编程助手与自动化工作流打造的零依赖 Agent Skill 技能包。内置规范 YAML Frontmatter 的 SKILL.md 指令集与纯 Node.js 命令行脚本 scripts/vram_audit.mjs，支持按参数量、FP16/INT8/INT4 量化精度、上下文长度与并发数精确拆解权重/KV Cache/CUDA 碎片显存，并输出机器可读 JSON 推荐最具性价比云 GPU 组合。",
   "version": "0.1.0",
   "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/extension-assets/cloud-gpu-vram-auditor-0.1.0.zip",
-  "sha256": "01564cdeb616ff7cc5df1f46522eba8c4c3c15b626c6956c8364e53f592c6756",
+  "sha256": "09dc83cd0d9f9b77fec07de127d4e2f0000939ebde1becc1cce59802b3933e11",
   "installSteps": [
     "点击下方按钮从 GitHub Releases 下载 cloud-gpu-vram-auditor-0.1.0.zip 技能发布包。",
     "将压缩包解压至你的 Agent 技能目录（例如 ~/.agents/skills/ 或项目 .agents/skills/），确认目录下包含 cloud-gpu-vram-auditor/SKILL.md。",

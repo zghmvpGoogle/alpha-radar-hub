@@ -16,6 +16,7 @@
  */
 
 import crypto from 'node:crypto';
+import net from 'node:net';
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { z } from 'zod';
@@ -32,7 +33,7 @@ import {
 import { GatewayLedger, verifyHmacSha256 } from './db/ledger.mjs';
 import { runGrokDeepReview } from './grok-sandbox.mjs';
 import { handleMcpHttpRequest, MCP_TOOL_NAMES } from './mcp.mjs';
-import { assertUrlSyntaxSafe, SsrfError } from './security/ssrf.mjs';
+import { assertUrlSyntaxSafe, expandIpv6ToWords, SsrfError } from './security/ssrf.mjs';
 
 const SeoGeoRequestSchema = z.object({
   url: z.string().min(4).max(2048),
@@ -61,7 +62,8 @@ const RedeemRequestSchema = z.object({
   existingApiKey: z.string().optional(),
 });
 
-const DEFAULT_ALLOWED_ORIGINS = [
+export const DEFAULT_ALLOWED_ORIGINS = [
+  'https://alpha.19970128.xyz',
   'https://zghmvpgoogle.github.io',
   'http://localhost:4321',
   'http://127.0.0.1:4321',
@@ -79,17 +81,167 @@ function safeTimingEqual(a, b) {
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
-function extractCallerIp(req) {
-  const xff = req.header('x-forwarded-for');
-  if (xff) {
-    const first = xff.split(',')[0].trim();
-    if (first) return first;
+const NON_PUBLIC_CLIENT_IPV4_CIDRS = [
+  [0x00000000, 8],  // 0.0.0.0/8 unspecified
+  [0x0a000000, 8],  // 10.0.0.0/8 RFC1918
+  [0x64400000, 10], // 100.64.0.0/10 CGNAT
+  [0x7f000000, 8],  // 127.0.0.0/8 loopback
+  [0xa9fe0000, 16], // 169.254.0.0/16 link-local
+  [0xac100000, 12], // 172.16.0.0/12 RFC1918
+  [0xc0a80000, 16], // 192.168.0.0/16 RFC1918
+  [0xe0000000, 4],  // 224.0.0.0/4 multicast
+  [0xf0000000, 4],  // 240.0.0.0/4 reserved / broadcast
+];
+
+function parseIpv4Uint32(ip) {
+  const parts = ip.split('.');
+  if (parts.length !== 4) return null;
+  let value = 0;
+  for (const part of parts) {
+    if (!/^\d{1,3}$/.test(part)) return null;
+    const n = Number(part);
+    if (!Number.isInteger(n) || n < 0 || n > 255) return null;
+    value = ((value << 8) | n) >>> 0;
   }
-  const realIp = req.header('x-real-ip');
-  if (realIp) return realIp.trim();
-  const cfIp = req.header('cf-connecting-ip');
-  if (cfIp) return cfIp.trim();
-  return '127.0.0.1';
+  return value;
+}
+
+export function normalizeClientIp(raw) {
+  let candidate = String(raw || '').trim().replace(/^"+|"+$/g, '');
+  if (!candidate) return '';
+
+  // Bracketed IPv6 with optional :port, e.g. [::1]:8080
+  if (candidate.startsWith('[')) {
+    const closeIdx = candidate.indexOf(']');
+    if (closeIdx === -1) return '';
+    candidate = candidate.slice(1, closeIdx);
+  } else if (/^\d{1,3}(?:\.\d{1,3}){3}:\d{1,5}$/.test(candidate)) {
+    // IPv4:port
+    candidate = candidate.slice(0, candidate.lastIndexOf(':'));
+  }
+
+  const zoneIdx = candidate.indexOf('%');
+  if (zoneIdx !== -1) {
+    candidate = candidate.slice(0, zoneIdx);
+  }
+
+  candidate = candidate.trim().toLowerCase();
+  const kind = net.isIP(candidate);
+  if (kind === 4) {
+    return candidate;
+  }
+  if (kind === 6) {
+    const words = expandIpv6ToWords(candidate);
+    if (!words) return '';
+    // Unwrap IPv4-mapped IPv6 (::ffff:a.b.c.d / ::ffff:7f00:1) to canonical IPv4
+    const isV4Mapped =
+      words[0] === 0 &&
+      words[1] === 0 &&
+      words[2] === 0 &&
+      words[3] === 0 &&
+      words[4] === 0 &&
+      words[5] === 0xffff;
+    if (isV4Mapped) {
+      return `${(words[6] >>> 8) & 0xff}.${words[6] & 0xff}.${(words[7] >>> 8) & 0xff}.${words[7] & 0xff}`;
+    }
+    return candidate;
+  }
+  return '';
+}
+
+export function isLoopbackClientIp(rawIp) {
+  const ip = normalizeClientIp(rawIp);
+  if (!ip) return false;
+  const kind = net.isIP(ip);
+  if (kind === 4) {
+    const v4 = parseIpv4Uint32(ip);
+    return v4 !== null && ((v4 & 0xff000000) >>> 0) === 0x7f000000;
+  }
+  if (kind === 6) {
+    const words = expandIpv6ToWords(ip);
+    return Boolean(words && words.slice(0, 7).every((w) => w === 0) && words[7] === 1);
+  }
+  return false;
+}
+
+export function isPublicClientIp(rawIp) {
+  const ip = normalizeClientIp(rawIp);
+  if (!ip) return false;
+  const kind = net.isIP(ip);
+  if (kind === 4) {
+    const v4 = parseIpv4Uint32(ip);
+    if (v4 === null) return false;
+    return !NON_PUBLIC_CLIENT_IPV4_CIDRS.some(([base, prefix]) => {
+      const mask = prefix === 0 ? 0 : (~0 << (32 - prefix)) >>> 0;
+      return ((v4 & mask) >>> 0) === ((base & mask) >>> 0);
+    });
+  }
+  if (kind === 6) {
+    const words = expandIpv6ToWords(ip);
+    if (!words) return false;
+    if (words.every((w) => w === 0)) return false; // ::
+    if (words.slice(0, 7).every((w) => w === 0) && words[7] === 1) return false; // ::1
+    if (words.slice(0, 6).every((w) => w === 0)) return false; // IPv4-compatible ::0:0/96
+    if ((words[0] & 0xfe00) === 0xfc00) return false; // fc00::/7 ULA
+    if ((words[0] & 0xffc0) === 0xfe80) return false; // fe80::/10 link-local
+    if ((words[0] & 0xffc0) === 0xfec0) return false; // fec0::/10 site-local
+    if ((words[0] & 0xff00) === 0xff00) return false; // ff00::/8 multicast
+    return true;
+  }
+  return false;
+}
+
+export function extractCallerIp(c, options = {}) {
+  const trustedProxies = options.trustedProxies || new Set();
+  const bindings = c?.env?.server ? c.env.server : c?.env;
+  const rawSocketIp =
+    options.socketRemoteAddress ??
+    bindings?.incoming?.socket?.remoteAddress ??
+    bindings?.incoming?.connection?.remoteAddress ??
+    '';
+  const socketIp = normalizeClientIp(rawSocketIp);
+
+  // Only trust forwarded client IP headers when TCP peer is loopback (e.g. Nginx + npc tunnel)
+  // or an explicitly configured trusted proxy IP. Never blindly trust spoofed headers from untrusted peers.
+  const isTrustedPeer =
+    Boolean(socketIp) && (isLoopbackClientIp(socketIp) || trustedProxies.has(socketIp));
+
+  if (!isTrustedPeer) {
+    return socketIp || '127.0.0.1';
+  }
+
+  const getHeader = (name) => {
+    if (typeof c?.req?.header === 'function') return c.req.header(name) || '';
+    if (typeof c?.header === 'function') return c.header(name) || '';
+    return '';
+  };
+
+  const candidates = [];
+  const realIp = getHeader('x-real-ip');
+  if (realIp) {
+    for (const part of realIp.split(',')) {
+      candidates.push(part);
+    }
+  }
+  const xff = getHeader('x-forwarded-for');
+  if (xff) {
+    for (const part of xff.split(',')) {
+      candidates.push(part);
+    }
+  }
+  const cfIp = getHeader('cf-connecting-ip');
+  if (cfIp) {
+    candidates.push(cfIp);
+  }
+
+  for (const rawCandidate of candidates) {
+    const normalized = normalizeClientIp(rawCandidate);
+    if (normalized && isPublicClientIp(normalized)) {
+      return normalized;
+    }
+  }
+
+  return socketIp || '127.0.0.1';
 }
 
 function extractApiKeyFromHeaders(getHeader) {
@@ -135,6 +287,15 @@ export function createGatewayApp(options = {}) {
     ...DEFAULT_ALLOWED_ORIGINS,
     ...extraOrigins,
     ...(options.allowedOrigins || []),
+  ]);
+
+  const extraTrustedProxies = String(process.env.GATEWAY_TRUSTED_PROXIES || '')
+    .split(',')
+    .map((s) => normalizeClientIp(s))
+    .filter(Boolean);
+  const trustedProxies = new Set([
+    ...extraTrustedProxies,
+    ...(options.trustedProxies || []).map((s) => normalizeClientIp(s)).filter(Boolean),
   ]);
 
   const auditOptions = options.auditOptions || {};
@@ -430,7 +591,7 @@ export function createGatewayApp(options = {}) {
 
   // 2b. Quota inspection for frontend API Key panel
   app.get('/v1/quota', (c) => {
-    const ip = extractCallerIp(c.req);
+    const ip = extractCallerIp(c, { trustedProxies });
     const auth = resolveAuth((k) => c.req.header(k), ip);
     if (auth.error) {
       return c.json({ ok: false, error: auth.error.code, message: auth.error.message }, auth.error.status);
@@ -480,7 +641,7 @@ export function createGatewayApp(options = {}) {
 
   // 3. POST /v1/audit/seo-geo
   app.post('/v1/audit/seo-geo', async (c) => {
-    const ip = extractCallerIp(c.req);
+    const ip = extractCallerIp(c, { trustedProxies });
     const auth = resolveAuth((k) => c.req.header(k), ip);
     if (auth.error) {
       return c.json({ ok: false, error: auth.error.code, message: auth.error.message }, auth.error.status);
@@ -612,7 +773,7 @@ export function createGatewayApp(options = {}) {
 
   // 4. POST /v1/audit/github-repo
   app.post('/v1/audit/github-repo', async (c) => {
-    const ip = extractCallerIp(c.req);
+    const ip = extractCallerIp(c, { trustedProxies });
     const auth = resolveAuth((k) => c.req.header(k), ip);
     if (auth.error) {
       return c.json({ ok: false, error: auth.error.code, message: auth.error.message }, auth.error.status);
@@ -691,7 +852,7 @@ export function createGatewayApp(options = {}) {
 
   // 5. POST /v1/advisor/compute
   app.post('/v1/advisor/compute', async (c) => {
-    const ip = extractCallerIp(c.req);
+    const ip = extractCallerIp(c, { trustedProxies });
     const auth = resolveAuth((k) => c.req.header(k), ip);
     if (auth.error) {
       return c.json({ ok: false, error: auth.error.code, message: auth.error.message }, auth.error.status);
@@ -849,7 +1010,7 @@ export function createGatewayApp(options = {}) {
 
   // 8. ALL /mcp — Remote Streamable HTTP MCP Server
   app.all('/mcp', async (c) => {
-    const ip = extractCallerIp(c.req);
+    const ip = extractCallerIp(c, { trustedProxies });
     const auth = resolveAuth((k) => c.req.header(k), ip);
     return handleMcpHttpRequest(c.req.raw, {
       auth,

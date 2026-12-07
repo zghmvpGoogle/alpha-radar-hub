@@ -377,7 +377,7 @@ export async function safeFetch(rawUrl, options = {}) {
   const fetchImpl = options.fetchImpl || globalThis.fetch;
   const method = options.method || 'GET';
   const headers = {
-    'User-Agent': 'AlphaRadarLiveGateway/1.0 (+https://zghmvpgoogle.github.io/alpha-radar-hub/live-audit/)',
+    'User-Agent': 'AlphaRadarLiveGateway/1.0 (+https://alpha.19970128.xyz/live-audit/)',
     Accept: 'text/html,application/xhtml+xml,application/json,text/plain;q=0.9,*/*;q=0.8',
     ...(options.headers || {}),
   };
