@@ -187,6 +187,7 @@ export function buildLlmsTxtContent(): string {
     `- [Multi-Cloud GPU Real-Time Filter](${SITE_URL}gpu/): Filter RTX 4090, L40S, A100 80GB, H100, and H200 on-demand and spot hourly/monthly cloud rates from dstackai/gpuhunt snapshots.`,
     `- [LLM API Monthly Bill Calculator](${SITE_URL}llm/): Estimate monthly API spend across OpenAI, Anthropic, DeepSeek, Google Gemini, Groq, and OpenRouter with custom token ratios and prompt cache hit rates.`,
     `- [LLM VRAM & Self-Host vs API Breakeven Calculator](${SITE_URL}tools/vram-calculator/): Calculate 7B-671B model weights plus KV cache VRAM and compare self-hosted GPU rental vs direct API break-even thresholds.`,
+    `- [Live AI-SEO & Anti-Wrapper API / Remote MCP Console](${SITE_URL}live-audit/): Real-time website AI-SEO & GEO auditing, GitHub repo anti-wrapper verification, compute advisor API, and remote Streamable HTTP MCP endpoint (/mcp).`,
     '',
     '## 3:4 Visual Intelligence Card Decks',
     `- [Visual Card Gallery](${SITE_URL}cards/): Browse ${cardDecks.length} curated 3:4 visual card decks with interactive slide preview, one-click Xiaohongshu/WeChat/X/Dev.to copy, and high-res PNG zip downloads.`,
@@ -357,6 +358,7 @@ export function collectSitemapEntries(): SitemapEntry[] {
     { loc: `${SITE_URL}podcast/`, lastmod: latestDate, changefreq: 'daily', priority: '0.8' },
     { loc: `${SITE_URL}extensions/`, lastmod: latestDate, changefreq: 'weekly', priority: '0.8' },
     { loc: `${SITE_URL}cards/`, lastmod: latestDate, changefreq: 'daily', priority: '0.9' },
+    { loc: `${SITE_URL}live-audit/`, lastmod: latestDate, changefreq: 'daily', priority: '0.9' },
   ];
 
   for (const cmp of comparisons) {

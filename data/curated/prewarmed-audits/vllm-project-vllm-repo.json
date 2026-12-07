@@ -1,0 +1,78 @@
+{
+  "slug": "vllm-project-vllm-repo",
+  "kind": "github-repo",
+  "target": "vllm-project/vllm",
+  "title": "vLLM 推理引擎仓库防套壳审计与云 GPU 部署预热档案",
+  "updatedAt": "2026-12-07",
+  "overallScore": 100,
+  "grade": "A+",
+  "summary": "vllm-project/vllm 拥有 98,373 Stars（日均增速 70.42 Stars/天）与 25,819 Forks，顶层结构包含完整 CMakeLists.txt、benchmarks、tests、.github CI 及 Apache-2.0 协议，防套壳风险仅 1/10（hardcore-alpha 硬核原创），推荐搭配 Vast.ai A100 80GB 竞价/按需实例部署高吞吐推理服务。",
+  "highlights": [
+    "防套壳风险指数 1/10（hardcore-alpha）：具备真实 C++/CUDA 构建清单（CMakeLists.txt）、基准测试与多套 CI 流水线",
+    "社区活跃度极高：98,373 Stars、25,819 Forks、日均净增 70.42 Stars，且持续高频推送主干提交",
+    "云算力部署锚点：A100 80GB 在 Vast.ai 竞价低至 $0.50/h（约 $365/月）、按需低至 $0.57/h（约 $416.10/月）"
+  ],
+  "recommendedProviderId": "vastai",
+  "auditPayload": {
+    "repo": "vllm-project/vllm",
+    "sourceUrl": "https://github.com/vllm-project/vllm",
+    "overallScore": 100,
+    "wrapperRiskScore": 1,
+    "verdictTag": "hardcore-alpha",
+    "stats": {
+      "stars": 98373,
+      "forks": 25819,
+      "openIssues": 12038,
+      "ageDays": 1397,
+      "starsPerDay": 70.42
+    },
+    "signals": {
+      "hasSourceDir": true,
+      "hasTests": true,
+      "hasBuildManifest": true,
+      "hasCiWorkflow": true,
+      "hasLicense": true,
+      "isDocsOnly": false,
+      "primaryLanguage": "Python",
+      "license": "Apache-2.0",
+      "topLevelFilesCount": 34,
+      "topLevelSample": [
+        ".github",
+        "CMakeLists.txt",
+        "LICENSE",
+        "README.md",
+        "benchmarks",
+        "cmake",
+        "csrc",
+        "tests",
+        "vllm"
+      ]
+    },
+    "gpuRecommendations": [
+      {
+        "gpuModel": "A100 80GB",
+        "vramGb": 80,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.5,
+        "monthlyPriceUsd": 365,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "A100 80GB",
+        "vramGb": 80,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.57,
+        "monthlyPriceUsd": 416.1,
+        "outboundUrl": "https://cloud.vast.ai/"
+      }
+    ]
+  },
+  "remediationTemplates": {
+    "deployCommand": "docker run --gpus all -p 8000:8000 vllm/vllm-openai:latest --model Qwen/Qwen2.5-32B-Instruct --quantization awq --max-model-len 8192",
+    "recommendedGpu": "1x A100 80GB (Vast.ai $0.50/h Spot or $0.57/h On-Demand) for 32B-70B quantized serving"
+  }
+}

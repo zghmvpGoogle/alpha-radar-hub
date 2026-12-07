@@ -1,0 +1,874 @@
+/**
+ * Hono Dynamic SaaS API, Billing Gateway & Remote Streamable HTTP MCP Server
+ * (`packages/live-gateway/src/app.mjs`).
+ *
+ * Routes:
+ * - GET  /healthz
+ * - GET  /v1/meta
+ * - GET  /v1/quota
+ * - GET  /v1/prewarmed
+ * - POST /v1/audit/seo-geo
+ * - POST /v1/audit/github-repo
+ * - POST /v1/advisor/compute
+ * - POST /v1/billing/redeem
+ * - POST /v1/billing/webhook
+ * - ALL  /mcp
+ */
+
+import crypto from 'node:crypto';
+import { Hono } from 'hono';
+import { cors } from 'hono/cors';
+import { z } from 'zod';
+import { adviseCompute } from './auditors/compute.mjs';
+import { auditGitHubRepo } from './auditors/github-repo.mjs';
+import { auditWebsiteSeoGeo } from './auditors/seo-geo.mjs';
+import {
+  DEFAULT_ENV_FILE,
+  DEFAULT_REPO_ROOT,
+  loadGatewayEnvFile,
+  loadMonetizationConfig,
+  loadSnapshots,
+} from './config-loader.mjs';
+import { GatewayLedger, verifyHmacSha256 } from './db/ledger.mjs';
+import { runGrokDeepReview } from './grok-sandbox.mjs';
+import { handleMcpHttpRequest, MCP_TOOL_NAMES } from './mcp.mjs';
+import { assertUrlSyntaxSafe, SsrfError } from './security/ssrf.mjs';
+
+const SeoGeoRequestSchema = z.object({
+  url: z.string().min(4).max(2048),
+  deepAiReview: z.boolean().optional().default(false),
+  bypassCache: z.boolean().optional().default(false),
+});
+
+const GitHubRepoRequestSchema = z.object({
+  repo: z.string().min(3).max(300),
+  bypassCache: z.boolean().optional().default(false),
+});
+
+const ComputeAdvisorRequestSchema = z.object({
+  paramsBillions: z.number().positive().max(2000),
+  quantization: z.enum(['FP16', 'INT8', 'INT4']).optional().default('INT4'),
+  contextLength: z.number().int().min(512).max(2_000_000).optional().default(8192),
+  concurrency: z.number().int().min(1).max(256).optional().default(4),
+  dailyTokensMillions: z.number().positive().max(100_000).optional().default(10),
+  inputOutputRatio: z.number().min(0.05).max(0.95).optional().default(0.75),
+  preferredPricing: z.enum(['all', 'on-demand', 'spot']).optional().default('on-demand'),
+});
+
+const RedeemRequestSchema = z.object({
+  code: z.string().min(4).max(128),
+  label: z.string().min(1).max(80).optional().default('web-redeem'),
+  existingApiKey: z.string().optional(),
+});
+
+const DEFAULT_ALLOWED_ORIGINS = [
+  'https://zghmvpgoogle.github.io',
+  'http://localhost:4321',
+  'http://127.0.0.1:4321',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+  'http://127.0.0.1:18787',
+  'http://localhost:18787',
+];
+
+function safeTimingEqual(a, b) {
+  if (!a || !b) return false;
+  const bufA = Buffer.from(String(a), 'utf8');
+  const bufB = Buffer.from(String(b), 'utf8');
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function extractCallerIp(req) {
+  const xff = req.header('x-forwarded-for');
+  if (xff) {
+    const first = xff.split(',')[0].trim();
+    if (first) return first;
+  }
+  const realIp = req.header('x-real-ip');
+  if (realIp) return realIp.trim();
+  const cfIp = req.header('cf-connecting-ip');
+  if (cfIp) return cfIp.trim();
+  return '127.0.0.1';
+}
+
+function extractApiKeyFromHeaders(getHeader) {
+  const authHeader = getHeader('authorization') || '';
+  if (/^Bearer\s+/i.test(authHeader)) {
+    return authHeader.replace(/^Bearer\s+/i, '').trim();
+  }
+  const xKey = getHeader('x-api-key') || '';
+  return xKey.trim();
+}
+
+export function createGatewayApp(options = {}) {
+  const startedAtMs = Date.now();
+  const repoRoot = options.repoRoot || DEFAULT_REPO_ROOT;
+  if (options.loadEnvFile !== false) {
+    loadGatewayEnvFile(options.envFile || DEFAULT_ENV_FILE);
+  }
+
+  const host = options.host || process.env.GATEWAY_HOST || '127.0.0.1';
+  const port = Number(options.port ?? process.env.GATEWAY_PORT ?? 18787);
+
+  const ledger =
+    options.ledger ||
+    new GatewayLedger({
+      dbPath: options.dbPath,
+      freeDailyLimit: options.freeDailyLimit,
+    });
+
+  const snapshots = options.snapshots || loadSnapshots(repoRoot);
+  const monetizationConfig = options.monetizationConfig || loadMonetizationConfig(repoRoot);
+
+  // Sync Grok Module 6 prewarmed audits into SQLite on startup
+  const prewarmedSyncedCount = ledger.syncPrewarmedAudits(snapshots.prewarmedAudits || []);
+
+  const getSecret = (name, optKey) =>
+    options[optKey] !== undefined ? options[optKey] : process.env[name] || '';
+
+  const extraOrigins = String(process.env.GATEWAY_ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const allowedOrigins = new Set([
+    ...DEFAULT_ALLOWED_ORIGINS,
+    ...extraOrigins,
+    ...(options.allowedOrigins || []),
+  ]);
+
+  const auditOptions = options.auditOptions || {};
+  const grokOptions = options.grokOptions || {};
+
+  function resolveAuth(getHeader, callerIp) {
+    const rapidSecret = getSecret('RAPIDAPI_PROXY_SECRET', 'rapidApiProxySecret');
+    const incomingRapidSecret = getHeader('x-rapidapi-proxy-secret') || '';
+    if (rapidSecret && incomingRapidSecret && safeTimingEqual(incomingRapidSecret, rapidSecret)) {
+      const rapidUser = (getHeader('x-rapidapi-user') || 'rapidapi-user').trim();
+      return {
+        tier: 'paid',
+        authMode: 'rapidapi',
+        subjectId: `rapidapi:${rapidUser}`,
+        ip: callerIp,
+        rapidUser,
+      };
+    }
+
+    const rawKey = extractApiKeyFromHeaders(getHeader);
+    if (rawKey) {
+      const keyRecord = ledger.lookupApiKey(rawKey);
+      if (!keyRecord || keyRecord.revoked) {
+        return {
+          tier: 'free',
+          authMode: 'invalid-key',
+          subjectId: callerIp,
+          ip: callerIp,
+          error: {
+            status: 401,
+            code: 'INVALID_API_KEY',
+            message: 'API key is invalid or has been revoked.',
+          },
+        };
+      }
+      return {
+        tier: 'paid',
+        authMode: 'api-key',
+        rawKey,
+        keyRecord,
+        subjectId: keyRecord.keyPrefix,
+        ip: callerIp,
+      };
+    }
+
+    return {
+      tier: 'free',
+      authMode: 'anonymous-ip',
+      subjectId: callerIp,
+      ip: callerIp,
+    };
+  }
+
+  function chargeQuota(auth, { cost = 1, endpoint, channel = 'http', target = '', cacheHit = false }) {
+    if (auth.authMode === 'rapidapi') {
+      ledger.recordUsage({
+        subjectType: 'rapidapi',
+        subjectId: auth.subjectId,
+        endpoint,
+        channel: 'rapidapi',
+        creditsCharged: 0,
+        statusCode: 200,
+        cacheHit,
+        target,
+      });
+      return {
+        ok: true,
+        quota: {
+          mode: 'rapidapi',
+          user: auth.rapidUser,
+          meteredBy: 'RapidAPI',
+        },
+      };
+    }
+
+    if (auth.authMode === 'api-key') {
+      const deducted = ledger.deductApiKeyCredits(auth.rawKey, cost);
+      if (!deducted.ok) {
+        ledger.recordUsage({
+          subjectType: 'api-key',
+          subjectId: auth.subjectId,
+          endpoint,
+          channel,
+          creditsCharged: 0,
+          statusCode: 402,
+          cacheHit,
+          target,
+        });
+        return {
+          ok: false,
+          status: 402,
+          code: 'INSUFFICIENT_CREDITS',
+          message: `Insufficient API credits (need ${cost}, remaining ${deducted.key?.credits ?? 0}). Redeem a top-up code at POST /v1/billing/redeem.`,
+          quota: {
+            mode: 'api-key',
+            keyPrefix: auth.subjectId,
+            creditsRemaining: deducted.key?.credits ?? 0,
+            costRequired: cost,
+          },
+        };
+      }
+
+      ledger.recordUsage({
+        subjectType: 'api-key',
+        subjectId: auth.subjectId,
+        endpoint,
+        channel,
+        creditsCharged: cost,
+        statusCode: 200,
+        cacheHit,
+        target,
+      });
+      return {
+        ok: true,
+        quota: {
+          mode: 'api-key',
+          keyPrefix: deducted.key.keyPrefix,
+          creditsCharged: cost,
+          creditsRemaining: deducted.key.credits,
+          totalUsed: deducted.key.totalUsed,
+        },
+      };
+    }
+
+    // Anonymous IP daily free quota
+    const consumed = ledger.consumeIpQuota(auth.ip, 1);
+    if (!consumed.ok) {
+      ledger.recordUsage({
+        subjectType: 'anonymous-ip',
+        subjectId: auth.ip,
+        endpoint,
+        channel,
+        creditsCharged: 0,
+        statusCode: 429,
+        cacheHit,
+        target,
+      });
+      return {
+        ok: false,
+        status: 429,
+        code: 'FREE_QUOTA_EXCEEDED',
+        message: `Daily free limit (${consumed.limit}/day per IP) reached. Provide an ak_live_ API key or subscribe via RapidAPI for unlimited metered audits.`,
+        quota: {
+          mode: 'free-ip',
+          dayUtc: consumed.dayUtc,
+          limit: consumed.limit,
+          used: consumed.used,
+          remaining: 0,
+        },
+      };
+    }
+
+    ledger.recordUsage({
+      subjectType: 'anonymous-ip',
+      subjectId: auth.ip,
+      endpoint,
+      channel,
+      creditsCharged: 0,
+      statusCode: 200,
+      cacheHit,
+      target,
+    });
+    return {
+      ok: true,
+      quota: {
+        mode: 'free-ip',
+        dayUtc: consumed.dayUtc,
+        limit: consumed.limit,
+        used: consumed.used,
+        remaining: consumed.remaining,
+      },
+    };
+  }
+
+  const app = new Hono();
+
+  // CORS middleware for GitHub Pages frontend, local Astro dev/preview, and MCP clients
+  app.use(
+    '*',
+    cors({
+      origin: (origin) => {
+        if (!origin) return '*';
+        if (allowedOrigins.has(origin)) return origin;
+        if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return origin;
+        return '';
+      },
+      allowMethods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
+      allowHeaders: [
+        'Content-Type',
+        'Authorization',
+        'X-API-Key',
+        'X-RapidAPI-Proxy-Secret',
+        'X-RapidAPI-User',
+        'X-Signature',
+        'X-SkillPay-Signature',
+        'X-Gumroad-Signature',
+        'Mcp-Session-Id',
+        'MCP-Protocol-Version',
+      ],
+      exposeHeaders: ['Mcp-Session-Id', 'X-Gateway-Cache'],
+      maxAge: 600,
+    }),
+  );
+
+  // 1. Health check
+  app.get('/healthz', (c) => {
+    const stats = ledger.getStats();
+    return c.json({
+      ok: true,
+      service: 'alpha-live-gateway',
+      version: '1.0.0',
+      status: 'healthy',
+      timestamp: new Date().toISOString(),
+      uptimeSeconds: Math.round((Date.now() - startedAtMs) / 1000),
+      listen: `${host}:${port}`,
+      prewarmedAuditsCount: stats.prewarmedCount,
+      snapshots: {
+        gpuOffers: snapshots.gpuSnapshot?.meta?.totalOffers || 0,
+        llmModels: snapshots.llmSnapshot?.meta?.selectedCount || 0,
+        latestRadarDate: snapshots.latestRadar?.date || null,
+      },
+    });
+  });
+
+  // 2. Meta & capability manifest
+  app.get('/v1/meta', (c) => {
+    const stats = ledger.getStats();
+    const prewarmed = ledger.listPrewarmedAudits().map((item) => ({
+      slug: item.slug,
+      kind: item.kind,
+      target: item.target,
+      title: item.title,
+      overallScore: item.overallScore,
+      grade: item.grade,
+      updatedAt: item.updatedAt,
+    }));
+
+    return c.json({
+      service: 'Alpha Radar Hub Live Gateway',
+      version: '1.0.0',
+      runtime: {
+        nodeVersion: process.version,
+        sqliteEngine: 'node:sqlite (DatabaseSync)',
+        uptimeSeconds: Math.round((Date.now() - startedAtMs) / 1000),
+      },
+      snapshots: {
+        gpuFetchedAt: snapshots.gpuSnapshot?.meta?.fetchedAt || '',
+        gpuOffers: snapshots.gpuSnapshot?.meta?.totalOffers || 0,
+        llmFetchedAt: snapshots.llmSnapshot?.meta?.fetchedAt || '',
+        llmModels: snapshots.llmSnapshot?.meta?.selectedCount || 0,
+        latestRadarDate: snapshots.latestRadar?.date || null,
+      },
+      prewarmedCache: {
+        syncedOnStartup: prewarmedSyncedCount,
+        totalCached: stats.prewarmedCount,
+        entries: prewarmed,
+      },
+      pricingAndQuotas: {
+        freeAnonymousTier: {
+          dailyLimitPerIp: ledger.freeDailyLimit,
+          includesRemediationTemplates: false,
+          includesGrokDeepReview: false,
+        },
+        paidApiKeyTier: {
+          keyPrefix: 'ak_live_',
+          standardAuditCredits: 1,
+          deepAiReviewCredits: 3,
+          includesRemediationTemplates: true,
+          includesGrokDeepReview: true,
+        },
+        rapidApiTier: {
+          header: 'X-RapidAPI-Proxy-Secret',
+          configured: Boolean(getSecret('RAPIDAPI_PROXY_SECRET', 'rapidApiProxySecret')),
+          includesRemediationTemplates: true,
+        },
+      },
+      endpoints: {
+        healthz: 'GET /healthz',
+        meta: 'GET /v1/meta',
+        quota: 'GET /v1/quota',
+        prewarmed: 'GET /v1/prewarmed',
+        seoGeoAudit: 'POST /v1/audit/seo-geo',
+        githubRepoAudit: 'POST /v1/audit/github-repo',
+        computeAdvisor: 'POST /v1/advisor/compute',
+        billingRedeem: 'POST /v1/billing/redeem',
+        billingWebhook: 'POST /v1/billing/webhook',
+        remoteMcp: 'ALL /mcp',
+      },
+      mcpTools: MCP_TOOL_NAMES,
+      channels: monetizationConfig?.channels || {},
+    });
+  });
+
+  // 2b. Quota inspection for frontend API Key panel
+  app.get('/v1/quota', (c) => {
+    const ip = extractCallerIp(c.req);
+    const auth = resolveAuth((k) => c.req.header(k), ip);
+    if (auth.error) {
+      return c.json({ ok: false, error: auth.error.code, message: auth.error.message }, auth.error.status);
+    }
+    if (auth.authMode === 'rapidapi') {
+      return c.json({
+        ok: true,
+        tier: 'paid',
+        mode: 'rapidapi',
+        user: auth.rapidUser,
+        meteredBy: 'RapidAPI',
+      });
+    }
+    if (auth.authMode === 'api-key') {
+      return c.json({
+        ok: true,
+        tier: 'paid',
+        mode: 'api-key',
+        keyPrefix: auth.keyRecord.keyPrefix,
+        label: auth.keyRecord.label,
+        creditsRemaining: auth.keyRecord.credits,
+        totalUsed: auth.keyRecord.totalUsed,
+        lastUsedAt: auth.keyRecord.lastUsedAt,
+      });
+    }
+    const ipQuota = ledger.getIpQuotaStatus(ip);
+    return c.json({
+      ok: true,
+      tier: 'free',
+      mode: 'free-ip',
+      dayUtc: ipQuota.dayUtc,
+      limit: ipQuota.limit,
+      used: ipQuota.used,
+      remaining: ipQuota.remaining,
+    });
+  });
+
+  // 2c. Prewarmed showcase list
+  app.get('/v1/prewarmed', (c) => {
+    const items = ledger.listPrewarmedAudits();
+    return c.json({
+      ok: true,
+      count: items.length,
+      items,
+    });
+  });
+
+  // 3. POST /v1/audit/seo-geo
+  app.post('/v1/audit/seo-geo', async (c) => {
+    const ip = extractCallerIp(c.req);
+    const auth = resolveAuth((k) => c.req.header(k), ip);
+    if (auth.error) {
+      return c.json({ ok: false, error: auth.error.code, message: auth.error.message }, auth.error.status);
+    }
+
+    let body;
+    try {
+      body = await c.req.json();
+    } catch {
+      return c.json({ ok: false, error: 'INVALID_JSON', message: 'Request body must be valid JSON.' }, 400);
+    }
+
+    const parsed = SeoGeoRequestSchema.safeParse(body);
+    if (!parsed.success) {
+      return c.json(
+        { ok: false, error: 'VALIDATION_ERROR', issues: parsed.error.issues },
+        400,
+      );
+    }
+
+    const { url, deepAiReview, bypassCache } = parsed.data;
+
+    // SSRF syntactic & literal IP barrier FIRST (before quota or cache!)
+    try {
+      assertUrlSyntaxSafe(url);
+    } catch (err) {
+      if (err instanceof SsrfError) {
+        return c.json(
+          { ok: false, error: err.code, message: err.message, details: err.details },
+          err.statusCode || 403,
+        );
+      }
+      return c.json({ ok: false, error: 'INVALID_URL', message: err.message }, 400);
+    }
+
+    const isPaid = auth.tier === 'paid';
+    const wantsDeep = Boolean(deepAiReview && isPaid);
+    const cost = wantsDeep ? 3 : 1;
+
+    const prewarmed =
+      !bypassCache && !wantsDeep ? ledger.getPrewarmedAudit('seo-geo', url) : null;
+
+    // Enforce quota / billing
+    const quotaCheck = chargeQuota(auth, {
+      cost,
+      endpoint: '/v1/audit/seo-geo',
+      channel: 'http',
+      target: url,
+      cacheHit: Boolean(prewarmed),
+    });
+    if (!quotaCheck.ok) {
+      return c.json(
+        {
+          ok: false,
+          error: quotaCheck.code,
+          message: quotaCheck.message,
+          quota: quotaCheck.quota,
+        },
+        quotaCheck.status,
+      );
+    }
+
+    let report;
+    let cacheHit = false;
+    try {
+      if (prewarmed) {
+        cacheHit = true;
+        c.header('X-Gateway-Cache', 'PREWARMED-HIT');
+        report = {
+          ...(prewarmed.auditPayload || {}),
+          targetUrl: prewarmed.target,
+          finalUrl: prewarmed.target,
+          overallScore: prewarmed.overallScore,
+          grade: prewarmed.grade,
+          summary: prewarmed.summary,
+          highlights: prewarmed.highlights,
+          remediationTemplates: prewarmed.remediationTemplates,
+          prewarmedSlug: prewarmed.slug,
+          updatedAt: prewarmed.updatedAt,
+          latencyMs: 1,
+        };
+      } else {
+        c.header('X-Gateway-Cache', 'LIVE-MISS');
+        report = await auditWebsiteSeoGeo(url, auditOptions);
+      }
+    } catch (err) {
+      if (err instanceof SsrfError) {
+        return c.json(
+          { ok: false, error: err.code, message: err.message, details: err.details },
+          err.statusCode || 403,
+        );
+      }
+      const status = err.statusCode || (err.code === 'FETCH_TIMEOUT' ? 504 : 502);
+      return c.json({ ok: false, error: err.code || 'AUDIT_FAILED', message: err.message }, status);
+    }
+
+    let grokDeepReview = null;
+    if (wantsDeep) {
+      grokDeepReview = await runGrokDeepReview(report, grokOptions);
+    }
+
+    if (!isPaid) {
+      const { remediationTemplates: _locked, ...summaryReport } = report;
+      return c.json({
+        ok: true,
+        tier: 'free',
+        cacheHit,
+        quota: quotaCheck.quota,
+        audit: summaryReport,
+        deepAiReviewSkipped: deepAiReview ? 'Deep AI review requires a paid ak_live_ API key or RapidAPI.' : undefined,
+        unlockHint: {
+          lockedFields: ['remediationTemplates', 'grokDeepReview'],
+          message:
+            '免费层仅返回评分摘要与问题诊断；升级至付费 API Key（ak_live_）或 RapidAPI 即可解锁完整可复制的 /llms.txt、robots.txt、JSON-LD 修复代码模板及沙箱 Grok 深度点评。',
+          redeemEndpoint: '/v1/billing/redeem',
+        },
+      });
+    }
+
+    return c.json({
+      ok: true,
+      tier: auth.authMode,
+      cacheHit,
+      quota: quotaCheck.quota,
+      audit: report,
+      ...(grokDeepReview ? { grokDeepReview } : {}),
+    });
+  });
+
+  // 4. POST /v1/audit/github-repo
+  app.post('/v1/audit/github-repo', async (c) => {
+    const ip = extractCallerIp(c.req);
+    const auth = resolveAuth((k) => c.req.header(k), ip);
+    if (auth.error) {
+      return c.json({ ok: false, error: auth.error.code, message: auth.error.message }, auth.error.status);
+    }
+
+    let body;
+    try {
+      body = await c.req.json();
+    } catch {
+      return c.json({ ok: false, error: 'INVALID_JSON', message: 'Request body must be valid JSON.' }, 400);
+    }
+
+    const parsed = GitHubRepoRequestSchema.safeParse(body);
+    if (!parsed.success) {
+      return c.json({ ok: false, error: 'VALIDATION_ERROR', issues: parsed.error.issues }, 400);
+    }
+
+    const { repo, bypassCache } = parsed.data;
+    const prewarmed = !bypassCache ? ledger.getPrewarmedAudit('github-repo', repo) : null;
+
+    const quotaCheck = chargeQuota(auth, {
+      cost: 1,
+      endpoint: '/v1/audit/github-repo',
+      channel: 'http',
+      target: repo,
+      cacheHit: Boolean(prewarmed),
+    });
+    if (!quotaCheck.ok) {
+      return c.json(
+        { ok: false, error: quotaCheck.code, message: quotaCheck.message, quota: quotaCheck.quota },
+        quotaCheck.status,
+      );
+    }
+
+    try {
+      if (prewarmed) {
+        c.header('X-Gateway-Cache', 'PREWARMED-HIT');
+        return c.json({
+          ok: true,
+          tier: auth.tier,
+          cacheHit: true,
+          quota: quotaCheck.quota,
+          audit: {
+            ...(prewarmed.auditPayload || {}),
+            repo: prewarmed.target,
+            overallScore: prewarmed.overallScore,
+            grade: prewarmed.grade,
+            summary: prewarmed.summary,
+            highlights: prewarmed.highlights,
+            prewarmedSlug: prewarmed.slug,
+            updatedAt: prewarmed.updatedAt,
+            latencyMs: 1,
+          },
+        });
+      }
+
+      c.header('X-Gateway-Cache', 'LIVE-MISS');
+      const report = await auditGitHubRepo(repo, {
+        ...auditOptions,
+        gpuSnapshot: snapshots.gpuSnapshot,
+        monetizationConfig,
+      });
+
+      return c.json({
+        ok: true,
+        tier: auth.tier,
+        cacheHit: false,
+        quota: quotaCheck.quota,
+        audit: report,
+      });
+    } catch (err) {
+      const status = err.statusCode || 502;
+      return c.json({ ok: false, error: err.code || 'GITHUB_AUDIT_FAILED', message: err.message }, status);
+    }
+  });
+
+  // 5. POST /v1/advisor/compute
+  app.post('/v1/advisor/compute', async (c) => {
+    const ip = extractCallerIp(c.req);
+    const auth = resolveAuth((k) => c.req.header(k), ip);
+    if (auth.error) {
+      return c.json({ ok: false, error: auth.error.code, message: auth.error.message }, auth.error.status);
+    }
+
+    let body;
+    try {
+      body = await c.req.json();
+    } catch {
+      return c.json({ ok: false, error: 'INVALID_JSON', message: 'Request body must be valid JSON.' }, 400);
+    }
+
+    const parsed = ComputeAdvisorRequestSchema.safeParse(body);
+    if (!parsed.success) {
+      return c.json({ ok: false, error: 'VALIDATION_ERROR', issues: parsed.error.issues }, 400);
+    }
+
+    const advice = adviseCompute(parsed.data, {
+      gpuSnapshot: snapshots.gpuSnapshot,
+      llmSnapshot: snapshots.llmSnapshot,
+      monetizationConfig,
+    });
+
+    ledger.recordUsage({
+      subjectType: auth.authMode,
+      subjectId: auth.subjectId,
+      endpoint: '/v1/advisor/compute',
+      channel: auth.authMode === 'rapidapi' ? 'rapidapi' : 'http',
+      creditsCharged: 0,
+      statusCode: 200,
+      cacheHit: true,
+      target: `${parsed.data.paramsBillions}B-${parsed.data.quantization}`,
+    });
+
+    return c.json({
+      ok: true,
+      tier: auth.tier,
+      advisor: advice,
+    });
+  });
+
+  // 6. POST /v1/billing/redeem
+  app.post('/v1/billing/redeem', async (c) => {
+    let body;
+    try {
+      body = await c.req.json();
+    } catch {
+      return c.json({ ok: false, error: 'INVALID_JSON', message: 'Request body must be valid JSON.' }, 400);
+    }
+
+    const parsed = RedeemRequestSchema.safeParse(body);
+    if (!parsed.success) {
+      return c.json({ ok: false, error: 'VALIDATION_ERROR', issues: parsed.error.issues }, 400);
+    }
+
+    const result = ledger.redeemCode(parsed.data);
+    if (!result.ok) {
+      return c.json(result, result.error === 'ALREADY_REDEEMED' ? 409 : 400);
+    }
+    return c.json(result, 200);
+  });
+
+  // 7. POST /v1/billing/webhook (SkillPay / LemonSqueezy / Gumroad)
+  app.post('/v1/billing/webhook', async (c) => {
+    const rawBody = await c.req.text();
+    let payload;
+    try {
+      payload = JSON.parse(rawBody);
+    } catch {
+      return c.json({ ok: false, error: 'INVALID_JSON', message: 'Webhook body must be JSON.' }, 400);
+    }
+
+    const provider = String(
+      c.req.query('provider') ||
+        c.req.header('x-billing-provider') ||
+        payload.provider ||
+        (c.req.header('x-signature') ? 'lemonsqueezy' : 'skillpay'),
+    )
+      .trim()
+      .toLowerCase();
+
+    const secretMap = {
+      lemonsqueezy:
+        getSecret('LEMONSQUEEZY_WEBHOOK_SECRET', 'lemonSqueezyWebhookSecret') ||
+        getSecret('GATEWAY_BILLING_SECRET', 'billingSecret'),
+      gumroad:
+        getSecret('GUMROAD_WEBHOOK_SECRET', 'gumroadWebhookSecret') ||
+        getSecret('GATEWAY_BILLING_SECRET', 'billingSecret'),
+      skillpay:
+        getSecret('SKILLPAY_WEBHOOK_SECRET', 'skillPayWebhookSecret') ||
+        getSecret('GATEWAY_BILLING_SECRET', 'billingSecret'),
+    };
+    const secret = secretMap[provider] || getSecret('GATEWAY_BILLING_SECRET', 'billingSecret');
+
+    if (!secret) {
+      return c.json(
+        {
+          ok: false,
+          error: 'WEBHOOK_SECRET_NOT_CONFIGURED',
+          message: `Billing webhook secret for "${provider}" is not configured.`,
+        },
+        503,
+      );
+    }
+
+    const signature =
+      c.req.header('x-signature') ||
+      c.req.header('x-skillpay-signature') ||
+      c.req.header('x-gumroad-signature') ||
+      '';
+
+    if (!verifyHmacSha256(rawBody, signature, secret)) {
+      return c.json(
+        { ok: false, error: 'INVALID_SIGNATURE', message: 'Webhook HMAC-SHA256 signature verification failed.' },
+        401,
+      );
+    }
+
+    const orderId = String(
+      payload.orderId || payload.order_id || payload.data?.id || payload.sale_id || '',
+    ).trim();
+    const eventId = String(
+      payload.eventId || payload.event_id || `${provider}:${orderId}`,
+    ).trim();
+    const eventType = String(
+      payload.eventType || payload.meta?.event_name || 'order_paid',
+    ).trim();
+    const credits = Math.max(
+      1,
+      Math.floor(Number(payload.credits || payload.meta?.custom_data?.credits || 100)),
+    );
+    const customerLabel = String(
+      payload.label ||
+        payload.email ||
+        payload.data?.attributes?.user_email ||
+        `${provider}-${orderId}`,
+    ).slice(0, 80);
+
+    if (!orderId) {
+      return c.json({ ok: false, error: 'MISSING_ORDER_ID', message: 'Webhook payload missing orderId.' }, 400);
+    }
+
+    const grant = ledger.recordWebhookGrant({
+      eventId,
+      provider,
+      eventType,
+      orderId,
+      credits,
+      label: customerLabel,
+      payload,
+    });
+
+    return c.json(grant, 200);
+  });
+
+  // 8. ALL /mcp — Remote Streamable HTTP MCP Server
+  app.all('/mcp', async (c) => {
+    const ip = extractCallerIp(c.req);
+    const auth = resolveAuth((k) => c.req.header(k), ip);
+    return handleMcpHttpRequest(c.req.raw, {
+      auth,
+      ledger,
+      snapshots,
+      monetizationConfig,
+      chargeQuota,
+      auditOptions,
+      grokOptions,
+    });
+  });
+
+  return {
+    app,
+    ledger,
+    snapshots,
+    monetizationConfig,
+    prewarmedSyncedCount,
+    host,
+    port,
+  };
+}

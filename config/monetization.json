@@ -6,7 +6,9 @@
     "openVsxUrl": "",
     "skillPayUrl": "",
     "gumroadUrl": "",
-    "apifyActorUrl": "https://github.com/zghmvpGoogle/alpha-seo-audit-actor"
+    "apifyActorUrl": "https://github.com/zghmvpGoogle/alpha-seo-audit-actor",
+    "liveApiBaseUrl": "",
+    "rapidApiUrl": ""
   },
   "providers": {
     "runpod": {
