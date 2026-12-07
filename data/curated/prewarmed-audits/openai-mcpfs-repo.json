@@ -1,0 +1,74 @@
+{
+  "slug": "openai-mcpfs-repo",
+  "kind": "github-repo",
+  "target": "openai/mcpfs",
+  "title": "openai/mcpfs 仓库防套壳审计与 MCP 文件系统预热档案",
+  "updatedAt": "2026-12-07",
+  "overallScore": 100,
+  "grade": "A+",
+  "summary": "openai/mcpfs 在最新雷达快照中为 2,829 Stars、日均 505.2 Stars、Forks 156、开放 Issue 39、仓库年龄 5.6 天。顶层 14 项包含 Cargo.toml、src/、tests/、fusefs/、virtiofs/、vfs/ 与 examples/，主语言 Rust，协议 Apache-2.0，不是纯文档列表。防套壳风险按硬核原创记 1/10。README 写明这是开发者演示，尚未达到生产就绪，只应挂载可信任的 MCP 服务。",
+  "highlights": [
+    "防套壳风险 1/10（hardcore-alpha）：顶层 14 项含 Cargo.toml、src/、tests/、fusefs/ 与 virtiofs/，repoSignals 标记并非纯文档仓库",
+    "实时快照：2,829 Stars，日均 505.2，Forks 156，开放 Issue 39，年龄 5.6 天，标签为 ★ 2,829 · 505.2/day",
+    "构建清单在，CI 不在：hasTests、hasSrcDir、hasPackageManifest 为真，hasCiWorkflows 与 hasDockerfile 为假",
+    "README 原文提醒：mcpfs 是开发者演示，不是生产就绪，只应配合可信任的 MCP 服务使用"
+  ],
+  "recommendedProviderId": "openrouter",
+  "auditPayload": {
+    "repo": "openai/mcpfs",
+    "sourceUrl": "https://github.com/openai/mcpfs",
+    "description": "MCP Filesystem Tools",
+    "overallScore": 100,
+    "wrapperRiskScore": 1,
+    "verdictTag": "hardcore-alpha",
+    "stats": {
+      "stars": 2829,
+      "forks": 156,
+      "openIssues": 39,
+      "ageDays": 5.6,
+      "starsPerDay": 505.2,
+      "label": "★ 2,829 · 505.2/day"
+    },
+    "signals": {
+      "hasSourceDir": true,
+      "hasTests": true,
+      "hasBuildManifest": true,
+      "hasCiWorkflow": false,
+      "hasDockerfile": false,
+      "isDocsOnly": false,
+      "primaryLanguage": "Rust",
+      "license": "Apache-2.0",
+      "topLevelFilesCount": 14,
+      "hasPackageManifest": ["Cargo.toml"],
+      "topLevelSample": [
+        ".gitignore",
+        "Cargo.lock",
+        "Cargo.toml",
+        "LICENSE",
+        "NOTICE",
+        "README.md",
+        "examples/",
+        "fusefs/",
+        "ioctl/",
+        "scripts/",
+        "src/",
+        "tests/",
+        "vfs/",
+        "virtiofs/"
+      ]
+    }
+  },
+  "remediationTemplates": {
+    "buildCommand": "cargo build --workspace --locked --release",
+    "trustBoundary": "Only mount MCP servers you trust. The project readme states mcpfs is a developer demo and is not production ready.",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "mcpfs",
+      "codeRepository": "https://github.com/openai/mcpfs",
+      "programmingLanguage": "Rust",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "description": "Expose one or more MCP servers as a read-only filesystem via Linux FUSE or virtio-fs."
+    }
+  }
+}

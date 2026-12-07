@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generatedAt": "2026-12-07T09:27:10.908Z",
+    "generatedAt": "2026-12-07T13:39:57.174Z",
     "radarSourceType": "curated-radar",
-    "gpuSnapshotFetchedAt": "2026-12-07T09:27:01.907359Z",
-    "llmSnapshotFetchedAt": "2026-12-07T09:26:56.009Z",
+    "gpuSnapshotFetchedAt": "2026-12-07T13:39:45.925091Z",
+    "llmSnapshotFetchedAt": "2026-12-07T13:39:34.086Z",
     "existingEpisodeCount": 1,
     "existingEpisodes": [
       {
@@ -186,18 +186,18 @@
         {
           "gpuModel": "RTX 4090",
           "vramGb": 24,
-          "cheapestOnDemandUsd": 0.33,
+          "cheapestOnDemandUsd": 0.32,
           "cheapestOnDemandProvider": "Vast.ai",
-          "cheapestSpotUsd": 0.28,
-          "cheapestSpotProvider": "Vast.ai",
+          "cheapestSpotUsd": 0.31,
+          "cheapestSpotProvider": "RunPod",
           "offerCount": 5
         },
         {
           "gpuModel": "L40S",
           "vramGb": 48,
-          "cheapestOnDemandUsd": 0.49,
+          "cheapestOnDemandUsd": 0.48,
           "cheapestOnDemandProvider": "Vast.ai",
-          "cheapestSpotUsd": 0.45,
+          "cheapestSpotUsd": 0.44,
           "cheapestSpotProvider": "Vast.ai",
           "offerCount": 12
         },
@@ -206,16 +206,16 @@
           "vramGb": 80,
           "cheapestOnDemandUsd": 0.57,
           "cheapestOnDemandProvider": "Vast.ai",
-          "cheapestSpotUsd": 0.23,
+          "cheapestSpotUsd": 0.5,
           "cheapestSpotProvider": "Vast.ai",
           "offerCount": 15
         },
         {
           "gpuModel": "H100 80GB",
           "vramGb": 80,
-          "cheapestOnDemandUsd": 2.21,
+          "cheapestOnDemandUsd": 2.09,
           "cheapestOnDemandProvider": "Vast.ai",
-          "cheapestSpotUsd": 0.79,
+          "cheapestSpotUsd": 0.9,
           "cheapestSpotProvider": "Nebius",
           "offerCount": 14
         },
@@ -224,7 +224,7 @@
           "vramGb": 141,
           "cheapestOnDemandUsd": 3.59,
           "cheapestOnDemandProvider": "RunPod",
-          "cheapestSpotUsd": 0.9,
+          "cheapestSpotUsd": 0.99,
           "cheapestSpotProvider": "Nebius",
           "offerCount": 12
         }

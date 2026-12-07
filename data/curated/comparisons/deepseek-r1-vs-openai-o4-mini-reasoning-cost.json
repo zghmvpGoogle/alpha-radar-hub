@@ -1,0 +1,93 @@
+{
+  "slug": "deepseek-r1-vs-openai-o4-mini-reasoning-cost",
+  "title": "DeepSeek R1 vs OpenAI o4-mini 深度推理 Token 月账单对比",
+  "subtitle": "同一套日均 1.5 万次推理请求、25% 缓存命中下，两款推理模型的真实月花费差在哪里",
+  "category": "llm-vs-llm",
+  "updatedAt": "2026-12-07",
+  "summary": "依据 litellm 定价快照，DeepSeek R1 (Reasoner) 输入 0.28 USD/1M、输出 0.42 USD/1M，缓存读取 0.028 USD/1M；OpenAI o4-mini 输入 1.1 USD/1M、输出 4.4 USD/1M，缓存读取 0.275 USD/1M。工单测算场景为日均 15,000 次请求、每次输入 1800 token、输出 1200 token、缓存命中 25%，对应月账单 R1 为 402.57 美元、o4-mini 为 3099.94 美元，派生节省比例 87.01%。",
+  "verdict": "纯推理账单上，DeepSeek R1 在这套 15,000 次每日请求里月花费 402.57 美元，OpenAI o4-mini 为 3099.94 美元，派生节省比例 87.01%。输出单价是主要杠杆：R1 为 0.42 USD/1M，o4-mini 为 4.4 USD/1M。需要把长链思维、代码证明和批量结构化提取压到可控成本时，先把主流量放到 R1；只有合同、区域可用性或既有工具链锁死在 OpenAI 时，再把难例留在 o4-mini。",
+  "primaryProviders": ["deepseek", "openai"],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_r1_input_1m",
+      "label": "DeepSeek R1 (Reasoner) 输入单价",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-reasoner",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_r1_output_1m",
+      "label": "DeepSeek R1 (Reasoner) 输出单价",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-reasoner",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "o4_mini_input_1m",
+      "label": "OpenAI o4-mini 输入单价",
+      "value": 1.1,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "o4-mini",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "o4_mini_output_1m",
+      "label": "OpenAI o4-mini 输出单价",
+      "value": 4.4,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "o4-mini",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "DeepSeek R1 (Reasoner)", "OpenAI o4-mini", "差异与结论"],
+    "rows": [
+      ["输入单价", "0.28 USD/1M", "1.1 USD/1M", "快照输入单价 R1 为 0.28，o4-mini 为 1.1"],
+      ["输出单价", "0.42 USD/1M", "4.4 USD/1M", "快照输出单价 R1 为 0.42，o4-mini 为 4.4"],
+      ["缓存读取单价", "0.028 USD/1M", "0.275 USD/1M", "cacheReadPer1M 原样为 0.028 与 0.275"],
+      ["基准月账单", "402.57 USD/mo", "3099.94 USD/mo", "派生节省比例为 87.01%"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "日均 15,000 次请求，每次输入 1800 token、输出 1200 token，缓存命中率 25%，月账单直接采用工单派生结果。",
+    "highlights": [
+      "DeepSeek R1 在该场景下的派生月账单为 402.57 美元，输入单价 0.28 USD/1M，输出单价 0.42 USD/1M，缓存读取 0.028 USD/1M。",
+      "OpenAI o4-mini 在同一场景下的派生月账单为 3099.94 美元，输入单价 1.1 USD/1M，输出单价 4.4 USD/1M，缓存读取 0.275 USD/1M。",
+      "两边月账单的派生节省比例为 87.01%。输出单价从 0.42 到 4.4 是长思维链场景里账单被拉开的主要公开价差。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "主流量放到 DeepSeek R1",
+      "audience": "批量推理与代码证明团队",
+      "reason": "在日均 15,000 次、1800 入 1200 出、25% 缓存命中的工单场景里，R1 月账单为 402.57 美元。输出单价 0.42 USD/1M，适合把长思维链和批量提取先压在这条线路上。",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "难例再留在 OpenAI o4-mini",
+      "audience": "已锁定 OpenAI 工具链的团队",
+      "reason": "o4-mini 同一场景月账单为 3099.94 美元，输出单价 4.4 USD/1M。当区域可用性、企业合同或现有 Responses 工具链要求留在 OpenAI 时，用它承接无法迁移的难例。",
+      "providerId": "openai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "这组月账单包含缓存命中吗？",
+      "answer": "包含。工单场景写明日均 15,000 次请求、每次输入 1800 token、输出 1200 token、缓存命中 25%。派生月账单因此是 R1 402.57 美元、o4-mini 3099.94 美元，节省比例 87.01%。缓存读取单价分别是快照中的 0.028 与 0.275 USD/1M。"
+    },
+    {
+      "question": "推理任务为什么要单独看输出单价？",
+      "answer": "思维链会把大量 token 写在输出侧。本快照里 R1 输出是 0.42 USD/1M，o4-mini 输出是 4.4 USD/1M。输入价差是 0.28 对 1.1，输出价差更大，所以长答案场景应先看输出单价再决定路由。"
+    },
+    {
+      "question": "什么时候仍应把流量留在 o4-mini？",
+      "answer": "月账单更高并不自动等于不能用。若现有评测、数据驻留或工具调用协议已经锁在 OpenAI，o4-mini 仍是同场景下的对照线路，月账单 3099.94 美元。能迁移的批量推理则先走 R1 的 402.57 美元账单。"
+    }
+  ]
+}

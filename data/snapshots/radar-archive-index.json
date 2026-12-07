@@ -1,7 +1,7 @@
 {
   "meta": {
-    "updatedAt": "2026-12-07T09:27:01.993Z",
-    "totalIndexed": 23
+    "updatedAt": "2026-12-07T13:39:46.031Z",
+    "totalIndexed": 24
   },
   "candidates": [
     {
@@ -302,6 +302,19 @@
         "label": "★ 1,171 · 344.4/day"
       },
       "firstCapturedAt": "2026-12-07T09:25:04.731Z"
+    },
+    {
+      "id": "gh-wrong-nebula-sculta",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/wrong-nebula/sculta",
+      "verifiedStats": {
+        "primaryValue": 12234,
+        "primaryUnit": "stars",
+        "secondaryValue": 2548.8,
+        "secondaryUnit": "stars/day",
+        "label": "★ 12,234 · 2548.8/day"
+      },
+      "firstCapturedAt": "2026-12-07T13:39:46.031Z"
     }
   ]
 }

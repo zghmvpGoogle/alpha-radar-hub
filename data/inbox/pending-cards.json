@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generatedAt": "2026-12-07T11:04:05.862Z",
-    "gpuSnapshotFetchedAt": "2026-12-07T09:37:04.327075Z",
-    "llmSnapshotFetchedAt": "2026-12-07T09:36:58.121Z",
+    "generatedAt": "2026-12-07T13:39:57.319Z",
+    "gpuSnapshotFetchedAt": "2026-12-07T13:39:45.925091Z",
+    "llmSnapshotFetchedAt": "2026-12-07T13:39:34.086Z",
     "latestRadarDate": "2026-12-07",
     "existingCardDeckCount": 3,
     "totalCandidates": 7,
@@ -885,7 +885,7 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090OnDemandUsd": 0.32,
           "rtx4090SpotUsd": 0.31,
           "a100OnDemandUsd": 0.57,
           "a100SpotUsd": 0.5,

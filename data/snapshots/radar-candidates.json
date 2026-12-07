@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": "2.0.0",
-    "fetchedAt": "2026-12-07T09:27:01.993Z",
+    "fetchedAt": "2026-12-07T13:39:46.031Z",
     "githubWindowDays": 7,
     "githubMinStars": 25,
     "hnWindowHours": 72,
@@ -26,10 +26,10 @@
   },
   "candidates": [
     {
-      "id": "gh-wrong-nebula-forma",
+      "id": "gh-wrong-nebula-sculta",
       "kind": "github-alpha",
-      "title": "wrong-nebula/forma",
-      "sourceUrl": "https://github.com/wrong-nebula/forma",
+      "title": "wrong-nebula/sculta",
+      "sourceUrl": "https://github.com/wrong-nebula/sculta",
       "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
       "language": "Rust",
       "license": "GPL-3.0",
@@ -45,18 +45,18 @@
       ],
       "createdAt": "2026-12-02T18:09:07Z",
       "verifiedStats": {
-        "primaryValue": 11880,
+        "primaryValue": 12234,
         "primaryUnit": "stars",
-        "secondaryValue": 2582.6,
+        "secondaryValue": 2548.8,
         "secondaryUnit": "stars/day",
-        "label": "★ 11,880 · 2582.6/day"
+        "label": "★ 12,234 · 2548.8/day"
       },
       "extraMetrics": {
-        "stars": 11880,
-        "forks": 968,
-        "openIssues": 156,
-        "ageDays": 4.6,
-        "starsPerDay": 2582.6
+        "stars": 12234,
+        "forks": 988,
+        "openIssues": 160,
+        "ageDays": 4.8,
+        "starsPerDay": 2548.8
       },
       "topLevelEntries": [
         ".github/",
@@ -101,7 +101,7 @@
         "entryCount": 29,
         "isLikelyDocsOrListOnly": false
       },
-      "readmeExcerpt": "# Forma\n\n**A ~1.7 MB native / ~0.8 MB WASM pure-Rust headless 3D polyhedral modeling engine built for AI agents — CLI, WASM, and MCP server.**\n\n<p align=\"center\">\n  <img src=\"assets/readme_hero.png\" alt=\"Forma — Pure-Rust Rewrite of Headless Blender for AI Agents\" width=\"100%\" />\n</p>\n\nForma replaces headless Blender's 3D mesh modeling, boolean, and studio-preview workflow for AI agents with a single pure-Rust binary—trading the 953 MB desktop stack and brittle `bpy` scripting for a compact declarative pipe language (`Forma-Pipe`), semantic edge/face selectors, strict-by-default manifold CSG booleans, transactional snapshots, and a built-in zero-GPU studio renderer.\n\n| Metric | Stock Headless Blender 5.3 (`bpy`) | **Forma** | Improvement |\n|---|---:|---:|---:|\n| **Cold-Start Eval + GLB Export** | 1,306.8 ms | **15.3 ms** 8-model suite (`3.9 ms` batch flange) | **~77×–89× faster** |\n| **Completion Tokens (12-model avg)** | 294,661 total | **84,551 total** | **3.49× fewer** (up to **15.5×**) |\n| **Pass Rate (12 models / 9 labs)** | 79.1% (`bpy`) | **95.5% – 100%** | **+16.4 pp** |\n| **Binary / Install Footprint** | 953 MB | **~1.7–1.8 MB** native (**~0.8–0.99 MB** WASM) | **~530× smaller** |\n| **Peak Memory RSS** | 223 MB | **~6–14 MB** (`6.1 MB` macOS / `13.5 MB` Linux) | **~16×–36× less RAM** |\n| **MCP Tool Schema Budget** | — | **900 `o200k` tokens** (4 tools, Native = WASM) | Fused 1-turn `eval+out[]` |\n\n---\n\n## Features\n\n- **Declarative `Forma-Pipe` Language:** Chain primitives and ops cleanly (`box | bevel | shell | cut`) with semantic selectors (`vertical`, `top_rim`, `bottom_rim`, `outer_rim`, `top`, `sides`)—zero fragile integer vertex indices.\n- **Fast, Watertight Pure-Rust Kernel:** Double-precision polyhedral mesh kernel (watertight manifold polygons/triangles), BVH-localized booleans with automatic batch chunking & fallback for multi-hole patterns, Link-Condition coplanar mesh simplification, ring-preserving bevels, shell/solidify, crease-aware Catmull-Clark subsurf, `pipe`, `loft` (`segs` 8..128), helical `thread`, `sweep`, `text3d`, and `pattern_linear`/`pattern_radial`.\n- **Spatial Constraints, Feature Queries & Deterministic Craftsmanship Lint:** Relational placement (`| on(base)`, `| align(axis, min|center|max, val)`), BVH-accelerated 3D `clearance(a, b)`, 2D `section(part, z)` loop/area queries, deterministic `features(part)` geometric fact extraction (planes, bores/bosses, symmetry, `min`/`p01`/`med` wall thickness — cached lazily per part and available via `forma inspect <mesh>` or MCP `inspect(part=...)`), Euler genus (`g`) diagnostics, and `forma lint` / `--critique` / MCP `inspect({ lint: true })` (zero-ML-weight craftsmanship checks + pairwise assembly contact graph: `INTERSECTING`, `CONTACT`, `NEAR_GAP`, `DISJOINT`; emits 0 extra tokens on clean builds).\n- **Zero-GPU Rendering & Blueprints:** Built-in 4-view (`quad`) or single-view (`front|back|right|left|top|iso`) studio PNG renderer with branchless SSAO-lite + depth silh",
+      "readmeExcerpt": "# Sculta\n\n**A ~1.7 MB native / ~0.8 MB WASM pure-Rust headless 3D polyhedral modeling engine built for AI agents — CLI, WASM, and MCP server.**\n\n<p align=\"center\">\n  <img src=\"assets/readme_hero.png\" alt=\"Sculta — Pure-Rust Rewrite of Headless Blender for AI Agents\" width=\"100%\" />\n</p>\n\nSculta replaces headless Blender's 3D mesh modeling, boolean, and studio-preview workflow for AI agents with a single pure-Rust binary—trading the 953 MB desktop stack and brittle `bpy` scripting for a compact declarative pipe language (`Sculta-Pipe`), semantic edge/face selectors, strict-by-default manifold CSG booleans, transactional snapshots, and a built-in zero-GPU studio renderer.\n\n| Metric | Stock Headless Blender 5.3 (`bpy`) | **Sculta** | Improvement |\n|---|---:|---:|---:|\n| **Cold-Start Eval + GLB Export** | 1,306.8 ms | **15.3 ms** 8-model suite (`3.9 ms` batch flange) | **~77×–89× faster** |\n| **Completion Tokens (12-model avg)** | 294,661 total | **84,551 total** | **3.49× fewer** (up to **15.5×**) |\n| **Pass Rate (12 models / 9 labs)** | 79.1% (`bpy`) | **95.5% – 100%** | **+16.4 pp** |\n| **Binary / Install Footprint** | 953 MB | **~1.7–1.8 MB** native (**~0.8–0.99 MB** WASM) | **~530× smaller** |\n| **Peak Memory RSS** | 223 MB | **~6–14 MB** (`6.1 MB` macOS / `13.5 MB` Linux) | **~16×–36× less RAM** |\n| **MCP Tool Schema Budget** | — | **900 `o200k` tokens** (4 tools, Native = WASM) | Fused 1-turn `eval+out[]` |\n\n---\n\n## Features\n\n- **Declarative `Sculta-Pipe` Language:** Chain primitives and ops cleanly (`box | bevel | shell | cut`) with semantic selectors (`vertical`, `top_rim`, `bottom_rim`, `outer_rim`, `top`, `sides`)—zero fragile integer vertex indices.\n- **Fast, Watertight Pure-Rust Kernel:** Double-precision polyhedral mesh kernel (watertight manifold polygons/triangles), BVH-localized booleans with automatic batch chunking & fallback for multi-hole patterns, Link-Condition coplanar mesh simplification, ring-preserving bevels, shell/solidify, crease-aware Catmull-Clark subsurf, `pipe`, `loft` (`segs` 8..128), helical `thread`, `sweep`, `text3d`, and `pattern_linear`/`pattern_radial`.\n- **Spatial Constraints, Feature Queries & Deterministic Craftsmanship Lint:** Relational placement (`| on(base)`, `| align(axis, min|center|max, val)`), BVH-accelerated 3D `clearance(a, b)`, 2D `section(part, z)` loop/area queries, deterministic `features(part)` geometric fact extraction (planes, bores/bosses, symmetry, `min`/`p01`/`med` wall thickness — cached lazily per part and available via `sculta inspect <mesh>` or MCP `inspect(part=...)`), Euler genus (`g`) diagnostics, and `sculta lint` / `--critique` / MCP `inspect({ lint: true })` (zero-ML-weight craftsmanship checks + pairwise assembly contact graph: `INTERSECTING`, `CONTACT`, `NEAR_GAP`, `DISJOINT`; emits 0 extra tokens on clean builds).\n- **Zero-GPU Rendering & Blueprints:** Built-in 4-view (`quad`) or single-view (`front|back|right|left|top|iso`) studio PNG renderer with branchless SSAO-lite + de",
       "dataSource": "github_api_live"
     },
     {
@@ -115,18 +115,18 @@
       "topics": [],
       "createdAt": "2026-12-05T11:09:19Z",
       "verifiedStats": {
-        "primaryValue": 7164,
+        "primaryValue": 7892,
         "primaryUnit": "stars",
-        "secondaryValue": 3770.5,
+        "secondaryValue": 3758.1,
         "secondaryUnit": "stars/day",
-        "label": "★ 7,164 · 3770.5/day"
+        "label": "★ 7,892 · 3758.1/day"
       },
       "extraMetrics": {
-        "stars": 7164,
-        "forks": 1298,
-        "openIssues": 834,
-        "ageDays": 1.9,
-        "starsPerDay": 3770.5
+        "stars": 7892,
+        "forks": 1397,
+        "openIssues": 1039,
+        "ageDays": 2.1,
+        "starsPerDay": 3758.1
       },
       "topLevelEntries": [
         ".cargo/",
@@ -174,18 +174,18 @@
       "topics": [],
       "createdAt": "2026-12-02T08:36:55Z",
       "verifiedStats": {
-        "primaryValue": 4695,
+        "primaryValue": 4805,
         "primaryUnit": "stars",
-        "secondaryValue": 939,
+        "secondaryValue": 924,
         "secondaryUnit": "stars/day",
-        "label": "★ 4,695 · 939/day"
+        "label": "★ 4,805 · 924/day"
       },
       "extraMetrics": {
-        "stars": 4695,
-        "forks": 297,
-        "openIssues": 40,
-        "ageDays": 5,
-        "starsPerDay": 939
+        "stars": 4805,
+        "forks": 306,
+        "openIssues": 43,
+        "ageDays": 5.2,
+        "starsPerDay": 924
       },
       "topLevelEntries": [
         ".gitattributes",
@@ -233,18 +233,18 @@
       "topics": [],
       "createdAt": "2026-12-01T22:52:12Z",
       "verifiedStats": {
-        "primaryValue": 2749,
+        "primaryValue": 2829,
         "primaryUnit": "stars",
-        "secondaryValue": 509.1,
+        "secondaryValue": 505.2,
         "secondaryUnit": "stars/day",
-        "label": "★ 2,749 · 509.1/day"
+        "label": "★ 2,829 · 505.2/day"
       },
       "extraMetrics": {
-        "stars": 2749,
-        "forks": 152,
-        "openIssues": 36,
-        "ageDays": 5.4,
-        "starsPerDay": 509.1
+        "stars": 2829,
+        "forks": 156,
+        "openIssues": 39,
+        "ageDays": 5.6,
+        "starsPerDay": 505.2
       },
       "topLevelEntries": [
         ".gitignore",
@@ -289,18 +289,18 @@
       ],
       "createdAt": "2026-11-30T08:15:42Z",
       "verifiedStats": {
-        "primaryValue": 2117,
+        "primaryValue": 2244,
         "primaryUnit": "stars",
-        "secondaryValue": 302.4,
+        "secondaryValue": 311.7,
         "secondaryUnit": "stars/day",
-        "label": "★ 2,117 · 302.4/day"
+        "label": "★ 2,244 · 311.7/day"
       },
       "extraMetrics": {
-        "stars": 2117,
-        "forks": 82,
+        "stars": 2244,
+        "forks": 88,
         "openIssues": 1,
-        "ageDays": 7,
-        "starsPerDay": 302.4
+        "ageDays": 7.2,
+        "starsPerDay": 311.7
       },
       "topLevelEntries": [
         ".claude-plugin/",
@@ -334,18 +334,18 @@
       "topics": [],
       "createdAt": "2026-12-02T20:52:39Z",
       "verifiedStats": {
-        "primaryValue": 1756,
+        "primaryValue": 1780,
         "primaryUnit": "stars",
-        "secondaryValue": 390.2,
+        "secondaryValue": 378.7,
         "secondaryUnit": "stars/day",
-        "label": "★ 1,756 · 390.2/day"
+        "label": "★ 1,780 · 378.7/day"
       },
       "extraMetrics": {
-        "stars": 1756,
-        "forks": 202,
+        "stars": 1780,
+        "forks": 207,
         "openIssues": 8,
-        "ageDays": 4.5,
-        "starsPerDay": 390.2
+        "ageDays": 4.7,
+        "starsPerDay": 378.7
       },
       "topLevelEntries": [
         "LICENSE",
@@ -375,6 +375,76 @@
       "dataSource": "github_api_live"
     },
     {
+      "id": "gh-hkuds-game-anything",
+      "kind": "github-alpha",
+      "title": "HKUDS/Game-Anything",
+      "sourceUrl": "https://github.com/HKUDS/Game-Anything",
+      "description": "Game-Anything: Play Games. Learn Anything",
+      "language": "JavaScript",
+      "license": "MIT",
+      "topics": [
+        "agentic-ai",
+        "ai-agents",
+        "browser-games",
+        "edtech",
+        "game-based-learning",
+        "game-development",
+        "game-generation",
+        "llm"
+      ],
+      "createdAt": "2026-12-06T05:12:35Z",
+      "verifiedStats": {
+        "primaryValue": 1749,
+        "primaryUnit": "stars",
+        "secondaryValue": 1249.3,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,749 · 1249.3/day"
+      },
+      "extraMetrics": {
+        "stars": 1749,
+        "forks": 173,
+        "openIssues": 2,
+        "ageDays": 1.4,
+        "starsPerDay": 1249.3
+      },
+      "topLevelEntries": [
+        ".gitattributes",
+        ".github/",
+        ".gitignore",
+        "CHANGELOG.md",
+        "CITATION.cff",
+        "CONTRIBUTING.md",
+        "LICENSE",
+        "README.md",
+        "README_zh.md",
+        "SECURITY.md",
+        "THIRD_PARTY_NOTICES.md",
+        "assets/",
+        "eval/",
+        "gamehub/",
+        "games/",
+        "harness/",
+        "integrations/",
+        "npm-shrinkwrap.json",
+        "package.json",
+        "scripts/",
+        "site.json"
+      ],
+      "repoSignals": {
+        "hasTests": false,
+        "hasPackageManifest": [
+          "package.json"
+        ],
+        "hasSrcDir": false,
+        "hasCiWorkflows": true,
+        "hasDockerfile": false,
+        "entryCount": 21,
+        "isLikelyDocsOrListOnly": false
+      },
+      "readmeExcerpt": "<div align=\"center\">\n\nEnglish · [简体中文](README_zh.md)\n\n<img src=\"assets/readme/avatar.webp\" width=\"96\" height=\"96\" alt=\"Game-Anything logo\">\n\n<h1>Game-Anything: Play Games. Learn Anything</h1>\n\n<p><strong>Turn anything you want to learn into an interactive game—with AI.</strong></p>\n\n<p><strong>\"寓教于乐，玩中学，学中玩\"</strong></p>\n\n<p><a href=\"https://agx.cool/\"><img src=\"assets/readme/agx-mark.svg\" height=\"28\" align=\"absmiddle\" alt=\"AGX logo\"></a> <a href=\"https://agx.cool/\"><b>AGX: Agent-native Gaming Platform for Learning</b></a></p>\n\n<!-- BEGIN SITE BADGES -->\n\n[![Node.js 20.10 or later](https://img.shields.io/badge/Node.js-20.10%2B-339933?style=flat&logo=nodedotjs&logoColor=white)][node-requirement] [![Python 3.10 or later](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat&logo=python&logoColor=white)][python-requirement] [![CI workflow](https://img.shields.io/github/actions/workflow/status/HKUDS/Game-Anything/test.yml?style=flat&logo=githubactions&logoColor=white&label=CI)][ci-workflow] [![MIT License](https://img.shields.io/badge/License-MIT-yellow?style=flat)][project-license]\n\n<!-- END SITE BADGES -->\n\n[![Play on GameHub](https://img.shields.io/badge/Play-on%20GameHub-D97706?style=flat&logo=googlechrome&logoColor=white)][gamehub] [![Make your own](https://img.shields.io/badge/Make-your%20own-57534E?style=flat&logo=gnubash&logoColor=white)](#make-your-own-game) [![WeChat Group](https://img.shields.io/badge/WeChat-Join%20Group-07C160?style=flat&logo=wechat&logoColor=white)](#wechat-group)\n\n[Learn by Playing](#learn-by-playing) · [Build Your Own Game](#make-your-own-game) · [Explore GameHub](#gamehub-build-a-game-submit-a-pr-share-it-with-everyone) · [Quick Start](#quick-start) · [AI Practice](#ai-practice)\n\n</div>\n\n## Learn by Playing\n\n**Learn through play, and apply your knowledge in realistic interactive game environments.**\n\n- 🎮 **Learn through decisions:** Apply concepts directly instead of memorizing them.\n- ⚡ **Get immediate feedback:** See how each choice affects the outcome.\n- 🔁 **Improve through replay:** Experiment, adapt, and try different strategies.\n- 🧠 **No passive quizzes:** The knowledge is embedded in the rules of the game.\n\n<table>\n<tr>\n<td width=\"33%\" valign=\"top\">\n<img src=\"games/sorter/store/play.gif\" width=\"100%\" alt=\"Big-O Warehouse gameplay\"><br>\n<b>Algorithms → Big-O Warehouse</b><br>\nChoose sorting methods and experience <strong>best-case, worst-case, and n log n complexity</strong> through real comparisons.\n</td>\n\n<td width=\"33%\" valign=\"top\">\n<img src=\"games/harmony/store/play.gif\" width=\"100%\" alt=\"Street Band gameplay\"><br>\n<b>Music Theory → Street Band</b><br>\nChoose chords and discover how <strong>tonic, subdominant, and dominant functions</strong> shape a melody.\n</td>\n\n<td width=\"33%\" valign=\"top\">\n<img src=\"games/objection/store/play.gif\" width=\"100%\" alt=\"Objection! gameplay\"><br>\n<b>Courtroom Evidence → Objection!</b><br>\nIdentify <strong>hearsay, leading questions, and relevance</strong> through c",
+      "dataSource": "github_api_live"
+    },
+    {
       "id": "gh-okimesem1983-blender-ai-mcp-addon",
       "kind": "github-alpha",
       "title": "okimesem1983/blender-ai-mcp-addon",
@@ -396,16 +466,16 @@
       "verifiedStats": {
         "primaryValue": 1581,
         "primaryUnit": "stars",
-        "secondaryValue": 564.6,
+        "secondaryValue": 545.2,
         "secondaryUnit": "stars/day",
-        "label": "★ 1,581 · 564.6/day"
+        "label": "★ 1,581 · 545.2/day"
       },
       "extraMetrics": {
         "stars": 1581,
         "forks": 5,
         "openIssues": 40,
-        "ageDays": 2.8,
-        "starsPerDay": 564.6
+        "ageDays": 2.9,
+        "starsPerDay": 545.2
       },
       "topLevelEntries": [
         "LICENSE",
@@ -422,80 +492,6 @@
         "isLikelyDocsOrListOnly": true
       },
       "readmeExcerpt": "# mcp-for-blender-pro\n\n### Your Blender scene. Your AI models. One creative workspace.\n\n\n**An AI assistant for Blender that can inspect your scene, build objects, edit materials, find assets and carry out multi-step workflows—with a visual chat workspace and a built-in Model Context Protocol (MCP) server.**\n\n\n![Blender 4.2+](https://img.shields.io/badge/Blender-4.2%2B-E87D0D?logo=blender&logoColor=white)\n![Release 1.0.0](https://img.shields.io/badge/release-1.0.0-98D85B)\n![Windows x64](https://img.shields.io/badge/download-Windows_x64-357EC7)\n![MIT](https://img.shields.io/badge/license-MIT-blue)\n\n\n[Download](https://github.com/okimesem1983/blender-ai-mcp-addon/releases/latest) · [Getting started](docs/QUICKSTART.md) · [Connections and agents](docs/CONNECTIONS.md)\n\n\n![AI chat workspace with a live Blender scene preview](docs/images/studio.png)\n\n\n## Turn a creative brief into scene operations\n\n\nStart with an idea. Ask the assistant to inspect your scene, create a product-display layout, arrange objects, assign materials or prepare an export. Follow its actions in the conversation and inspect the result in the viewport preview. Keep working in Blender throughout the process.\n\n\n**mcp-for-blender-pro brings conversation, scene tools, model choice and agent workflows together.** It is designed for artists who want faster iteration, technical artists who automate repetitive work, and developers connecting AI tools to Blender.\n\n\n## Why choose mcp-for-blender-pro?\n\n\n| Capability | What it gives you |\n|---|---|\n| **Blender-aware assistance** | Scene and object inspection gives the assistant context before it acts. |\n| **A visual Studio workspace** | Chat, scene objects, viewport snapshots, approvals and a task board in a companion window. |\n| **Your choice of AI** | Connect supported cloud providers, local Ollama models or compatible custom endpoints. |\n| **Saved connections** | Keep work and personal connections separate, including multiple keys for the same provider. |\n| **One assistant or a team** | Use a single model for quick changes, or managers, workers and reviewers for structured tasks. |\n| **Built-in MCP server** | Connect OpenCode and other clients supporting authenticated Streamable HTTP MCP. |\n| **21 scene tools** | Create, inspect, edit, capture, search assets, consult Blender APIs and export scenes. |\n| **Multilingual menus** | Choose English, German, French, Spanish or Chinese for the main interface. |\n\n\n## From a quick edit to an agent team\n\n\nUse **Single assistant** for direct, conversational work. For larger tasks, configure a **Team chain** with individual responsibilities, instructions and models.\n\n\n- **Manager:** breaks the request into assignments and acceptance criteria.\n- **Workers:** perform the assigned scene operations.\n- **Reviewers:** inspect results and approve work or return specific findings.\n\n\nTasks run sequentially so scene edits stay ordered. A blocked task gets one correction attempt; a second failed review stops the wo",
-      "dataSource": "github_api_live"
-    },
-    {
-      "id": "gh-hkuds-game-anything",
-      "kind": "github-alpha",
-      "title": "HKUDS/Game-Anything",
-      "sourceUrl": "https://github.com/HKUDS/Game-Anything",
-      "description": "Game-Anything: Play Games. Learn Anything",
-      "language": "JavaScript",
-      "license": "MIT",
-      "topics": [
-        "agentic-ai",
-        "ai-agents",
-        "browser-games",
-        "edtech",
-        "game-based-learning",
-        "game-development",
-        "game-generation",
-        "llm"
-      ],
-      "createdAt": "2026-12-06T05:12:35Z",
-      "verifiedStats": {
-        "primaryValue": 1379,
-        "primaryUnit": "stars",
-        "secondaryValue": 1149.2,
-        "secondaryUnit": "stars/day",
-        "label": "★ 1,379 · 1149.2/day"
-      },
-      "extraMetrics": {
-        "stars": 1379,
-        "forks": 144,
-        "openIssues": 0,
-        "ageDays": 1.2,
-        "starsPerDay": 1149.2
-      },
-      "topLevelEntries": [
-        ".claude-plugin/",
-        ".codebuddy-plugin/",
-        ".codex-plugin/",
-        ".gitattributes",
-        ".github/",
-        ".gitignore",
-        "CHANGELOG.md",
-        "CITATION.cff",
-        "CONTRIBUTING.md",
-        "LICENSE",
-        "README.md",
-        "README_zh.md",
-        "SECURITY.md",
-        "THIRD_PARTY_NOTICES.md",
-        "assets/",
-        "eval/",
-        "gamehub/",
-        "games/",
-        "gemini-extension.json",
-        "harness/",
-        "integrations/",
-        "npm-shrinkwrap.json",
-        "package.json",
-        "scripts/",
-        "site.json"
-      ],
-      "repoSignals": {
-        "hasTests": false,
-        "hasPackageManifest": [
-          "package.json"
-        ],
-        "hasSrcDir": false,
-        "hasCiWorkflows": true,
-        "hasDockerfile": false,
-        "entryCount": 25,
-        "isLikelyDocsOrListOnly": false
-      },
-      "readmeExcerpt": "<div align=\"center\">\n\nEnglish · [简体中文](README_zh.md)\n\n<img src=\"assets/readme/avatar.webp\" width=\"96\" height=\"96\" alt=\"Game-Anything logo\">\n\n<h1>Game-Anything: Play Games. Learn Anything</h1>\n\n<p><strong>Turn anything you want to learn into an interactive game—with AI.</strong></p>\n\n<p><strong>\"寓教于乐，玩中学，学中玩\"</strong></p>\n\n<p><a href=\"https://agx.cool/\"><img src=\"assets/readme/agx-mark.svg\" height=\"28\" align=\"absmiddle\" alt=\"AGX logo\"></a> <a href=\"https://agx.cool/\"><b>AGX: Agent-native Gaming Platform for Learning</b></a></p>\n\n<!-- BEGIN SITE BADGES -->\n\n[![Node.js 20.10 or later](https://img.shields.io/badge/Node.js-20.10%2B-339933?style=flat&logo=nodedotjs&logoColor=white)][node-requirement] [![Python 3.10 or later](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat&logo=python&logoColor=white)][python-requirement] [![CI workflow](https://img.shields.io/github/actions/workflow/status/HKUDS/Game-Anything/test.yml?style=flat&logo=githubactions&logoColor=white&label=CI)][ci-workflow] [![MIT License](https://img.shields.io/badge/License-MIT-yellow?style=flat)][project-license]\n\n<!-- END SITE BADGES -->\n\n[![Play on GameHub](https://img.shields.io/badge/Play-on%20GameHub-D97706?style=flat&logo=googlechrome&logoColor=white)][gamehub] [![Make your own](https://img.shields.io/badge/Make-your%20own-57534E?style=flat&logo=gnubash&logoColor=white)](#make-your-own-game) [![WeChat Group](https://img.shields.io/badge/WeChat-Join%20Group-07C160?style=flat&logo=wechat&logoColor=white)](#wechat-group)\n\n[Learn by Playing](#learn-by-playing) · [Build Your Own Game](#make-your-own-game) · [Explore GameHub](#gamehub-build-a-game-submit-a-pr-share-it-with-everyone) · [Quick Start](#quick-start) · [AI Practice](#ai-practice)\n\n</div>\n\n## Learn by Playing\n\n**Learn through play, and apply your knowledge in realistic interactive game environments.**\n\n- 🎮 **Learn through decisions:** Apply concepts directly instead of memorizing them.\n- ⚡ **Get immediate feedback:** See how each choice affects the outcome.\n- 🔁 **Improve through replay:** Experiment, adapt, and try different strategies.\n- 🧠 **No passive quizzes:** The knowledge is embedded in the rules of the game.\n\n<table>\n<tr>\n<td width=\"33%\" valign=\"top\">\n<img src=\"games/sorter/store/play.gif\" width=\"100%\" alt=\"Big-O Warehouse gameplay\"><br>\n<b>Algorithms → Big-O Warehouse</b><br>\nChoose sorting methods and experience <strong>best-case, worst-case, and n log n complexity</strong> through real comparisons.\n</td>\n\n<td width=\"33%\" valign=\"top\">\n<img src=\"games/harmony/store/play.gif\" width=\"100%\" alt=\"Street Band gameplay\"><br>\n<b>Music Theory → Street Band</b><br>\nChoose chords and discover how <strong>tonic, subdominant, and dominant functions</strong> shape a melody.\n</td>\n\n<td width=\"33%\" valign=\"top\">\n<img src=\"games/objection/store/play.gif\" width=\"100%\" alt=\"Objection! gameplay\"><br>\n<b>Courtroom Evidence → Objection!</b><br>\nIdentify <strong>hearsay, leading questions, and relevance</strong> through c",
       "dataSource": "github_api_live"
     },
     {
@@ -516,18 +512,18 @@
       ],
       "createdAt": "2026-11-30T11:52:19Z",
       "verifiedStats": {
-        "primaryValue": 1334,
+        "primaryValue": 1356,
         "primaryUnit": "stars",
-        "secondaryValue": 193.3,
+        "secondaryValue": 191,
         "secondaryUnit": "stars/day",
-        "label": "★ 1,334 · 193.3/day"
+        "label": "★ 1,356 · 191/day"
       },
       "extraMetrics": {
-        "stars": 1334,
-        "forks": 339,
+        "stars": 1356,
+        "forks": 343,
         "openIssues": 4,
-        "ageDays": 6.9,
-        "starsPerDay": 193.3
+        "ageDays": 7.1,
+        "starsPerDay": 191
       },
       "topLevelEntries": [
         ".github/",
@@ -568,18 +564,18 @@
       "topics": [],
       "createdAt": "2026-12-01T11:45:03Z",
       "verifiedStats": {
-        "primaryValue": 1318,
+        "primaryValue": 1342,
         "primaryUnit": "stars",
-        "secondaryValue": 223.4,
+        "secondaryValue": 220,
         "secondaryUnit": "stars/day",
-        "label": "★ 1,318 · 223.4/day"
+        "label": "★ 1,342 · 220/day"
       },
       "extraMetrics": {
-        "stars": 1318,
-        "forks": 268,
+        "stars": 1342,
+        "forks": 274,
         "openIssues": 0,
-        "ageDays": 5.9,
-        "starsPerDay": 223.4
+        "ageDays": 6.1,
+        "starsPerDay": 220
       },
       "topLevelEntries": [
         ".gitignore",
@@ -604,6 +600,95 @@
       "dataSource": "github_api_live"
     },
     {
+      "id": "gh-xikhar-pixelcore",
+      "kind": "github-alpha",
+      "title": "xikhar/pixelcore",
+      "sourceUrl": "https://github.com/xikhar/pixelcore",
+      "description": "An Agent Skill for making pixel art games and animations",
+      "language": "JavaScript",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-12-04T00:52:37Z",
+      "verifiedStats": {
+        "primaryValue": 1298,
+        "primaryUnit": "stars",
+        "secondaryValue": 370.9,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,298 · 370.9/day"
+      },
+      "extraMetrics": {
+        "stars": 1298,
+        "forks": 123,
+        "openIssues": 4,
+        "ageDays": 3.5,
+        "starsPerDay": 370.9
+      },
+      "topLevelEntries": [
+        ".gitignore",
+        "CHANGELOG.md",
+        "LICENSE",
+        "README.md",
+        "skills/"
+      ],
+      "repoSignals": {
+        "hasTests": false,
+        "hasPackageManifest": [],
+        "hasSrcDir": false,
+        "hasCiWorkflows": false,
+        "hasDockerfile": false,
+        "entryCount": 5,
+        "isLikelyDocsOrListOnly": false
+      },
+      "readmeExcerpt": "# pixelcore\n\nAn Agent Skill for making lit, layered, living pixel art: games, films and seamless loops, stills, posters, UI\nscreens and animated characters, for any subject, from whatever you bring (words alone, a photo, a painting, pixel\nart, a rough sketch, a screenshot of your own game, a clip), at any frame size and aspect. Nothing is drawn from\nsprite sheets. Every frame is composed from a small set of general primitives: depth planes; surfaces with a shape,\na form and a material; light operators (key, fill, lamps, cast and contact shadow, haze, reflection, gloss, light\nthrough, bloom); and motion operators for any painted shape. A bundled zero-dependency WebGL2 engine computes the\nlight, so it is never painted in, and snaps the lit frame to a deliberate palette. The skill teaches the method and\nships the engine plus headless tools for planning from a reference, capturing, recording and checking the work. The\nsubject, palette, layout and size always come from your prompt.\n\n<p>\n  <img src=\"skills/pixelcore/assets/gallery/made-with-engine/glasshouse-afternoon-loop.gif\" alt=\"A glasshouse in afternoon sun, 6 second loop\" width=\"42%\">\n  <img src=\"skills/pixelcore/assets/gallery/made-with-engine/clocktower-interior-dusk-loop.gif\" alt=\"A clock tower interior at dusk, 6 second loop\" width=\"56%\">\n</p>\n<sub><b>Made with the engine</b>: each was made by one agent from a short brief, using only the shipped engine and scripts (6 s seamless loops).</sub>\n\n## Install\n\n```sh\nnpx skills add xikhar/pixelcore            # into the current project\nnpx skills add xikhar/pixelcore -g         # for your user, every project\nnpx skills add xikhar/pixelcore -a claude-code\n```\n\nManual install: copy the folder `skills/pixelcore/` to `~/.claude/skills/pixelcore/` (Claude Code) or to your\nagent's skills folder (for example `.agents/skills/pixelcore/`).\n\nUpgrading: install it again the same way, or replace that folder. A project made with an earlier version holds its\nown copy of the engine and keeps it until you replace the project's `engine/` folder. What changed, what to check\nwhen upgrading and the known limits: [CHANGELOG.md](CHANGELOG.md).\n\n## What you get\n\n| part | where | what |\n|---|---|---|\n| guidance | `SKILL.md`, `references/*.md` | what a frame is made of (planes, shapes, forms, materials, light operators, motion operators) and how to choose each by a thing's properties; one method from any input to a plan, a blockout and region checks; how to animate any shape; the look's laws with their reasons; a clocked process with look rounds; formats, figures, sound, measurable checks; worked examples, fenced as examples |\n| engine | `assets/engine/` | 146 plain ES modules, WebGL2 + Web Audio, no dependencies. Primitives: a layer stack with depth, parallax and haze per plane; one `paintSurface(shape, form, material)` for any surface on any plane (tilted planes with their own coordinates, round and relief forms, patterns that foreshorten and drop out when small); recipes",
+      "dataSource": "github_api_live"
+    },
+    {
+      "id": "gh-lumineresearch-lumine2",
+      "kind": "github-alpha",
+      "title": "LumineResearch/Lumine2",
+      "sourceUrl": "https://github.com/LumineResearch/Lumine2",
+      "description": "",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "topics": [],
+      "createdAt": "2026-11-30T13:16:58Z",
+      "verifiedStats": {
+        "primaryValue": 1278,
+        "primaryUnit": "stars",
+        "secondaryValue": 182.6,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,278 · 182.6/day"
+      },
+      "extraMetrics": {
+        "stars": 1278,
+        "forks": 157,
+        "openIssues": 19,
+        "ageDays": 7,
+        "starsPerDay": 182.6
+      },
+      "topLevelEntries": [
+        ".gitattributes",
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "README.zh-CN.md",
+        "client/",
+        "docs/",
+        "server/"
+      ],
+      "repoSignals": {
+        "hasTests": false,
+        "hasPackageManifest": [],
+        "hasSrcDir": true,
+        "hasCiWorkflows": false,
+        "hasDockerfile": false,
+        "entryCount": 8,
+        "isLikelyDocsOrListOnly": false
+      },
+      "readmeExcerpt": "<h1 align=\"center\">Lumine 2: The First Generalist Agent that Completes Full-Length AAA Games</h1>\n\n<p align=\"center\">\n  <a href=\"https://www.lumine2-ai.org/\"><img src=\"https://img.shields.io/badge/Project_Page-0077ff?style=for-the-badge&logo=googlechrome&logoColor=white\" alt=\"Project Page\"></a>\n  <a href=\"https://huggingface.co/LumineResearch/Lumine2\"><img src=\"https://img.shields.io/badge/Model-ffd21e?style=for-the-badge&logo=huggingface&logoColor=white\" alt=\"Model Weights\"></a>\n  <a href=\"https://huggingface.co/datasets/LumineResearch/Lumine2-data\"><img src=\"https://img.shields.io/badge/Dataset-ffd21e?style=for-the-badge&logo=huggingface&logoColor=white\" alt=\"Dataset\"></a>\n  <a href=\"https://arxiv.org/abs/2612.02332\"><img src=\"https://img.shields.io/badge/Technical_Report-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white\" alt=\"Technical Report\"></a>\n</p>\n\n<p align=\"center\"><strong>English</strong> · <a href=\"README.zh-CN.md\">简体中文</a></p>\n\n<p align=\"center\">\n  <a href=\"docs/teaser.jpg\"><img src=\"docs/teaser.jpg\" width=\"100%\" alt=\"Lumine 2: real-time generalist agent completing full-length AAA games\"></a>\n</p>\n\n**Lumine 2** is an open-source generalist game agent that watches the screen, plays with a keyboard and mouse, and thinks adaptively when needed just like a human. It completes full-length modern AAA games in real time and plays games it never saw during training. Built on **Qwen3.5-9B**, it observes 720p gameplay at 5 Hz and outputs keyboard and mouse actions at 30 Hz, using **SASH** two-timescale memory to combine the last 24 seconds of frames with thoughts from minutes ago. Powered by our custom real-time serving engine, it runs smoothly alongside the game on a **single RTX 5090 D v2** GPU.\n\n<a id=\"overview\"></a>\n<a id=\"highlights\"></a>\n\n## Overview\n\n- **First Agent to Complete Full AAA Main Storylines:** Completes the entire main storylines of *Cyberpunk 2077* (**23.7 h**, faster than the average human player) and *Marvel’s Spider-Man 2* (**~23 h**) autonomously from start to finish. Starting from a fresh account, it completes the Mondstadt storyline of *Genshin Impact* in **14.3 h** (Adventure Rank 19) and levels a new *World of Warcraft* character to **Level 31 in 21 h**.\n- **Zero-Shot Cross-Game Generalization:** Finishes the main storyline of the *Cyberpunk 2077: Phantom Liberty* expansion without having seen it during training. Across **35 evaluated games** (including **14 unseen titles** such as *Honkai: Star Rail* and *Phantom Blade Zero*), Lumine 2 sustains hours of progression.\n- **Runs on a Single Consumer GPU:** Runs stably in real time (5 Hz observation, 30 Hz actions within a 200 ms budget) on a **single RTX 5090 D v2 (24 GB)** shared with the game itself, peaking at **14.1 GB VRAM** and averaging **136 ms** per action turn while co-running *Genshin Impact*.\n- **Two-Timescale Memory & Dual Modes:** [SASH](server/docs/ARCHITECTURE.md) maintains up to **24 s of recent frames** and **15 reasoning episodes** spanning minut",
+      "dataSource": "github_api_live"
+    },
+    {
       "id": "gh-seearms-keystone",
       "kind": "github-alpha",
       "title": "seeARMS/keystone",
@@ -623,18 +708,18 @@
       ],
       "createdAt": "2026-12-01T19:40:17Z",
       "verifiedStats": {
-        "primaryValue": 1233,
+        "primaryValue": 1252,
         "primaryUnit": "stars",
-        "secondaryValue": 220.2,
+        "secondaryValue": 219.6,
         "secondaryUnit": "stars/day",
-        "label": "★ 1,233 · 220.2/day"
+        "label": "★ 1,252 · 219.6/day"
       },
       "extraMetrics": {
-        "stars": 1233,
-        "forks": 137,
+        "stars": 1252,
+        "forks": 138,
         "openIssues": 42,
-        "ageDays": 5.6,
-        "starsPerDay": 220.2
+        "ageDays": 5.7,
+        "starsPerDay": 219.6
       },
       "topLevelEntries": [
         ".agents/",
@@ -697,18 +782,18 @@
       "topics": [],
       "createdAt": "2026-11-30T01:52:39Z",
       "verifiedStats": {
-        "primaryValue": 1230,
+        "primaryValue": 1240,
         "primaryUnit": "stars",
-        "secondaryValue": 168.5,
+        "secondaryValue": 165.3,
         "secondaryUnit": "stars/day",
-        "label": "★ 1,230 · 168.5/day"
+        "label": "★ 1,240 · 165.3/day"
       },
       "extraMetrics": {
-        "stars": 1230,
+        "stars": 1240,
         "forks": 45,
         "openIssues": 6,
-        "ageDays": 7.3,
-        "starsPerDay": 168.5
+        "ageDays": 7.5,
+        "starsPerDay": 165.3
       },
       "topLevelEntries": [
         ".gitattributes",
@@ -736,95 +821,6 @@
       "dataSource": "github_api_live"
     },
     {
-      "id": "gh-lumineresearch-lumine2",
-      "kind": "github-alpha",
-      "title": "LumineResearch/Lumine2",
-      "sourceUrl": "https://github.com/LumineResearch/Lumine2",
-      "description": "",
-      "language": "Python",
-      "license": "Apache-2.0",
-      "topics": [],
-      "createdAt": "2026-11-30T13:16:58Z",
-      "verifiedStats": {
-        "primaryValue": 1193,
-        "primaryUnit": "stars",
-        "secondaryValue": 175.4,
-        "secondaryUnit": "stars/day",
-        "label": "★ 1,193 · 175.4/day"
-      },
-      "extraMetrics": {
-        "stars": 1193,
-        "forks": 148,
-        "openIssues": 17,
-        "ageDays": 6.8,
-        "starsPerDay": 175.4
-      },
-      "topLevelEntries": [
-        ".gitattributes",
-        ".gitignore",
-        "LICENSE",
-        "README.md",
-        "README.zh-CN.md",
-        "client/",
-        "docs/",
-        "server/"
-      ],
-      "repoSignals": {
-        "hasTests": false,
-        "hasPackageManifest": [],
-        "hasSrcDir": true,
-        "hasCiWorkflows": false,
-        "hasDockerfile": false,
-        "entryCount": 8,
-        "isLikelyDocsOrListOnly": false
-      },
-      "readmeExcerpt": "<h1 align=\"center\">Lumine 2: The First Generalist Agent that Completes Full-Length AAA Games</h1>\n\n<p align=\"center\">\n  <a href=\"https://www.lumine2-ai.org/\"><img src=\"https://img.shields.io/badge/Project_Page-0077ff?style=for-the-badge&logo=googlechrome&logoColor=white\" alt=\"Project Page\"></a>\n  <a href=\"https://huggingface.co/LumineResearch/Lumine2\"><img src=\"https://img.shields.io/badge/Model-ffd21e?style=for-the-badge&logo=huggingface&logoColor=white\" alt=\"Model Weights\"></a>\n  <a href=\"https://huggingface.co/datasets/LumineResearch/Lumine2-data\"><img src=\"https://img.shields.io/badge/Dataset-ffd21e?style=for-the-badge&logo=huggingface&logoColor=white\" alt=\"Dataset\"></a>\n  <a href=\"https://arxiv.org/abs/2612.02332\"><img src=\"https://img.shields.io/badge/Technical_Report-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white\" alt=\"Technical Report\"></a>\n</p>\n\n<p align=\"center\"><strong>English</strong> · <a href=\"README.zh-CN.md\">简体中文</a></p>\n\n<p align=\"center\">\n  <a href=\"docs/teaser.jpg\"><img src=\"docs/teaser.jpg\" width=\"100%\" alt=\"Lumine 2: real-time generalist agent completing full-length AAA games\"></a>\n</p>\n\n**Lumine 2** is an open-source generalist game agent that watches the screen, plays with a keyboard and mouse, and thinks adaptively when needed just like a human. It completes full-length modern AAA games in real time and plays games it never saw during training. Built on **Qwen3.5-9B**, it observes 720p gameplay at 5 Hz and outputs keyboard and mouse actions at 30 Hz, using **SASH** two-timescale memory to combine the last 24 seconds of frames with thoughts from minutes ago. Powered by our custom real-time serving engine, it runs smoothly alongside the game on a **single RTX 5090 D v2** GPU.\n\n<a id=\"overview\"></a>\n<a id=\"highlights\"></a>\n\n## Overview\n\n- **First Agent to Complete Full AAA Main Storylines:** Completes the entire main storylines of *Cyberpunk 2077* (**23.7 h**, faster than the average human player) and *Marvel’s Spider-Man 2* (**~23 h**) autonomously from start to finish. Starting from a fresh account, it completes the Mondstadt storyline of *Genshin Impact* in **14.3 h** (Adventure Rank 19) and levels a new *World of Warcraft* character to **Level 31 in 21 h**.\n- **Zero-Shot Cross-Game Generalization:** Finishes the main storyline of the *Cyberpunk 2077: Phantom Liberty* expansion without having seen it during training. Across **35 evaluated games** (including **14 unseen titles** such as *Honkai: Star Rail* and *Phantom Blade Zero*), Lumine 2 sustains hours of progression.\n- **Runs on a Single Consumer GPU:** Runs stably in real time (5 Hz observation, 30 Hz actions within a 200 ms budget) on a **single RTX 5090 D v2 (24 GB)** shared with the game itself, peaking at **14.1 GB VRAM** and averaging **136 ms** per action turn while co-running *Genshin Impact*.\n- **Two-Timescale Memory & Dual Modes:** [SASH](server/docs/ARCHITECTURE.md) maintains up to **24 s of recent frames** and **15 reasoning episodes** spanning minut",
-      "dataSource": "github_api_live"
-    },
-    {
-      "id": "gh-xikhar-pixelcore",
-      "kind": "github-alpha",
-      "title": "xikhar/pixelcore",
-      "sourceUrl": "https://github.com/xikhar/pixelcore",
-      "description": "An Agent Skill for making pixel art games and animations",
-      "language": "JavaScript",
-      "license": "MIT",
-      "topics": [],
-      "createdAt": "2026-12-04T00:52:37Z",
-      "verifiedStats": {
-        "primaryValue": 1173,
-        "primaryUnit": "stars",
-        "secondaryValue": 345,
-        "secondaryUnit": "stars/day",
-        "label": "★ 1,173 · 345/day"
-      },
-      "extraMetrics": {
-        "stars": 1173,
-        "forks": 107,
-        "openIssues": 3,
-        "ageDays": 3.4,
-        "starsPerDay": 345
-      },
-      "topLevelEntries": [
-        ".gitignore",
-        "CHANGELOG.md",
-        "LICENSE",
-        "README.md",
-        "skills/"
-      ],
-      "repoSignals": {
-        "hasTests": false,
-        "hasPackageManifest": [],
-        "hasSrcDir": false,
-        "hasCiWorkflows": false,
-        "hasDockerfile": false,
-        "entryCount": 5,
-        "isLikelyDocsOrListOnly": false
-      },
-      "readmeExcerpt": "# pixelcore\n\nAn Agent Skill for making lit, layered, living pixel art: games, films and seamless loops, stills, posters, UI\nscreens and animated characters, for any subject, from whatever you bring (words alone, a photo, a painting, pixel\nart, a rough sketch, a screenshot of your own game, a clip), at any frame size and aspect. Nothing is drawn from\nsprite sheets. Every frame is composed from a small set of general primitives: depth planes; surfaces with a shape,\na form and a material; light operators (key, fill, lamps, cast and contact shadow, haze, reflection, gloss, light\nthrough, bloom); and motion operators for any painted shape. A bundled zero-dependency WebGL2 engine computes the\nlight, so it is never painted in, and snaps the lit frame to a deliberate palette. The skill teaches the method and\nships the engine plus headless tools for planning from a reference, capturing, recording and checking the work. The\nsubject, palette, layout and size always come from your prompt.\n\n<p>\n  <img src=\"skills/pixelcore/assets/gallery/made-with-engine/glasshouse-afternoon-loop.gif\" alt=\"A glasshouse in afternoon sun, 6 second loop\" width=\"42%\">\n  <img src=\"skills/pixelcore/assets/gallery/made-with-engine/clocktower-interior-dusk-loop.gif\" alt=\"A clock tower interior at dusk, 6 second loop\" width=\"56%\">\n</p>\n<sub><b>Made with the engine</b>: each was made by one agent from a short brief, using only the shipped engine and scripts (6 s seamless loops).</sub>\n\n## Install\n\n```sh\nnpx skills add xikhar/pixelcore            # into the current project\nnpx skills add xikhar/pixelcore -g         # for your user, every project\nnpx skills add xikhar/pixelcore -a claude-code\n```\n\nManual install: copy the folder `skills/pixelcore/` to `~/.claude/skills/pixelcore/` (Claude Code) or to your\nagent's skills folder (for example `.agents/skills/pixelcore/`).\n\nUpgrading: install it again the same way, or replace that folder. A project made with an earlier version holds its\nown copy of the engine and keeps it until you replace the project's `engine/` folder. What changed, what to check\nwhen upgrading and the known limits: [CHANGELOG.md](CHANGELOG.md).\n\n## What you get\n\n| part | where | what |\n|---|---|---|\n| guidance | `SKILL.md`, `references/*.md` | what a frame is made of (planes, shapes, forms, materials, light operators, motion operators) and how to choose each by a thing's properties; one method from any input to a plan, a blockout and region checks; how to animate any shape; the look's laws with their reasons; a clocked process with look rounds; formats, figures, sound, measurable checks; worked examples, fenced as examples |\n| engine | `assets/engine/` | 146 plain ES modules, WebGL2 + Web Audio, no dependencies. Primitives: a layer stack with depth, parallax and haze per plane; one `paintSurface(shape, form, material)` for any surface on any plane (tilted planes with their own coordinates, round and relief forms, patterns that foreshorten and drop out when small); recipes",
-      "dataSource": "github_api_live"
-    },
-    {
       "id": "hn-50762625-weavon-99-93-pandoc-in-9-3-mb",
       "kind": "show-hn-tool",
       "title": "Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX",
@@ -840,13 +836,13 @@
       "verifiedStats": {
         "primaryValue": 348,
         "primaryUnit": "points",
-        "secondaryValue": 168,
+        "secondaryValue": 170,
         "secondaryUnit": "comments",
-        "label": "▲ 348 pts · 168 comments"
+        "label": "▲ 348 pts · 170 comments"
       },
       "extraMetrics": {
         "points": 348,
-        "comments": 168,
+        "comments": 170,
         "author": "deyvium",
         "hnObjectId": "50762625"
       },
@@ -920,15 +916,15 @@
       ],
       "createdAt": "2026-12-06T21:36:50Z",
       "verifiedStats": {
-        "primaryValue": 130,
+        "primaryValue": 156,
         "primaryUnit": "points",
-        "secondaryValue": 10,
+        "secondaryValue": 15,
         "secondaryUnit": "comments",
-        "label": "▲ 130 pts · 10 comments"
+        "label": "▲ 156 pts · 15 comments"
       },
       "extraMetrics": {
-        "points": 130,
-        "comments": 10,
+        "points": 156,
+        "comments": 15,
         "author": "stingrae",
         "hnObjectId": "50788058"
       },
@@ -1023,15 +1019,15 @@
       ],
       "createdAt": "2026-12-04T19:15:57Z",
       "verifiedStats": {
-        "primaryValue": 51,
+        "primaryValue": 52,
         "primaryUnit": "points",
-        "secondaryValue": 15,
+        "secondaryValue": 16,
         "secondaryUnit": "comments",
-        "label": "▲ 51 pts · 15 comments"
+        "label": "▲ 52 pts · 16 comments"
       },
       "extraMetrics": {
-        "points": 51,
-        "comments": 15,
+        "points": 52,
+        "comments": 16,
         "author": "qtk8",
         "hnObjectId": "50765469"
       },
@@ -1142,13 +1138,13 @@
       "verifiedStats": {
         "primaryValue": 32,
         "primaryUnit": "points",
-        "secondaryValue": 21,
+        "secondaryValue": 22,
         "secondaryUnit": "comments",
-        "label": "▲ 32 pts · 21 comments"
+        "label": "▲ 32 pts · 22 comments"
       },
       "extraMetrics": {
         "points": 32,
-        "comments": 21,
+        "comments": 22,
         "author": "IanXavier",
         "hnObjectId": "50784033"
       },
@@ -1179,14 +1175,14 @@
       ],
       "createdAt": "2026-12-06T17:20:26Z",
       "verifiedStats": {
-        "primaryValue": 30,
+        "primaryValue": 31,
         "primaryUnit": "points",
         "secondaryValue": 18,
         "secondaryUnit": "comments",
-        "label": "▲ 30 pts · 18 comments"
+        "label": "▲ 31 pts · 18 comments"
       },
       "extraMetrics": {
-        "points": 30,
+        "points": 31,
         "comments": 18,
         "author": "6bR35",
         "hnObjectId": "50785564"

@@ -1,0 +1,111 @@
+{
+  "slug": "rtx-4090-vs-l40s-48gb-inference-cost",
+  "title": "RTX 4090 24GB vs L40S 48GB 生产推理云端时租与显存溢价",
+  "subtitle": "对照 Vast.ai 按需最低价与两侧竞价档，判断 24GB 够用时是否还该为 48GB 支付 1.5 倍月成本",
+  "category": "gpu-vs-gpu",
+  "updatedAt": "2026-12-07",
+  "summary": "当前快照里，RTX 4090 24GB 最低按需时租是 0.32 USD/hr，按 730 小时计月成本 233.6 USD/mo；L40S 48GB 最低按需时租是 0.48 USD/hr，月成本 350.4 USD/mo。派生月成本比为 1.5，两边每 GB 显存时租都是 0.01。RTX 4090 最低竞价 0.31 USD/hr，相对按需节省 3.13%；L40S 最低竞价 0.44 USD/hr。权重放得进 24GB 时优先 4090，只有上下文和 KV Cache 需要 48GB 时才支付 L40S 的按需溢价。",
+  "verdict": "分界线是显存够不够，不是卡的世代名气。RTX 4090 按需月成本 233.6 美元，L40S 48GB 为 350.4 美元，约为前者的 1.5 倍，但每 GB 时租同为 0.01 美元，多付的钱主要换成 48GB 容量。可中断的批量推理可以走竞价：4090 竞价 0.31 USD/hr，节省 3.13%；L40S 竞价 0.44 USD/hr。不能接受抢占的在线服务应留在按需档，分别是 0.32 USD/hr 与 0.48 USD/hr。",
+  "primaryProviders": ["vastai", "runpod"],
+  "verifiedMetrics": [
+    {
+      "key": "rtx4090_ondemand_hourly",
+      "label": "RTX 4090 最低按需时租",
+      "value": 0.32,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-4090-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "rtx4090_ondemand_monthly",
+      "label": "RTX 4090 按需月成本 (730h)",
+      "value": 233.6,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-4090-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "l40s_ondemand_hourly",
+      "label": "L40S 最低按需时租",
+      "value": 0.48,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-l40s-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "l40s_ondemand_monthly",
+      "label": "L40S 按需月成本 (730h)",
+      "value": 350.4,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-l40s-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "rtx4090_spot_hourly",
+      "label": "RTX 4090 最低竞价时租",
+      "value": 0.31,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "runpod-rtx-4090-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "l40s_spot_hourly",
+      "label": "L40S 最低竞价时租",
+      "value": 0.44,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-l40s-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "RTX 4090 24GB", "L40S 48GB", "差异与结论"],
+    "rows": [
+      ["最低按需时租", "0.32 USD/hr", "0.48 USD/hr", "L40S 按需时租更高，派生月成本比为 1.5"],
+      ["按需月成本（730 小时）", "233.6 USD/mo", "350.4 USD/mo", "满载一月 4090 为 233.6 美元，L40S 为 350.4 美元"],
+      ["最低竞价时租", "0.31 USD/hr", "0.44 USD/hr", "4090 竞价相对按需节省 3.13%，L40S 竞价为 0.44 USD/hr"],
+      ["显存与每 GB 时租", "24GB，0.01 USD", "48GB，0.01 USD", "两边每 GB 时租同为 0.01，溢价来自 48GB 容量"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "按 730 小时满载，对比单卡 RTX 4090 24GB 与单卡 L40S 48GB 的最低按需月账单，并对照两侧竞价时租。",
+    "highlights": [
+      "按需全月：RTX 4090 为 233.6 USD/mo，L40S 为 350.4 USD/mo，派生月成本比为 1.5。",
+      "单位显存：两边每 GB 时租都是 0.01，L40S 的额外支出主要换取 48GB 容量，而不是更高的单位显存租金。",
+      "竞价档：RTX 4090 最低竞价 0.31 USD/hr，相对按需节省 3.13%；L40S 最低竞价 0.44 USD/hr，适合可以断点续跑的离线推理。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "显存够用时优先租 RTX 4090",
+      "audience": "14B 以内推理与出图团队",
+      "reason": "快照最低按需是 0.32 USD/hr，月成本 233.6 美元，竞价可到 0.31 USD/hr 并节省 3.13%。权重和 KV Cache 放得进 24GB 时，不必为 48GB 支付 1.5 倍的按需月账单。",
+      "providerId": "vastai"
+    },
+    {
+      "title": "需要 48GB 容量时再上 L40S",
+      "audience": "32B 量化与长上下文推理",
+      "reason": "L40S 48GB 按需 0.48 USD/hr，月成本 350.4 美元，每 GB 时租仍是 0.01。24GB 会迫使你砍上下文或拆成双卡时，用这块卡换容量更稳妥。",
+      "providerId": "runpod"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "L40S 比 RTX 4090 贵，是不是单位显存更贵？",
+      "answer": "按本批派生测算，RTX 4090 与 L40S 的每 GB 显存时租都是 0.01。L40S 按需月成本 350.4 美元，约为 4090 月成本 233.6 美元的 1.5 倍，多出来的账单主要对应 48GB 容量。"
+    },
+    {
+      "question": "生产推理该用竞价还是按需？",
+      "answer": "RTX 4090 竞价低至 0.31 USD/hr，相对按需节省 3.13%，L40S 竞价低至 0.44 USD/hr。竞价可能被抢占，适合可恢复的离线批处理。线上服务应留在按需档，4090 为 0.32 USD/hr，L40S 为 0.48 USD/hr。"
+    },
+    {
+      "question": "什么时候不该为了省钱只租 4090？",
+      "answer": "权重量化之后加上目标上下文的 KV Cache 仍然放不进 24GB 时，硬降批大小会拉长排队并增加失败重试。这时 L40S 48GB 虽然月成本 350.4 美元，但每 GB 时租仍是 0.01，用容量换稳定更合理。"
+    }
+  ]
+}

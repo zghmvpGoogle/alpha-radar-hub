@@ -1,0 +1,115 @@
+{
+  "slug": "rtx-3090-vs-rtx-4090-cloud-gpu-value-cards",
+  "date": "2026-12-07",
+  "title": "RTX 3090 vs RTX 4090 云端时租与显存单价 3:4 套卡",
+  "subtitle": "用锁定价对照同为 24GB 的两档消费卡：按需月账单、竞价时租，以及每 GB 显存租金。",
+  "theme": "cyber-emerald",
+  "sourceRefs": {
+    "comparisonSlugs": ["rtx-3090-vs-rtx-4090-cloud-gpu-value"],
+    "radarIds": []
+  },
+  "slides": [
+    {
+      "slideNumber": 1,
+      "kind": "cover",
+      "kicker": "ALPHA RADAR HUB · GPU BRIEF",
+      "headline": "3090 还是 4090：同为 24GB，云卡账单怎么分",
+      "subheadline": "锁定价来自已发布对比页，不另算新价格",
+      "bullets": [
+        "RTX 3090 最低按需 0.21 USD/hr，满载月成本 153.3 USD/mo",
+        "RTX 4090 最低按需 0.38 USD/hr，满载月成本 277.4 USD/mo",
+        "工单结论：4090 按需月成本约为 3090 的 1.81 倍"
+      ],
+      "footerNote": "数据源：公开快照 · 2026-12-07"
+    },
+    {
+      "slideNumber": 2,
+      "kind": "metric-battle",
+      "kicker": "SLIDE 02 · 硬核数值对比",
+      "headline": "3090 24GB 与 4090 24GB 的四行锁定价",
+      "subheadline": "左列为 3090，右列为 4090",
+      "metricRows": [
+        {
+          "label": "最低按需时租",
+          "leftValue": "0.21 USD/hr",
+          "rightValue": "0.38 USD/hr",
+          "highlight": "月成本约 1.81 倍"
+        },
+        {
+          "label": "按需月成本（730 小时）",
+          "leftValue": "153.3 USD/mo",
+          "rightValue": "277.4 USD/mo",
+          "highlight": "153.3 对 277.4"
+        },
+        {
+          "label": "最低竞价时租",
+          "leftValue": "0.21 USD/hr",
+          "rightValue": "0.31 USD/hr",
+          "highlight": "3090 竞价节省为 0"
+        },
+        {
+          "label": "每 GB 显存时租",
+          "leftValue": "0.01 USD",
+          "rightValue": "0.02 USD",
+          "highlight": "3090 单位显存更低"
+        }
+      ],
+      "footerNote": "alpha.19970128.xyz/compare/rtx-3090-vs-rtx-4090-cloud-gpu-value/"
+    },
+    {
+      "slideNumber": 3,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 03 · 显存单价拆解",
+      "headline": "同为 24GB，单位显存租金并不相同",
+      "subheadline": "每 GB 时租 0.01 对 0.02",
+      "bullets": [
+        "3090 每 GB 显存时租为 0.01 USD，4090 为 0.02 USD",
+        "工单原句：3090 单位显存时租更低，同为 24GB 档时账单更小",
+        "按需满载一月：3090 为 153.3 美元，4090 为 277.4 美元",
+        "容量没有变大时，先看单位显存租金再决定是否升级代数"
+      ],
+      "footerNote": "对比页锁定的四行结论"
+    },
+    {
+      "slideNumber": 4,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 04 · 竞价档怎么读",
+      "headline": "3090 竞价没有折扣，4090 竞价是 0.31",
+      "subheadline": "竞价节省为 0 的含义",
+      "bullets": [
+        "3090 最低竞价仍是 0.21 USD/hr，工单写明竞价节省为 0",
+        "4090 最低竞价为 0.31 USD/hr，按需档则是 0.38 USD/hr",
+        "线上服务若不能接受抢占，两边都应回到各自的按需时租",
+        "可中断批处理才把 4090 的 0.31 USD/hr 竞价放进排期"
+      ],
+      "footerNote": "竞价数字来自同一组 lockedFacts"
+    },
+    {
+      "slideNumber": 5,
+      "kind": "verdict-cta",
+      "kicker": "SLIDE 05 · 选型分界",
+      "headline": "24GB 够用就留在 3090 的 153.3 美元",
+      "subheadline": "只有需要 Ada 代数时再看 4090",
+      "bullets": [
+        "预算优先：Vast.ai 上的 RTX 3090，按需 0.21 USD/hr，月成本 153.3 美元",
+        "需要 4090 架构时接受 0.38 USD/hr 按需，月成本 277.4 美元，约为 1.81 倍",
+        "完整对照表见对比页，数字与本套卡锁定行一致",
+        "打开官网：alpha.19970128.xyz/cards/"
+      ],
+      "footerNote": "Alpha Radar Hub · 2026-12-07"
+    }
+  ],
+  "monetizationProviderId": "vastai",
+  "socialCopy": {
+    "xiaohongshuTitle": "3090对比4090云卡怎么选",
+    "xiaohongshuBody": "同为 24GB，云上 RTX 3090 和 RTX 4090 的账单不要靠印象。锁定价如下：3090 最低按需 0.21 USD/hr，满载月成本 153.3 USD/mo；4090 最低按需 0.38 USD/hr，满载月成本 277.4 USD/mo，约为 3090 的 1.81 倍。每 GB 显存时租 3090 是 0.01 USD，4090 是 0.02 USD。3090 竞价仍是 0.21 USD/hr，节省为 0；4090 竞价是 0.31 USD/hr。24GB 放得下就留在 3090。\n#云GPU #RTX3090 #RTX4090",
+    "wechatMarkdown": "## RTX 3090 vs RTX 4090：同为 24GB 的云卡账单\n\n这组数字来自已发布对比页的锁定价，套卡不再另行改价。\n\n| 对比维度 | RTX 3090 | RTX 4090 | 结论 |\n| --- | --- | --- | --- |\n| 最低按需时租 | 0.21 USD/hr | 0.38 USD/hr | 4090 月成本约为 3090 的 1.81 倍 |\n| 按需月成本（730 小时） | 153.3 USD/mo | 277.4 USD/mo | 满载一月分别是 153.3 与 277.4 美元 |\n| 最低竞价时租 | 0.21 USD/hr | 0.31 USD/hr | 3090 竞价节省为 0 |\n| 每 GB 显存时租 | 0.01 USD | 0.02 USD | 同为 24GB 时 3090 单位显存租金更低 |\n\n容量没有从 24GB 变成更大的卡时，先看单位显存租金。线上服务不能接受抢占，就回到 0.21 与 0.38 的按需档。\n\n完整对照：https://alpha.19970128.xyz/compare/rtx-3090-vs-rtx-4090-cloud-gpu-value/",
+    "xThread": [
+      "RTX 3090 vs RTX 4090, both 24GB, locked cloud prices: on-demand 0.21 USD/hr vs 0.38 USD/hr. Full month (730h) is 153.3 USD vs 277.4 USD, about 1.81x.",
+      "Per-GB VRAM rent in the same locked table: 3090 is 0.01 USD, 4090 is 0.02 USD. Same 24GB capacity, the 3090 side has the lower unit rent.",
+      "Spot row: 3090 stays at 0.21 USD/hr and the ticket records spot savings of 0. 4090 spot is 0.31 USD/hr against 0.38 USD/hr on-demand.",
+      "Rule from the locked rows: stay on the 3090 at 153.3 USD/mo when 24GB is enough. Move to the 4090 at 277.4 USD/mo only when you need that architecture. https://alpha.19970128.xyz/compare/rtx-3090-vs-rtx-4090-cloud-gpu-value/"
+    ],
+    "devtoMarkdown": "## RTX 3090 vs RTX 4090 cloud bills, same 24GB\n\nThese figures are copied from the locked comparison rows for `rtx-3090-vs-rtx-4090-cloud-gpu-value`. They are not a fresh mental estimate.\n\n- Lowest on-demand: RTX 3090 at 0.21 USD/hr (153.3 USD/mo over 730 hours) versus RTX 4090 at 0.38 USD/hr (277.4 USD/mo). The locked conclusion says the 4090 monthly bill is about 1.81 times the 3090 bill.\n- Per-GB VRAM rent: 0.01 USD on the 3090 and 0.02 USD on the 4090. Capacity stays 24GB, so the unit rent is the useful split.\n- Spot: the 3090 quote stays at 0.21 USD/hr, and the ticket explicitly records spot savings of 0. The 4090 spot quote is 0.31 USD/hr.\n\nIf the workload fits in 24GB, the locked table points at the 3090 monthly bill of 153.3 USD. Pay the 4090 monthly bill of 277.4 USD when you specifically need that generation.\n\nSource: https://alpha.19970128.xyz/compare/rtx-3090-vs-rtx-4090-cloud-gpu-value/\n"
+  }
+}

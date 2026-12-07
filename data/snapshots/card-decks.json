@@ -1,11 +1,11 @@
 {
   "meta": {
     "schemaVersion": "1.0",
-    "generatedAt": "2026-12-07T11:03:44.177Z",
+    "generatedAt": "2026-12-07T13:43:30.977Z",
     "repo": "zghmvpGoogle/alpha-radar-hub",
     "releaseTag": "social-card-decks",
     "releaseUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/tag/social-card-decks",
-    "deckCount": 3
+    "deckCount": 4
   },
   "decks": [
     {
@@ -18,8 +18,8 @@
       "height": 2400,
       "zipFilename": "deepseek-v3-vs-gpt4o-api-bill-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/deepseek-v3-vs-gpt4o-api-bill-cards-cards.zip",
-      "bytes": 3547933,
-      "sha256": "474387c608be21cab4af8aaf68f43a56a571bd70d83d41f9a6de565553fa7f93"
+      "bytes": 3542245,
+      "sha256": "954b84dfa2d4746411e8afce0df0a0c57bfae3f0c6b725219f06f12def14a75b"
     },
     {
       "slug": "h100-80gb-vs-h200-141gb-cloud-training-cost-cards",
@@ -31,8 +31,21 @@
       "height": 2400,
       "zipFilename": "h100-80gb-vs-h200-141gb-cloud-training-cost-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/h100-80gb-vs-h200-141gb-cloud-training-cost-cards-cards.zip",
-      "bytes": 3528754,
-      "sha256": "f252549588fd23f5351cf171ad7ca4c4b53e5f04f80ffc97200082ec39a52c57"
+      "bytes": 3525379,
+      "sha256": "119540a16f55bb2a16bc897ad9cd10efa721b5c36497e2c0452f144cba8230f5"
+    },
+    {
+      "slug": "rtx-3090-vs-rtx-4090-cloud-gpu-value-cards",
+      "date": "2026-12-07",
+      "title": "RTX 3090 vs RTX 4090 云端时租与显存单价 3:4 套卡",
+      "theme": "cyber-emerald",
+      "slideCount": 5,
+      "width": 1800,
+      "height": 2400,
+      "zipFilename": "rtx-3090-vs-rtx-4090-cloud-gpu-value-cards-cards.zip",
+      "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/rtx-3090-vs-rtx-4090-cloud-gpu-value-cards-cards.zip",
+      "bytes": 3446660,
+      "sha256": "6b0da403670245f000215fb9d5a8d507b9dc7b46db726fd8f76302d7b277ef11"
     },
     {
       "slug": "rtx4090-vs-a100-and-rust-alpha-cards",
@@ -44,8 +57,8 @@
       "height": 2400,
       "zipFilename": "rtx4090-vs-a100-and-rust-alpha-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/rtx4090-vs-a100-and-rust-alpha-cards-cards.zip",
-      "bytes": 3586244,
-      "sha256": "94d2eb8fd002fb911b5c9885337f6ea93056393fedb5075b1b4f30bd27ae9083"
+      "bytes": 3579220,
+      "sha256": "591b68b6fd9f3102404bcbf89950ca3df6745acfad3536ec4e523e776c2d1834"
     }
   ]
 }
