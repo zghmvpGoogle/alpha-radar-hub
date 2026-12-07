@@ -24,6 +24,7 @@ export interface ChannelsConfig {
   openVsxUrl?: string;
   skillPayUrl?: string;
   gumroadUrl?: string;
+  apifyActorUrl?: string;
 }
 
 export interface MonetizationConfig {
@@ -83,6 +84,7 @@ export interface DistributionChannels {
   openVsxUrl: string;
   skillPayUrl: string;
   gumroadUrl: string;
+  apifyActorUrl: string;
 }
 
 export function getDistributionChannels(
@@ -93,7 +95,12 @@ export function getDistributionChannels(
     openVsxUrl: (config.channels?.openVsxUrl || '').trim(),
     skillPayUrl: (config.channels?.skillPayUrl || '').trim(),
     gumroadUrl: (config.channels?.gumroadUrl || '').trim(),
+    apifyActorUrl: (config.channels?.apifyActorUrl || '').trim(),
   };
+}
+
+export function getApifyActorUrl(config: MonetizationConfig = DEFAULT_CONFIG): string {
+  return (config.channels?.apifyActorUrl || '').trim();
 }
 
 /**

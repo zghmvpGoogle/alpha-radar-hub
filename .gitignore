@@ -1,6 +1,7 @@
 # Build output
 dist/
 dist-artifacts/
+dist-cards/
 .astro/
 
 # Dependencies

@@ -175,7 +175,7 @@ function riskTierLabel(score: number): string {
   </section>
 
   <div id="radar-empty-state" class="card radar-hidden" style="text-align: center; padding: 28px;">
-    <h3 style="margin-bottom: 6px;">当前筛选条件下暂无匹配条目</h3>
+    <h2 style="font-size: 1.05rem; margin-bottom: 6px;">当前筛选条件下暂无匹配条目</h2>
     <p class="text-muted" style="margin: 0 0 14px; font-size: 0.88rem;">
       尝试切换结论标签或来源类别，或点击下方按钮恢复全部审计归档。
     </p>
@@ -278,6 +278,36 @@ function riskTierLabel(score: number): string {
       </section>
     ))
   }
+
+  <section class="geo-summary-box" aria-label="防套壳代码特征审计方法论">
+    <h2>Anti-Wrapper Open-Source Audit Methodology</h2>
+    <div class="geo-summary-grid">
+      <div class="geo-summary-item">
+        <h3>Automated GitHub &amp; Show HN Signal Ingestion</h3>
+        <p>
+          Each daily radar issue aggregates fast-growing GitHub repositories and top Show HN launches via official APIs, locking star counts, growth velocity, and canonical repository URLs before editorial scoring.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Top-Level Source Tree Inspection (Risk 1–10)</h3>
+        <p>
+          Our anti-wrapper auditor inspects build manifests such as Cargo.toml, pyproject.toml, and package.json alongside src, crates, and tests directories to separate original systems engineering from thin wrappers.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Zero-Source Binary &amp; Docs-Only Trap Detection</h3>
+        <p>
+          Repositories with explosive star velocity that expose only README or docs folders while pushing closed-source installers receive wrapper-warning alerts so developers avoid unverified binaries.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>RSS 2.0 Syndication &amp; Companion Micro-Podcast</h3>
+        <p>
+          Every audited radar issue publishes simultaneously to static HTML archives, our standard RSS 2.0 feed, optional Telegram channel push, and 5-minute dual-host micro-podcast briefings.
+        </p>
+      </div>
+    </div>
+  </section>
 
   <script is:inline>
     (function () {

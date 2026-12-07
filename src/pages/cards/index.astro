@@ -1,0 +1,231 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  formatUtcDate,
+  getCardDecksSnapshot,
+  getCuratedCardDecks,
+  withBase,
+  type CardDeckTheme,
+} from '../../lib/data';
+import { getApifyActorUrl } from '../../lib/monetization';
+
+const decks = getCuratedCardDecks();
+const snapshot = getCardDecksSnapshot();
+const apifyActorUrl = getApifyActorUrl();
+
+const themeLabels: Record<CardDeckTheme, string> = {
+  'cyber-emerald': 'Cyber Emerald · 翠绿终端',
+  'midnight-amber': 'Midnight Amber · 琥珀暗夜',
+  'editorial-slate': 'Editorial Slate · 社论岩灰',
+};
+
+const totalSlides = decks.reduce((sum, d) => sum + d.slides.length, 0);
+
+const itemListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Alpha Radar Hub 3:4 视觉情报套卡画廊',
+  description:
+    '基于实时多云 GPU 报价、LLM API 账单快照与开源防套壳审计生成的 3:4 高清视觉套卡与多平台分发文案包。',
+  numberOfItems: decks.length,
+  itemListElement: decks.map((deck, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: deck.title,
+    url: `https://zghmvpgoogle.github.io/alpha-radar-hub/cards/${deck.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="3:4 视觉情报套卡画廊与多平台分发包"
+  description="浏览并下载 Alpha Radar Hub 3:4 高清视觉情报套卡：覆盖云 GPU 价格对撞、LLM API 账单拆解与开源防套壳雷达，附小红书、公众号、X Thread 与 Dev.to 一键复制文案。"
+  currentPath="/cards/"
+  jsonLd={itemListJsonLd}
+>
+  <section class="page-hero">
+    <span class="eyebrow">Stage 6 · 3:4 Visual Intelligence Card Decks &amp; Ego Lite Exporter</span>
+    <h1>3:4 视觉情报套卡画廊</h1>
+    <p class="lead">
+      每套 3:4 视觉情报卡均严格锁定 BerriAI/litellm、dstackai/gpuhunt 与开源雷达真实快照数据，内置交互翻页预览、小红书 / 公众号 / X Thread / Dev.to 一键复制文案包，并支持 Ego Lite 无边框 900×1200 高清 PNG 套图直出下载。
+    </p>
+  </section>
+
+  <section class="kpi-grid" aria-label="视觉套卡画廊核心指标">
+    <div class="kpi-card">
+      <div class="kpi-label">已发布视觉套卡</div>
+      <div class="kpi-value">{decks.length} 套</div>
+      <div class="kpi-sub">100% 锁定公开快照事实源</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">3:4 视觉卡片总数</div>
+      <div class="kpi-value">{totalSlides} 张</div>
+      <div class="kpi-sub">标准 3:4 竖版比例（900×1200@2x）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">多平台分发文案</div>
+      <div class="kpi-value">4 渠道</div>
+      <div class="kpi-sub">小红书 · 公众号 · X Thread · Dev.to</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">高清套图托管</div>
+      <div class="kpi-value">{snapshot?.decks?.length ?? 0} 包</div>
+      <div class="kpi-sub">
+        {snapshot?.meta?.generatedAt
+          ? `更新于 ${formatUtcDate(snapshot.meta.generatedAt)}`
+          : 'GitHub Releases 永久免费直链'}
+      </div>
+    </div>
+  </section>
+
+  <div class="section-header">
+    <div>
+      <h2>全部 3:4 视觉情报套卡</h2>
+      <p>点击任意套卡进入交互式翻页预览、一键复制四平台文案或下载高清 PNG 压缩包</p>
+    </div>
+    {
+      snapshot?.meta?.releaseUrl && (
+        <a
+          class="btn btn-secondary btn-sm"
+          href={snapshot.meta.releaseUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          查看 Release 高清图包仓库 ↗
+        </a>
+      )
+    }
+  </div>
+
+  <section class="vc-gallery-grid" aria-label="3:4 视觉情报套卡列表">
+    {
+      decks.map((deck) => {
+        const cover = deck.slides[0];
+        return (
+          <article class="card card-interactive vc-deck-card">
+            <a
+              href={withBase(`/cards/${deck.slug}/`)}
+              style="text-decoration: none; color: inherit; display: block;"
+              aria-label={`预览套卡 ${deck.title}`}
+            >
+              <div class={`vc-thumb-frame vc-theme-${deck.theme}`}>
+                <div class="vc-slide-top">
+                  <span class="vc-kicker">{cover?.kicker ?? 'ALPHA RADAR HUB'}</span>
+                  <span class="vc-slide-num">01 / {String(deck.slides.length).padStart(2, '0')}</span>
+                </div>
+                <div class="vc-slide-body">
+                  <h3 class="vc-headline" style="font-size: clamp(1.1rem, 2.4vw, 1.38rem);">
+                    {cover?.headline ?? deck.title}
+                  </h3>
+                  {cover?.subheadline && (
+                    <p class="vc-subheadline" style="font-size: 0.82rem;">
+                      {cover.subheadline}
+                    </p>
+                  )}
+                  {cover?.bullets && (
+                    <ul class="vc-bullets">
+                      {cover.bullets.slice(0, 2).map((b) => (
+                        <li class="vc-bullet-item" style="font-size: 0.78rem; padding: 7px 10px;">
+                          <span class="vc-bullet-dot" aria-hidden="true" />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+                <div class="vc-slide-footer">
+                  <span>{cover?.footerNote ?? deck.date}</span>
+                  <span class="vc-brand-pill">3:4 · {deck.slides.length}P</span>
+                </div>
+              </div>
+            </a>
+
+            <div style="display: flex; flex-direction: column; gap: 8px; flex: 1;">
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+                <span class="badge badge-accent">{themeLabels[deck.theme]}</span>
+                <span class="badge badge-live mono">{deck.slides.length} 张 3:4 卡片</span>
+                <span class="badge mono">{deck.date}</span>
+                {deck.releaseAsset && (
+                  <span class="badge badge-spot mono">PNG ZIP · {deck.zipSizeFormatted}</span>
+                )}
+              </div>
+              <h3 style="margin: 2px 0 0;">
+                <a href={withBase(`/cards/${deck.slug}/`)} style="color: var(--text);">
+                  {deck.title}
+                </a>
+              </h3>
+              <p class="text-muted" style="margin: 0; font-size: 0.85rem;">
+                {deck.subtitle}
+              </p>
+              <div style="font-size: 0.78rem; color: var(--text-subtle);">
+                小红书标题：<strong style="color: var(--text);">{deck.socialCopy.xiaohongshuTitle}</strong>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border);">
+              <a class="btn btn-primary btn-sm" href={withBase(`/cards/${deck.slug}/`)}>
+                交互翻页与复制文案 →
+              </a>
+              {deck.releaseAsset ? (
+                <a
+                  class="btn btn-secondary btn-sm"
+                  href={deck.releaseAsset.downloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  下载高清 PNG 套图 ({deck.zipSizeFormatted}) ↓
+                </a>
+              ) : (
+                <a
+                  class="btn btn-secondary btn-sm"
+                  href={withBase(`/cards/${deck.slug}/?capture=1&slide=1`)}
+                >
+                  纯净 3:4 制图模式 ↗
+                </a>
+              )}
+            </div>
+          </article>
+        );
+      })
+    }
+  </section>
+
+  <section class="geo-summary-box" aria-label="视觉情报套卡工作流与 AI 检索说明">
+    <h2>3:4 视觉套卡生产规范与跨平台分发说明</h2>
+    <div class="geo-summary-grid">
+      <div class="geo-summary-item">
+        <h3>Deterministic Snapshot Grounding &amp; Zero Hallucination</h3>
+        <p>
+          Every 3:4 visual card deck on Alpha Radar Hub locks numeric metrics and repository URLs directly against verified gpuhunt GPU snapshots, BerriAI/litellm LLM pricing files, and GitHub top-level code tree audits before static build validation.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Pixel-Sharp 900×1200 Capture Mode via Ego Lite</h3>
+        <p>
+          Appending capture=1 and slide=N renders a chromeless 3:4 fixed canvas with sharp typography so local Ego Lite export pipelines generate retina PNG decks and publish downloadable zip archives to GitHub Releases without bloating git history.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Multi-Platform Distribution Copy Bundle</h3>
+        <p>
+          Each visual intelligence deck ships with schema-validated copy for Xiaohongshu posts, WeChat Official Account markdown articles, concise X threads under 270 characters per post, and canonical-linked Dev.to technical deep dives.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>AI-SEO &amp; GEO Readiness Verification</h3>
+        <p>
+          All card gallery routes integrate canonical tags, OpenGraph metadata, sitemap indexing, llms.txt discovery links, and optional auditing via our open-source Apify AI-SEO &amp; GEO Auditor Actor repository.
+        </p>
+      </div>
+    </div>
+    {
+      apifyActorUrl && (
+        <div style="margin-top: 14px;">
+          <a class="btn btn-secondary btn-sm" href={apifyActorUrl} target="_blank" rel="noopener noreferrer">
+            使用阶段五 Alpha AI-SEO &amp; GEO Auditor 检测你的站点 ↗
+          </a>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>

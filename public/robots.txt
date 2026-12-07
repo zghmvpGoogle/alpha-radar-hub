@@ -1,0 +1,25 @@
+# Alpha Radar Hub — AI Crawler & Search Engine Access Policy
+# Explicitly allow public indexing and AI search citation crawlers.
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://zghmvpgoogle.github.io/alpha-radar-hub/sitemap.xml

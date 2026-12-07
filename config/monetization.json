@@ -5,7 +5,8 @@
     "greasyForkUrl": "",
     "openVsxUrl": "",
     "skillPayUrl": "",
-    "gumroadUrl": ""
+    "gumroadUrl": "",
+    "apifyActorUrl": "https://github.com/zghmvpGoogle/alpha-seo-audit-actor"
   },
   "providers": {
     "runpod": {

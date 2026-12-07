@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PagefindSearch from '../components/PagefindSearch.astro';
 import {
   formatUtcDate,
+  getCuratedCardDecks,
   getCuratedComparisons,
   getCuratedExtensions,
   getGpuSnapshot,
@@ -13,6 +14,7 @@ import {
   type ExtensionKind,
   type RadarVerdictTag,
 } from '../lib/data';
+import { getApifyActorUrl } from '../lib/monetization';
 
 const gpuSnap = getGpuSnapshot();
 const llmSnap = getLlmSnapshot();
@@ -20,6 +22,8 @@ const comparisons = getCuratedComparisons();
 const latestRadar = getLatestRadarIssue();
 const latestPodcast = getLatestPodcastEpisode();
 const curatedExtensions = getCuratedExtensions();
+const curatedCardDecks = getCuratedCardDecks();
+const apifyActorUrl = getApifyActorUrl();
 const featuredExtensions = curatedExtensions.slice(0, 6);
 const featuredRadarEntries = (latestRadar?.entries ?? []).slice(0, 6);
 
@@ -47,16 +51,16 @@ const deepseekV3 = llmSnap.models.find((m) => m.id === 'deepseek-chat') ?? cheap
 ---
 
 <BaseLayout
-  title="云算力 GPU 与 AI API 性价比总览"
-  description="实时追踪多云 GPU 按需/竞价时租与主流 LLM API 单价，提供显存占用、月度账单与自建回本测算工具。"
+  title="云算力 GPU、LLM API 性价比与开源情报总览"
+  description="实时追踪多云 GPU 按需与 Spot 竞价时租、主流 LLM API 月度账单、显存与自建回本计算器、防套壳开源雷达、微播客、微插件及 3:4 视觉情报套卡。"
   currentPath="/"
 >
   <section class="page-hero">
-    <span class="eyebrow">阶段一 · 算力底座 / 阶段二 · 开源雷达 / 阶段三 · 微播客 / 阶段四 · 微插件与技能</span>
+    <span class="eyebrow">算力底座 · 开源雷达 · 微播客 · 微插件 · AI-SEO 审计 · 3:4 视觉套卡</span>
     <h1>云算力 GPU、AI API 性价比与开源微插件矩阵</h1>
     <p class="lead">
       聚合 {gpuSnap.meta.totalOffers} 条多云 GPU 报价（{gpuSnap.meta.liveProvidersSucceeded.length} 家云厂商实时拉取）、{' '}
-      {llmSnap.meta.selectedCount} 款主流 LLM API 官方价格、每日防套壳开源雷达、5 分钟双人微播客与 {curatedExtensions.length} 款零注册费微插件与 Agent Skills，帮你算出每一分钱的算力最优解。
+      {llmSnap.meta.selectedCount} 款主流 LLM API 官方价格、每日防套壳开源雷达、5 分钟双人微播客、{curatedExtensions.length} 款零注册费微插件与 {curatedCardDecks.length} 套 3:4 高清视觉情报套卡，帮你算出每一分钱的算力最优解。
     </p>
   </section>
 
@@ -441,5 +445,118 @@ const deepseekV3 = llmSnap.models.find((m) => m.id === 'deepseek-chat') ?? cheap
         <a class="btn btn-primary btn-sm" href={withBase('/extensions/')}>浏览微插件市场 →</a>
       </div>
     </article>
+  </section>
+
+  {
+    curatedCardDecks.length > 0 && (
+      <>
+        <div class="section-header">
+          <div>
+            <h2>3:4 高清视觉情报套卡画廊</h2>
+            <p>锁定真实快照数据 · 支持交互翻页、小红书/公众号/X/Dev.to 一键复制与 Ego Lite 高清 PNG 导出</p>
+          </div>
+          <a href={withBase('/cards/')} style="font-size: 0.86rem; font-weight: 600;">
+            进入全部 {curatedCardDecks.length} 套视觉图卡 →
+          </a>
+        </div>
+
+        <section class="card-grid cols-2" aria-label="精选 3:4 视觉情报套卡">
+          {curatedCardDecks.slice(0, 2).map((deck) => (
+            <article class="card card-interactive" style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+              <div>
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px;">
+                  <span class="badge badge-accent">3:4 套卡 · {deck.slides.length} 张</span>
+                  <span class="mono text-muted" style="font-size: 0.76rem;">{deck.date}</span>
+                </div>
+                <h3 style="margin-bottom: 8px;">
+                  <a href={withBase(`/cards/${deck.slug}/`)} style="color: var(--text);">
+                    {deck.title}
+                  </a>
+                </h3>
+                <p class="text-muted" style="font-size: 0.85rem; margin: 0;">
+                  {deck.subtitle}
+                </p>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border);">
+                <a class="btn btn-primary btn-sm" href={withBase(`/cards/${deck.slug}/`)}>
+                  翻页预览与复制文案 →
+                </a>
+                {deck.releaseAsset ? (
+                  <a
+                    class="btn btn-secondary btn-sm"
+                    href={deck.releaseAsset.downloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    高清 PNG ZIP ↓
+                  </a>
+                ) : (
+                  <a class="btn btn-secondary btn-sm" href={withBase('/cards/')}>
+                    查看图卡画廊 →
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </section>
+      </>
+    )
+  }
+
+  {
+    apifyActorUrl && (
+      <section class="apify-promo-card" style="margin-top: 26px;" aria-label="阶段五 Apify AI-SEO & GEO Auditor 联动推荐">
+        <div style="max-width: 68ch;">
+          <span class="badge badge-live" style="margin-bottom: 8px;">Stage 5 · Apify AI-SEO &amp; GEO Auditor 联动</span>
+          <h2 style="margin: 0 0 6px; font-size: 1.2rem;">想检测你的官网在 ChatGPT、Claude 与 Perplexity 中的 AI 引用得分？</h2>
+          <p class="text-muted" style="margin: 0; font-size: 0.88rem;">
+            由 Alpha Radar Hub 开源推出的 AI-SEO &amp; GEO 审计 Actor：自动核查 <code>/llms.txt</code>、<code>robots.txt</code> 六大 AI 爬虫策略、Schema.org JSON-LD 与页面可引用性，并一键生成可复制修复模板与可视化 HTML 审计报告。
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a
+            class="btn btn-primary btn-sm"
+            href={apifyActorUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            打开 Alpha AI-SEO Auditor (GitHub / Apify) ↗
+          </a>
+          <a class="btn btn-secondary btn-sm" href={withBase('/llms.txt')}>
+            查看本站 /llms.txt 范例 →
+          </a>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="geo-summary-box" aria-label="Alpha Radar Hub 数据口径与平台说明">
+    <h2>Alpha Radar Hub 数据来源、验证机制与 AI 引擎引用说明</h2>
+    <div class="geo-summary-grid">
+      <div class="geo-summary-item">
+        <h3>Real-Time Multi-Cloud GPU &amp; LLM Pricing Snapshots</h3>
+        <p>
+          Alpha Radar Hub tracks {gpuSnap.meta.totalOffers} live cloud GPU offers from dstackai/gpuhunt and {llmSnap.meta.selectedCount} official LLM API pricing models from BerriAI/litellm so engineering teams compare on-demand, spot, and prompt-cache bills with deterministic snapshots.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Anti-Wrapper Open-Source Radar &amp; Micro-Podcast</h3>
+        <p>
+          Our daily radar inspects top-level GitHub source trees, build manifests, and test directories to separate hardcore Rust and Python engineering projects from docs-only wrapper repositories, paired with RSS feeds and dual-host audio briefings.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Zero-Fee Micro-Extensions &amp; Agent Skills Distribution</h3>
+        <p>
+          All {curatedExtensions.length} browser userscripts, VS Code and Cursor VSIX extensions, Manifest V3 packages, and Agent Skills publish directly through GitHub Pages and GitHub Releases with verifiable SHA256 checksums and zero marketplace registration fees.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>3:4 Visual Intelligence Cards &amp; AI-SEO Self-Auditing</h3>
+        <p>
+          Every visual card deck exports crisp 900×1200 retina PNG assets via Ego Lite alongside validated Xiaohongshu, WeChat, X Thread, and Dev.to copy, while the entire site ships llms.txt, llms-full.txt, sitemap.xml, and Schema.org JSON-LD.
+        </p>
+      </div>
+    </div>
   </section>
 </BaseLayout>

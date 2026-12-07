@@ -1,0 +1,517 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  getCuratedCardDecks,
+  withBase,
+  type CardDeckTheme,
+  type EnrichedCardDeck,
+} from '../../lib/data';
+
+export function getStaticPaths() {
+  const decks = getCuratedCardDecks();
+  return decks.map((deck) => ({
+    params: { slug: deck.slug },
+    props: { deck },
+  }));
+}
+
+interface Props {
+  deck: EnrichedCardDeck;
+}
+
+const { deck } = Astro.props;
+
+const themeLabels: Record<CardDeckTheme, string> = {
+  'cyber-emerald': 'Cyber Emerald · 翠绿终端',
+  'midnight-amber': 'Midnight Amber · 琥珀暗夜',
+  'editorial-slate': 'Editorial Slate · 社论岩灰',
+};
+
+const xiaohongshuFullText = `${deck.socialCopy.xiaohongshuTitle}\n\n${deck.socialCopy.xiaohongshuBody}`;
+const xThreadFullText = deck.socialCopy.xThread.join('\n\n---\n\n');
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: deck.title,
+  description: deck.subtitle,
+  datePublished: deck.date,
+  dateModified: deck.date,
+  author: {
+    '@type': 'Organization',
+    name: 'Alpha Radar Hub',
+    url: 'https://zghmvpgoogle.github.io/alpha-radar-hub/',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Alpha Radar Hub',
+    url: 'https://zghmvpgoogle.github.io/alpha-radar-hub/',
+  },
+};
+---
+
+<BaseLayout
+  title={deck.title}
+  description={deck.subtitle}
+  currentPath={`/cards/${deck.slug}/`}
+  jsonLd={articleJsonLd}
+>
+  <!-- Pre-paint capture mode activator so ?capture=1&slide=N renders zero-chrome 900x1200 cleanly -->
+  <script is:inline>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('capture') === '1') {
+          document.documentElement.setAttribute('data-capture', '1');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <nav class="vc-non-capture" style="margin-bottom: 14px; font-size: 0.84rem;" aria-label="面包屑导航">
+    <a href={withBase('/')}>首页</a>
+    <span class="text-muted"> / </span>
+    <a href={withBase('/cards/')}>视觉图卡画廊</a>
+    <span class="text-muted"> / </span>
+    <span class="text-muted">{deck.slug}</span>
+  </nav>
+
+  <section class="page-hero vc-non-capture">
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+      <span class="badge badge-accent">{themeLabels[deck.theme]}</span>
+      <span class="badge badge-live mono">{deck.slides.length} 张 3:4 卡片</span>
+      <span class="badge mono">{deck.date}</span>
+      {deck.releaseAsset && (
+        <span class="badge badge-spot mono">
+          高清 PNG ZIP · {deck.zipSizeFormatted} ({deck.releaseAsset.width}×{deck.releaseAsset.height})
+        </span>
+      )}
+    </div>
+    <h1>{deck.title}</h1>
+    <p class="lead">{deck.subtitle}</p>
+  </section>
+
+  <section class="vc-workspace" aria-label="3:4 视觉套卡交互预览与分发文案包">
+    <!-- Left: 3:4 Card Stage + Navigation -->
+    <div class="vc-stage-shell">
+      <div
+        id="card-capture-stage"
+        class="vc-stage-viewport"
+        data-total-slides={deck.slides.length}
+        data-capture-ready="0"
+      >
+        {
+          deck.slides.map((slide, idx) => (
+            <article
+              class={`vc-slide vc-theme-${deck.theme}${idx === 0 ? ' is-active' : ''}`}
+              data-slide-number={slide.slideNumber}
+              data-slide-kind={slide.kind}
+              aria-hidden={idx === 0 ? 'false' : 'true'}
+            >
+              <div class="vc-slide-top">
+                <span class="vc-kicker">{slide.kicker}</span>
+                <span class="vc-slide-num">
+                  {String(slide.slideNumber).padStart(2, '0')} / {String(deck.slides.length).padStart(2, '0')}
+                </span>
+              </div>
+
+              <div class="vc-slide-body">
+                <h2 class="vc-headline">{slide.headline}</h2>
+                {slide.subheadline && <p class="vc-subheadline">{slide.subheadline}</p>}
+
+                {slide.metricRows && slide.metricRows.length > 0 && (
+                  <div class="vc-metrics-list">
+                    {slide.metricRows.map((row) => (
+                      <div class="vc-metric-row">
+                        <div class="vc-metric-head">
+                          <span>{row.label}</span>
+                          {row.highlight && <span class="vc-metric-highlight">{row.highlight}</span>}
+                        </div>
+                        <div class="vc-metric-vals">
+                          <span class="vc-metric-left">{row.leftValue}</span>
+                          <span class="vc-metric-right">{row.rightValue}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {slide.bullets && slide.bullets.length > 0 && (
+                  <ul class="vc-bullets">
+                    {slide.bullets.map((bullet) => (
+                      <li class="vc-bullet-item">
+                        <span class="vc-bullet-dot" aria-hidden="true" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div class="vc-slide-footer">
+                <span>{slide.footerNote}</span>
+                <span class="vc-brand-pill">α Alpha Radar Hub</span>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="vc-nav-controls vc-non-capture">
+        <button id="vc-prev-btn" type="button" class="btn btn-secondary btn-sm">
+          ← 上一张
+        </button>
+
+        <div class="vc-dots" id="vc-dots" role="tablist" aria-label="切换卡片页码">
+          {
+            deck.slides.map((s, idx) => (
+              <button
+                type="button"
+                class={`vc-dot${idx === 0 ? ' is-active' : ''}`}
+                data-go-slide={s.slideNumber}
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                aria-label={`查看第 ${s.slideNumber} 张卡片`}
+              >
+                {s.slideNumber}
+              </button>
+            ))
+          }
+        </div>
+
+        <button id="vc-next-btn" type="button" class="btn btn-secondary btn-sm">
+          下一张 →
+        </button>
+      </div>
+
+      <div class="card vc-non-capture" style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+          <strong style="font-size: 0.92rem;">高清 PNG 套图包与制图直链</strong>
+          <span id="vc-slide-status" class="mono text-muted" style="font-size: 0.78rem;">
+            当前第 1 / {deck.slides.length} 张
+          </span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          {
+            deck.releaseAsset ? (
+              <a
+                class="btn btn-primary btn-sm"
+                href={deck.releaseAsset.downloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                下载高清 PNG 压缩包 ({deck.zipSizeFormatted}) ↓
+              </a>
+            ) : (
+              <span class="badge badge-seed">运行 pnpm run cards:render-png -- --upload-release 生成 ZIP 直链</span>
+            )
+          }
+          <a
+            id="vc-capture-link"
+            class="btn btn-secondary btn-sm"
+            href={withBase(`/cards/${deck.slug}/?capture=1&slide=1`)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            打开当前页纯净 3:4 制图模式 ↗
+          </a>
+        </div>
+        {
+          deck.releaseAsset && (
+            <div class="ext-sha-box">
+              <span class="ext-sha-label">ZIP SHA256</span>
+              <code class="ext-sha-code" title={deck.releaseAsset.sha256}>
+                {deck.releaseAsset.sha256}
+              </code>
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    <!-- Right: Multi-Platform One-Click Copy Distribution Pack -->
+    <div class="vc-copy-panel vc-non-capture">
+      <div class="card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px;">
+          <div>
+            <h2 style="margin: 0; font-size: 1.15rem;">多平台一键复制分发文案包</h2>
+            <p class="text-muted" style="margin: 4px 0 0; font-size: 0.82rem;">
+              已通过 Zod 长度与反注入校验，可直接粘贴到小红书、公众号、X / Twitter 或 Dev.to
+            </p>
+          </div>
+          <span id="vc-copy-toast" class="badge badge-live" style="opacity: 0; transition: opacity 0.2s;">
+            已复制到剪贴板 ✓
+          </span>
+        </div>
+
+        <div class="vc-copy-tabs" id="vc-copy-tabs" role="tablist" aria-label="切换分发平台文案">
+          <button type="button" class="filter-pill active" data-copy-tab="xhs" role="tab" aria-selected="true">
+            小红书图文
+          </button>
+          <button type="button" class="filter-pill" data-copy-tab="wechat" role="tab" aria-selected="false">
+            微信公众号 MD
+          </button>
+          <button type="button" class="filter-pill" data-copy-tab="xthread" role="tab" aria-selected="false">
+            X Thread ({deck.socialCopy.xThread.length} 条)
+          </button>
+          <button type="button" class="filter-pill" data-copy-tab="devto" role="tab" aria-selected="false">
+            Dev.to 技术拆解
+          </button>
+        </div>
+
+        <!-- Pane 1: Xiaohongshu -->
+        <div class="vc-copy-pane is-active" data-copy-pane="xhs" style="margin-top: 14px;">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+            <span class="text-muted" style="font-size: 0.8rem;">
+              标题（{deck.socialCopy.xiaohongshuTitle.length}/20 字）：<strong style="color: var(--text);">{deck.socialCopy.xiaohongshuTitle}</strong>
+            </span>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-target="copy-xhs-text">
+              一键复制小红书文案
+            </button>
+          </div>
+          <pre id="copy-xhs-text" class="vc-copy-box">{xiaohongshuFullText}</pre>
+        </div>
+
+        <!-- Pane 2: WeChat -->
+        <div class="vc-copy-pane" data-copy-pane="wechat" style="margin-top: 14px;">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+            <span class="text-muted" style="font-size: 0.8rem;">
+              Markdown 正文（{deck.socialCopy.wechatMarkdown.length} 字）
+            </span>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-target="copy-wechat-text">
+              一键复制公众号 Markdown
+            </button>
+          </div>
+          <pre id="copy-wechat-text" class="vc-copy-box">{deck.socialCopy.wechatMarkdown}</pre>
+        </div>
+
+        <!-- Pane 3: X Thread -->
+        <div class="vc-copy-pane" data-copy-pane="xthread" style="margin-top: 14px;">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+            <span class="text-muted" style="font-size: 0.8rem;">
+              共 {deck.socialCopy.xThread.length} 条推文（每条严格 &le; 270 字符）
+            </span>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-target="copy-xthread-text">
+              一键复制完整 X Thread
+            </button>
+          </div>
+          <pre id="copy-xthread-text" class="vc-copy-box">{xThreadFullText}</pre>
+        </div>
+
+        <!-- Pane 4: Dev.to -->
+        <div class="vc-copy-pane" data-copy-pane="devto" style="margin-top: 14px;">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+            <span class="text-muted" style="font-size: 0.8rem;">
+              Canonical 回链深度技术文（{deck.socialCopy.devtoMarkdown.length} 字）
+            </span>
+            <button type="button" class="btn btn-primary btn-sm" data-copy-target="copy-devto-text">
+              一键复制 Dev.to Markdown
+            </button>
+          </div>
+          <pre id="copy-devto-text" class="vc-copy-box">{deck.socialCopy.devtoMarkdown}</pre>
+        </div>
+      </div>
+
+      <!-- Associated Provider CTA & Fact Sources -->
+      <div class="card">
+        <h3 style="margin-bottom: 8px;">配套算力直达与原始事实溯源</h3>
+        <p class="text-muted" style="margin: 0 0 12px; font-size: 0.85rem;">
+          本套卡中的所有定价与代码审计数据均来自 Alpha Radar Hub 公开快照，支持随时点击下方入口核对实时数据或直达官方算力平台。
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <a
+            class="btn btn-primary btn-sm"
+            href={deck.monetizationCta.outboundUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {deck.monetizationCta.ctaLabel} ↗
+          </a>
+          {
+            (deck.sourceRefs?.comparisonSlugs || []).map((cmpSlug) => (
+              <a class="btn btn-secondary btn-sm" href={withBase(`/compare/${cmpSlug}/`)}>
+                查看原始深度对比 →
+              </a>
+            ))
+          }
+          {
+            (deck.sourceRefs?.radarIds || []).length > 0 && (
+              <a class="btn btn-secondary btn-sm" href={withBase('/radar/')}>
+                查看原始开源防套壳雷达 →
+              </a>
+            )
+          }
+          <a class="btn btn-secondary btn-sm" href={withBase('/cards/')}>
+            ← 返回套卡画廊
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="geo-summary-box vc-non-capture" aria-label="套卡结构化摘要">
+    <h2>Structured Briefing &amp; Verification Notes</h2>
+    <div class="geo-summary-grid">
+      <div class="geo-summary-item">
+        <h3>Verified Source Telemetry</h3>
+        <p>
+          This {deck.slides.length}-slide 3:4 visual deck ({deck.slug}) summarizes deterministic cloud GPU and LLM API benchmarks published on {deck.date} with strict schema validation and zero fabricated figures.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Ready-to-Ship Distribution Assets</h3>
+        <p>
+          Developers and technical marketers can flip through every slide interactively, export pixel-accurate 900×1200 PNG images via capture mode, and copy verified Xiaohongshu, WeChat, X Thread, and Dev.to copy in one click.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var stage = document.getElementById('card-capture-stage');
+      if (!stage) return;
+
+      var slides = Array.prototype.slice.call(stage.querySelectorAll('.vc-slide'));
+      var total = slides.length;
+      var dots = Array.prototype.slice.call(document.querySelectorAll('#vc-dots .vc-dot'));
+      var prevBtn = document.getElementById('vc-prev-btn');
+      var nextBtn = document.getElementById('vc-next-btn');
+      var statusEl = document.getElementById('vc-slide-status');
+      var captureLink = document.getElementById('vc-capture-link');
+
+      var params = new URLSearchParams(window.location.search);
+      var isCapture = params.get('capture') === '1';
+      var requestedSlide = parseInt(params.get('slide') || '1', 10);
+      var currentSlide =
+        Number.isFinite(requestedSlide) && requestedSlide >= 1 && requestedSlide <= total
+          ? requestedSlide
+          : 1;
+
+      function showSlide(n) {
+        if (n < 1) n = total;
+        if (n > total) n = 1;
+        currentSlide = n;
+
+        slides.forEach(function (el) {
+          var num = parseInt(el.getAttribute('data-slide-number') || '0', 10);
+          var active = num === currentSlide;
+          el.classList.toggle('is-active', active);
+          el.setAttribute('aria-hidden', active ? 'false' : 'true');
+        });
+
+        dots.forEach(function (dot) {
+          var num = parseInt(dot.getAttribute('data-go-slide') || '0', 10);
+          var active = num === currentSlide;
+          dot.classList.toggle('is-active', active);
+          dot.setAttribute('aria-selected', String(active));
+        });
+
+        if (statusEl) {
+          statusEl.textContent = '当前第 ' + currentSlide + ' / ' + total + ' 张';
+        }
+        if (captureLink) {
+          var baseHref = captureLink.getAttribute('href').split('?')[0];
+          captureLink.setAttribute('href', baseHref + '?capture=1&slide=' + currentSlide);
+        }
+      }
+
+      showSlide(currentSlide);
+      if (isCapture) {
+        document.documentElement.setAttribute('data-capture', '1');
+      }
+      stage.setAttribute('data-capture-ready', '1');
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          showSlide(currentSlide - 1);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          showSlide(currentSlide + 1);
+        });
+      }
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          var target = parseInt(dot.getAttribute('data-go-slide') || '1', 10);
+          showSlide(target);
+        });
+      });
+
+      document.addEventListener('keydown', function (ev) {
+        if (isCapture) return;
+        if (ev.key === 'ArrowLeft') showSlide(currentSlide - 1);
+        if (ev.key === 'ArrowRight') showSlide(currentSlide + 1);
+      });
+
+      // Multi-platform copy tabs
+      var tabBtns = Array.prototype.slice.call(document.querySelectorAll('#vc-copy-tabs [data-copy-tab]'));
+      var panes = Array.prototype.slice.call(document.querySelectorAll('[data-copy-pane]'));
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tab = btn.getAttribute('data-copy-tab');
+          tabBtns.forEach(function (b) {
+            var active = b.getAttribute('data-copy-tab') === tab;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          panes.forEach(function (p) {
+            p.classList.toggle('is-active', p.getAttribute('data-copy-pane') === tab);
+          });
+        });
+      });
+
+      // One-click clipboard copy with resilient fallback
+      var toast = document.getElementById('vc-copy-toast');
+      var toastTimer = null;
+      function flashCopied(btn) {
+        var orig = btn.getAttribute('data-orig-label') || btn.textContent;
+        btn.setAttribute('data-orig-label', orig);
+        btn.textContent = '已复制 ✓';
+        if (toast) toast.style.opacity = '1';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          btn.textContent = orig;
+          if (toast) toast.style.opacity = '0';
+        }, 1800);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            fallbackCopy(text);
+          });
+        }
+        fallbackCopy(text);
+        return Promise.resolve();
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      var copyBtns = Array.prototype.slice.call(document.querySelectorAll('[data-copy-target]'));
+      copyBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-copy-target');
+          var el = targetId ? document.getElementById(targetId) : null;
+          if (!el) return;
+          copyText(el.textContent || '').then(function () {
+            flashCopied(btn);
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

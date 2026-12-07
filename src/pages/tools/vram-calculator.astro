@@ -159,7 +159,9 @@ const initialResult = calculateBreakeven(initialInput, gpuSnap.offers, llmSnap.m
   </section>
 
   <!-- Decision & Action Cards -->
-  <section class="card-grid cols-2">
+  <section style="margin-top: 24px;">
+    <h2>自建云 GPU 与调用 LLM API 方案决策对比</h2>
+    <div class="card-grid cols-2">
     <article class="card">
       <span class="badge badge-live" style="margin-bottom: 8px;">方案 A · 自建云 GPU 私有化推理</span>
       <h3 id="card-gpu-title">
@@ -209,6 +211,37 @@ const initialResult = calculateBreakeven(initialInput, gpuSnap.offers, llmSnap.m
         <a class="btn btn-secondary btn-sm" href={withBase('/llm/')}>打开完整 API 账单计算器</a>
       </div>
     </article>
+    </div>
+  </section>
+
+  <section class="geo-summary-box" aria-label="显存与自建回本模型说明">
+    <h2>LLM VRAM Sizing &amp; Self-Hosting Breakeven Methodology</h2>
+    <div class="geo-summary-grid">
+      <div class="geo-summary-item">
+        <h3>Model Weights, KV Cache &amp; Runtime Overhead</h3>
+        <p>
+          Total inference VRAM combines quantized parameter weights (FP16, INT8, or INT4), sequence-length and concurrency-scaled KV cache memory, and CUDA activation buffers so deployments avoid unexpected out-of-memory crashes.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Automatic Multi-Cloud GPU Configuration Matching</h3>
+        <p>
+          The calculator searches live gpuhunt cloud snapshots across single-GPU and multi-GPU topologies (1x to 16x) to surface the lowest monthly on-demand or spot cluster that fits your target memory footprint.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Daily Token Breakeven Against Managed APIs</h3>
+        <p>
+          Dividing fixed 730-hour monthly GPU rental by blended 3:1 input/output API token rates reveals the exact daily token threshold where self-hosted vLLM or SGLang inference becomes cheaper than pay-per-token APIs.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Privacy, Latency &amp; Burst Traffic Considerations</h3>
+        <p>
+          Below the breakeven threshold, serverless LLM APIs avoid idle GPU waste during off-peak hours; above it—or under strict zero-data-egress compliance—dedicated A100 80GB or H100 nodes deliver predictable unit costs.
+        </p>
+      </div>
+    </div>
   </section>
 
   <script
