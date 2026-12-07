@@ -1,0 +1,111 @@
+{
+  "slug": "rtx-3090-vs-l40s-inference-budget-guide",
+  "title": "RTX 3090 24GB vs L40S 48GB 中小模型推理与微调成本对比",
+  "subtitle": "用 Vast.ai 最低按需与竞价快照，看 24GB 与 48GB 的月账单、单位显存时租和该不该加预算",
+  "category": "gpu-vs-gpu",
+  "updatedAt": "2026-12-07",
+  "summary": "当前快照里，RTX 3090 最低按需时租是 0.21 USD/hr，730 小时月成本 153.3 USD/mo；L40S 最低按需时租是 0.49 USD/hr，月成本 357.7 USD/mo。派生月成本比是 2.33，两边每 GB 显存时租都是 0.01。RTX 3090 最低竞价仍是 0.21 USD/hr，竞价节省为 0；L40S 最低竞价是 0.45 USD/hr。24GB 放得下的推理和轻量微调优先 3090，需要 48GB 才上 L40S。",
+  "verdict": "这组对比的分界线是显存容量，不是竞价折扣。RTX 3090 按需月成本 153.3 美元，L40S 为 357.7 美元，约为前者的 2.33 倍，但每 GB 时租同为 0.01 美元，多付的钱换的是 48GB。3090 的竞价与按需同为 0.21 USD/hr，节省 0，没有更低的弹性档。L40S 竞价 0.45 USD/hr，仍高于 3090 的按需价。能留在 24GB 就不要为双倍显存支付 2.33 倍月账单。",
+  "primaryProviders": ["vastai", "runpod"],
+  "verifiedMetrics": [
+    {
+      "key": "rtx3090_ondemand_hourly",
+      "label": "RTX 3090 最低按需时租",
+      "value": 0.21,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-3090-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "rtx3090_ondemand_monthly",
+      "label": "RTX 3090 按需月成本 (730h)",
+      "value": 153.3,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-3090-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "l40s_ondemand_hourly",
+      "label": "L40S 最低按需时租",
+      "value": 0.49,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-l40s-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "l40s_ondemand_monthly",
+      "label": "L40S 按需月成本 (730h)",
+      "value": 357.7,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-l40s-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "rtx3090_spot_hourly",
+      "label": "RTX 3090 最低竞价时租",
+      "value": 0.21,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-3090-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "l40s_spot_hourly",
+      "label": "L40S 最低竞价时租",
+      "value": 0.45,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-l40s-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "RTX 3090 24GB", "L40S 48GB", "差异与结论"],
+    "rows": [
+      ["最低按需时租", "0.21 USD/hr", "0.49 USD/hr", "L40S 按需时租更高，月成本约为 3090 的 2.33 倍"],
+      ["按需月成本（730 小时）", "153.3 USD/mo", "357.7 USD/mo", "满载一月 3090 为 153.3 美元，L40S 为 357.7 美元"],
+      ["最低竞价时租", "0.21 USD/hr", "0.45 USD/hr", "3090 竞价节省为 0，L40S 竞价为 0.45 USD/hr"],
+      ["每 GB 显存时租", "0.01 USD", "0.01 USD", "两边单位显存时租同为 0.01，溢价来自 48GB 容量"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "按 730 小时满载，对比单卡 RTX 3090 与单卡 L40S 的最低按需月账单，并对照两侧竞价时租。",
+    "highlights": [
+      "按需全月：RTX 3090 为 153.3 USD/mo，L40S 为 357.7 USD/mo，派生月成本比为 2.33。",
+      "单位显存：两边每 GB 时租都是 0.01，L40S 的额外支出主要换取 48GB 容量，而不是更高的单位显存租金。",
+      "竞价档：RTX 3090 竞价仍是 0.21 USD/hr，节省为 0；L40S 竞价为 0.45 USD/hr，仍高于 3090 的按需时租。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "24GB 够用就租 RTX 3090",
+      "audience": "预算敏感的推理与轻量微调",
+      "reason": "最低按需 0.21 USD/hr，月成本 153.3 美元，竞价同价、节省为 0。模型放得进 24GB 时，这是本组里更低的锁定价，不必为 48GB 支付 2.33 倍月账单。",
+      "providerId": "vastai"
+    },
+    {
+      "title": "需要 48GB 再租 L40S",
+      "audience": "中等模型微调与更长上下文",
+      "reason": "L40S 按需 0.49 USD/hr，月成本 357.7 美元，每 GB 时租仍是 0.01，竞价可到 0.45 USD/hr。24GB 会截断上下文或放不下优化器状态时，再把预算加到这块卡。",
+      "providerId": "vastai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "L40S 比 3090 贵一倍多，单位显存是不是更差？",
+      "answer": "不是。派生测算里两边每 GB 时租都是 0.01。L40S 月成本 357.7 美元，约为 RTX 3090 月成本 153.3 美元的 2.33 倍，多付的部分对应 48GB 容量，而不是更贵的单位显存。"
+    },
+    {
+      "question": "RTX 3090 的竞价档还能再便宜吗？",
+      "answer": "本批快照里 RTX 3090 最低竞价与最低按需都是 0.21 USD/hr，派生竞价节省为 0。想压低账单不能指望这块卡的竞价折扣，只能缩短租用时长，或确认负载是否真的需要更贵的 L40S。"
+    },
+    {
+      "question": "什么时候值得从 3090 换成 L40S？",
+      "answer": "当权重、激活或上下文放不进 24GB，继续用 3090 只能砍批大小或截断序列时，再考虑 L40S。它的按需时租是 0.49 USD/hr，月成本 357.7 美元，竞价为 0.45 USD/hr，每 GB 时租仍是 0.01。"
+    }
+  ]
+}

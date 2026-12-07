@@ -1,10 +1,11 @@
 {
   "meta": {
     "schemaVersion": "1.0.0",
-    "fetchedAt": "2026-12-07T09:27:20.325772Z",
+    "fetchedAt": "2026-12-07T09:37:04.327075Z",
     "source": "dstackai/gpuhunt",
-    "elapsedSeconds": 6.9,
+    "elapsedSeconds": 4.37,
     "liveProvidersSucceeded": [
+      "aws",
       "azure",
       "gcp",
       "lambdalabs",
@@ -15,14 +16,13 @@
       "vultr"
     ],
     "liveProvidersFailed": {
-      "aws": "No matching target GPU offers in latest S3 catalog",
       "digitalocean": "Requires DIGITALOCEAN_API_KEY in gpuhunt online provider; supplemented via fallback_seed",
       "hetzner": "Not bundled in gpuhunt; supplemented via fallback_seed",
       "runpod": "Requires RUNPOD_API_KEY in gpuhunt online provider; supplemented via fallback_seed",
       "tensordock": "Not bundled in gpuhunt; supplemented via fallback_seed"
     },
-    "totalOffers": 70,
-    "liveOfferCount": 56,
+    "totalOffers": 80,
+    "liveOfferCount": 66,
     "fallbackOfferCount": 14,
     "fallbackUsed": true,
     "fallbackNote": "Fallback seed records supplement providers requiring API keys (RunPod, DigitalOcean), outside gpuhunt (TensorDock, Hetzner), or timed-out live sources. Every offer explicitly carries dataSource: gpuhunt_live or fallback_seed."
@@ -58,28 +58,28 @@
     {
       "gpuModel": "A100 40GB",
       "vramGb": 40,
-      "cheapestOnDemandUsd": 0.83,
+      "cheapestOnDemandUsd": 0.71,
       "cheapestOnDemandProvider": "Vast.ai",
       "cheapestSpotUsd": 0.49,
       "cheapestSpotProvider": "Vast.ai",
-      "offerCount": 10
+      "offerCount": 12
     },
     {
       "gpuModel": "L40S",
       "vramGb": 48,
-      "cheapestOnDemandUsd": 0.76,
+      "cheapestOnDemandUsd": 0.49,
       "cheapestOnDemandProvider": "Vast.ai",
-      "cheapestSpotUsd": 0.7,
+      "cheapestSpotUsd": 0.45,
       "cheapestSpotProvider": "Vast.ai",
-      "offerCount": 10
+      "offerCount": 12
     },
     {
       "gpuModel": "RTX A6000",
       "vramGb": 48,
-      "cheapestOnDemandUsd": 0.69,
+      "cheapestOnDemandUsd": 0.79,
       "cheapestOnDemandProvider": "Vast.ai",
-      "cheapestSpotUsd": 0.38,
-      "cheapestSpotProvider": "Vast.ai",
+      "cheapestSpotUsd": 0.47,
+      "cheapestSpotProvider": "Verda (DataCrunch)",
       "offerCount": 5
     },
     {
@@ -87,18 +87,18 @@
       "vramGb": 80,
       "cheapestOnDemandUsd": 0.57,
       "cheapestOnDemandProvider": "Vast.ai",
-      "cheapestSpotUsd": 0.29,
+      "cheapestSpotUsd": 0.5,
       "cheapestSpotProvider": "Vast.ai",
-      "offerCount": 13
+      "offerCount": 15
     },
     {
       "gpuModel": "H100 80GB",
       "vramGb": 80,
-      "cheapestOnDemandUsd": 2.21,
+      "cheapestOnDemandUsd": 2.15,
       "cheapestOnDemandProvider": "Vast.ai",
       "cheapestSpotUsd": 0.79,
       "cheapestSpotProvider": "Nebius",
-      "offerCount": 12
+      "offerCount": 14
     },
     {
       "gpuModel": "H200 141GB",
@@ -107,7 +107,7 @@
       "cheapestOnDemandProvider": "RunPod",
       "cheapestSpotUsd": 0.9,
       "cheapestSpotProvider": "Nebius",
-      "offerCount": 10
+      "offerCount": 12
     }
   ],
   "offers": [
@@ -123,7 +123,7 @@
       "region": "cn-guangxizhuangzu",
       "vcpus": 24,
       "ramGb": 10,
-      "instanceName": "35376207",
+      "instanceName": "35376205",
       "dataSource": "gpuhunt_live",
       "providerUrl": "https://cloud.vast.ai/"
     },
@@ -139,7 +139,7 @@
       "region": "cn-guangxizhuangzu",
       "vcpus": 24,
       "ramGb": 10,
-      "instanceName": "35376207",
+      "instanceName": "35376205",
       "dataSource": "gpuhunt_live",
       "providerUrl": "https://cloud.vast.ai/"
     },
@@ -174,22 +174,6 @@
       "instanceName": "1x RTX 3090",
       "dataSource": "fallback_seed",
       "providerUrl": "https://www.runpod.io/console/gpu-cloud"
-    },
-    {
-      "id": "vastai-a100-80gb-spot",
-      "gpuModel": "A100 80GB",
-      "vramGb": 80,
-      "provider": "vastai",
-      "providerName": "Vast.ai",
-      "pricingType": "spot",
-      "hourlyPriceUsd": 0.29,
-      "monthlyPriceUsd": 211.7,
-      "region": "gb-unitedkingdom",
-      "vcpus": 16,
-      "ramGb": 32,
-      "instanceName": "61258335",
-      "dataSource": "gpuhunt_live",
-      "providerUrl": "https://cloud.vast.ai/"
     },
     {
       "id": "hetzner-rtx-4000-ada-on-demand",
@@ -240,22 +224,6 @@
       "providerUrl": "https://marketplace.tensordock.com/"
     },
     {
-      "id": "vastai-rtx-a6000-spot",
-      "gpuModel": "RTX A6000",
-      "vramGb": 48,
-      "provider": "vastai",
-      "providerName": "Vast.ai",
-      "pricingType": "spot",
-      "hourlyPriceUsd": 0.38,
-      "monthlyPriceUsd": 277.4,
-      "region": "it-italy",
-      "vcpus": 16,
-      "ramGb": 32,
-      "instanceName": "61080652",
-      "dataSource": "gpuhunt_live",
-      "providerUrl": "https://cloud.vast.ai/"
-    },
-    {
       "id": "vastai-rtx-4090-on-demand",
       "gpuModel": "RTX 4090",
       "vramGb": 24,
@@ -304,6 +272,22 @@
       "providerUrl": "https://www.runpod.io/console/gpu-cloud"
     },
     {
+      "id": "vastai-l40s-spot",
+      "gpuModel": "L40S",
+      "vramGb": 48,
+      "provider": "vastai",
+      "providerName": "Vast.ai",
+      "pricingType": "spot",
+      "hourlyPriceUsd": 0.45,
+      "monthlyPriceUsd": 328.5,
+      "region": "il-israel",
+      "vcpus": 24,
+      "ramGb": 16,
+      "instanceName": "59272068",
+      "dataSource": "gpuhunt_live",
+      "providerUrl": "https://cloud.vast.ai/"
+    },
+    {
       "id": "verda-rtx-a6000-spot",
       "gpuModel": "RTX A6000",
       "vramGb": 48,
@@ -336,6 +320,38 @@
       "providerUrl": "https://cloud.vast.ai/"
     },
     {
+      "id": "vastai-l40s-on-demand",
+      "gpuModel": "L40S",
+      "vramGb": 48,
+      "provider": "vastai",
+      "providerName": "Vast.ai",
+      "pricingType": "on-demand",
+      "hourlyPriceUsd": 0.49,
+      "monthlyPriceUsd": 357.7,
+      "region": "il-israel",
+      "vcpus": 24,
+      "ramGb": 16,
+      "instanceName": "59272068",
+      "dataSource": "gpuhunt_live",
+      "providerUrl": "https://cloud.vast.ai/"
+    },
+    {
+      "id": "vastai-a100-80gb-spot",
+      "gpuModel": "A100 80GB",
+      "vramGb": 80,
+      "provider": "vastai",
+      "providerName": "Vast.ai",
+      "pricingType": "spot",
+      "hourlyPriceUsd": 0.5,
+      "monthlyPriceUsd": 365.0,
+      "region": "ae-unitedarabemirates",
+      "vcpus": 12,
+      "ramGb": 32,
+      "instanceName": "59225407",
+      "dataSource": "gpuhunt_live",
+      "providerUrl": "https://cloud.vast.ai/"
+    },
+    {
       "id": "vastai-a100-80gb-on-demand",
       "gpuModel": "A100 80GB",
       "vramGb": 80,
@@ -350,6 +366,22 @@
       "instanceName": "59225407",
       "dataSource": "gpuhunt_live",
       "providerUrl": "https://cloud.vast.ai/"
+    },
+    {
+      "id": "aws-l40s-spot",
+      "gpuModel": "L40S",
+      "vramGb": 48,
+      "provider": "aws",
+      "providerName": "AWS",
+      "pricingType": "spot",
+      "hourlyPriceUsd": 0.58,
+      "monthlyPriceUsd": 423.4,
+      "region": "us-west-2",
+      "vcpus": 8,
+      "ramGb": 64,
+      "instanceName": "g6e.2xlarge",
+      "dataSource": "gpuhunt_live",
+      "providerUrl": "https://aws.amazon.com/ec2/instance-types/#Accelerated_Computing"
     },
     {
       "id": "azure-a100-80gb-spot",
@@ -368,36 +400,52 @@
       "providerUrl": "https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux/"
     },
     {
-      "id": "vastai-rtx-a6000-on-demand",
+      "id": "vastai-rtx-a6000-spot",
       "gpuModel": "RTX A6000",
       "vramGb": 48,
       "provider": "vastai",
       "providerName": "Vast.ai",
-      "pricingType": "on-demand",
+      "pricingType": "spot",
       "hourlyPriceUsd": 0.69,
       "monthlyPriceUsd": 503.7,
-      "region": "it-italy",
+      "region": "se-sweden",
       "vcpus": 16,
-      "ramGb": 32,
-      "instanceName": "61080652",
+      "ramGb": 54,
+      "instanceName": "59295681 (per-GPU from 4x)",
       "dataSource": "gpuhunt_live",
       "providerUrl": "https://cloud.vast.ai/"
     },
     {
-      "id": "vastai-l40s-spot",
-      "gpuModel": "L40S",
-      "vramGb": 48,
+      "id": "vastai-a100-40gb-on-demand",
+      "gpuModel": "A100 40GB",
+      "vramGb": 40,
       "provider": "vastai",
       "providerName": "Vast.ai",
-      "pricingType": "spot",
-      "hourlyPriceUsd": 0.7,
-      "monthlyPriceUsd": 511.0,
-      "region": "jp-japan",
-      "vcpus": 32,
-      "ramGb": 32,
-      "instanceName": "24964702",
+      "pricingType": "on-demand",
+      "hourlyPriceUsd": 0.71,
+      "monthlyPriceUsd": 518.3,
+      "region": "hu-hungary",
+      "vcpus": 7,
+      "ramGb": 8,
+      "instanceName": "64038882",
       "dataSource": "gpuhunt_live",
       "providerUrl": "https://cloud.vast.ai/"
+    },
+    {
+      "id": "aws-a100-40gb-spot",
+      "gpuModel": "A100 40GB",
+      "vramGb": 40,
+      "provider": "aws",
+      "providerName": "AWS",
+      "pricingType": "spot",
+      "hourlyPriceUsd": 0.73,
+      "monthlyPriceUsd": 532.9,
+      "region": "eu-north-1",
+      "vcpus": 12,
+      "ramGb": 144,
+      "instanceName": "p4d.24xlarge (per-GPU from 8x)",
+      "dataSource": "gpuhunt_live",
+      "providerUrl": "https://aws.amazon.com/ec2/instance-types/#Accelerated_Computing"
     },
     {
       "id": "azure-a100-40gb-spot",
@@ -432,22 +480,6 @@
       "providerUrl": "https://nebius.com/prices"
     },
     {
-      "id": "vastai-l40s-on-demand",
-      "gpuModel": "L40S",
-      "vramGb": 48,
-      "provider": "vastai",
-      "providerName": "Vast.ai",
-      "pricingType": "on-demand",
-      "hourlyPriceUsd": 0.76,
-      "monthlyPriceUsd": 554.8,
-      "region": "jp-japan",
-      "vcpus": 32,
-      "ramGb": 32,
-      "instanceName": "24964702",
-      "dataSource": "gpuhunt_live",
-      "providerUrl": "https://cloud.vast.ai/"
-    },
-    {
       "id": "nebius-h100-80gb-spot",
       "gpuModel": "H100 80GB",
       "vramGb": 80,
@@ -480,18 +512,18 @@
       "providerUrl": "https://marketplace.tensordock.com/"
     },
     {
-      "id": "vastai-a100-40gb-on-demand",
-      "gpuModel": "A100 40GB",
-      "vramGb": 40,
+      "id": "vastai-rtx-a6000-on-demand",
+      "gpuModel": "RTX A6000",
+      "vramGb": 48,
       "provider": "vastai",
       "providerName": "Vast.ai",
       "pricingType": "on-demand",
-      "hourlyPriceUsd": 0.83,
-      "monthlyPriceUsd": 605.9,
-      "region": "cz-czechia",
-      "vcpus": 8,
-      "ramGb": 8,
-      "instanceName": "59234195",
+      "hourlyPriceUsd": 0.79,
+      "monthlyPriceUsd": 576.7,
+      "region": "se-sweden",
+      "vcpus": 16,
+      "ramGb": 54,
+      "instanceName": "59295681 (per-GPU from 4x)",
       "dataSource": "gpuhunt_live",
       "providerUrl": "https://cloud.vast.ai/"
     },
@@ -624,22 +656,6 @@
       "providerUrl": "https://www.runpod.io/console/gpu-cloud"
     },
     {
-      "id": "vastai-h100-80gb-spot",
-      "gpuModel": "H100 80GB",
-      "vramGb": 80,
-      "provider": "vastai",
-      "providerName": "Vast.ai",
-      "pricingType": "spot",
-      "hourlyPriceUsd": 1.25,
-      "monthlyPriceUsd": 912.5,
-      "region": "in-india",
-      "vcpus": 24,
-      "ramGb": 36,
-      "instanceName": "54322840",
-      "dataSource": "gpuhunt_live",
-      "providerUrl": "https://cloud.vast.ai/"
-    },
-    {
       "id": "verda-a100-80gb-spot",
       "gpuModel": "A100 80GB",
       "vramGb": 80,
@@ -667,7 +683,7 @@
       "region": "ca-canada",
       "vcpus": 28,
       "ramGb": 32,
-      "instanceName": "59380230",
+      "instanceName": "59380236",
       "dataSource": "gpuhunt_live",
       "providerUrl": "https://cloud.vast.ai/"
     },
@@ -704,6 +720,22 @@
       "providerUrl": "https://www.runpod.io/console/gpu-cloud"
     },
     {
+      "id": "aws-a100-80gb-spot",
+      "gpuModel": "A100 80GB",
+      "vramGb": 80,
+      "provider": "aws",
+      "providerName": "AWS",
+      "pricingType": "spot",
+      "hourlyPriceUsd": 1.66,
+      "monthlyPriceUsd": 1211.8,
+      "region": "us-west-2",
+      "vcpus": 12,
+      "ramGb": 144,
+      "instanceName": "p4de.24xlarge (per-GPU from 8x)",
+      "dataSource": "gpuhunt_live",
+      "providerUrl": "https://aws.amazon.com/ec2/instance-types/#Accelerated_Computing"
+    },
+    {
       "id": "vultr-l40s-on-demand",
       "gpuModel": "L40S",
       "vramGb": 48,
@@ -718,6 +750,22 @@
       "instanceName": "vcg-l40s-1",
       "dataSource": "fallback_seed",
       "providerUrl": "https://www.vultr.com/products/cloud-gpu/"
+    },
+    {
+      "id": "aws-h200-141gb-spot",
+      "gpuModel": "H200 141GB",
+      "vramGb": 141,
+      "provider": "aws",
+      "providerName": "AWS",
+      "pricingType": "spot",
+      "hourlyPriceUsd": 1.72,
+      "monthlyPriceUsd": 1255.6,
+      "region": "eu-north-1",
+      "vcpus": 24,
+      "ramGb": 256,
+      "instanceName": "p5en.48xlarge (per-GPU from 8x)",
+      "dataSource": "gpuhunt_live",
+      "providerUrl": "https://aws.amazon.com/ec2/instance-types/#Accelerated_Computing"
     },
     {
       "id": "gcp-a100-40gb-spot",
@@ -768,6 +816,38 @@
       "providerUrl": "https://cloud.google.com/compute/gpus-pricing"
     },
     {
+      "id": "aws-l40s-on-demand",
+      "gpuModel": "L40S",
+      "vramGb": 48,
+      "provider": "aws",
+      "providerName": "AWS",
+      "pricingType": "on-demand",
+      "hourlyPriceUsd": 1.86,
+      "monthlyPriceUsd": 1357.8,
+      "region": "us-east-1",
+      "vcpus": 4,
+      "ramGb": 32,
+      "instanceName": "g6e.xlarge",
+      "dataSource": "gpuhunt_live",
+      "providerUrl": "https://aws.amazon.com/ec2/instance-types/#Accelerated_Computing"
+    },
+    {
+      "id": "vastai-h100-80gb-spot",
+      "gpuModel": "H100 80GB",
+      "vramGb": 80,
+      "provider": "vastai",
+      "providerName": "Vast.ai",
+      "pricingType": "spot",
+      "hourlyPriceUsd": 1.87,
+      "monthlyPriceUsd": 1365.1,
+      "region": "au-australia",
+      "vcpus": 8,
+      "ramGb": 24,
+      "instanceName": "50189142",
+      "dataSource": "gpuhunt_live",
+      "providerUrl": "https://cloud.vast.ai/"
+    },
+    {
       "id": "lambdalabs-a100-40gb-on-demand",
       "gpuModel": "A100 40GB",
       "vramGb": 40,
@@ -806,12 +886,12 @@
       "provider": "vastai",
       "providerName": "Vast.ai",
       "pricingType": "on-demand",
-      "hourlyPriceUsd": 2.21,
-      "monthlyPriceUsd": 1613.3,
-      "region": "in-india",
-      "vcpus": 24,
-      "ramGb": 36,
-      "instanceName": "54322840",
+      "hourlyPriceUsd": 2.15,
+      "monthlyPriceUsd": 1569.5,
+      "region": "au-australia",
+      "vcpus": 8,
+      "ramGb": 24,
+      "instanceName": "50189142",
       "dataSource": "gpuhunt_live",
       "providerUrl": "https://cloud.vast.ai/"
     },
@@ -880,6 +960,22 @@
       "providerUrl": "https://www.runpod.io/console/gpu-cloud"
     },
     {
+      "id": "aws-a100-40gb-on-demand",
+      "gpuModel": "A100 40GB",
+      "vramGb": 40,
+      "provider": "aws",
+      "providerName": "AWS",
+      "pricingType": "on-demand",
+      "hourlyPriceUsd": 2.74,
+      "monthlyPriceUsd": 2000.2,
+      "region": "us-west-2",
+      "vcpus": 12,
+      "ramGb": 144,
+      "instanceName": "p4d.24xlarge (per-GPU from 8x)",
+      "dataSource": "gpuhunt_live",
+      "providerUrl": "https://aws.amazon.com/ec2/instance-types/#Accelerated_Computing"
+    },
+    {
       "id": "verda-h100-80gb-spot",
       "gpuModel": "H100 80GB",
       "vramGb": 80,
@@ -910,6 +1006,22 @@
       "instanceName": "BM.GPU4.8 (per-GPU from 8x)",
       "dataSource": "gpuhunt_live",
       "providerUrl": "https://www.oracle.com/cloud/compute/gpu/"
+    },
+    {
+      "id": "aws-h100-80gb-spot",
+      "gpuModel": "H100 80GB",
+      "vramGb": 80,
+      "provider": "aws",
+      "providerName": "AWS",
+      "pricingType": "spot",
+      "hourlyPriceUsd": 3.05,
+      "monthlyPriceUsd": 2226.5,
+      "region": "us-west-2",
+      "vcpus": 16,
+      "ramGb": 256,
+      "instanceName": "p5.4xlarge",
+      "dataSource": "gpuhunt_live",
+      "providerUrl": "https://aws.amazon.com/ec2/instance-types/#Accelerated_Computing"
     },
     {
       "id": "lambdalabs-a100-80gb-on-demand",
@@ -974,6 +1086,22 @@
       "instanceName": "Standard_ND96asr_v4 (per-GPU from 8x)",
       "dataSource": "gpuhunt_live",
       "providerUrl": "https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux/"
+    },
+    {
+      "id": "aws-a100-80gb-on-demand",
+      "gpuModel": "A100 80GB",
+      "vramGb": 80,
+      "provider": "aws",
+      "providerName": "AWS",
+      "pricingType": "on-demand",
+      "hourlyPriceUsd": 3.43,
+      "monthlyPriceUsd": 2503.9,
+      "region": "us-east-1",
+      "vcpus": 12,
+      "ramGb": 144,
+      "instanceName": "p4de.24xlarge (per-GPU from 8x)",
+      "dataSource": "gpuhunt_live",
+      "providerUrl": "https://aws.amazon.com/ec2/instance-types/#Accelerated_Computing"
     },
     {
       "id": "oci-l40s-on-demand",
@@ -1099,7 +1227,7 @@
       "region": "ca-canada",
       "vcpus": 28,
       "ramGb": 32,
-      "instanceName": "59380230",
+      "instanceName": "59380236",
       "dataSource": "gpuhunt_live",
       "providerUrl": "https://cloud.vast.ai/"
     },
@@ -1152,6 +1280,22 @@
       "providerUrl": "https://datacrunch.io/products"
     },
     {
+      "id": "aws-h100-80gb-on-demand",
+      "gpuModel": "H100 80GB",
+      "vramGb": 80,
+      "provider": "aws",
+      "providerName": "AWS",
+      "pricingType": "on-demand",
+      "hourlyPriceUsd": 6.88,
+      "monthlyPriceUsd": 5022.4,
+      "region": "us-west-2",
+      "vcpus": 16,
+      "ramGb": 256,
+      "instanceName": "p5.4xlarge",
+      "dataSource": "gpuhunt_live",
+      "providerUrl": "https://aws.amazon.com/ec2/instance-types/#Accelerated_Computing"
+    },
+    {
       "id": "verda-h200-141gb-on-demand",
       "gpuModel": "H200 141GB",
       "vramGb": 141,
@@ -1166,6 +1310,22 @@
       "instanceName": "1H200.141S.44V",
       "dataSource": "gpuhunt_live",
       "providerUrl": "https://datacrunch.io/products"
+    },
+    {
+      "id": "aws-h200-141gb-on-demand",
+      "gpuModel": "H200 141GB",
+      "vramGb": 141,
+      "provider": "aws",
+      "providerName": "AWS",
+      "pricingType": "on-demand",
+      "hourlyPriceUsd": 7.91,
+      "monthlyPriceUsd": 5774.3,
+      "region": "us-west-2",
+      "vcpus": 24,
+      "ramGb": 256,
+      "instanceName": "p5e.48xlarge (per-GPU from 8x)",
+      "dataSource": "gpuhunt_live",
+      "providerUrl": "https://aws.amazon.com/ec2/instance-types/#Accelerated_Computing"
     },
     {
       "id": "oci-h100-80gb-on-demand",

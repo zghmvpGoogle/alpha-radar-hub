@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-07T09:27:20.378Z",
+    "updatedAt": "2026-12-07T09:37:04.343Z",
     "totalGpuRecords": 80,
     "totalLlmRecords": 23
   },
@@ -113,6 +113,12 @@
         "monthlyPriceUsd": 277.4,
         "vramGb": 48,
         "capturedAt": "2026-12-07T08:17:39.306415Z"
+      },
+      {
+        "hourlyPriceUsd": 0.69,
+        "monthlyPriceUsd": 503.7,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T09:37:04.327075Z"
       }
     ],
     "vastai-rtx-4090-spot": [
@@ -225,6 +231,12 @@
         "monthlyPriceUsd": 211.7,
         "vramGb": 80,
         "capturedAt": "2026-12-07T09:27:20.325772Z"
+      },
+      {
+        "hourlyPriceUsd": 0.5,
+        "monthlyPriceUsd": 365,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T09:37:04.327075Z"
       }
     ],
     "azure-a100-80gb-spot": [
@@ -241,6 +253,12 @@
         "monthlyPriceUsd": 503.7,
         "vramGb": 48,
         "capturedAt": "2026-12-07T08:17:39.306415Z"
+      },
+      {
+        "hourlyPriceUsd": 0.79,
+        "monthlyPriceUsd": 576.7,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T09:37:04.327075Z"
       }
     ],
     "azure-a100-40gb-spot": [
@@ -379,6 +397,12 @@
         "monthlyPriceUsd": 912.5,
         "vramGb": 80,
         "capturedAt": "2026-12-07T08:17:39.306415Z"
+      },
+      {
+        "hourlyPriceUsd": 1.87,
+        "monthlyPriceUsd": 1365.1,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T09:37:04.327075Z"
       }
     ],
     "verda-a100-80gb-spot": [
@@ -497,6 +521,12 @@
         "monthlyPriceUsd": 1613.3,
         "vramGb": 80,
         "capturedAt": "2026-12-07T08:17:39.306415Z"
+      },
+      {
+        "hourlyPriceUsd": 2.15,
+        "monthlyPriceUsd": 1569.5,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T09:37:04.327075Z"
       }
     ],
     "gcp-a100-40gb-on-demand": [

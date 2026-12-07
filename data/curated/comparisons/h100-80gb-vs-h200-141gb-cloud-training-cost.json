@@ -1,0 +1,111 @@
+{
+  "slug": "h100-80gb-vs-h200-141gb-cloud-training-cost",
+  "title": "H100 80GB vs H200 141GB 旗舰云算力按需价格与显存单价对比",
+  "subtitle": "对照 Vast.ai H100 与 RunPod H200 的按需月账单，以及 Nebius 竞价档，判断 80GB 与 141GB 该怎么选",
+  "category": "gpu-vs-gpu",
+  "updatedAt": "2026-12-07",
+  "summary": "当前快照里，H100 80GB 最低按需时租是 2.15 USD/hr，按 730 小时计月成本 1569.5 USD/mo；H200 141GB 最低按需时租是 3.59 USD/hr，月成本 2620.7 USD/mo。派生测算的月成本比是 1.67，两边每 GB 显存时租都是 0.03。H100 最低竞价 0.79 USD/hr，相对按需节省 63.26%；H200 最低竞价 0.9 USD/hr。权重和激活放得进 80GB 时优先 H100，只有确实需要 141GB 容量时才支付 H200 的按需溢价。",
+  "verdict": "分界线是显存够不够，不是卡的名气。H100 80GB 按需月成本 1569.5 美元，H200 141GB 为 2620.7 美元，约为前者的 1.67 倍，但每 GB 时租同为 0.03 美元，多付的钱主要换成 141GB 容量。可中断的训练可以走竞价：H100 竞价 0.79 USD/hr，节省 63.26%；H200 竞价 0.9 USD/hr。不能接受抢占的在线服务应留在按需档，分别是 2.15 USD/hr 与 3.59 USD/hr。",
+  "primaryProviders": ["vastai", "runpod"],
+  "verifiedMetrics": [
+    {
+      "key": "h100_ondemand_hourly",
+      "label": "H100 80GB 最低按需时租",
+      "value": 2.15,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-h100-80gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "h100_ondemand_monthly",
+      "label": "H100 80GB 按需月成本 (730h)",
+      "value": 1569.5,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-h100-80gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "h200_ondemand_hourly",
+      "label": "H200 141GB 最低按需时租",
+      "value": 3.59,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "runpod-h200-141gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "h200_ondemand_monthly",
+      "label": "H200 141GB 按需月成本 (730h)",
+      "value": 2620.7,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "runpod-h200-141gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "h100_spot_hourly",
+      "label": "H100 80GB 最低竞价时租",
+      "value": 0.79,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "nebius-h100-80gb-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "h200_spot_hourly",
+      "label": "H200 141GB 最低竞价时租",
+      "value": 0.9,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "nebius-h200-141gb-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "H100 80GB", "H200 141GB", "差异与结论"],
+    "rows": [
+      ["最低按需时租", "2.15 USD/hr", "3.59 USD/hr", "H200 按需时租更高，月成本约为 H100 的 1.67 倍"],
+      ["按需月成本（730 小时）", "1569.5 USD/mo", "2620.7 USD/mo", "满载一月 H100 为 1569.5 美元，H200 为 2620.7 美元"],
+      ["最低竞价时租", "0.79 USD/hr", "0.9 USD/hr", "H100 竞价相对按需节省 63.26%，H200 竞价为 0.9 USD/hr"],
+      ["每 GB 显存时租", "0.03 USD", "0.03 USD", "两边单位显存时租同为 0.03，溢价来自更大的显存容量"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "按 730 小时满载，对比单卡 H100 80GB 与单卡 H200 141GB 的最低按需月账单，并对照两侧竞价时租。",
+    "highlights": [
+      "按需全月：H100 80GB 为 1569.5 USD/mo，H200 141GB 为 2620.7 USD/mo，派生月成本比为 1.67。",
+      "单位显存：两边每 GB 时租都是 0.03，H200 的额外支出主要换取 141GB 容量，而不是更高的单位显存租金。",
+      "竞价档：H100 最低竞价 0.79 USD/hr，相对按需节省 63.26%；H200 最低竞价 0.9 USD/hr，适合可以断点续跑的离线任务。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "显存够用时优先租 H100 80GB",
+      "audience": "显存放得进 80GB 的团队",
+      "reason": "快照最低按需是 2.15 USD/hr，月成本 1569.5 美元，竞价可到 0.79 USD/hr 并节省 63.26%。任务放得进 80GB 时，不必为 141GB 支付 1.67 倍的按需月账单。",
+      "providerId": "vastai"
+    },
+    {
+      "title": "需要 141GB 容量时再上 H200",
+      "audience": "大显存训练与长上下文推理",
+      "reason": "H200 141GB 按需 3.59 USD/hr，月成本 2620.7 美元，每 GB 时租仍是 0.03。80GB 会迫使你砍批大小或截断上下文时，用这块卡换容量更稳妥。",
+      "providerId": "runpod"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "H200 比 H100 贵，是不是单位显存更贵？",
+      "answer": "按本批派生测算，H100 与 H200 的每 GB 显存时租都是 0.03。H200 按需月成本 2620.7 美元，约为 H100 月成本 1569.5 美元的 1.67 倍，多出来的账单主要对应 141GB 容量。"
+    },
+    {
+      "question": "旗舰卡的竞价实例能拿来做线上推理吗？",
+      "answer": "H100 竞价低至 0.79 USD/hr，相对按需节省 63.26%，H200 竞价低至 0.9 USD/hr。竞价可能被抢占，适合可恢复的训练和离线批处理。线上服务应留在按需档，H100 为 2.15 USD/hr，H200 为 3.59 USD/hr。"
+    },
+    {
+      "question": "什么时候不该为了省钱只租 H100？",
+      "answer": "权重、激活或超长上下文放不进 80GB 时，硬降批大小会拉长训练并增加失败重试。这时 H200 141GB 虽然月成本 2620.7 美元，但每 GB 时租仍是 0.03，用容量换稳定更合理。"
+    }
+  ]
+}

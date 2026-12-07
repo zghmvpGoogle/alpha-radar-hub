@@ -1,0 +1,111 @@
+{
+  "slug": "rtx-3090-vs-rtx-4090-cloud-gpu-value",
+  "title": "RTX 3090 vs RTX 4090 24GB 云算力时租与微调性价比对比",
+  "subtitle": "对照 Vast.ai 3090 与 TensorDock 4090 的按需月账单、竞价时租和每 GB 显存单价",
+  "category": "gpu-vs-gpu",
+  "updatedAt": "2026-12-07",
+  "summary": "当前快照里，RTX 3090 最低按需时租是 0.21 USD/hr，730 小时月成本 153.3 USD/mo；RTX 4090 最低按需时租是 0.38 USD/hr，月成本 277.4 USD/mo。派生月成本比是 1.81。3090 每 GB 时租 0.01，4090 每 GB 时租 0.02。3090 最低竞价仍是 0.21 USD/hr，竞价节省为 0；4090 最低竞价是 0.31 USD/hr。同为 24GB 时，账单优先 3090，只有需要 4090 这一档时再支付 1.81 倍月成本。",
+  "verdict": "两张卡都是 24GB，分界线在账单而不是显存容量。RTX 3090 按需月成本 153.3 美元，RTX 4090 为 277.4 美元，约为前者的 1.81 倍。3090 每 GB 时租 0.01，4090 为 0.02，单位显存也更贵。3090 竞价与按需同为 0.21 USD/hr，节省为 0。4090 竞价 0.31 USD/hr，仍高于 3090 的按需价。负载放得进 24GB 且不依赖 4090 时，选 3090。",
+  "primaryProviders": ["vastai", "tensordock"],
+  "verifiedMetrics": [
+    {
+      "key": "rtx3090_ondemand_hourly",
+      "label": "RTX 3090 最低按需时租",
+      "value": 0.21,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-3090-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "rtx3090_ondemand_monthly",
+      "label": "RTX 3090 按需月成本 (730h)",
+      "value": 153.3,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-3090-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "rtx4090_ondemand_hourly",
+      "label": "RTX 4090 最低按需时租",
+      "value": 0.38,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "tensordock-rtx-4090-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "rtx4090_ondemand_monthly",
+      "label": "RTX 4090 按需月成本 (730h)",
+      "value": 277.4,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "tensordock-rtx-4090-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "rtx3090_spot_hourly",
+      "label": "RTX 3090 最低竞价时租",
+      "value": 0.21,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-3090-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "rtx4090_spot_hourly",
+      "label": "RTX 4090 最低竞价时租",
+      "value": 0.31,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "runpod-rtx-4090-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "RTX 3090", "RTX 4090", "差异与结论"],
+    "rows": [
+      ["最低按需时租", "0.21 USD/hr", "0.38 USD/hr", "4090 按需时租更高，月成本约为 3090 的 1.81 倍"],
+      ["按需月成本（730 小时）", "153.3 USD/mo", "277.4 USD/mo", "满载一月 3090 为 153.3 美元，4090 为 277.4 美元"],
+      ["最低竞价时租", "0.21 USD/hr", "0.31 USD/hr", "3090 竞价节省为 0，4090 竞价为 0.31 USD/hr"],
+      ["每 GB 显存时租", "0.01 USD", "0.02 USD", "3090 单位显存时租更低，同为 24GB 档时账单更小"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "按 730 小时满载，对比单卡 RTX 3090 与单卡 RTX 4090 的最低按需月账单，并对照两侧竞价时租。",
+    "highlights": [
+      "按需全月：RTX 3090 为 153.3 USD/mo，RTX 4090 为 277.4 USD/mo，派生月成本比为 1.81。",
+      "单位显存：3090 每 GB 时租是 0.01，4090 是 0.02。同为 24GB 时，4090 的单位显存租金更高。",
+      "竞价档：3090 竞价仍是 0.21 USD/hr，节省为 0；4090 竞价为 0.31 USD/hr，仍高于 3090 的按需时租 0.21 USD/hr。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "同显存预算优先 RTX 3090",
+      "audience": "放得进 24GB 的推理与微调",
+      "reason": "最低按需 0.21 USD/hr，月成本 153.3 美元，每 GB 时租 0.01，竞价节省为 0。与 4090 同为 24GB 时，这笔账单更低，月成本比约为 1 比 1.81。",
+      "providerId": "vastai"
+    },
+    {
+      "title": "需要 4090 档位再付溢价",
+      "audience": "指定 4090 的微调与出图任务",
+      "reason": "RTX 4090 按需 0.38 USD/hr，月成本 277.4 美元，每 GB 时租 0.02，竞价可到 0.31 USD/hr。只有工作流明确依赖这块卡时，再接受 1.81 倍的按需月成本。",
+      "providerId": "tensordock"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "3090 和 4090 都是 24GB，为什么月账单差这么多？",
+      "answer": "快照锁定价显示 RTX 3090 按需月成本 153.3 美元，RTX 4090 为 277.4 美元，派生月成本比是 1.81。每 GB 时租分别是 0.01 和 0.02，所以差价来自时租本身，不是因为 4090 显存更大。"
+    },
+    {
+      "question": "用竞价租 4090 会不会比按需 3090 更便宜？",
+      "answer": "不会。RTX 4090 最低竞价是 0.31 USD/hr，RTX 3090 最低按需是 0.21 USD/hr。3090 自己的竞价也是 0.21 USD/hr，节省为 0。只比较本批锁定价时，3090 的按需档仍然更低。"
+    },
+    {
+      "question": "什么情况下仍应选择 RTX 4090？",
+      "answer": "当任务或镜像明确要求 RTX 4090，而不是只要求 24GB 显存时，再支付 0.38 USD/hr 的按需价或 0.31 USD/hr 的竞价。对应满载月成本是 277.4 美元，每 GB 时租是 0.02。"
+    }
+  ]
+}
