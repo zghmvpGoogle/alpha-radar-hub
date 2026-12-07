@@ -1,0 +1,388 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatUtcDate, getGpuSnapshot, withBase } from '../lib/data';
+
+const gpuSnap = getGpuSnapshot();
+const gpuModels = Array.from(new Set(gpuSnap.offers.map((o) => o.gpuModel))).sort();
+const providers = Array.from(
+  new Map(gpuSnap.offers.map((o) => [o.provider, o.providerName])).entries(),
+).sort((a, b) => a[1].localeCompare(b[1]));
+
+const initialCheapest = gpuSnap.offers[0];
+---
+
+<BaseLayout
+  title="多云 GPU 实时性价比交互筛选器"
+  description="按显存、卡型、按需与竞价（Spot）、厂商与每小时/包月预算实时筛选 RTX 4090、L40S、A100、H100、H200 云算力最低价。"
+  currentPath="/gpu/"
+>
+  <section class="page-hero">
+    <span class="eyebrow">多云算力比价 · gpuhunt 快照驱动</span>
+    <h1>多云 GPU 实时性价比筛选器</h1>
+    <p class="lead">
+      覆盖 {gpuSnap.meta.totalOffers} 条按需与竞价（Spot）GPU 实例报价（{gpuSnap.meta.liveOfferCount} 条来自{' '}
+      {gpuSnap.meta.liveProvidersSucceeded.length} 家云厂商实时拉取，{gpuSnap.meta.fallbackOfferCount} 条透明标注离线参考种子）。
+      数据更新于 {formatUtcDate(gpuSnap.meta.fetchedAt)}。
+    </p>
+  </section>
+
+  <section class="kpi-grid" aria-label="筛选结果概览">
+    <div class="kpi-card">
+      <div class="kpi-label">匹配报价数</div>
+      <div class="kpi-value" id="gpu-kpi-count">{gpuSnap.offers.length}</div>
+      <div class="kpi-sub">总库 {gpuSnap.offers.length} 条</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">当前最低时租</div>
+      <div class="kpi-value text-success" id="gpu-kpi-min-hr">
+        ${initialCheapest?.hourlyPriceUsd.toFixed(2) ?? '0.00'}/h
+      </div>
+      <div class="kpi-sub" id="gpu-kpi-min-label">
+        {initialCheapest ? `${initialCheapest.gpuModel} · ${initialCheapest.providerName}` : '—'}
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">当前最低包月 (730h)</div>
+      <div class="kpi-value" id="gpu-kpi-min-mo">
+        ${initialCheapest?.monthlyPriceUsd.toFixed(0) ?? '0'}/mo
+      </div>
+      <div class="kpi-sub">按 730 小时满载折算</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">实时数据源覆盖</div>
+      <div class="kpi-value">{gpuSnap.meta.liveProvidersSucceeded.length} 家云</div>
+      <div class="kpi-sub">含 Live / Seed 显式标注</div>
+    </div>
+  </section>
+
+  <section class="controls-panel" aria-label="GPU 筛选控制面板" data-pagefind-ignore>
+    <div class="controls-grid cols-4">
+      <div class="field">
+        <label for="gpu-filter-model">卡型（GPU Model）</label>
+        <select id="gpu-filter-model">
+          <option value="all">全部卡型 ({gpuModels.length})</option>
+          {gpuModels.map((m) => <option value={m}>{m}</option>)}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="gpu-filter-vram">最低显存（VRAM）</label>
+        <select id="gpu-filter-vram">
+          <option value="0">不限显存</option>
+          <option value="24">≥ 24 GB (7B–32B 推理)</option>
+          <option value="40">≥ 40 GB (32B–70B INT4)</option>
+          <option value="48">≥ 48 GB (L40S / A6000)</option>
+          <option value="80">≥ 80 GB (A100 / H100)</option>
+          <option value="140">≥ 140 GB (H200 旗舰)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="gpu-filter-pricing">计费模式</label>
+        <select id="gpu-filter-pricing">
+          <option value="all">全部（按需 + 竞价 Spot）</option>
+          <option value="on-demand">仅按需（On-Demand）</option>
+          <option value="spot">仅竞价（Spot / 抢占式）</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="gpu-filter-provider">云厂商</label>
+        <select id="gpu-filter-provider">
+          <option value="all">全部云厂商 ({providers.length})</option>
+          {providers.map(([id, name]) => <option value={id}>{name}</option>)}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="gpu-budget-mode">预算维度</label>
+        <select id="gpu-budget-mode">
+          <option value="hourly">每小时预算 ($/hr)</option>
+          <option value="monthly">包月预算 ($/mo · 730h)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="gpu-budget-max">
+          <span>预算上限</span>
+          <span id="gpu-budget-display" class="mono">不限</span>
+        </label>
+        <input id="gpu-budget-max" type="number" min="0" step="0.5" placeholder="留空表示不限" />
+      </div>
+
+      <div class="field">
+        <label for="gpu-sort-by">排序方式</label>
+        <select id="gpu-sort-by">
+          <option value="price-asc">价格从低到高</option>
+          <option value="vram-value-asc">每 GB 显存单价最低</option>
+          <option value="vram-desc">显存容量从大到小</option>
+        </select>
+      </div>
+
+      <div class="field" style="justify-content: flex-end;">
+        <label>&nbsp;</label>
+        <button id="gpu-reset-btn" class="btn btn-secondary" type="button" style="height: 38px;">
+          重置所有筛选
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Desktop Table -->
+  <div class="table-wrap desktop-only">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>GPU 卡型</th>
+          <th>显存</th>
+          <th>云厂商</th>
+          <th>计费模式</th>
+          <th>时租 ($/hr)</th>
+          <th>月租 (730h)</th>
+          <th>$/GB·h</th>
+          <th>数据源</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="gpu-table-body">
+        {
+          gpuSnap.offers.map((o) => (
+            <tr>
+              <td>
+                <strong>{o.gpuModel}</strong>
+                <div class="text-muted" style="font-size: 0.75rem;">
+                  {o.vcpus} vCPU · {o.ramGb} GB RAM · {o.region}
+                </div>
+              </td>
+              <td class="mono">{o.vramGb} GB</td>
+              <td>{o.providerName}</td>
+              <td>
+                <span class={`badge ${o.pricingType === 'spot' ? 'badge-spot' : 'badge-accent'}`}>
+                  {o.pricingType === 'spot' ? 'Spot 竞价' : 'On-Demand'}
+                </span>
+              </td>
+              <td class="mono text-success" style="font-weight: 700;">${o.hourlyPriceUsd.toFixed(2)}</td>
+              <td class="mono">${o.monthlyPriceUsd.toFixed(0)}</td>
+              <td class="mono text-muted">${o.usdPerGbHour.toFixed(4)}</td>
+              <td>
+                <span class={`badge ${o.dataSource === 'gpuhunt_live' ? 'badge-live' : 'badge-seed'}`}>
+                  {o.dataSource === 'gpuhunt_live' ? 'Live' : 'Seed'}
+                </span>
+              </td>
+              <td>
+                <a class="btn btn-primary btn-sm" href={o.outboundUrl} target="_blank" rel="noopener noreferrer">
+                  {o.ctaLabel}
+                </a>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mobile Card List (Zero Horizontal Overflow at 390px) -->
+  <div id="gpu-mobile-list" class="mobile-only">
+    {
+      gpuSnap.offers.slice(0, 20).map((o) => (
+        <article class="offer-mobile-card">
+          <div class="offer-mobile-top">
+            <div>
+              <strong>{o.gpuModel}</strong> · <span class="mono">{o.vramGb}GB</span>
+              <div class="text-muted" style="font-size: 0.78rem;">
+                {o.providerName} · {o.region}
+              </div>
+            </div>
+            <div style="text-align: right;">
+              <div class="mono text-success" style="font-weight: 700; font-size: 1.05rem;">
+                ${o.hourlyPriceUsd.toFixed(2)}/h
+              </div>
+              <div class="mono text-muted" style="font-size: 0.74rem;">${o.monthlyPriceUsd.toFixed(0)}/mo</div>
+            </div>
+          </div>
+          <div class="offer-mobile-meta">
+            <span class={`badge ${o.pricingType === 'spot' ? 'badge-spot' : 'badge-accent'}`}>
+              {o.pricingType === 'spot' ? 'Spot 竞价' : 'On-Demand'}
+            </span>
+            <span class={`badge ${o.dataSource === 'gpuhunt_live' ? 'badge-live' : 'badge-seed'}`}>
+              {o.dataSource === 'gpuhunt_live' ? 'Live 实时' : 'Seed 参考'}
+            </span>
+            <span class="badge">{o.vcpus} vCPU / {o.ramGb}G RAM</span>
+          </div>
+          <div class="offer-mobile-bottom">
+            <span class="mono text-muted" style="font-size: 0.75rem;">${o.usdPerGbHour.toFixed(4)} /GB·h</span>
+            <a class="btn btn-primary btn-sm" href={o.outboundUrl} target="_blank" rel="noopener noreferrer">
+              {o.ctaLabel}
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <div class="card" style="margin-top: 22px;">
+    <h3>需要估算模型需要多少显存，或对比自建 GPU 与调用 LLM API 谁更划算？</h3>
+    <p class="text-muted" style="margin: 0 0 12px; font-size: 0.88rem;">
+      使用显存与回本计算器，输入 7B–671B 参数量、量化精度和并发数，系统会自动联动本页最低价显卡并测算回本点。
+    </p>
+    <a class="btn btn-secondary btn-sm" href={withBase('/tools/vram-calculator/')}>前往显存与回本计算器 →</a>
+  </div>
+
+  <script id="gpu-snapshot-data" type="application/json" set:html={JSON.stringify(gpuSnap.offers)} />
+
+  <script is:inline>
+    (function () {
+      var dataNode = document.getElementById('gpu-snapshot-data');
+      if (!dataNode) return;
+      var offers = JSON.parse(dataNode.textContent || '[]');
+
+      var elModel = document.getElementById('gpu-filter-model');
+      var elVram = document.getElementById('gpu-filter-vram');
+      var elPricing = document.getElementById('gpu-filter-pricing');
+      var elProvider = document.getElementById('gpu-filter-provider');
+      var elBudgetMode = document.getElementById('gpu-budget-mode');
+      var elBudgetMax = document.getElementById('gpu-budget-max');
+      var elBudgetDisplay = document.getElementById('gpu-budget-display');
+      var elSort = document.getElementById('gpu-sort-by');
+      var elReset = document.getElementById('gpu-reset-btn');
+
+      var elTbody = document.getElementById('gpu-table-body');
+      var elMobile = document.getElementById('gpu-mobile-list');
+      var elKpiCount = document.getElementById('gpu-kpi-count');
+      var elKpiMinHr = document.getElementById('gpu-kpi-min-hr');
+      var elKpiMinLabel = document.getElementById('gpu-kpi-min-label');
+      var elKpiMinMo = document.getElementById('gpu-kpi-min-mo');
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function render() {
+        var model = elModel.value;
+        var minVram = Number(elVram.value) || 0;
+        var pricing = elPricing.value;
+        var provider = elProvider.value;
+        var budgetMode = elBudgetMode.value;
+        var rawBudget = elBudgetMax.value.trim();
+        var maxBudget = rawBudget === '' ? Infinity : Number(rawBudget);
+        var sortBy = elSort.value;
+
+        elBudgetDisplay.textContent =
+          Number.isFinite(maxBudget) && maxBudget > 0
+            ? (budgetMode === 'hourly' ? '≤ $' + maxBudget + '/h' : '≤ $' + maxBudget + '/mo')
+            : '不限';
+
+        var filtered = offers.filter(function (o) {
+          if (model !== 'all' && o.gpuModel !== model) return false;
+          if (o.vramGb < minVram) return false;
+          if (pricing !== 'all' && o.pricingType !== pricing) return false;
+          if (provider !== 'all' && o.provider !== provider) return false;
+          if (Number.isFinite(maxBudget) && maxBudget > 0) {
+            var compareVal = budgetMode === 'hourly' ? o.hourlyPriceUsd : o.monthlyPriceUsd;
+            if (compareVal > maxBudget) return false;
+          }
+          return true;
+        });
+
+        filtered.sort(function (a, b) {
+          if (sortBy === 'vram-value-asc') return a.usdPerGbHour - b.usdPerGbHour;
+          if (sortBy === 'vram-desc') return b.vramGb - a.vramGb || a.hourlyPriceUsd - b.hourlyPriceUsd;
+          return a.hourlyPriceUsd - b.hourlyPriceUsd;
+        });
+
+        elKpiCount.textContent = String(filtered.length);
+        if (filtered.length > 0) {
+          var cheapest = filtered.reduce(function (best, cur) {
+            return cur.hourlyPriceUsd < best.hourlyPriceUsd ? cur : best;
+          }, filtered[0]);
+          elKpiMinHr.textContent = '$' + cheapest.hourlyPriceUsd.toFixed(2) + '/h';
+          elKpiMinLabel.textContent = cheapest.gpuModel + ' · ' + cheapest.providerName;
+          elKpiMinMo.textContent = '$' + cheapest.monthlyPriceUsd.toFixed(0) + '/mo';
+        } else {
+          elKpiMinHr.textContent = '—';
+          elKpiMinLabel.textContent = '当前筛选条件无匹配报价';
+          elKpiMinMo.textContent = '—';
+        }
+
+        if (filtered.length === 0) {
+          elTbody.innerHTML =
+            '<tr><td colspan="9" class="text-muted" style="text-align:center;padding:24px;">没有符合条件的 GPU 实例，请放宽预算或筛选条件。</td></tr>';
+          elMobile.innerHTML =
+            '<div class="card text-muted" style="text-align:center;">没有符合条件的 GPU 实例，请放宽预算或筛选条件。</div>';
+          return;
+        }
+
+        elTbody.innerHTML = filtered
+          .map(function (o) {
+            var pBadge = o.pricingType === 'spot' ? 'badge-spot' : 'badge-accent';
+            var pLabel = o.pricingType === 'spot' ? 'Spot 竞价' : 'On-Demand';
+            var dBadge = o.dataSource === 'gpuhunt_live' ? 'badge-live' : 'badge-seed';
+            var dLabel = o.dataSource === 'gpuhunt_live' ? 'Live' : 'Seed';
+            return (
+              '<tr>' +
+              '<td><strong>' + esc(o.gpuModel) + '</strong><div class="text-muted" style="font-size:0.75rem;">' +
+              o.vcpus + ' vCPU · ' + o.ramGb + ' GB RAM · ' + esc(o.region) + '</div></td>' +
+              '<td class="mono">' + o.vramGb + ' GB</td>' +
+              '<td>' + esc(o.providerName) + '</td>' +
+              '<td><span class="badge ' + pBadge + '">' + pLabel + '</span></td>' +
+              '<td class="mono text-success" style="font-weight:700;">$' + o.hourlyPriceUsd.toFixed(2) + '</td>' +
+              '<td class="mono">$' + o.monthlyPriceUsd.toFixed(0) + '</td>' +
+              '<td class="mono text-muted">$' + o.usdPerGbHour.toFixed(4) + '</td>' +
+              '<td><span class="badge ' + dBadge + '">' + dLabel + '</span></td>' +
+              '<td><a class="btn btn-primary btn-sm" href="' + esc(o.outboundUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(o.ctaLabel) + '</a></td>' +
+              '</tr>'
+            );
+          })
+          .join('');
+
+        elMobile.innerHTML = filtered
+          .map(function (o) {
+            var pBadge = o.pricingType === 'spot' ? 'badge-spot' : 'badge-accent';
+            var pLabel = o.pricingType === 'spot' ? 'Spot 竞价' : 'On-Demand';
+            var dBadge = o.dataSource === 'gpuhunt_live' ? 'badge-live' : 'badge-seed';
+            var dLabel = o.dataSource === 'gpuhunt_live' ? 'Live 实时' : 'Seed 参考';
+            return (
+              '<article class="offer-mobile-card">' +
+              '<div class="offer-mobile-top">' +
+              '<div><strong>' + esc(o.gpuModel) + '</strong> · <span class="mono">' + o.vramGb + 'GB</span>' +
+              '<div class="text-muted" style="font-size:0.78rem;">' + esc(o.providerName) + ' · ' + esc(o.region) + '</div></div>' +
+              '<div style="text-align:right;"><div class="mono text-success" style="font-weight:700;font-size:1.05rem;">$' + o.hourlyPriceUsd.toFixed(2) + '/h</div>' +
+              '<div class="mono text-muted" style="font-size:0.74rem;">$' + o.monthlyPriceUsd.toFixed(0) + '/mo</div></div>' +
+              '</div>' +
+              '<div class="offer-mobile-meta">' +
+              '<span class="badge ' + pBadge + '">' + pLabel + '</span>' +
+              '<span class="badge ' + dBadge + '">' + dLabel + '</span>' +
+              '<span class="badge">' + o.vcpus + ' vCPU / ' + o.ramGb + 'G RAM</span>' +
+              '</div>' +
+              '<div class="offer-mobile-bottom">' +
+              '<span class="mono text-muted" style="font-size:0.75rem;">$' + o.usdPerGbHour.toFixed(4) + ' /GB·h</span>' +
+              '<a class="btn btn-primary btn-sm" href="' + esc(o.outboundUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(o.ctaLabel) + '</a>' +
+              '</div></article>'
+            );
+          })
+          .join('');
+      }
+
+      [elModel, elVram, elPricing, elProvider, elBudgetMode, elSort].forEach(function (el) {
+        el.addEventListener('change', render);
+      });
+      elBudgetMax.addEventListener('input', render);
+      elReset.addEventListener('click', function () {
+        elModel.value = 'all';
+        elVram.value = '0';
+        elPricing.value = 'all';
+        elProvider.value = 'all';
+        elBudgetMode.value = 'hourly';
+        elBudgetMax.value = '';
+        elSort.value = 'price-asc';
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</BaseLayout>

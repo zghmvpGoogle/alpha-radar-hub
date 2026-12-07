@@ -1,0 +1,123 @@
+---
+import { withBase } from '../lib/data';
+
+const pagefindScriptUrl = withBase('/pagefind/pagefind.js');
+const pagefindBundlePath = withBase('/pagefind/');
+const basePrefix = withBase('/').replace(/\/+$/, '');
+---
+
+<section class="search-shell" aria-label="全站即时搜索" data-pagefind-ignore>
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+    <strong style="font-size: 0.94rem;">Pagefind 全站静态即时搜索</strong>
+    <span class="badge badge-accent">零后端 · 毫秒检索 GPU / LLM / 对比指南</span>
+  </div>
+
+  <div class="search-input-row">
+    <input
+      id="pf-search-input"
+      class="search-input"
+      type="search"
+      placeholder="输入关键词试试：RTX 4090、A100、DeepSeek、GPT-4o、70B、回本..."
+      autocomplete="off"
+      aria-label="搜索 GPU、LLM 或对比文章"
+    />
+  </div>
+
+  <div id="pf-search-status" style="margin-top: 8px; font-size: 0.78rem; color: var(--text-subtle);">
+    支持检索全站 GPU 报价、LLM API 模型、显存工具与深度对比文章。
+  </div>
+  <div id="pf-search-results" class="search-results" aria-live="polite"></div>
+</section>
+
+<script
+  is:inline
+  define:vars={{ pagefindScriptUrl, pagefindBundlePath, basePrefix }}
+>
+  (function () {
+    var input = document.getElementById('pf-search-input');
+    var statusEl = document.getElementById('pf-search-status');
+    var resultsEl = document.getElementById('pf-search-results');
+    if (!input || !statusEl || !resultsEl) return;
+
+    var pfPromise = null;
+    var debounceTimer = null;
+
+    function normalizeResultUrl(rawUrl) {
+      if (!rawUrl) return basePrefix + '/';
+      if (rawUrl.startsWith('http://') || rawUrl.startsWith('https://')) return rawUrl;
+      if (basePrefix && rawUrl.startsWith(basePrefix + '/')) return rawUrl;
+      if (basePrefix && rawUrl === basePrefix) return basePrefix + '/';
+      return basePrefix + (rawUrl.startsWith('/') ? rawUrl : '/' + rawUrl);
+    }
+
+    function loadPagefind() {
+      if (!pfPromise) {
+        pfPromise = import(pagefindScriptUrl)
+          .then(async function (mod) {
+            if (typeof mod.options === 'function') {
+              await mod.options({
+                bundlePath: pagefindBundlePath,
+                baseUrl: basePrefix + '/',
+              });
+            }
+            if (typeof mod.init === 'function') {
+              await mod.init();
+            }
+            return mod;
+          })
+          .catch(function (err) {
+            pfPromise = null;
+            throw err;
+          });
+      }
+      return pfPromise;
+    }
+
+    async function executeSearch(query) {
+      var trimmed = query.trim();
+      if (!trimmed) {
+        resultsEl.innerHTML = '';
+        statusEl.textContent = '支持检索全站 GPU 报价、LLM API 模型、显存工具与深度对比文章。';
+        return;
+      }
+
+      statusEl.textContent = '正在检索索引...';
+      try {
+        var pf = await loadPagefind();
+        var search = await pf.search(trimmed);
+        var hits = search.results.slice(0, 6);
+        if (hits.length === 0) {
+          resultsEl.innerHTML = '';
+          statusEl.textContent = '未找到与 "' + trimmed + '" 匹配的页面，建议尝试 RTX 4090 / A100 / DeepSeek。';
+          return;
+        }
+        var items = await Promise.all(hits.map(function (r) { return r.data(); }));
+        statusEl.textContent = '共找到 ' + search.results.length + ' 条相关结果（展示前 ' + items.length + ' 条）：';
+        resultsEl.innerHTML = items
+          .map(function (item) {
+            var href = normalizeResultUrl(item.url || '/');
+            var title = (item.meta && item.meta.title) || href;
+            var excerpt = item.excerpt || '';
+            return (
+              '<a class="search-result-item" href="' + href + '">' +
+              '<div class="search-result-title">' + title.replace(/</g, '&lt;') + '</div>' +
+              '<div class="search-result-excerpt">' + excerpt + '</div>' +
+              '</a>'
+            );
+          })
+          .join('');
+      } catch (err) {
+        statusEl.textContent = '提示：Pagefind 静态索引在 pnpm run build 后生成（开发模式下暂不可用）。';
+        resultsEl.innerHTML = '';
+      }
+    }
+
+    input.addEventListener('input', function () {
+      clearTimeout(debounceTimer);
+      var val = input.value;
+      debounceTimer = setTimeout(function () {
+        executeSearch(val);
+      }, 120);
+    });
+  })();
+</script>

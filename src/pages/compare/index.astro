@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCuratedComparisons, withBase } from '../../lib/data';
+
+const comparisons = getCuratedComparisons();
+---
+
+<BaseLayout
+  title="云算力与 LLM API 深度对比指南"
+  description="基于官方实时价格快照与 Zod 数据校验生成的 GPU 算力、LLM API 及自建回本深度对比报告。"
+  currentPath="/compare/"
+>
+  <section class="page-hero">
+    <span class="eyebrow">长尾对比矩阵 · 快照数字强校验</span>
+    <h1>云算力与 AI API 深度对比指南</h1>
+    <p class="lead">
+      每一篇对比报告的关键价格与成本拆解均由确定性快照脚本计算，并经由 Zod Schema 与快照一致性脚本自动校验，确保数字真实可复现。
+    </p>
+  </section>
+
+  <section class="card-grid cols-2">
+    {
+      comparisons.map((item) => (
+        <article class="card card-interactive" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+              <span class="badge badge-live">{item.category}</span>
+              <span class="text-muted mono" style="font-size: 0.76rem;">更新：{item.updatedAt}</span>
+            </div>
+            <h2 style="font-size: 1.2rem; margin-bottom: 8px;">
+              <a href={withBase(`/compare/${item.slug}/`)} style="color: var(--text);">
+                {item.title}
+              </a>
+            </h2>
+            <p class="text-muted" style="font-size: 0.88rem; margin: 0 0 12px;">
+              {item.summary}
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              {item.verifiedMetrics.slice(0, 3).map((m) => (
+                <span class="badge">
+                  {m.label}: <strong class="mono" style="margin-left: 3px;">{m.value} {m.unit}</strong>
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--border);">
+            <span class="text-muted" style="font-size: 0.78rem;">{item.faqs.length} 个精选 FAQ</span>
+            <a class="btn btn-primary btn-sm" href={withBase(`/compare/${item.slug}/`)}>
+              查看完整对比 →
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+</BaseLayout>

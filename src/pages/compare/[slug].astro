@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCuratedComparisons, withBase, type CuratedComparison } from '../../lib/data';
+import { buildOutboundUrl, getProviderConfig } from '../../lib/monetization';
+
+export function getStaticPaths() {
+  const comparisons = getCuratedComparisons();
+  return comparisons.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+interface Props {
+  item: CuratedComparison;
+}
+
+const { item } = Astro.props;
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: item.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.answer,
+    },
+  })),
+};
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: item.title,
+  description: item.summary,
+  dateModified: item.updatedAt,
+  publisher: {
+    '@type': 'Organization',
+    name: 'Alpha Radar Hub',
+  },
+};
+---
+
+<BaseLayout
+  title={item.title}
+  description={item.summary}
+  currentPath={`/compare/${item.slug}/`}
+  jsonLd={[articleJsonLd, faqJsonLd]}
+>
+  <nav style="margin-bottom: 14px; font-size: 0.84rem;" aria-label="面包屑导航">
+    <a href={withBase('/')}>首页</a>
+    <span class="text-muted"> / </span>
+    <a href={withBase('/compare/')}>深度对比</a>
+    <span class="text-muted"> / </span>
+    <span class="text-muted">{item.slug}</span>
+  </nav>
+
+  <section class="page-hero">
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+      <span class="badge badge-live">{item.category}</span>
+      <span class="badge badge-accent">快照已校验 · {item.updatedAt}</span>
+    </div>
+    <h1>{item.title}</h1>
+    <p class="lead">{item.subtitle}</p>
+  </section>
+
+  <!-- Executive Verdict -->
+  <section class="highlight-banner">
+    <div style="max-width: 78ch;">
+      <div class="badge badge-live" style="margin-bottom: 6px;">核心结论（TL;DR）</div>
+      <p style="margin: 0; font-size: 0.95rem; color: var(--text); font-weight: 500;">
+        {item.verdict}
+      </p>
+    </div>
+  </section>
+
+  <!-- Verified Metrics Strip -->
+  <section class="kpi-grid" aria-label="快照校验核心指标">
+    {
+      item.verifiedMetrics.map((m) => (
+        <div class="kpi-card">
+          <div class="kpi-label">{m.label}</div>
+          <div class="kpi-value">
+            {m.unit.startsWith('USD') ? `$${m.value}` : m.value}
+          </div>
+          <div class="kpi-sub">
+            {m.unit} · 来源 {m.snapshotSource.toUpperCase()} ({m.snapshotRefId})
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  <!-- Structured Comparison Table -->
+  <section style="margin-bottom: 26px;">
+    <h2>结构化核心指标对比表</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            {item.comparisonTable.columns.map((col) => <th>{col}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            item.comparisonTable.rows.map((row) => (
+              <tr>
+                {row.map((cell, idx) => (
+                  <td class={idx === 0 ? '' : 'mono'}>
+                    {idx === 0 ? <strong>{cell}</strong> : cell}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Cost Breakdown -->
+  <section class="card prose" style="margin-bottom: 24px;">
+    <h2>成本拆解与测算口径</h2>
+    <p><strong>基准测算场景：</strong>{item.costBreakdown.scenario}</p>
+    <ul>
+      {item.costBreakdown.highlights.map((h) => <li>{h}</li>)}
+    </ul>
+  </section>
+
+  <!-- Use-case Recommendations with Outbound CTAs -->
+  <section style="margin-bottom: 28px;">
+    <h2>适用场景与选型建议</h2>
+    <div class="card-grid cols-2">
+      {
+        item.recommendations.map((rec) => {
+          const cfg = getProviderConfig(rec.providerId);
+          const href = buildOutboundUrl(rec.providerId, cfg?.officialUrl ?? '');
+          return (
+            <article class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+              <div>
+                <span class="badge badge-accent" style="margin-bottom: 8px;">{rec.audience}</span>
+                <h3>{rec.title}</h3>
+                <p class="text-muted" style="font-size: 0.88rem; margin: 0;">{rec.reason}</p>
+              </div>
+              {href && (
+                <div>
+                  <a class="btn btn-primary btn-sm" href={href} target="_blank" rel="noopener noreferrer">
+                    {cfg?.ctaLabel ?? `前往 ${rec.providerId}`} →
+                  </a>
+                </div>
+              )}
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <!-- FAQ Section (matches FAQPage JSON-LD) -->
+  <section class="card" style="margin-bottom: 24px;">
+    <h2>常见问题（FAQ）</h2>
+    <div>
+      {
+        item.faqs.map((faq) => (
+          <div class="faq-item">
+            <div class="faq-q">{faq.question}</div>
+            <p class="faq-a">{faq.answer}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="card" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+    <div>
+      <strong>想根据你自己的业务流量重新测算？</strong>
+      <div class="text-muted" style="font-size: 0.85rem;">打开交互计算器，自定义显存、日请求量与缓存命中率。</div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <a class="btn btn-secondary btn-sm" href={withBase('/gpu/')}>GPU 筛选器</a>
+      <a class="btn btn-secondary btn-sm" href={withBase('/llm/')}>LLM 账单计算器</a>
+      <a class="btn btn-primary btn-sm" href={withBase('/tools/vram-calculator/')}>显存与回本计算器</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/data';
+---
+
+<BaseLayout
+  title="AI 算力与技术微播客（阶段三预告）"
+  description="Alpha Radar Hub 阶段三预告：每周 5 分钟自动化技术微播客，播报云 GPU 降价、LLM API 定价变动与开源黑马。"
+  currentPath="/podcast/"
+>
+  <section class="page-hero">
+    <span class="eyebrow">Stage 3 Roadmap · 即将上线</span>
+    <h1>技术微播客（Automated Tech Micro-Podcast）</h1>
+    <p class="lead">
+      基于阶段一价格异动快照与阶段二开源雷达数据，每周自动生成 5 分钟精炼双语技术音频与 RSS 订阅源，让你通勤路上即可掌握算力成本风向。
+    </p>
+  </section>
+
+  <section class="card-grid cols-2" style="margin-bottom: 24px;">
+    <article class="card">
+      <span class="badge badge-spot" style="margin-bottom: 8px;">栏目 01</span>
+      <h3>每周算力价格异动速报</h3>
+      <p class="text-muted" style="font-size: 0.88rem; margin: 0;">
+        自动播报 H100 / A100 / 4090 Spot 价格跳水、主流 LLM API 降价或新模型上线。
+      </p>
+    </article>
+    <article class="card">
+      <span class="badge badge-spot" style="margin-bottom: 8px;">栏目 02</span>
+      <h3>RSS + 静态音频直出</h3>
+      <p class="text-muted" style="font-size: 0.88rem; margin: 0;">
+        支持 Apple Podcasts、小宇宙与泛用型播客客户端一键订阅，同时提供完整时间轴文稿。
+      </p>
+    </article>
+  </section>
+
+  <div class="card">
+    <h3>探索已上线的阶段一功能</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
+      <a class="btn btn-primary btn-sm" href={withBase('/')}>返回总览首页</a>
+      <a class="btn btn-secondary btn-sm" href={withBase('/compare/')}>阅读深度对比指南</a>
+    </div>
+  </div>
+</BaseLayout>

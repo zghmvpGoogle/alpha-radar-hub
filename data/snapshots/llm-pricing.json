@@ -1,0 +1,452 @@
+{
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "fetchedAt": "2026-12-07T08:17:35.028Z",
+    "source": "BerriAI/litellm",
+    "sourceUrl": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+    "sourceEtag": "W/028df9a24a1ebae0e189926b4e2c8ad3d561e8f93e26296535fea8264d960bbf",
+    "totalRawModels": 7342,
+    "selectedCount": 23
+  },
+  "models": [
+    {
+      "id": "openrouter-deepseek-v4-flash",
+      "name": "DeepSeek V4 Flash (OpenRouter)",
+      "provider": "openrouter",
+      "providerName": "OpenRouter",
+      "tier": "open-weights",
+      "inputPer1M": 0.09,
+      "outputPer1M": 0.18,
+      "cacheReadPer1M": 0.018,
+      "contextWindow": 1048576,
+      "maxOutputTokens": 393216,
+      "modalities": [
+        "text",
+        "tools",
+        "reasoning"
+      ],
+      "sourceModelKey": "openrouter/deepseek/deepseek-v4-flash",
+      "providerUrl": "https://openrouter.ai/models"
+    },
+    {
+      "id": "gpt-4.1-nano",
+      "name": "GPT-4.1 nano",
+      "provider": "openai",
+      "providerName": "OpenAI",
+      "tier": "budget",
+      "inputPer1M": 0.1,
+      "outputPer1M": 0.4,
+      "cacheReadPer1M": 0.025,
+      "contextWindow": 1047576,
+      "maxOutputTokens": 32768,
+      "modalities": [
+        "text",
+        "vision",
+        "tools"
+      ],
+      "sourceModelKey": "gpt-4.1-nano",
+      "providerUrl": "https://openai.com/api/pricing/"
+    },
+    {
+      "id": "deepseek-chat",
+      "name": "DeepSeek V3 (Chat)",
+      "provider": "deepseek",
+      "providerName": "DeepSeek",
+      "tier": "open-weights",
+      "inputPer1M": 0.28,
+      "outputPer1M": 0.42,
+      "cacheReadPer1M": 0.028,
+      "contextWindow": 131072,
+      "maxOutputTokens": 8192,
+      "modalities": [
+        "text",
+        "tools"
+      ],
+      "sourceModelKey": "deepseek/deepseek-chat",
+      "providerUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+    },
+    {
+      "id": "deepseek-reasoner",
+      "name": "DeepSeek R1 (Reasoner)",
+      "provider": "deepseek",
+      "providerName": "DeepSeek",
+      "tier": "open-weights",
+      "inputPer1M": 0.28,
+      "outputPer1M": 0.42,
+      "cacheReadPer1M": 0.028,
+      "contextWindow": 131072,
+      "maxOutputTokens": 65536,
+      "modalities": [
+        "text",
+        "reasoning"
+      ],
+      "sourceModelKey": "deepseek/deepseek-reasoner",
+      "providerUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+    },
+    {
+      "id": "gpt-4o-mini",
+      "name": "GPT-4o mini",
+      "provider": "openai",
+      "providerName": "OpenAI",
+      "tier": "budget",
+      "inputPer1M": 0.15,
+      "outputPer1M": 0.6,
+      "cacheReadPer1M": 0.075,
+      "contextWindow": 128000,
+      "maxOutputTokens": 16384,
+      "modalities": [
+        "text",
+        "vision",
+        "tools"
+      ],
+      "sourceModelKey": "gpt-4o-mini",
+      "providerUrl": "https://openai.com/api/pricing/"
+    },
+    {
+      "id": "mistral-small",
+      "name": "Mistral Small",
+      "provider": "mistral",
+      "providerName": "Mistral",
+      "tier": "budget",
+      "inputPer1M": 0.15,
+      "outputPer1M": 0.6,
+      "cacheReadPer1M": 0.015,
+      "contextWindow": 262144,
+      "maxOutputTokens": 262144,
+      "modalities": [
+        "text",
+        "vision",
+        "tools",
+        "reasoning"
+      ],
+      "sourceModelKey": "mistral/mistral-small-latest",
+      "providerUrl": "https://mistral.ai/pricing/"
+    },
+    {
+      "id": "llama-3-3-70b-fireworks",
+      "name": "Llama 3.3 70B (Fireworks)",
+      "provider": "fireworks",
+      "providerName": "Fireworks AI",
+      "tier": "open-weights",
+      "inputPer1M": 0.9,
+      "outputPer1M": 0.9,
+      "cacheReadPer1M": null,
+      "contextWindow": 131072,
+      "maxOutputTokens": 131072,
+      "modalities": [
+        "text"
+      ],
+      "sourceModelKey": "fireworks_ai/accounts/fireworks/models/llama-v3p3-70b-instruct",
+      "providerUrl": "https://fireworks.ai/pricing"
+    },
+    {
+      "id": "deepseek-v3-fireworks",
+      "name": "DeepSeek V3 (Fireworks)",
+      "provider": "fireworks",
+      "providerName": "Fireworks AI",
+      "tier": "open-weights",
+      "inputPer1M": 0.9,
+      "outputPer1M": 0.9,
+      "cacheReadPer1M": null,
+      "contextWindow": 131072,
+      "maxOutputTokens": 8192,
+      "modalities": [
+        "text"
+      ],
+      "sourceModelKey": "fireworks_ai/accounts/fireworks/models/deepseek-v3",
+      "providerUrl": "https://fireworks.ai/pricing"
+    },
+    {
+      "id": "gpt-4.1-mini",
+      "name": "GPT-4.1 mini",
+      "provider": "openai",
+      "providerName": "OpenAI",
+      "tier": "balanced",
+      "inputPer1M": 0.4,
+      "outputPer1M": 1.6,
+      "cacheReadPer1M": 0.1,
+      "contextWindow": 1047576,
+      "maxOutputTokens": 32768,
+      "modalities": [
+        "text",
+        "vision",
+        "tools"
+      ],
+      "sourceModelKey": "gpt-4.1-mini",
+      "providerUrl": "https://openai.com/api/pricing/"
+    },
+    {
+      "id": "llama-3-3-70b-together",
+      "name": "Llama 3.3 70B (Together)",
+      "provider": "together",
+      "providerName": "Together AI",
+      "tier": "open-weights",
+      "inputPer1M": 1.04,
+      "outputPer1M": 1.04,
+      "cacheReadPer1M": null,
+      "contextWindow": 131072,
+      "maxOutputTokens": 131072,
+      "modalities": [
+        "text",
+        "tools"
+      ],
+      "sourceModelKey": "together_ai/meta-llama/Llama-3.3-70B-Instruct-Turbo",
+      "providerUrl": "https://www.together.ai/pricing"
+    },
+    {
+      "id": "qwen-2-5-72b-together",
+      "name": "Qwen 2.5 72B (Together)",
+      "provider": "together",
+      "providerName": "Together AI",
+      "tier": "open-weights",
+      "inputPer1M": 1.2,
+      "outputPer1M": 1.2,
+      "cacheReadPer1M": null,
+      "contextWindow": 131072,
+      "maxOutputTokens": 131072,
+      "modalities": [
+        "text"
+      ],
+      "sourceModelKey": "together_ai/Qwen/Qwen2.5-72B-Instruct-Turbo",
+      "providerUrl": "https://www.together.ai/pricing"
+    },
+    {
+      "id": "deepseek-r1-together",
+      "name": "DeepSeek R1 (Together)",
+      "provider": "together",
+      "providerName": "Together AI",
+      "tier": "open-weights",
+      "inputPer1M": 1.25,
+      "outputPer1M": 1.25,
+      "cacheReadPer1M": null,
+      "contextWindow": 65536,
+      "maxOutputTokens": 8192,
+      "modalities": [
+        "text",
+        "tools",
+        "reasoning"
+      ],
+      "sourceModelKey": "together_ai/deepseek-ai/DeepSeek-V3",
+      "providerUrl": "https://www.together.ai/pricing"
+    },
+    {
+      "id": "gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash",
+      "provider": "google",
+      "providerName": "Google Gemini",
+      "tier": "budget",
+      "inputPer1M": 0.3,
+      "outputPer1M": 2.5,
+      "cacheReadPer1M": 0.03,
+      "contextWindow": 1048576,
+      "maxOutputTokens": 65536,
+      "modalities": [
+        "text",
+        "vision",
+        "audio",
+        "tools",
+        "reasoning"
+      ],
+      "sourceModelKey": "gemini/gemini-2.5-flash",
+      "providerUrl": "https://ai.google.dev/pricing"
+    },
+    {
+      "id": "mistral-large",
+      "name": "Mistral Large",
+      "provider": "mistral",
+      "providerName": "Mistral",
+      "tier": "balanced",
+      "inputPer1M": 0.7,
+      "outputPer1M": 2.1,
+      "cacheReadPer1M": 0.07,
+      "contextWindow": 1048576,
+      "maxOutputTokens": 1048576,
+      "modalities": [
+        "text",
+        "vision",
+        "tools",
+        "reasoning"
+      ],
+      "sourceModelKey": "mistral/mistral-large-latest",
+      "providerUrl": "https://mistral.ai/pricing/"
+    },
+    {
+      "id": "grok-4-3",
+      "name": "Grok 4.3",
+      "provider": "xai",
+      "providerName": "xAI",
+      "tier": "frontier",
+      "inputPer1M": 1.25,
+      "outputPer1M": 2.5,
+      "cacheReadPer1M": 0.2,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 1000000,
+      "modalities": [
+        "text",
+        "vision",
+        "tools",
+        "reasoning"
+      ],
+      "sourceModelKey": "xai/grok-4.3-latest",
+      "providerUrl": "https://docs.x.ai/docs/models"
+    },
+    {
+      "id": "o3-mini",
+      "name": "OpenAI o3-mini",
+      "provider": "openai",
+      "providerName": "OpenAI",
+      "tier": "balanced",
+      "inputPer1M": 1.1,
+      "outputPer1M": 4.4,
+      "cacheReadPer1M": 0.55,
+      "contextWindow": 200000,
+      "maxOutputTokens": 100000,
+      "modalities": [
+        "text",
+        "tools",
+        "reasoning"
+      ],
+      "sourceModelKey": "o3-mini",
+      "providerUrl": "https://openai.com/api/pricing/"
+    },
+    {
+      "id": "o4-mini",
+      "name": "OpenAI o4-mini",
+      "provider": "openai",
+      "providerName": "OpenAI",
+      "tier": "balanced",
+      "inputPer1M": 1.1,
+      "outputPer1M": 4.4,
+      "cacheReadPer1M": 0.275,
+      "contextWindow": 200000,
+      "maxOutputTokens": 100000,
+      "modalities": [
+        "text",
+        "vision",
+        "tools",
+        "reasoning"
+      ],
+      "sourceModelKey": "o4-mini",
+      "providerUrl": "https://openai.com/api/pricing/"
+    },
+    {
+      "id": "claude-haiku-4-5",
+      "name": "Claude Haiku 4.5",
+      "provider": "anthropic",
+      "providerName": "Anthropic",
+      "tier": "balanced",
+      "inputPer1M": 1,
+      "outputPer1M": 5,
+      "cacheReadPer1M": 0.1,
+      "contextWindow": 200000,
+      "maxOutputTokens": 64000,
+      "modalities": [
+        "text",
+        "vision",
+        "tools",
+        "reasoning"
+      ],
+      "sourceModelKey": "claude-haiku-4-5",
+      "providerUrl": "https://www.anthropic.com/pricing"
+    },
+    {
+      "id": "gpt-4.1",
+      "name": "GPT-4.1",
+      "provider": "openai",
+      "providerName": "OpenAI",
+      "tier": "frontier",
+      "inputPer1M": 2,
+      "outputPer1M": 8,
+      "cacheReadPer1M": 0.5,
+      "contextWindow": 1047576,
+      "maxOutputTokens": 32768,
+      "modalities": [
+        "text",
+        "vision",
+        "tools"
+      ],
+      "sourceModelKey": "gpt-4.1",
+      "providerUrl": "https://openai.com/api/pricing/"
+    },
+    {
+      "id": "gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro",
+      "provider": "google",
+      "providerName": "Google Gemini",
+      "tier": "frontier",
+      "inputPer1M": 1.25,
+      "outputPer1M": 10,
+      "cacheReadPer1M": 0.125,
+      "contextWindow": 1048576,
+      "maxOutputTokens": 65536,
+      "modalities": [
+        "text",
+        "vision",
+        "audio",
+        "tools",
+        "reasoning"
+      ],
+      "sourceModelKey": "gemini/gemini-2.5-pro",
+      "providerUrl": "https://ai.google.dev/pricing"
+    },
+    {
+      "id": "gpt-4o",
+      "name": "GPT-4o",
+      "provider": "openai",
+      "providerName": "OpenAI",
+      "tier": "frontier",
+      "inputPer1M": 2.5,
+      "outputPer1M": 10,
+      "cacheReadPer1M": 1.25,
+      "contextWindow": 128000,
+      "maxOutputTokens": 16384,
+      "modalities": [
+        "text",
+        "vision",
+        "tools"
+      ],
+      "sourceModelKey": "gpt-4o",
+      "providerUrl": "https://openai.com/api/pricing/"
+    },
+    {
+      "id": "claude-sonnet-4-6",
+      "name": "Claude Sonnet 4.6",
+      "provider": "anthropic",
+      "providerName": "Anthropic",
+      "tier": "frontier",
+      "inputPer1M": 3,
+      "outputPer1M": 15,
+      "cacheReadPer1M": 0.3,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "modalities": [
+        "text",
+        "vision",
+        "tools",
+        "reasoning"
+      ],
+      "sourceModelKey": "claude-sonnet-4-6",
+      "providerUrl": "https://www.anthropic.com/pricing"
+    },
+    {
+      "id": "claude-opus-4-6",
+      "name": "Claude Opus 4.6",
+      "provider": "anthropic",
+      "providerName": "Anthropic",
+      "tier": "frontier",
+      "inputPer1M": 5,
+      "outputPer1M": 25,
+      "cacheReadPer1M": 0.5,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "modalities": [
+        "text",
+        "vision",
+        "tools",
+        "reasoning"
+      ],
+      "sourceModelKey": "claude-opus-4-6",
+      "providerUrl": "https://www.anthropic.com/pricing"
+    }
+  ]
+}

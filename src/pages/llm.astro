@@ -1,0 +1,385 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatUtcDate, getLlmSnapshot } from '../lib/data';
+import { calculateLlmBill } from '../lib/vram';
+
+const llmSnap = getLlmSnapshot();
+const defaultInput = {
+  dailyRequests: 10000,
+  avgInputTokens: 1500,
+  avgOutputTokens: 500,
+  cacheHitRate: 0.3,
+};
+
+const baselineModel =
+  llmSnap.models.find((m) => m.id === 'gpt-4o') ?? llmSnap.models[llmSnap.models.length - 1];
+const baselineBill = calculateLlmBill(baselineModel, defaultInput);
+
+const initialRows = llmSnap.models
+  .map((m) => {
+    const bill = calculateLlmBill(m, defaultInput);
+    const savePct =
+      baselineBill.monthlyCostUsd > 0
+        ? Math.round(((baselineBill.monthlyCostUsd - bill.monthlyCostUsd) / baselineBill.monthlyCostUsd) * 1000) /
+          10
+        : 0;
+    return { model: m, bill, savePct };
+  })
+  .sort((a, b) => a.bill.monthlyCostUsd - b.bill.monthlyCostUsd);
+
+const bestAlt = initialRows[0];
+---
+
+<BaseLayout
+  title="LLM API 月度账单交互计算器"
+  description="输入日请求量、平均输入/输出 Token 与 Prompt Cache 命中率，实时测算全网主流商业与开源托管 LLM API 月度费用与最优平替方案。"
+  currentPath="/llm/"
+>
+  <section class="page-hero">
+    <span class="eyebrow">API 成本优化 · LiteLLM 官方定价快照</span>
+    <h1>LLM API 月度账单交互计算器</h1>
+    <p class="lead">
+      收录 {llmSnap.meta.selectedCount} 款主流商业及开源托管 LLM API（来自 BerriAI/litellm 官方库{' '}
+      {llmSnap.meta.totalRawModels.toLocaleString()} 条模型定价）。输入业务流量参数，即刻算出全网月费排行与最优平替建议。
+      快照时间：{formatUtcDate(llmSnap.meta.fetchedAt)}。
+    </p>
+  </section>
+
+  <section class="controls-panel" aria-label="LLM 账单计算参数" data-pagefind-ignore>
+    <div class="controls-grid cols-3">
+      <div class="field">
+        <label for="llm-daily-req">
+          <span>日均请求量（Req/Day）</span>
+          <span id="llm-daily-req-label" class="mono">10,000</span>
+        </label>
+        <input id="llm-daily-req" type="number" min="10" max="50000000" step="100" value="10000" />
+      </div>
+
+      <div class="field">
+        <label for="llm-avg-in">
+          <span>平均输入 Token / 次</span>
+          <span id="llm-avg-in-label" class="mono">1,500</span>
+        </label>
+        <input id="llm-avg-in" type="number" min="10" max="500000" step="100" value="1500" />
+      </div>
+
+      <div class="field">
+        <label for="llm-avg-out">
+          <span>平均输出 Token / 次</span>
+          <span id="llm-avg-out-label" class="mono">500</span>
+        </label>
+        <input id="llm-avg-out" type="number" min="10" max="64000" step="50" value="500" />
+      </div>
+
+      <div class="field">
+        <label for="llm-cache-hit">
+          <span>Prompt 缓存命中率</span>
+          <span id="llm-cache-hit-label" class="mono">30%</span>
+        </label>
+        <input id="llm-cache-hit" type="range" min="0" max="95" step="5" value="30" />
+      </div>
+
+      <div class="field">
+        <label for="llm-baseline">对比基准模型（Baseline）</label>
+        <select id="llm-baseline">
+          {
+            llmSnap.models.map((m) => (
+              <option value={m.id} selected={m.id === baselineModel.id}>
+                {m.name} ({m.providerName})
+              </option>
+            ))
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="llm-tier-filter">模型梯队筛选</label>
+        <select id="llm-tier-filter">
+          <option value="all">全部模型 ({llmSnap.models.length})</option>
+          <option value="frontier">旗舰闭源（Frontier）</option>
+          <option value="balanced">均衡主力（Balanced）</option>
+          <option value="budget">高性价比轻量（Budget）</option>
+          <option value="open-weights">开源权重托管（Open-Weights）</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="highlight-banner" aria-live="polite">
+    <div>
+      <div class="badge badge-live" style="margin-bottom: 6px;">最优平替推荐</div>
+      <div style="font-size: 1.02rem; font-weight: 700;" id="llm-rec-title">
+        切换至 {bestAlt.model.name}，每月预计仅需 ${bestAlt.bill.monthlyCostUsd.toFixed(2)}（相比 {baselineModel.name} 节省{' '}
+        {bestAlt.savePct}%）
+      </div>
+      <div class="text-muted" style="font-size: 0.84rem; margin-top: 4px;" id="llm-rec-sub">
+        基准模型 {baselineModel.name} 月账单约 ${baselineBill.monthlyCostUsd.toFixed(2)} · 每月总处理{' '}
+        {((defaultInput.dailyRequests * (defaultInput.avgInputTokens + defaultInput.avgOutputTokens) * 30) / 1e6).toFixed(0)}M Tokens
+      </div>
+    </div>
+    <a
+      id="llm-rec-cta"
+      class="btn btn-primary"
+      href={bestAlt.model.outboundUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {bestAlt.model.ctaLabel} →
+    </a>
+  </section>
+
+  <!-- Desktop Table -->
+  <div class="table-wrap desktop-only">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>排名 / 模型</th>
+          <th>厂商与梯队</th>
+          <th>输入 / 输出 ($/1M)</th>
+          <th>缓存读取</th>
+          <th>上下文</th>
+          <th>预计月账单</th>
+          <th>对比基准节省</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="llm-table-body">
+        {
+          initialRows.map((row, idx) => (
+            <tr>
+              <td>
+                <span class="mono text-muted" style="margin-right: 6px;">#{idx + 1}</span>
+                <strong>{row.model.name}</strong>
+              </td>
+              <td>
+                <div>{row.model.providerName}</div>
+                <span class="badge">{row.model.tier}</span>
+              </td>
+              <td class="mono">
+                ${row.model.inputPer1M} / ${row.model.outputPer1M}
+              </td>
+              <td class="mono text-muted">
+                {row.model.cacheReadPer1M !== null ? `$${row.model.cacheReadPer1M}` : '不支持/同原价'}
+              </td>
+              <td class="mono">{Math.round(row.model.contextWindow / 1000)}K</td>
+              <td class="mono text-success" style="font-weight: 700;">
+                ${row.bill.monthlyCostUsd.toFixed(2)}
+              </td>
+              <td class={`mono ${row.savePct >= 0 ? 'text-success' : 'text-warning'}`}>
+                {row.savePct > 0 ? `省 ${row.savePct}%` : row.savePct < 0 ? `贵 ${Math.abs(row.savePct)}%` : '基准'}
+              </td>
+              <td>
+                <a
+                  class="btn btn-secondary btn-sm"
+                  href={row.model.outboundUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  官方定价
+                </a>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mobile Cards -->
+  <div id="llm-mobile-list" class="mobile-only">
+    {
+      initialRows.map((row, idx) => (
+        <article class="offer-mobile-card">
+          <div class="offer-mobile-top">
+            <div>
+              <span class="mono text-muted">#{idx + 1}</span> <strong>{row.model.name}</strong>
+              <div class="text-muted" style="font-size: 0.78rem;">
+                {row.model.providerName} · {Math.round(row.model.contextWindow / 1000)}K 上下文
+              </div>
+            </div>
+            <div style="text-align: right;">
+              <div class="mono text-success" style="font-weight: 700; font-size: 1.05rem;">
+                ${row.bill.monthlyCostUsd.toFixed(2)}/mo
+              </div>
+              <div class="mono" style="font-size: 0.75rem; color: var(--accent);">
+                {row.savePct > 0 ? `省 ${row.savePct}%` : row.savePct < 0 ? `贵 ${Math.abs(row.savePct)}%` : '基准模型'}
+              </div>
+            </div>
+          </div>
+          <div class="offer-mobile-meta">
+            <span class="badge">入 ${row.model.inputPer1M}/1M</span>
+            <span class="badge">出 ${row.model.outputPer1M}/1M</span>
+            <span class="badge">{row.model.tier}</span>
+          </div>
+          <div class="offer-mobile-bottom">
+            <span class="mono text-muted" style="font-size: 0.74rem;">
+              每千次 ${row.bill.costPer1kRequestsUsd.toFixed(4)}
+            </span>
+            <a
+              class="btn btn-primary btn-sm"
+              href={row.model.outboundUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {row.model.ctaLabel}
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <script id="llm-snapshot-data" type="application/json" set:html={JSON.stringify(llmSnap.models)} />
+
+  <script is:inline>
+    (function () {
+      var dataNode = document.getElementById('llm-snapshot-data');
+      if (!dataNode) return;
+      var models = JSON.parse(dataNode.textContent || '[]');
+
+      var elReq = document.getElementById('llm-daily-req');
+      var elIn = document.getElementById('llm-avg-in');
+      var elOut = document.getElementById('llm-avg-out');
+      var elCache = document.getElementById('llm-cache-hit');
+      var elBaseline = document.getElementById('llm-baseline');
+      var elTier = document.getElementById('llm-tier-filter');
+
+      var lblReq = document.getElementById('llm-daily-req-label');
+      var lblIn = document.getElementById('llm-avg-in-label');
+      var lblOut = document.getElementById('llm-avg-out-label');
+      var lblCache = document.getElementById('llm-cache-hit-label');
+
+      var elRecTitle = document.getElementById('llm-rec-title');
+      var elRecSub = document.getElementById('llm-rec-sub');
+      var elRecCta = document.getElementById('llm-rec-cta');
+      var elTbody = document.getElementById('llm-table-body');
+      var elMobile = document.getElementById('llm-mobile-list');
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function computeBill(model, dailyReqs, avgIn, avgOut, hitRate) {
+        var cacheRate = model.cacheReadPer1M !== null && model.cacheReadPer1M !== undefined ? model.cacheReadPer1M : model.inputPer1M;
+        var effIn = model.inputPer1M * (1 - hitRate) + cacheRate * hitRate;
+        var perReq = (avgIn / 1e6) * effIn + (avgOut / 1e6) * model.outputPer1M;
+        var daily = perReq * dailyReqs;
+        return {
+          monthlyCostUsd: Math.round(daily * 30 * 100) / 100,
+          costPer1k: Math.round(perReq * 1000 * 10000) / 10000,
+        };
+      }
+
+      function render() {
+        var dailyReqs = Math.max(1, Number(elReq.value) || 0);
+        var avgIn = Math.max(1, Number(elIn.value) || 0);
+        var avgOut = Math.max(1, Number(elOut.value) || 0);
+        var hitPct = Math.min(95, Math.max(0, Number(elCache.value) || 0));
+        var hitRate = hitPct / 100;
+        var tier = elTier.value;
+
+        lblReq.textContent = dailyReqs.toLocaleString();
+        lblIn.textContent = avgIn.toLocaleString();
+        lblOut.textContent = avgOut.toLocaleString();
+        lblCache.textContent = hitPct + '%';
+
+        var baseline = models.find(function (m) { return m.id === elBaseline.value; }) || models[0];
+        var baseBill = computeBill(baseline, dailyReqs, avgIn, avgOut, hitRate);
+
+        var filtered = models.filter(function (m) {
+          return tier === 'all' ? true : m.tier === tier;
+        });
+
+        var ranked = filtered
+          .map(function (m) {
+            var bill = computeBill(m, dailyReqs, avgIn, avgOut, hitRate);
+            var savePct =
+              baseBill.monthlyCostUsd > 0
+                ? Math.round(((baseBill.monthlyCostUsd - bill.monthlyCostUsd) / baseBill.monthlyCostUsd) * 1000) / 10
+                : 0;
+            return { model: m, bill: bill, savePct: savePct };
+          })
+          .sort(function (a, b) {
+            return a.bill.monthlyCostUsd - b.bill.monthlyCostUsd;
+          });
+
+        if (ranked.length > 0) {
+          var best = ranked[0];
+          var totalMonthlyMTok = ((dailyReqs * (avgIn + avgOut) * 30) / 1e6).toFixed(1);
+          elRecTitle.textContent =
+            '切换至 ' + best.model.name + '，每月预计仅需 $' + best.bill.monthlyCostUsd.toFixed(2) +
+            '（相比 ' + baseline.name + (best.savePct >= 0 ? ' 节省 ' + best.savePct + '%' : ' 高 ' + Math.abs(best.savePct) + '%') + '）';
+          elRecSub.textContent =
+            '基准模型 ' + baseline.name + ' 月账单约 $' + baseBill.monthlyCostUsd.toFixed(2) +
+            ' · 每月总处理 ' + totalMonthlyMTok + 'M Tokens · 缓存命中率 ' + hitPct + '%';
+          elRecCta.href = best.model.outboundUrl;
+          elRecCta.textContent = best.model.ctaLabel + ' →';
+        }
+
+        elTbody.innerHTML = ranked
+          .map(function (row, idx) {
+            var saveText =
+              row.model.id === baseline.id
+                ? '基准模型'
+                : row.savePct > 0
+                  ? '省 ' + row.savePct + '%'
+                  : '贵 ' + Math.abs(row.savePct) + '%';
+            var saveClass = row.savePct >= 0 ? 'text-success' : 'text-warning';
+            var cacheText =
+              row.model.cacheReadPer1M !== null && row.model.cacheReadPer1M !== undefined
+                ? '$' + row.model.cacheReadPer1M
+                : '同原价';
+            return (
+              '<tr>' +
+              '<td><span class="mono text-muted" style="margin-right:6px;">#' + (idx + 1) + '</span><strong>' + esc(row.model.name) + '</strong></td>' +
+              '<td><div>' + esc(row.model.providerName) + '</div><span class="badge">' + esc(row.model.tier) + '</span></td>' +
+              '<td class="mono">$' + row.model.inputPer1M + ' / $' + row.model.outputPer1M + '</td>' +
+              '<td class="mono text-muted">' + cacheText + '</td>' +
+              '<td class="mono">' + Math.round(row.model.contextWindow / 1000) + 'K</td>' +
+              '<td class="mono text-success" style="font-weight:700;">$' + row.bill.monthlyCostUsd.toFixed(2) + '</td>' +
+              '<td class="mono ' + saveClass + '">' + saveText + '</td>' +
+              '<td><a class="btn btn-secondary btn-sm" href="' + esc(row.model.outboundUrl) + '" target="_blank" rel="noopener noreferrer">官方定价</a></td>' +
+              '</tr>'
+            );
+          })
+          .join('');
+
+        elMobile.innerHTML = ranked
+          .map(function (row, idx) {
+            var saveText =
+              row.model.id === baseline.id
+                ? '基准模型'
+                : row.savePct > 0
+                  ? '省 ' + row.savePct + '%'
+                  : '贵 ' + Math.abs(row.savePct) + '%';
+            return (
+              '<article class="offer-mobile-card">' +
+              '<div class="offer-mobile-top">' +
+              '<div><span class="mono text-muted">#' + (idx + 1) + '</span> <strong>' + esc(row.model.name) + '</strong>' +
+              '<div class="text-muted" style="font-size:0.78rem;">' + esc(row.model.providerName) + ' · ' + Math.round(row.model.contextWindow / 1000) + 'K 上下文</div></div>' +
+              '<div style="text-align:right;"><div class="mono text-success" style="font-weight:700;font-size:1.05rem;">$' + row.bill.monthlyCostUsd.toFixed(2) + '/mo</div>' +
+              '<div class="mono" style="font-size:0.75rem;color:var(--accent);">' + saveText + '</div></div></div>' +
+              '<div class="offer-mobile-meta"><span class="badge">入 $' + row.model.inputPer1M + '/1M</span>' +
+              '<span class="badge">出 $' + row.model.outputPer1M + '/1M</span><span class="badge">' + esc(row.model.tier) + '</span></div>' +
+              '<div class="offer-mobile-bottom"><span class="mono text-muted" style="font-size:0.74rem;">每千次 $' + row.bill.costPer1k.toFixed(4) + '</span>' +
+              '<a class="btn btn-primary btn-sm" href="' + esc(row.model.outboundUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(row.model.ctaLabel) + '</a></div></article>'
+            );
+          })
+          .join('');
+      }
+
+      [elReq, elIn, elOut, elCache].forEach(function (el) {
+        el.addEventListener('input', render);
+      });
+      [elBaseline, elTier].forEach(function (el) {
+        el.addEventListener('change', render);
+      });
+
+      render();
+    })();
+  </script>
+</BaseLayout>

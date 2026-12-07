@@ -1,0 +1,94 @@
+{
+  "slug": "deepseek-vs-openai-gpt4o-api-cost",
+  "title": "DeepSeek V3 vs OpenAI GPT-4o API 月度账单与缓存成本对比",
+  "subtitle": "同样承载日均 1 万次生产请求，开启 Prompt Cache 后两款旗舰对话模型的真实月度花费能差多少？",
+  "category": "llm-vs-llm",
+  "updatedAt": "2026-12-07",
+  "summary": "依据 BerriAI/litellm 官方最新定价快照：DeepSeek V3 输入 $0.28/1M、输出 $0.42/1M；GPT-4o 输入 $2.50/1M、输出 $10.00/1M。在日均 10,000 次请求（1500 入 / 500 出，30% 缓存命中）下，DeepSeek 月账单约 $154.98，较 GPT-4o 的 $2,456.25 节省高达 93.69%。",
+  "verdict": "从纯 Token 账单维度看，DeepSeek V3 在常规文本生成、代码补全、知识库问答与批量结构化提取场景下拥有压倒性成本优势，单月可为中小型 SaaS 省下超过 $2,300 账单支出；而 GPT-4o 的不可替代性集中在原生多模态（图像/音频理解）、全球低延迟合规生态与复杂工具调用稳定性上，最佳架构往往是“路由分层：80% 流量走 DeepSeek，20% 多模态/高难任务回退 GPT-4o”。",
+  "primaryProviders": ["deepseek", "openai"],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_input_1m",
+      "label": "DeepSeek V3 输入单价",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_output_1m",
+      "label": "DeepSeek V3 输出单价",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gpt4o_input_1m",
+      "label": "GPT-4o 输入单价",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt4o_output_1m",
+      "label": "GPT-4o 输出单价",
+      "value": 10,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["计费指标", "DeepSeek V3 (Chat)", "OpenAI GPT-4o", "成本差距"],
+    "rows": [
+      ["输入单价 (Input)", "$0.28 / 1M Tokens", "$2.50 / 1M Tokens", "DeepSeek 便宜 88.8%"],
+      ["输出单价 (Output)", "$0.42 / 1M Tokens", "$10.00 / 1M Tokens", "DeepSeek 便宜 95.8%"],
+      ["缓存读取单价 (Cache Hit)", "$0.028 / 1M Tokens", "$1.25 / 1M Tokens", "DeepSeek 缓存享 1 折优惠"],
+      ["基准场景月账单 (10k req/day)", "$154.98 / 月", "$2,456.25 / 月", "单月立省 $2,301.27 (93.69%)"],
+      ["核心模态能力", "文本 / 代码 / 函数调用", "文本 / 视觉 / 音频 / 工具调用", "GPT-4o 胜在多模态覆盖"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "日均 10,000 次 API 请求，平均每次输入 1,500 Tokens、输出 500 Tokens，Prompt Cache 命中率 30%（月总计 450M 输入 + 150M 输出 Tokens）。",
+    "highlights": [
+      "DeepSeek V3 有效输入单价经 30% 缓存命中（$0.028/1M）加权后降至 $0.2044/1M，月输入费约 $91.98，月输出费约 $63.00，合计 $154.98。",
+      "OpenAI GPT-4o 经 30% 缓存命中（$1.25/1M）加权后有效输入单价为 $2.125/1M，月输入费约 $956.25，月输出费高达 $1,500.00，合计 $2,456.25。",
+      "输出 Token 单价是拉大总账单的最大杠杆：GPT-4o 输出价（$10/1M）是 DeepSeek V3（$0.42/1M）的 23.8 倍，因此长文本写作、报告生成与代码补全类应用切换后的降本幅度最惊人。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "选 DeepSeek V3：高并发文本处理、RAG 与代码助手",
+      "audience": "SaaS 创业产品 / 内容与客服自动化团队",
+      "reason": "极低的输出单价（$0.42/1M）叠加 10% 缓存读取折扣，使绝大多数文本 AI 功能即便面向免费或低客单价用户也能维持健康毛利率。",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "选 OpenAI GPT-4o：多模态识别与海外企业 SLA 场景",
+      "audience": "需要视觉理解、语音交互或严格海外合规的企业应用",
+      "reason": "当业务强依赖图片/图表解析、多语种原生音频或需要稳定高限额企业合同保障时，GPT-4o 仍是成熟的兜底主力模型。",
+      "providerId": "openai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Prompt Caching 对月度账单影响有多大？",
+      "answer": "对于包含长 System Prompt、few-shot 示例或固定知识库前缀的应用，缓存命中率往往能达到 50%–80%。DeepSeek V3 缓存读取仅收原价的 10%（$0.028/1M），GPT-4o 为 50%（$1.25/1M），合理固定前缀顺序可显著压低输入费用。"
+    },
+    {
+      "question": "如果担心单一供应商限流或宕机怎么办？",
+      "answer": "生产环境建议采用 OpenRouter、Together AI 或自建 LiteLLM 网关配置自动 Fallback，在主接口超时时平滑切换至备用托管商，既保留低价又保障 SLA。"
+    },
+    {
+      "question": "什么时候应该考虑用 GPT-4o-mini 替代 GPT-4o？",
+      "answer": "对于分类、摘要、意图路由和简单抽取任务，GPT-4o-mini（输入 $0.15/1M，输出 $0.60/1M）价格仅为 GPT-4o 的约 6%，可与 DeepSeek V3 一起作为高性价比路由候选。"
+    }
+  ]
+}
