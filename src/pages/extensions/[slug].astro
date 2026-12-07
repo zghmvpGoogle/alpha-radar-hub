@@ -1,0 +1,350 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  getCuratedExtensions,
+  withBase,
+  type EnrichedExtension,
+  type ExtensionKind,
+} from '../../lib/data';
+import { getDistributionChannels, getSponsors } from '../../lib/monetization';
+
+export function getStaticPaths() {
+  const extensions = getCuratedExtensions();
+  return extensions.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+interface Props {
+  item: EnrichedExtension;
+}
+
+const { item } = Astro.props;
+const channels = getDistributionChannels();
+const sponsors = getSponsors();
+
+const kindInfo: Record<
+  ExtensionKind,
+  { label: string; badgeCls: string; ctaLabel: string; runtimeNote: string; storeChannel?: { label: string; url: string } }
+> = {
+  userscript: {
+    label: '油猴脚本 (.user.js)',
+    badgeCls: 'badge-live',
+    ctaLabel: '一键安装油猴脚本 ↗',
+    runtimeNote: '适用于 Tampermonkey / Violentmonkey，托管于 GitHub Pages 并支持 @updateURL 自动更新。',
+    storeChannel: channels.greasyForkUrl
+      ? { label: '前往 GreasyFork 商店安装 ↗', url: channels.greasyForkUrl }
+      : undefined,
+  },
+  'vscode-extension': {
+    label: 'VS Code / Cursor 扩展 (.vsix)',
+    badgeCls: 'badge-accent',
+    ctaLabel: '下载 .vsix 安装包 ↓',
+    runtimeNote: '由 @vscode/vsce 打包，零外部依赖，兼容 VS Code / Cursor / Windsurf / VSCodium。',
+    storeChannel: channels.openVsxUrl
+      ? { label: '前往 OpenVSX 商店安装 ↗', url: channels.openVsxUrl }
+      : undefined,
+  },
+  'chrome-mv3-zip': {
+    label: 'Chrome / Ego Lite MV3 离线包 (.zip)',
+    badgeCls: 'badge-spot',
+    ctaLabel: '下载 MV3 离线扩展包 ↓',
+    runtimeNote: '标准 Manifest V3，零敏感权限（permissions: []），支持 Ego Lite / Chrome 开发者模式直接加载。',
+  },
+  'agent-skill': {
+    label: 'Agent Skill 技能包 (.zip)',
+    badgeCls: 'badge-seed',
+    ctaLabel: '下载 Agent Skill 技能包 ↓',
+    runtimeNote: '含规范 SKILL.md 与零依赖 Node.js CLI，兼容 Antigravity / Claude Code / Cursor / SkillPay。',
+    storeChannel: channels.skillPayUrl
+      ? { label: '前往 SkillPay 获取 ↗', url: channels.skillPayUrl }
+      : undefined,
+  },
+};
+
+const meta = kindInfo[item.kind];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: item.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.answer,
+    },
+  })),
+};
+
+const softwareJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: item.title,
+  description: item.summary,
+  softwareVersion: item.version,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Cross-Platform',
+  downloadUrl: item.downloadUrl,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Alpha Radar Hub',
+  },
+};
+---
+
+<BaseLayout
+  title={item.title}
+  description={item.summary}
+  currentPath={`/extensions/${item.slug}/`}
+  jsonLd={[softwareJsonLd, faqJsonLd]}
+>
+  <nav style="margin-bottom: 14px; font-size: 0.84rem;" aria-label="面包屑导航">
+    <a href={withBase('/')}>首页</a>
+    <span class="text-muted"> / </span>
+    <a href={withBase('/extensions/')}>微插件与技能</a>
+    <span class="text-muted"> / </span>
+    <span class="text-muted">{item.slug}</span>
+  </nav>
+
+  <section class="page-hero">
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+      <span class={`badge ${meta.badgeCls}`}>{meta.label}</span>
+      <span class="badge mono">v{item.version}</span>
+      <span class="badge mono">{item.sizeFormatted}</span>
+    </div>
+    <h1>{item.title}</h1>
+    <p class="lead">{item.tagline}</p>
+  </section>
+
+  <!-- Direct Install & Checksum Card -->
+  <section class="ext-install-banner" aria-label="一键直装与文件校验">
+    <div style="min-width: 0; flex: 1;">
+      <strong style="color: var(--text); font-size: 1rem;">
+        零注册费直接获取 · {item.filename}
+      </strong>
+      <p class="text-muted" style="margin: 6px 0 10px; font-size: 0.85rem;">
+        {meta.runtimeNote}
+      </p>
+      <div class="ext-sha-box" style="margin-bottom: 12px;">
+        <span class="ext-sha-label">SHA256</span>
+        <code class="ext-sha-code" id="detail-sha256">{item.sha256}</code>
+        <button type="button" class="btn btn-secondary btn-sm" id="copy-sha-btn">
+          复制 SHA256
+        </button>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+        <a
+          class="btn btn-primary"
+          href={item.downloadUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {meta.ctaLabel}
+        </a>
+        {
+          item.releaseMirrorUrl !== item.downloadUrl && (
+            <a
+              class="btn btn-secondary"
+              href={item.releaseMirrorUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub Release 镜像 ↗
+            </a>
+          )
+        }
+        {
+          meta.storeChannel && (
+            <a
+              class="btn btn-secondary"
+              href={meta.storeChannel.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {meta.storeChannel.label}
+            </a>
+          )
+        }
+        {
+          channels.gumroadUrl && (
+            <a
+              class="btn btn-secondary"
+              href={channels.gumroadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Gumroad Pro 套装 ↗
+            </a>
+          )
+        }
+      </div>
+      <div id="copy-sha-feedback" class="podcast-copy-feedback" aria-live="polite" style="margin-top: 6px;"></div>
+    </div>
+  </section>
+
+  <!-- Summary & Use Cases -->
+  <section class="card prose" style="margin-bottom: 22px;">
+    <h2>核心功能与适用场景</h2>
+    <p>{item.summary}</p>
+    <ul>
+      {item.useCases.map((uc) => <li>{uc}</li>)}
+    </ul>
+  </section>
+
+  <!-- Step-by-Step Installation Guide -->
+  <section class="card" style="margin-bottom: 22px;">
+    <h2>逐步安装指南</h2>
+    <ol class="ext-steps-list">
+      {
+        item.installSteps.map((step, idx) => (
+          <li class="ext-step-item">
+            <span class="ext-step-num mono">{idx + 1}</span>
+            <span>{step}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- Declarative Preset Configuration -->
+  <section class="card" style="margin-bottom: 22px;">
+    <h2>声明式运行参数与安全范围</h2>
+    <p class="text-muted" style="font-size: 0.84rem; margin: 0 0 12px;">
+      以下为经过 Zod 与防代码注入校验的纯静态声明配置，透明展示生效范围或 CLI 调用示例：
+    </p>
+    <div class="ext-preset-grid">
+      {
+        item.presetConfig.supportedHosts && item.presetConfig.supportedHosts.length > 0 && (
+          <div class="ext-preset-box">
+            <div class="ext-preset-label">生效站点范围（supportedHosts）</div>
+            <div class="radar-tags">
+              {item.presetConfig.supportedHosts.map((h) => (
+                <span class="badge badge-accent mono">{h}</span>
+              ))}
+            </div>
+          </div>
+        )
+      }
+      {
+        item.presetConfig.selectors && item.presetConfig.selectors.length > 0 && (
+          <div class="ext-preset-box">
+            <div class="ext-preset-label">页面结构选择器（selectors）</div>
+            <div class="ext-code-list">
+              {item.presetConfig.selectors.map((sel) => (
+                <code class="ext-inline-code">{sel}</code>
+              ))}
+            </div>
+          </div>
+        )
+      }
+      {
+        item.presetConfig.sampleCommand && (
+          <div class="ext-preset-box">
+            <div class="ext-preset-label">快捷命令示例（sampleCommand）</div>
+            <pre class="ext-pre-code"><code>{item.presetConfig.sampleCommand}</code></pre>
+          </div>
+        )
+      }
+      {
+        item.presetConfig.defaultPreset && Object.keys(item.presetConfig.defaultPreset).length > 0 && (
+          <div class="ext-preset-box">
+            <div class="ext-preset-label">默认静态预设（defaultPreset）</div>
+            <div class="radar-tags">
+              {Object.entries(item.presetConfig.defaultPreset).map(([k, v]) => (
+                <span class="radar-tag mono">{k}: {String(v)}</span>
+              ))}
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- Monetization & Sponsor CTA -->
+  <section class="card" style="margin-bottom: 22px;">
+    <h2>配套算力直达与开源维护支持</h2>
+    <p class="text-muted" style="font-size: 0.86rem; margin: 0 0 14px;">
+      搭配实时算力与 API 平台快速验证你的本地测算结果，或通过赞助支持 Alpha Radar Hub 持续免费产出更多微插件：
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px;">
+      <a
+        class="btn btn-primary btn-sm"
+        href={item.monetizationCta.outboundUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {item.monetizationCta.ctaLabel} →
+      </a>
+      <a class="btn btn-secondary btn-sm" href={withBase('/tools/vram-calculator/')}>
+        打开显存与回本计算器
+      </a>
+      <a class="btn btn-secondary btn-sm" href={withBase('/llm/')}>
+        LLM API 实时比价
+      </a>
+      <a class="btn btn-secondary btn-sm" href={withBase('/radar/')}>
+        每日防套壳雷达
+      </a>
+    </div>
+    <div class="sponsor-links">
+      {
+        sponsors.map((sp) => (
+          <a class="sponsor-chip" href={sp.url} target="_blank" rel="noopener noreferrer">
+            {sp.label}
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- FAQ Section (matches FAQPage JSON-LD) -->
+  <section class="card" style="margin-bottom: 22px;">
+    <h2>常见问题（FAQ）</h2>
+    <div>
+      {
+        item.faqs.map((faq) => (
+          <div class="faq-item">
+            <div class="faq-q">{faq.question}</div>
+            <p class="faq-a">{faq.answer}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+    <a class="btn btn-secondary btn-sm" href={withBase('/extensions/')}>
+      ← 返回全部微插件与 Agent Skills
+    </a>
+    <a class="btn btn-primary btn-sm" href={item.downloadUrl} target="_blank" rel="noopener noreferrer">
+      {meta.ctaLabel}
+    </a>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var btn = document.getElementById('copy-sha-btn');
+      var codeEl = document.getElementById('detail-sha256');
+      var feedback = document.getElementById('copy-sha-feedback');
+      if (btn && codeEl) {
+        btn.addEventListener('click', function () {
+          var text = (codeEl.textContent || '').trim();
+          if (!text) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              if (feedback) feedback.textContent = '已复制 SHA256 摘要到剪贴板';
+            }).catch(function () {
+              if (feedback) feedback.textContent = '请手动选中上方 SHA256 复制';
+            });
+          }
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

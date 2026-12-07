@@ -1,0 +1,46 @@
+{
+  "slug": "github-anti-wrapper-badge",
+  "artifactId": "github-anti-wrapper-badge",
+  "kind": "userscript",
+  "title": "GitHub 防套壳工程骨架体检徽章（油猴脚本）",
+  "tagline": "打开任意 GitHub 仓库首页，纯前端秒读顶层目录结构并输出工程完整度与防套壳风险评分",
+  "summary": "面向技术选型与开源淘金者的防套壳辅助脚本。在 GitHub 仓库根目录页面直接解析页面可见文件树，自动检测源码目录、构建清单、测试套件、CI 工作流与纯文档特征，实时展示 0–100 骨架评分与 1–10 防套壳风险值，并提供一键前往 Alpha Radar 开源雷达与云端 GPU 试跑的快捷入口。",
+  "version": "0.1.0",
+  "downloadUrl": "https://zghmvpgoogle.github.io/alpha-radar-hub/userscripts/github-anti-wrapper-badge.user.js",
+  "sha256": "a3b4b1ad435084e05d48434d095393172a1a7060c2770874378d0120430b0023",
+  "installSteps": [
+    "确保浏览器已启用 Tampermonkey 或 Violentmonkey 油猴脚本管理器。",
+    "点击下方「一键安装油猴脚本」链接，在弹出的脚本管理器界面确认 @match 范围为 https://github.com/*/* 并点击安装。",
+    "访问任意 GitHub 开源仓库首页（如 vllm-project/vllm），左下角将出现「α 防套壳骨架」胶囊，点击可展开 6 项工程信号体检清单。"
+  ],
+  "useCases": [
+    "刷 GitHub Trending 或社交平台爆火 AI 仓库时，3 秒过滤仅有 README/Prompt 模板的营销套壳仓库。",
+    "技术负责人筛选开源依赖前，快速确认仓库是否具备标准构建清单（Cargo.toml / pyproject.toml / package.json）、测试目录与 GitHub Actions CI。",
+    "结合 Alpha Radar Hub 每日开源雷达做交叉验证，遇到高分硬核推理项目时直接跳转云端 GPU 环境试跑。"
+  ],
+  "monetizationProviderId": "runpod",
+  "faqs": [
+    {
+      "question": "这个脚本需要配置 GitHub Personal Access Token 吗？",
+      "answer": "完全不需要。脚本 100% 在前端读取当前页面已经渲染出来的顶层目录 DOM 节点，不消耗任何 GitHub API 速率配额，也兼容私有仓库浏览。"
+    },
+    {
+      "question": "为什么有些高 Star 仓库会被标记为疑似文档/套壳预警？",
+      "answer": "评判逻辑仅基于工程代码骨架信号（源码目录、构建清单、测试、CI 等）。如果仓库是 Awesome List、电子书教程或纯 Prompt 合集，虽有参考价值但不具备独立可编译工程源码，脚本会给出明确提示供人工判断。"
+    }
+  ],
+  "presetConfig": {
+    "supportedHosts": [
+      "github.com"
+    ],
+    "selectors": [
+      "table[aria-labelledby=\"folders-and-files\"] a.Link--primary",
+      "[data-testid=\"file-name-id-wide\"] a",
+      ".react-directory-truncate a.Link--primary"
+    ],
+    "defaultPreset": {
+      "hardcoreThreshold": 75,
+      "wrapperWarningThreshold": 40
+    }
+  }
+}

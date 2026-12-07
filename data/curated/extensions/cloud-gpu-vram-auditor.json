@@ -1,0 +1,41 @@
+{
+  "slug": "cloud-gpu-vram-auditor",
+  "artifactId": "cloud-gpu-vram-auditor",
+  "kind": "agent-skill",
+  "title": "Cloud GPU & VRAM Auditor（开箱即用 Agent Skill）",
+  "tagline": "兼容 Antigravity / Claude Code / Cursor / SkillPay，内置零依赖 CLI 精准测算显存与云卡回本点",
+  "summary": "一款专为 AI 编程助手与自动化工作流打造的零依赖 Agent Skill 技能包。内置规范 YAML Frontmatter 的 SKILL.md 指令集与纯 Node.js 命令行脚本 scripts/vram_audit.mjs，支持按参数量、FP16/INT8/INT4 量化精度、上下文长度与并发数精确拆解权重/KV Cache/CUDA 碎片显存，并输出机器可读 JSON 推荐最具性价比云 GPU 组合。",
+  "version": "0.1.0",
+  "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/extension-assets/cloud-gpu-vram-auditor-0.1.0.zip",
+  "sha256": "01564cdeb616ff7cc5df1f46522eba8c4c3c15b626c6956c8364e53f592c6756",
+  "installSteps": [
+    "点击下方按钮从 GitHub Releases 下载 cloud-gpu-vram-auditor-0.1.0.zip 技能发布包。",
+    "将压缩包解压至你的 Agent 技能目录（例如 ~/.agents/skills/ 或项目 .agents/skills/），确认目录下包含 cloud-gpu-vram-auditor/SKILL.md。",
+    "在终端运行 node ~/.agents/skills/cloud-gpu-vram-auditor/scripts/vram_audit.mjs --params 70 --quant INT4 --context 8192 --concurrency 4 --json 验证开箱即用，或在对话中直接让 Agent 评估模型显存。"
+  ],
+  "useCases": [
+    "让 Antigravity、Claude Code 或 Cursor 在设计本地/云端推理架构时调用确定性 CLI 脚本测算显存，彻底杜绝大模型心算显存导致的 OOM 翻车。",
+    "在 CI 自动化成本评审或方案文档生成流水线中，通过 --json 参数批量产出多组量化与并发配置下的最低云卡月成本对比。",
+    "作为标准化技能上架 SkillPay 或团队内部技能库，帮助研发成员统一显存与 API 回本测算口径。"
+  ],
+  "monetizationProviderId": "runpod",
+  "faqs": [
+    {
+      "question": "运行这个 Skill 需要额外执行 npm install 或安装 Python 依赖吗？",
+      "answer": "完全不需要。脚本仅依赖 Node.js 原生内置模块（node:path、node:url），只要本机装有 Node.js >= 18 即可离线秒级执行。"
+    },
+    {
+      "question": "它测算 671B DeepSeek-V3/R1 等 MoE 模型时准确吗？",
+      "answer": "脚本专门针对 671B 级别 MLA（多头潜在注意力）架构压缩了单 Token KV Cache 系数，并过滤掉不合理的消费级小显存多卡拼凑方案，直接推荐数据中心级 80GB/141GB 显卡组合。"
+    }
+  ],
+  "presetConfig": {
+    "sampleCommand": "node scripts/vram_audit.mjs --params 70 --quant INT4 --context 8192 --concurrency 4 --json",
+    "defaultPreset": {
+      "paramsBillions": 70,
+      "quantization": "INT4",
+      "contextLength": 8192,
+      "concurrency": 4
+    }
+  }
+}

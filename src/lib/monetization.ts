@@ -20,6 +20,10 @@ export interface SponsorConfig {
 
 export interface ChannelsConfig {
   telegramUrl?: string;
+  greasyForkUrl?: string;
+  openVsxUrl?: string;
+  skillPayUrl?: string;
+  gumroadUrl?: string;
 }
 
 export interface MonetizationConfig {
@@ -72,6 +76,24 @@ export function getSponsors(config: MonetizationConfig = DEFAULT_CONFIG): Sponso
 
 export function getTelegramChannelUrl(config: MonetizationConfig = DEFAULT_CONFIG): string {
   return (config.channels?.telegramUrl || '').trim();
+}
+
+export interface DistributionChannels {
+  greasyForkUrl: string;
+  openVsxUrl: string;
+  skillPayUrl: string;
+  gumroadUrl: string;
+}
+
+export function getDistributionChannels(
+  config: MonetizationConfig = DEFAULT_CONFIG,
+): DistributionChannels {
+  return {
+    greasyForkUrl: (config.channels?.greasyForkUrl || '').trim(),
+    openVsxUrl: (config.channels?.openVsxUrl || '').trim(),
+    skillPayUrl: (config.channels?.skillPayUrl || '').trim(),
+    gumroadUrl: (config.channels?.gumroadUrl || '').trim(),
+  };
 }
 
 /**

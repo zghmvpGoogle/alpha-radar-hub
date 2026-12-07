@@ -1,0 +1,50 @@
+{
+  "name": "alpha-compute-vscode",
+  "displayName": "Alpha Compute — LLM Cost & GPU VRAM Estimator",
+  "description": "Quickly estimate LLM API monthly bills, model GPU VRAM sizing (INT4/INT8/FP16 + KV Cache), and cloud GPU breakeven inside VS Code, Cursor, or Windsurf.",
+  "version": "0.1.0",
+  "publisher": "alpha-radar-hub",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Machine Learning"
+  ],
+  "keywords": [
+    "llm",
+    "gpu",
+    "vram",
+    "cost",
+    "ai",
+    "pricing",
+    "calculator"
+  ],
+  "homepage": "https://zghmvpgoogle.github.io/alpha-radar-hub/extensions/alpha-compute-vscode/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zghmvpGoogle/alpha-radar-hub.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zghmvpGoogle/alpha-radar-hub/issues"
+  },
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "alphaCompute.estimateLlmCost",
+        "title": "Alpha Compute: Estimate LLM Monthly API Cost"
+      },
+      {
+        "command": "alphaCompute.estimateVram",
+        "title": "Alpha Compute: Estimate Model GPU VRAM & Cloud Cost"
+      },
+      {
+        "command": "alphaCompute.openHub",
+        "title": "Alpha Compute: Open Alpha Radar Hub Calculators"
+      }
+    ]
+  }
+}

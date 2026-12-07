@@ -1,7 +1,11 @@
 {
   "utmSource": "alpha-radar-hub",
   "channels": {
-    "telegramUrl": ""
+    "telegramUrl": "",
+    "greasyForkUrl": "",
+    "openVsxUrl": "",
+    "skillPayUrl": "",
+    "gumroadUrl": ""
   },
   "providers": {
     "runpod": {

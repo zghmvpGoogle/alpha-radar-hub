@@ -1,0 +1,40 @@
+{
+  "slug": "alpha-compute-vscode",
+  "artifactId": "alpha-compute-vscode",
+  "kind": "vscode-extension",
+  "title": "Alpha Compute — VS Code / Cursor / Windsurf 算力微插件（.vsix）",
+  "tagline": "在 IDE 命令面板零依赖测算 LLM API 月度账单、模型 GPU 显存与云卡选型，支持离线直装与 OpenVSX",
+  "summary": "使用微软官方 @vscode/vsce 打包的零依赖 .vsix 扩展，全面兼容 VS Code、Cursor 与 Windsurf。写代码或调优 Agent 提示词时无需离开编辑器，按下命令面板快捷键即可完成 DeepSeek V3 / GPT-4o / Claude Sonnet 月度 API 成本测算、7B–671B 模型显存（权重 + KV Cache + 碎片开销）换算，并一键打开 Alpha Radar Hub 实时比价页。",
+  "version": "0.1.0",
+  "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/extension-assets/alpha-compute-vscode-0.1.0.vsix",
+  "sha256": "6c80a57a8160585bbdd15001cddc0b7759ac6c8101f20e4beef5589f14fe0ca6",
+  "installSteps": [
+    "点击下方下载按钮从 GitHub Releases 免费获取 alpha-compute-vscode-0.1.0.vsix 安装包，并可对照页面 SHA256 校验完整性。",
+    "在终端执行 code --install-extension alpha-compute-vscode-0.1.0.vsix（Cursor 用户执行 cursor --install-extension ...），或在扩展面板右上角「...」菜单选择「从 VSIX 安装...」。",
+    "按下 Cmd+Shift+P（Windows/Linux 为 Ctrl+Shift+P）输入 Alpha Compute，即可调用 LLM 月度账单测算、模型显存换算与主站工具直达命令。"
+  ],
+  "useCases": [
+    "在 Cursor 或 VS Code 编写多轮 Agent 工作流时，实时估算不同提示词长度与日调用量在 5 款主流模型上的月度账单。",
+    "在编写 vLLM / SGLang / Ollama 部署脚本或 Docker Compose 时，直接在编辑器内换算目标模型 INT4/INT8/FP16 显存与所需云卡数量。",
+    "内网或离线开发环境零账号、零商店门槛直接安装使用，全部计算逻辑纯本地执行，不依赖外部网络接口。"
+  ],
+  "monetizationProviderId": "runpod",
+  "faqs": [
+    {
+      "question": "这个 .vsix 插件支持 Cursor 和 Windsurf 吗？",
+      "answer": "完全支持。插件基于标准 VS Code Extension API（engines.vscode >= 1.85.0）开发，零第三方原生依赖，可在 VS Code、Cursor、Windsurf 及 VSCodium 等 OpenVSX 生态编辑器中直接离线安装。"
+    },
+    {
+      "question": "如何验证下载的 .vsix 安装包未被篡改？",
+      "answer": "下载后可在终端运行 shasum -a 256 alpha-compute-vscode-0.1.0.vsix，与本页及 GitHub Release 中附带的 SHA256SUMS.txt 哈希摘要逐字比对即可确认一致。"
+    }
+  ],
+  "presetConfig": {
+    "sampleCommand": "code --install-extension alpha-compute-vscode-0.1.0.vsix",
+    "defaultPreset": {
+      "commandPrefix": "Alpha Compute:",
+      "minVscodeVersion": "1.85.0",
+      "offlineCapable": true
+    }
+  }
+}

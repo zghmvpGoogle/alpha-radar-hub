@@ -25,6 +25,15 @@
  *      NO Markdown symbols #, **, [](), and NO forbidden placeholders)
  *   5. Complete `audio` metadata (https url, positive int bytes & durationSeconds, audio/mpeg)
  *      unless `--allow-unsynthesized` is passed for pre-synthesis draft checks.
+ * - `data/curated/extensions/<slug>.json`:
+ *   1. Strict Zod schema (slug, artifactId, kind, title, tagline, summary, version, downloadUrl,
+ *      sha256, installSteps>=3, useCases>=3, monetizationProviderId, faqs>=2, presetConfig)
+ *   2. Exact cross-check of artifactId, kind, version, downloadUrl, and sha256 against
+ *      `data/snapshots/extension-artifacts.json`
+ *   3. `monetizationProviderId` verified against `config/monetization.json`
+ *   4. Declarative safety check on `presetConfig` & entire document: strictly forbids
+ *      `<script>`, `javascript:`, `eval(`, `Function(`, `onerror=`, `onload=`, `document.write(`, `innerHTML`
+ *   5. Forbidden placeholder scan & slug-to-filename consistency
  */
 
 import fs from 'node:fs';
@@ -189,6 +198,80 @@ export const CuratedPodcastEpisodeSchema = CuratedPodcastEpisodeBaseSchema.exten
 export const CuratedPodcastDraftSchema = CuratedPodcastEpisodeBaseSchema.extend({
   audio: PodcastAudioSchema.nullable().optional(),
 });
+
+export const FORBIDDEN_CODE_PATTERNS = [
+  { name: '<script> tag', regex: /<\s*\/?\s*script\b/i },
+  { name: 'javascript: URI', regex: /javascript\s*:/i },
+  { name: 'eval() call', regex: /\beval\s*\(/i },
+  { name: 'Function() constructor', regex: /\bFunction\s*\(/ },
+  { name: 'inline event handler (onerror=/onload=)', regex: /\bon(?:error|load|click)\s*=/i },
+  { name: 'document.write()', regex: /\bdocument\.write\s*\(/i },
+  { name: 'innerHTML assignment', regex: /\binnerHTML\b/i },
+];
+
+export const ExtensionPresetConfigSchema = z
+  .object({
+    supportedHosts: z.array(z.string().min(1)).optional(),
+    selectors: z.array(z.string().min(1)).optional(),
+    sampleCommand: z.string().min(4).optional(),
+    defaultPreset: z.record(z.union([z.string(), z.number(), z.boolean()])).optional(),
+  })
+  .strict();
+
+export const CuratedExtensionSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug must be lowercase kebab-case'),
+  artifactId: z.string().min(2, 'artifactId is required'),
+  kind: z.enum(['userscript', 'vscode-extension', 'chrome-mv3-zip', 'agent-skill']),
+  title: z.string().min(10, 'Title too short (min 10 chars)'),
+  tagline: z.string().min(16, 'Tagline too short (min 16 chars)'),
+  summary: z.string().min(50, 'Summary too short (min 50 chars)'),
+  version: z.string().regex(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/, 'version must be valid semver'),
+  downloadUrl: z
+    .string()
+    .url('downloadUrl must be a valid URL')
+    .refine((u) => u.startsWith('https://'), 'downloadUrl must be an HTTPS URL'),
+  sha256: z.string().regex(/^[a-f0-9]{64}$/, 'sha256 must be a 64-character lowercase hex digest'),
+  installSteps: z
+    .array(z.string().min(8, 'Each installStep must be at least 8 chars'))
+    .min(3, 'At least 3 installSteps required'),
+  useCases: z
+    .array(z.string().min(12, 'Each useCase must be at least 12 chars'))
+    .min(3, 'At least 3 useCases required'),
+  monetizationProviderId: z.string().min(2, 'monetizationProviderId is required'),
+  faqs: z
+    .array(
+      z.object({
+        question: z.string().min(8, 'FAQ question too short (min 8 chars)'),
+        answer: z.string().min(25, 'FAQ answer too short (min 25 chars)'),
+      }),
+    )
+    .min(2, 'At least 2 FAQs required'),
+  presetConfig: ExtensionPresetConfigSchema,
+});
+
+export function findForbiddenCodeSnippets(obj, pathPrefix = '') {
+  const hits = [];
+  if (typeof obj === 'string') {
+    for (const rule of FORBIDDEN_CODE_PATTERNS) {
+      if (rule.regex.test(obj)) {
+        hits.push(`${pathPrefix || '<root>'} matched forbidden executable code pattern (${rule.name})`);
+      }
+    }
+    return hits;
+  }
+  if (Array.isArray(obj)) {
+    obj.forEach((item, idx) => {
+      hits.push(...findForbiddenCodeSnippets(item, `${pathPrefix}[${idx}]`));
+    });
+    return hits;
+  }
+  if (obj && typeof obj === 'object') {
+    for (const [k, v] of Object.entries(obj)) {
+      hits.push(...findForbiddenCodeSnippets(v, pathPrefix ? `${pathPrefix}.${k}` : k));
+    }
+  }
+  return hits;
+}
 
 export function findPlaceholders(obj, pathPrefix = '') {
   const hits = [];
@@ -485,6 +568,71 @@ export function validatePodcastEpisode(
   return errors;
 }
 
+export function validateExtensionAgainstSnapshot(
+  data,
+  expectedSlug,
+  artifactsSnapshot,
+  monetizationConfig,
+) {
+  const errors = [];
+  const parsed = CuratedExtensionSchema.safeParse(data);
+  if (!parsed.success) {
+    for (const issue of parsed.error.issues) {
+      errors.push(`Schema error at ${issue.path.join('.') || '<root>'}: ${issue.message}`);
+    }
+    return errors;
+  }
+
+  const doc = parsed.data;
+
+  if (expectedSlug && doc.slug !== expectedSlug) {
+    errors.push(`Slug mismatch: file expects "${expectedSlug}" but JSON has "${doc.slug}"`);
+  }
+
+  errors.push(...findPlaceholders(doc));
+  errors.push(...findForbiddenCodeSnippets(doc));
+
+  const artifactMap = new Map(
+    (artifactsSnapshot?.artifacts || []).map((art) => [art.artifactId, art]),
+  );
+  const artifact = artifactMap.get(doc.artifactId);
+  if (!artifact) {
+    errors.push(
+      `artifactId "${doc.artifactId}" does not exist in data/snapshots/extension-artifacts.json`,
+    );
+  } else {
+    if (doc.kind !== artifact.kind) {
+      errors.push(
+        `kind mismatch for "${doc.artifactId}": curated="${doc.kind}", snapshot="${artifact.kind}"`,
+      );
+    }
+    if (doc.version !== artifact.version) {
+      errors.push(
+        `version mismatch for "${doc.artifactId}": curated="${doc.version}", snapshot="${artifact.version}"`,
+      );
+    }
+    if (doc.downloadUrl !== artifact.downloadUrl) {
+      errors.push(
+        `downloadUrl mismatch for "${doc.artifactId}": curated="${doc.downloadUrl}", snapshot="${artifact.downloadUrl}"`,
+      );
+    }
+    if (doc.sha256 !== artifact.sha256) {
+      errors.push(
+        `sha256 mismatch for "${doc.artifactId}": curated="${doc.sha256}", snapshot="${artifact.sha256}"`,
+      );
+    }
+  }
+
+  const validProviders = new Set(Object.keys(monetizationConfig?.providers || {}));
+  if (!validProviders.has(doc.monetizationProviderId)) {
+    errors.push(
+      `monetizationProviderId "${doc.monetizationProviderId}" does not exist in config/monetization.json`,
+    );
+  }
+
+  return errors;
+}
+
 function collectJsonFiles(dir) {
   if (!fs.existsSync(dir)) return [];
   const out = [];
@@ -506,11 +654,13 @@ export function runValidation(rootDir = ROOT_DIR, options = {}) {
   const pricingArchivePath = path.join(rootDir, 'data', 'snapshots', 'pricing-archive-index.json');
   const radarSnapPath = path.join(rootDir, 'data', 'snapshots', 'radar-candidates.json');
   const radarArchiveIndexPath = path.join(rootDir, 'data', 'snapshots', 'radar-archive-index.json');
+  const extensionsSnapPath = path.join(rootDir, 'data', 'snapshots', 'extension-artifacts.json');
   const monetizationPath = path.join(rootDir, 'config', 'monetization.json');
   const curatedDir = path.join(rootDir, 'data', 'curated');
   const comparisonsDir = path.join(curatedDir, 'comparisons');
   const radarDir = path.join(curatedDir, 'radar');
   const podcastsDir = path.join(curatedDir, 'podcasts');
+  const extensionsDir = path.join(curatedDir, 'extensions');
 
   if (!fs.existsSync(gpuPath) || !fs.existsSync(llmPath)) {
     throw new Error('Missing pricing snapshots. Run "pnpm run fetch:pricing" first.');
@@ -530,6 +680,9 @@ export function runValidation(rootDir = ROOT_DIR, options = {}) {
   const knownArchiveCandidates = fs.existsSync(radarArchiveIndexPath)
     ? JSON.parse(fs.readFileSync(radarArchiveIndexPath, 'utf8')).candidates || []
     : [];
+  const extensionsSnapshot = fs.existsSync(extensionsSnapPath)
+    ? JSON.parse(fs.readFileSync(extensionsSnapPath, 'utf8'))
+    : null;
 
   // Collect all known real radar entry IDs across curated radar issues, live snapshot, and archive index
   const knownRadarIds = new Set();
@@ -606,9 +759,26 @@ export function runValidation(rootDir = ROOT_DIR, options = {}) {
       for (const e of errs) {
         allErrors.push(`${rel}: ${e}`);
       }
+    } else if (file.startsWith(extensionsDir + path.sep)) {
+      if (!extensionsSnapshot) {
+        allErrors.push(
+          `${rel}: Missing extension artifacts snapshot (data/snapshots/extension-artifacts.json). Run "pnpm run extensions:publish-release" first.`,
+        );
+        continue;
+      }
+      const expectedSlug = path.basename(file, '.json');
+      const errs = validateExtensionAgainstSnapshot(
+        parsedJson,
+        expectedSlug,
+        extensionsSnapshot,
+        monetizationConfig,
+      );
+      for (const e of errs) {
+        allErrors.push(`${rel}: ${e}`);
+      }
     } else {
       allErrors.push(
-        `${rel}: Unexpected curated JSON outside data/curated/comparisons/, data/curated/radar/, or data/curated/podcasts/`,
+        `${rel}: Unexpected curated JSON outside data/curated/comparisons/, data/curated/radar/, data/curated/podcasts/, or data/curated/extensions/`,
       );
     }
   }
