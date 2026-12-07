@@ -20,6 +20,7 @@ const LITELLM_URL =
   'https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json';
 const LLM_OUT_PATH = path.join(ROOT_DIR, 'data', 'snapshots', 'llm-pricing.json');
 const GPU_OUT_PATH = path.join(ROOT_DIR, 'data', 'snapshots', 'gpu-pricing.json');
+const PRICING_ARCHIVE_PATH = path.join(ROOT_DIR, 'data', 'snapshots', 'pricing-archive-index.json');
 const MONETIZATION_PATH = path.join(ROOT_DIR, 'config', 'monetization.json');
 
 const monetization = JSON.parse(fs.readFileSync(MONETIZATION_PATH, 'utf8'));
@@ -357,9 +358,112 @@ function fetchGpuPricingViaUv() {
   }
 }
 
+function loadPricingArchive() {
+  if (!fs.existsSync(PRICING_ARCHIVE_PATH)) {
+    return {
+      meta: { updatedAt: '', totalGpuRecords: 0, totalLlmRecords: 0 },
+      gpu: {},
+      llm: {},
+    };
+  }
+  try {
+    const parsed = JSON.parse(fs.readFileSync(PRICING_ARCHIVE_PATH, 'utf8'));
+    return {
+      meta: parsed.meta || { updatedAt: '', totalGpuRecords: 0, totalLlmRecords: 0 },
+      gpu: parsed.gpu && typeof parsed.gpu === 'object' ? parsed.gpu : {},
+      llm: parsed.llm && typeof parsed.llm === 'object' ? parsed.llm : {},
+    };
+  } catch {
+    return {
+      meta: { updatedAt: '', totalGpuRecords: 0, totalLlmRecords: 0 },
+      gpu: {},
+      llm: {},
+    };
+  }
+}
+
+function mergePricingSnapshotIntoArchive(archive, gpuSnapshot, llmSnapshot) {
+  const gpuFetchedAt = gpuSnapshot?.meta?.fetchedAt || new Date().toISOString();
+  for (const offer of gpuSnapshot?.offers || []) {
+    if (!offer?.id) continue;
+    const list = Array.isArray(archive.gpu[offer.id]) ? archive.gpu[offer.id] : [];
+    const entry = {
+      hourlyPriceUsd: offer.hourlyPriceUsd,
+      monthlyPriceUsd: offer.monthlyPriceUsd,
+      vramGb: offer.vramGb,
+      capturedAt: gpuFetchedAt,
+    };
+    const exists = list.some(
+      (r) =>
+        r.hourlyPriceUsd === entry.hourlyPriceUsd &&
+        r.monthlyPriceUsd === entry.monthlyPriceUsd &&
+        r.vramGb === entry.vramGb,
+    );
+    if (!exists) {
+      list.push(entry);
+      if (list.length > 30) list.shift();
+      archive.gpu[offer.id] = list;
+    }
+  }
+
+  const llmFetchedAt = llmSnapshot?.meta?.fetchedAt || new Date().toISOString();
+  for (const model of llmSnapshot?.models || []) {
+    if (!model?.id) continue;
+    const list = Array.isArray(archive.llm[model.id]) ? archive.llm[model.id] : [];
+    const entry = {
+      inputPer1M: model.inputPer1M,
+      outputPer1M: model.outputPer1M,
+      cacheReadPer1M: model.cacheReadPer1M ?? null,
+      capturedAt: llmFetchedAt,
+    };
+    const exists = list.some(
+      (r) =>
+        r.inputPer1M === entry.inputPer1M &&
+        r.outputPer1M === entry.outputPer1M &&
+        (r.cacheReadPer1M ?? null) === (entry.cacheReadPer1M ?? null),
+    );
+    if (!exists) {
+      list.push(entry);
+      if (list.length > 30) list.shift();
+      archive.llm[model.id] = list;
+    }
+  }
+
+  archive.meta = {
+    updatedAt: new Date().toISOString(),
+    totalGpuRecords: Object.keys(archive.gpu).length,
+    totalLlmRecords: Object.keys(archive.llm).length,
+  };
+}
+
+function readJsonIfExists(filePath) {
+  if (!fs.existsSync(filePath)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
 async function main() {
-  await fetchLitellmPricing();
+  // Preserve prior real snapshot values in append-only archive before refreshing live snapshots
+  const archive = loadPricingArchive();
+  const prevGpu = readJsonIfExists(GPU_OUT_PATH);
+  const prevLlm = readJsonIfExists(LLM_OUT_PATH);
+  if (prevGpu || prevLlm) {
+    mergePricingSnapshotIntoArchive(archive, prevGpu, prevLlm);
+  }
+
+  const nextLlm = await fetchLitellmPricing();
   fetchGpuPricingViaUv();
+  const nextGpu = readJsonIfExists(GPU_OUT_PATH);
+
+  mergePricingSnapshotIntoArchive(archive, nextGpu, nextLlm);
+  fs.mkdirSync(path.dirname(PRICING_ARCHIVE_PATH), { recursive: true });
+  fs.writeFileSync(PRICING_ARCHIVE_PATH, JSON.stringify(archive, null, 2) + '\n', 'utf8');
+  console.log(
+    `[fetch-pricing] Updated pricing archive (${archive.meta.totalGpuRecords} GPU IDs, ${archive.meta.totalLlmRecords} LLM IDs) -> ${path.relative(ROOT_DIR, PRICING_ARCHIVE_PATH)}`,
+  );
   console.log('[fetch-pricing] All pricing snapshots updated successfully.');
 }
 

@@ -1,43 +1,322 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { withBase } from '../lib/data';
+import { getPodcastEpisodes, withBase, type RadarVerdictTag } from '../lib/data';
+import { PODCAST_FEED_URL } from '../lib/podcast-feed';
+
+const episodes = getPodcastEpisodes();
+const coverHref = withBase('/podcast-cover.png');
+const rssHref = withBase('/podcast.xml');
+const latestEpisode = episodes[0] ?? null;
+
+const totalFeaturedProjects = new Set(
+  episodes.flatMap((ep) => ep.featuredRadarIds),
+).size;
+
+const verdictLabels: Record<RadarVerdictTag, { label: string; cls: string }> = {
+  'hardcore-alpha': { label: '硬核黑马', cls: 'badge-live' },
+  'practical-tool': { label: '实用利器', cls: 'badge-accent' },
+  'watch-only': { label: '观望观察', cls: 'badge-seed' },
+  'wrapper-warning': { label: '套壳排雷', cls: 'badge-danger' },
+};
+
+const podcastSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'PodcastSeries',
+  name: 'Alpha Radar Hub — AI 算力与开源微播客',
+  description:
+    '基于实时多云 GPU 价格快照、主流 LLM API 官方单价与每日防套壳开源雷达生成的双人对谈技术微播客。',
+  url: 'https://zghmvpgoogle.github.io/alpha-radar-hub/podcast/',
+  webFeed: PODCAST_FEED_URL,
+  inLanguage: 'zh-CN',
+};
 ---
 
 <BaseLayout
-  title="AI 算力与技术微播客（阶段三预告）"
-  description="Alpha Radar Hub 阶段三预告：每周 5 分钟自动化技术微播客，播报云 GPU 降价、LLM API 定价变动与开源黑马。"
+  title="AI 算力与开源微播客（RSS 订阅与在线归档）"
+  description="基于实时 GPU 价格快照、LLM API 账单与每日防套壳开源雷达生成的双人对谈技术微播客，支持 Apple Podcasts、Spotify 与小宇宙一键订阅，附完整逐字稿。"
   currentPath="/podcast/"
+  jsonLd={podcastSchema}
 >
   <section class="page-hero">
-    <span class="eyebrow">Stage 3 Roadmap · 即将上线</span>
-    <h1>技术微播客（Automated Tech Micro-Podcast）</h1>
+    <span class="eyebrow">Stage 3 · 全自动神经语音微播客 · 标准 RSS 2.0 + iTunes</span>
+    <h1>AI 算力与开源微播客</h1>
     <p class="lead">
-      基于阶段一价格异动快照与阶段二开源雷达数据，每周自动生成 5 分钟精炼双语技术音频与 RSS 订阅源，让你通勤路上即可掌握算力成本风向。
+      每期约 5 分钟双人深度对谈：拆解当日真实多云 GPU 租金、LLM API 成本风向与防套壳审计后的开源黑马项目，支持 Apple Podcasts、Spotify、小宇宙等任意泛用型客户端一键订阅。
     </p>
   </section>
 
-  <section class="card-grid cols-2" style="margin-bottom: 24px;">
-    <article class="card">
-      <span class="badge badge-spot" style="margin-bottom: 8px;">栏目 01</span>
-      <h3>每周算力价格异动速报</h3>
-      <p class="text-muted" style="font-size: 0.88rem; margin: 0;">
-        自动播报 H100 / A100 / 4090 Spot 价格跳水、主流 LLM API 降价或新模型上线。
-      </p>
-    </article>
-    <article class="card">
-      <span class="badge badge-spot" style="margin-bottom: 8px;">栏目 02</span>
-      <h3>RSS + 静态音频直出</h3>
-      <p class="text-muted" style="font-size: 0.88rem; margin: 0;">
-        支持 Apple Podcasts、小宇宙与泛用型播客客户端一键订阅，同时提供完整时间轴文稿。
-      </p>
-    </article>
+  <section class="podcast-subscribe-card" aria-label="播客 RSS 通用订阅通道">
+    <div class="podcast-sub-left">
+      <img
+        src={coverHref}
+        alt="Alpha Radar Hub AI 算力与开源微播客封面"
+        width="120"
+        height="120"
+        class="podcast-cover-hero"
+        loading="eager"
+      />
+      <div style="min-width: 0; flex: 1;">
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;">
+          <span class="badge badge-live">Apple Podcasts / 小宇宙 / Spotify 兼容</span>
+          <span class="badge badge-accent">双人神经语音 MP3</span>
+        </div>
+        <h2 style="margin: 0 0 6px; font-size: 1.15rem;">一键订阅标准播客 RSS 源</h2>
+        <p class="text-muted" style="margin: 0; font-size: 0.85rem;">
+          复制下方标准 RSS 2.0 地址，在 Apple Podcasts、小宇宙、Pocket Casts 或 Overcast 中选择「通过 URL 添加节目」即可自动同步更新。
+        </p>
+      </div>
+    </div>
+
+    <div class="podcast-rss-box">
+      <code id="podcast-rss-url" class="podcast-rss-code mono">{PODCAST_FEED_URL}</code>
+      <div class="podcast-rss-actions">
+        <button
+          type="button"
+          id="copy-podcast-rss-btn"
+          class="btn btn-primary btn-sm"
+          data-rss-url={PODCAST_FEED_URL}
+        >
+          一键复制 RSS 订阅地址
+        </button>
+        <a class="btn btn-secondary btn-sm" href={rssHref}>
+          打开 podcast.xml
+        </a>
+      </div>
+      <span
+        id="copy-podcast-feedback"
+        class="podcast-copy-feedback"
+        role="status"
+        aria-live="polite"
+      ></span>
+    </div>
   </section>
 
-  <div class="card">
-    <h3>探索已上线的阶段一功能</h3>
-    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
-      <a class="btn btn-primary btn-sm" href={withBase('/')}>返回总览首页</a>
-      <a class="btn btn-secondary btn-sm" href={withBase('/compare/')}>阅读深度对比指南</a>
+  <section class="kpi-grid" aria-label="播客归档统计">
+    <div class="kpi-card">
+      <div class="kpi-label">已发布微播客期数</div>
+      <div class="kpi-value">{episodes.length}</div>
+      <div class="kpi-sub">最新期号：{latestEpisode ? `EP ${String(latestEpisode.episodeNumber).padStart(2, '0')} · ${latestEpisode.date}` : '筹备中'}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">最新一期时长</div>
+      <div class="kpi-value">{latestEpisode ? latestEpisode.durationFormatted : '—'}</div>
+      <div class="kpi-sub">{latestEpisode ? `大小 ${latestEpisode.sizeFormatted} · MP3 直链` : '等待合成'}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">拆解开源雷达项目</div>
+      <div class="kpi-value">{totalFeaturedProjects}</div>
+      <div class="kpi-sub">100% 锚定真实审计 ID 与官方链接</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">全文搜索索引</div>
+      <div class="kpi-value">100%</div>
+      <div class="kpi-sub">完整双人对谈逐字稿已纳入 Pagefind</div>
+    </div>
+  </section>
+
+  <div class="section-header">
+    <div>
+      <h2>全部播客期数归档</h2>
+      <p>原生 HTML5 音频在线直听，下方展开可阅读完整双人对谈逐字稿与关联开源项目</p>
     </div>
   </div>
+
+  {
+    episodes.length === 0 ? (
+      <div class="card">
+        <h3>暂未发布播客音频</h3>
+        <p class="text-muted" style="margin: 0;">
+          运行 <code>pnpm run grok:prepare-podcast</code> 与 <code>pnpm run podcast:publish-audio</code> 后，新期数会自动归档展示在此页面。
+        </p>
+      </div>
+    ) : (
+      <section class="podcast-list" aria-label="播客单集列表">
+        {episodes.map((ep) => {
+          const epTag = `EP ${String(ep.episodeNumber).padStart(2, '0')}`;
+          return (
+            <article class="card podcast-episode-card" id={ep.slug} data-episode-slug={ep.slug}>
+              <div class="podcast-episode-head">
+                <img
+                  src={coverHref}
+                  alt={`${epTag} 封面缩略图`}
+                  width="88"
+                  height="88"
+                  class="podcast-cover-thumb"
+                  loading="lazy"
+                />
+                <div style="min-width: 0; flex: 1;">
+                  <div class="podcast-meta-badges">
+                    <span class="badge badge-live mono">{epTag}</span>
+                    <span class="badge badge-accent mono">{ep.date}</span>
+                    <span class="badge badge-spot mono">时长 {ep.durationFormatted}</span>
+                    <span class="badge mono">{ep.sizeFormatted}</span>
+                  </div>
+                  <h3 class="podcast-episode-title">{ep.title}</h3>
+                  <p class="text-muted" style="margin: 0; font-size: 0.88rem;">
+                    {ep.subtitle}
+                  </p>
+                </div>
+              </div>
+
+              <div class="podcast-player-shell">
+                <audio
+                  controls
+                  preload="metadata"
+                  src={ep.audio.url}
+                  class="podcast-audio-player"
+                  aria-label={`播放 ${epTag} ${ep.title}`}
+                >
+                  <source src={ep.audio.url} type={ep.audio.format} />
+                  你的浏览器不支持 HTML5 音频播放，请直接下载 MP3 文件。
+                </audio>
+                <div class="podcast-player-links">
+                  <span class="text-muted mono" style="font-size: 0.75rem;">
+                    MP3 24kHz · 48kbps · GitHub Release CDN
+                  </span>
+                  <a
+                    href={ep.audio.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-secondary btn-sm"
+                  >
+                    下载 MP3 音频 ↗
+                  </a>
+                </div>
+              </div>
+
+              <p class="podcast-summary">{ep.summary}</p>
+
+              {ep.featuredRadarEntries.length > 0 && (
+                <div class="podcast-section-block">
+                  <div class="podcast-sub-heading">本期关联开源项目与雷达审计</div>
+                  <div class="podcast-radar-grid">
+                    {ep.featuredRadarEntries.map((entry) => {
+                      const vMeta = verdictLabels[entry.verdictTag];
+                      return (
+                        <div class="podcast-radar-item">
+                          <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px;">
+                            <span class={`badge ${vMeta.cls}`}>{vMeta.label}</span>
+                            <span class="badge badge-spot mono">{entry.verifiedStats.label}</span>
+                            <span class="badge mono">防套壳 {entry.wrapperRiskScore}/10</span>
+                          </div>
+                          <div style="font-weight: 600; font-size: 0.9rem; overflow-wrap: anywhere; margin-bottom: 4px;">
+                            <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
+                              {entry.title} ↗
+                            </a>
+                          </div>
+                          <p class="text-muted" style="margin: 0; font-size: 0.8rem;">
+                            {entry.oneLinePitch}
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {ep.monetizationLinks.length > 0 && (
+                <div class="podcast-section-block">
+                  <div class="podcast-sub-heading">本期提及算力与工具直达</div>
+                  <div class="podcast-cta-row">
+                    {ep.monetizationLinks.map((link) => (
+                      <a
+                        class="btn btn-secondary btn-sm"
+                        href={link.outboundUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {link.ctaLabel} ↗
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <details class="podcast-transcript" data-testid={`transcript-${ep.slug}`}>
+                <summary class="podcast-transcript-summary">
+                  <span>
+                    展开完整双人对谈逐字稿（{ep.dialogue.length} 轮对话 · {ep.dialogueCharCount} 字）
+                  </span>
+                  <span class="badge badge-accent">Pagefind 可检索</span>
+                </summary>
+                <div class="dialogue-list">
+                  {ep.dialogue.map((turn, idx) => (
+                    <div
+                      class={`dialogue-turn ${turn.speaker === 'host_a' ? 'turn-host-a' : 'turn-host-b'}`}
+                    >
+                      <div class="dialogue-speaker-row">
+                        <span
+                          class={`badge ${turn.speaker === 'host_a' ? 'badge-accent' : 'badge-spot'}`}
+                        >
+                          {turn.speakerName}
+                        </span>
+                        <span class="mono text-muted" style="font-size: 0.72rem;">
+                          #{String(idx + 1).padStart(2, '0')}
+                        </span>
+                      </div>
+                      <p class="dialogue-text">{turn.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </details>
+            </article>
+          );
+        })}
+      </section>
+    )
+  }
+
+  <script is:inline>
+    (function () {
+      var copyBtn = document.getElementById('copy-podcast-rss-btn');
+      var feedback = document.getElementById('copy-podcast-feedback');
+      if (!copyBtn) return;
+
+      function showStatus(msg) {
+        if (feedback) {
+          feedback.textContent = msg;
+        }
+        copyBtn.textContent = '已复制 RSS 订阅地址 ✓';
+        setTimeout(function () {
+          copyBtn.textContent = '一键复制 RSS 订阅地址';
+        }, 2400);
+      }
+
+      copyBtn.addEventListener('click', function () {
+        var url = copyBtn.getAttribute('data-rss-url') || '';
+        if (!url) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(url)
+            .then(function () {
+              showStatus('已复制到剪贴板，可直接在播客客户端粘贴订阅。');
+            })
+            .catch(function () {
+              fallbackCopy(url);
+            });
+        } else {
+          fallbackCopy(url);
+        }
+      });
+
+      function fallbackCopy(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showStatus('已复制到剪贴板，可直接在播客客户端粘贴订阅。');
+        } catch (e) {
+          if (feedback) {
+            feedback.textContent = '请手动复制上方链接：' + text;
+          }
+        }
+      }
+    })();
+  </script>
 </BaseLayout>

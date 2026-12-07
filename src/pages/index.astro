@@ -5,6 +5,7 @@ import {
   formatUtcDate,
   getCuratedComparisons,
   getGpuSnapshot,
+  getLatestPodcastEpisode,
   getLatestRadarIssue,
   getLlmSnapshot,
   withBase,
@@ -15,6 +16,7 @@ const gpuSnap = getGpuSnapshot();
 const llmSnap = getLlmSnapshot();
 const comparisons = getCuratedComparisons();
 const latestRadar = getLatestRadarIssue();
+const latestPodcast = getLatestPodcastEpisode();
 const featuredRadarEntries = (latestRadar?.entries ?? []).slice(0, 6);
 
 const radarVerdictLabels: Record<RadarVerdictTag, { label: string; cls: string }> = {
@@ -39,11 +41,11 @@ const deepseekV3 = llmSnap.models.find((m) => m.id === 'deepseek-chat') ?? cheap
   currentPath="/"
 >
   <section class="page-hero">
-    <span class="eyebrow">阶段一 &amp; 阶段二 · 确定性算力底座 + 早期开源黑马雷达</span>
+    <span class="eyebrow">阶段一 · 算力底座 / 阶段二 · 开源雷达 / 阶段三 · 全自动微播客</span>
     <h1>云算力 GPU、AI API 性价比与开源黑马雷达</h1>
     <p class="lead">
       聚合 {gpuSnap.meta.totalOffers} 条多云 GPU 报价（{gpuSnap.meta.liveProvidersSucceeded.length} 家云厂商实时拉取）、{' '}
-      {llmSnap.meta.selectedCount} 款主流 LLM API 官方价格，以及每日防套壳审计的早期开源黑马雷达，帮你算出每一分钱的算力最优解。
+      {llmSnap.meta.selectedCount} 款主流 LLM API 官方价格、每日防套壳开源雷达与 5 分钟双人对谈微播客，帮你算出每一分钱的算力最优解。
     </p>
   </section>
 
@@ -252,10 +254,86 @@ const deepseekV3 = llmSnap.models.find((m) => m.id === 'deepseek-chat') ?? cheap
     )
   }
 
+  {
+    latestPodcast && (
+      <>
+        <div class="section-header">
+          <div>
+            <h2>AI 算力与开源微播客 · 最新一期（EP {String(latestPodcast.episodeNumber).padStart(2, '0')}）</h2>
+            <p>双人神经语音在线直听 · 支持 Apple Podcasts / Spotify / 小宇宙 RSS 订阅</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+            <a href={withBase('/podcast.xml')} style="font-size: 0.84rem; font-weight: 600;">
+              播客 RSS 源
+            </a>
+            <a href={withBase('/podcast/')} style="font-size: 0.86rem; font-weight: 600;">
+              全部期数与逐字稿 →
+            </a>
+          </div>
+        </div>
+
+        <section class="card podcast-home-card" aria-label="最新一期技术微播客试听">
+          <div class="podcast-episode-head">
+            <img
+              src={withBase('/podcast-cover.png')}
+              alt="Alpha Radar Hub 微播客封面"
+              width="96"
+              height="96"
+              class="podcast-cover-thumb"
+              loading="lazy"
+            />
+            <div style="min-width: 0; flex: 1;">
+              <div class="podcast-meta-badges">
+                <span class="badge badge-live mono">
+                  EP {String(latestPodcast.episodeNumber).padStart(2, '0')}
+                </span>
+                <span class="badge badge-accent mono">{latestPodcast.date}</span>
+                <span class="badge badge-spot mono">时长 {latestPodcast.durationFormatted}</span>
+                <span class="badge mono">{latestPodcast.sizeFormatted}</span>
+              </div>
+              <h3 style="margin: 6px 0 6px; font-size: 1.08rem;">
+                <a href={withBase(`/podcast/#${latestPodcast.slug}`)} style="color: var(--text);">
+                  {latestPodcast.title}
+                </a>
+              </h3>
+              <p class="text-muted" style="margin: 0; font-size: 0.86rem;">
+                {latestPodcast.summary}
+              </p>
+            </div>
+          </div>
+
+          <audio
+            controls
+            preload="metadata"
+            src={latestPodcast.audio.url}
+            class="podcast-audio-player"
+            aria-label={`试听 ${latestPodcast.title}`}
+          >
+            <source src={latestPodcast.audio.url} type={latestPodcast.audio.format} />
+          </audio>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+            <span class="text-muted" style="font-size: 0.8rem;">
+              包含 {latestPodcast.featuredRadarEntries.length} 个关联开源项目审计与 {latestPodcast.dialogue.length} 轮完整逐字稿
+            </span>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <a class="btn btn-primary btn-sm" href={withBase('/podcast/')}>
+                进入播客归档与逐字稿 →
+              </a>
+              <a class="btn btn-secondary btn-sm" href={withBase('/podcast.xml')}>
+                订阅 Podcast RSS
+              </a>
+            </div>
+          </div>
+        </section>
+      </>
+    )
+  }
+
   <div class="section-header">
     <div>
-      <h2>下一阶段路线图（阶段三预告）</h2>
-      <p>持续扩展面向开发者的开源与技术雷达生态</p>
+      <h2>全栈开发者情报矩阵</h2>
+      <p>实时价格快照、零风控开源雷达与自动化播客订阅通道全面贯通</p>
     </div>
   </div>
 
@@ -268,17 +346,20 @@ const deepseekV3 = llmSnap.models.find((m) => m.id === 'deepseek-chat') ?? cheap
       </p>
       <div style="display: flex; flex-wrap: wrap; gap: 8px;">
         <a class="btn btn-primary btn-sm" href={withBase('/radar/')}>打开开源雷达 →</a>
-        <a class="btn btn-secondary btn-sm" href={withBase('/radar/rss.xml')}>订阅 RSS 2.0</a>
+        <a class="btn btn-secondary btn-sm" href={withBase('/radar/rss.xml')}>订阅雷达 RSS 2.0</a>
       </div>
     </article>
 
     <article class="card">
-      <span class="badge badge-spot" style="margin-bottom: 8px;">Stage 3 · 即将上线</span>
-      <h3>AI 算力与开源微播客（Automated Tech Micro-Podcast）</h3>
+      <span class="badge badge-live" style="margin-bottom: 8px;">Stage 3 · 已上线</span>
+      <h3>AI 算力与开源微播客（双人神经语音 + iTunes RSS）</h3>
       <p class="text-muted" style="font-size: 0.88rem; margin: 0 0 12px;">
-        每周 5 分钟结构化音频简报：汇总云 GPU 价格异动、API 降价潮与本周值得关注的开源工具。
+        每期 5 分钟双人对谈音频：串联云 GPU 价格异动、LLM API 账单与硬核开源雷达项目，支持泛用型播客客户端一键订阅。
       </p>
-      <a class="btn btn-secondary btn-sm" href={withBase('/podcast/')}>查看阶段三预告 →</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <a class="btn btn-primary btn-sm" href={withBase('/podcast/')}>在线收听微播客 →</a>
+        <a class="btn btn-secondary btn-sm" href={withBase('/podcast.xml')}>订阅播客 RSS</a>
+      </div>
     </article>
   </section>
 </BaseLayout>

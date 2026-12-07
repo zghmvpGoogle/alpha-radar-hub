@@ -1,0 +1,105 @@
+{
+  "slug": "episode-2026-12-07",
+  "date": "2026-12-07",
+  "episodeNumber": 1,
+  "title": "Rust 重构风暴与云算力跳水：Forma、mcpfs 与高危零源码插件排雷",
+  "subtitle": "五分钟拆解 H100 竞价 0.79 美元、DeepSeek 低价 API 与三款硬核 Rust 开源黑马",
+  "summary": "本期 Alpha Radar 微播客创刊号带来当日实时云 GPU 与大模型 API 价格速报，重点剖析 RTX 4090、A100 与 H100 竞价断崖以及 DeepSeek 低价推理账单；随后结合防套壳代码树审计，深度拆解纯 Rust 无头 3D 引擎 Forma、OpenAI 开源的 mcpfs、9.3 MB 文档引擎 Weavon 与本地视觉监控 Keystone，并紧急排雷一个日增 585 Star 的零源码高危空壳仓库。",
+  "featuredRadarIds": [
+    "gh-wrong-nebula-forma",
+    "gh-openai-mcpfs",
+    "hn-50762625-weavon-99-93-pandoc-in-9-3-mb",
+    "gh-seearms-keystone",
+    "gh-okimesem1983-blender-ai-mcp-addon"
+  ],
+  "monetizationProviderIds": [
+    "runpod",
+    "openrouter",
+    "digitalocean",
+    "vastai",
+    "deepseek"
+  ],
+  "dialogue": [
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "大家好，欢迎收听 Alpha Radar Hub 技术微播客第一期，我是林远。今天我们要在五分钟左右，把刚刷新的多云 GPU 算力行情、主流大模型 API 账单，以及今天开源雷达筛出来的硬核黑马和排雷样本一次讲透。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "大家好，我是苏岚。今天的数据非常有意思，算力端继续卷出新低，而开源雷达这边几乎被 Rust 底层重构浪潮霸屏了，同时我们还真的拦截到一个日增五百多星却一行源码都没有的高危空壳项目。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "那我们先看硬数字。根据今天最新的多云价格快照，消费级主力 RTX 4090 二十四 GB 显存，TensorDock 的按需最低价已经压到每小时零点三八美元，RunPod 竞价实例更是低到每小时零点三一美元。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "算下来单卡 4090 跑一整天实验不到十美元，对独立开发者微调中小模型非常友好。那四十八 GB 和八十 GB 级别的专业卡行情怎么样呢？"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "更夸张的是中高端卡的竞价深度。L40S 四十八 GB 在 Vast.ai 按需只要每小时零点四九美元；A100 八十 GB 按需最低一点一二美元，竞价压到零点五九美元；甚至旗舰 H100 八十 GB 和 H200 一百四十一 GB，在 Nebius 上的竞价地板都已经探到了每小时零点七九美元。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "不到一美元一小时就能碰到 H100 甚至 H200 竞价节点，只要你的批处理或训练任务做好了断点续训，算力成本几乎腰斩。再顺手看看 API 这边，直接调接口和自建的账单剪刀差是不是更大了？"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "没错。今天快照里 DeepSeek V4 Flash 通过 OpenRouter 调用，输入每百万 Token 只要零点零九美元，输出零点一八美元；DeepSeek V3 官方接口输入零点二八美元、输出零点四二美元，缓存命中低至零点零二八美元。对比 GPT-4o 输入两点五美元、输出十美元，或者 Claude Sonnet 4.6 输入三美元、输出十五美元，高频批量场景的账单差距超过十倍。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "说完算力钱包，我们切到今天开源黑马雷达的代码审计现场。第一匹超级黑马是 wrong-nebula 开源的 Forma，目前已经冲到一万一千八百一十八颗星，日增高达两千五百六十九颗星。它用一点七兆左右的纯 Rust 二进制和 WASM，去替代动辄九百多兆的无头 Blender，专门给 AI Agent 提供声明式 3D 建模和 MCP 协议。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "很多人一听 AI 加 3D 就担心是不是写个脚本去调 Blender 的薄壳项目。你们防套壳审计看了它的顶层代码树吗？"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "查得非常细，Forma 防套壳指数直接拿到满分一分。它顶层有二十九个规范工程项，包括完整 Cargo 工作区、crates 核心几何引擎、grammar 语法解析、wasm、基准测试、单元与集成测试，还有沙箱目录和 CI 流水线。妥妥的硬核自研引擎，如果配合 RunPod 按需节点做多模态视觉加 3D 资产批量渲染，工程落地性很强。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "今天还有另外两个 Rust 硬核项目也很抢眼。一个是 OpenAI 官方开源的 mcpfs，已经两千七百二十九颗星、日增五百多星，直接把多个 MCP 服务挂载成 Linux 的 FUSE 或 virtio-fs 只读文件系统，让 Agent 像用普通 Unix 文件命令一样读写外部工具。顶层清晰拆了 fusefs、virtiofs、vfs 和 ioctl 模块，系统工程含量非常扎实。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "另一个来自 Show HN 的高赞工具 Weavon，拿到三百四十八分和一百六十八条讨论，同样拿了一分防套壳评级。它用九点三兆单文件 Rust 二进制替代近两百兆的 Pandoc 和好几个 G 的 TeX Live，顶层有四十个工程项和独立的一致性测试集，扔在 DigitalOcean 轻量容器里就能稳稳承接批量 PDF 报表导出。另外喜欢折腾家庭安防的朋友，还可以看下 seeARMS 开源的 Keystone，一千两百多星，支持用本地视觉模型免费替代 UniFi 昂贵的官方 AI 硬件，多套 Docker 编排和测试都很完整。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "聊完硬核黑马，最后必须敲一下今天的排雷警钟。同样沾了 Blender 和 MCP 的热点，有一个叫 blender-ai-mcp-addon 的仓库，短时间飙到一千五百八十颗星、日增五百八十五星，为什么被你们直接打了九分套壳高危预警？"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "因为一扫顶层目录就露馅了。整个仓库只有 LICENSE、README 和 docs 三个文件目录，既没有 src，也没有 Python 插件源码、没有测试和 CI，说明文档却直接引导用户去下载闭源的 Windows 安装包。这种高星零源码仓库风险极高，大家千万别盲目下载运行，优先选像 Forma 这样源码全透明、可审计的项目。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "非常实用的排雷提醒。以上就是本期 Alpha Radar 微播客的全部内容，本期提到的全部开源项目审计链接、完整双人对谈逐字稿，以及多云 GPU 和大模型账单计算器，都可以在 Alpha Radar Hub 官网和播客 Show Notes 里一键直达。感谢收听，我们下期再见。"
+    }
+  ],
+  "audio": {
+    "url": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/podcast-audio/episode-2026-12-07.mp3",
+    "bytes": 2196923,
+    "durationSeconds": 365,
+    "format": "audio/mpeg"
+  }
+}

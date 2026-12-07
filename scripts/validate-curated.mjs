@@ -17,6 +17,14 @@
  *      `data/snapshots/radar-candidates.json` (or known historical archive)
  *   4. Optional `monetizationHook.providerId` verified against `config/monetization.json`
  *   5. Forbidden placeholder scan & filename-to-date consistency
+ * - `data/curated/podcasts/<YYYY-MM-DD>.json`:
+ *   1. Strict Zod schema (slug, date, episodeNumber, title>=12, subtitle>=16, summary>=60)
+ *   2. featuredRadarIds cross-checked against real radar entries / snapshot / archive
+ *   3. monetizationProviderIds cross-checked against `config/monetization.json`
+ *   4. Dual-host dialogue (>=10 turns, total 1000..2800 chars, each turn >=20 chars,
+ *      NO Markdown symbols #, **, [](), and NO forbidden placeholders)
+ *   5. Complete `audio` metadata (https url, positive int bytes & durationSeconds, audio/mpeg)
+ *      unless `--allow-unsynthesized` is passed for pre-synthesis draft checks.
  */
 
 import fs from 'node:fs';
@@ -132,6 +140,56 @@ export const CuratedRadarIssueSchema = z.object({
   entries: z.array(CuratedRadarEntrySchema).min(4, 'At least 4 radar entries required'),
 });
 
+export const FORBIDDEN_PODCAST_MARKDOWN_PATTERNS = [
+  { name: 'Markdown heading/hash (#)', regex: /#/ },
+  { name: 'Markdown bold (**)', regex: /\*\*/ },
+  { name: 'Markdown link ([text](url))', regex: /\[[^\]]*\]\([^)]*\)/ },
+];
+
+export const PodcastAudioSchema = z.object({
+  url: z
+    .string()
+    .url('audio.url must be a valid URL')
+    .refine((u) => u.startsWith('https://'), 'audio.url must be an HTTPS URL'),
+  bytes: z.number().int('audio.bytes must be an integer').positive('audio.bytes must be positive'),
+  durationSeconds: z
+    .number()
+    .int('audio.durationSeconds must be an integer')
+    .positive('audio.durationSeconds must be positive'),
+  format: z.literal('audio/mpeg'),
+});
+
+export const PodcastDialogueTurnSchema = z.object({
+  speaker: z.enum(['host_a', 'host_b']),
+  speakerName: z.string().min(1, 'speakerName is required'),
+  text: z.string().min(20, 'Dialogue turn text too short (min 20 chars)'),
+});
+
+export const CuratedPodcastEpisodeBaseSchema = z.object({
+  slug: z.string().regex(/^episode-\d{4}-\d{2}-\d{2}$/, 'slug must match episode-YYYY-MM-DD'),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be YYYY-MM-DD'),
+  episodeNumber: z
+    .number()
+    .int('episodeNumber must be an integer')
+    .positive('episodeNumber must be a positive integer'),
+  title: z.string().min(12, 'Title too short (min 12 chars)'),
+  subtitle: z.string().min(16, 'Subtitle too short (min 16 chars)'),
+  summary: z.string().min(60, 'Summary too short (min 60 chars)'),
+  featuredRadarIds: z.array(z.string().min(2)).min(1, 'At least 1 featuredRadarId required'),
+  monetizationProviderIds: z
+    .array(z.string().min(2))
+    .min(1, 'At least 1 monetizationProviderId required'),
+  dialogue: z.array(PodcastDialogueTurnSchema).min(10, 'At least 10 dialogue turns required'),
+});
+
+export const CuratedPodcastEpisodeSchema = CuratedPodcastEpisodeBaseSchema.extend({
+  audio: PodcastAudioSchema,
+});
+
+export const CuratedPodcastDraftSchema = CuratedPodcastEpisodeBaseSchema.extend({
+  audio: PodcastAudioSchema.nullable().optional(),
+});
+
 export function findPlaceholders(obj, pathPrefix = '') {
   const hits = [];
   if (typeof obj === 'string') {
@@ -156,7 +214,13 @@ export function findPlaceholders(obj, pathPrefix = '') {
   return hits;
 }
 
-export function validateComparisonAgainstSnapshots(data, expectedSlug, gpuSnapshot, llmSnapshot) {
+export function validateComparisonAgainstSnapshots(
+  data,
+  expectedSlug,
+  gpuSnapshot,
+  llmSnapshot,
+  options = {},
+) {
   const errors = [];
   const parsed = CuratedComparisonSchema.safeParse(data);
   if (!parsed.success) {
@@ -183,33 +247,51 @@ export function validateComparisonAgainstSnapshots(data, expectedSlug, gpuSnapsh
   // Placeholder scan
   errors.push(...findPlaceholders(doc));
 
-  // Snapshot numerical cross-verification
+  // Snapshot numerical cross-verification (live snapshot OR append-only historical real snapshot archive)
   const gpuById = new Map((gpuSnapshot?.offers || []).map((o) => [o.id, o]));
   const llmById = new Map((llmSnapshot?.models || []).map((m) => [m.id, m]));
+  const pricingArchive = options.pricingArchive || null;
+
+  const matchesValue = (actualValue, curatedValue) => {
+    if (typeof actualValue !== 'number') return false;
+    const diff = Math.abs(actualValue - curatedValue);
+    const tolerance = Math.max(0.01, Math.abs(actualValue) * 0.005);
+    return diff <= tolerance;
+  };
 
   for (const metric of doc.verifiedMetrics) {
     const sourceMap = metric.snapshotSource === 'gpu' ? gpuById : llmById;
     const record = sourceMap.get(metric.snapshotRefId);
-    if (!record) {
+    const archivedRecords =
+      (metric.snapshotSource === 'gpu'
+        ? pricingArchive?.gpu?.[metric.snapshotRefId]
+        : pricingArchive?.llm?.[metric.snapshotRefId]) || [];
+
+    if (!record && archivedRecords.length === 0) {
       errors.push(
         `Metric "${metric.key}" references missing ${metric.snapshotSource} snapshot id "${metric.snapshotRefId}"`,
       );
       continue;
     }
-    const actualValue = record[metric.field];
+
+    if (record && matchesValue(record[metric.field], metric.value)) {
+      continue;
+    }
+
+    if (archivedRecords.some((arch) => matchesValue(arch[metric.field], metric.value))) {
+      continue;
+    }
+
+    const actualValue = record ? record[metric.field] : archivedRecords[0]?.[metric.field];
     if (typeof actualValue !== 'number') {
       errors.push(
         `Metric "${metric.key}" field "${metric.field}" on "${metric.snapshotRefId}" is not a number (got ${actualValue})`,
       );
       continue;
     }
-    const diff = Math.abs(actualValue - metric.value);
-    const tolerance = Math.max(0.01, Math.abs(actualValue) * 0.005);
-    if (diff > tolerance) {
-      errors.push(
-        `Metric "${metric.key}" value drift: curated=${metric.value}, snapshot(${metric.snapshotRefId}.${metric.field})=${actualValue}`,
-      );
-    }
+    errors.push(
+      `Metric "${metric.key}" value drift: curated=${metric.value}, snapshot(${metric.snapshotRefId}.${metric.field})=${actualValue}`,
+    );
   }
 
   return errors;
@@ -253,52 +335,62 @@ export function validateRadarIssueAgainstSnapshot(
     }
     seenIds.add(entry.id);
 
-    const record = snapshotById.get(entry.id) || archiveById.get(entry.id);
-    if (!record) {
+    const candidatesToMatch = [snapshotById.get(entry.id), archiveById.get(entry.id)].filter(Boolean);
+    if (candidatesToMatch.length === 0) {
       errors.push(`Entry "${entry.id}" not found in radar snapshot or known archive`);
     } else {
-      if (record.kind && entry.kind !== record.kind) {
-        errors.push(
-          `Entry "${entry.id}" kind mismatch: curated="${entry.kind}", snapshot="${record.kind}"`,
-        );
-      }
-      if (record.sourceUrl && entry.sourceUrl !== record.sourceUrl) {
-        errors.push(
-          `Entry "${entry.id}" sourceUrl mismatch: curated="${entry.sourceUrl}", snapshot="${record.sourceUrl}"`,
-        );
-      }
-      if (record.verifiedStats) {
-        const expected = record.verifiedStats;
-        const actual = entry.verifiedStats;
-        if (Math.abs(actual.primaryValue - expected.primaryValue) > 0.01) {
-          errors.push(
-            `Entry "${entry.id}" verifiedStats.primaryValue drift: curated=${actual.primaryValue}, snapshot=${expected.primaryValue}`,
+      const checkAgainstRecord = (record) => {
+        const recErrors = [];
+        if (record.kind && entry.kind !== record.kind) {
+          recErrors.push(
+            `Entry "${entry.id}" kind mismatch: curated="${entry.kind}", snapshot="${record.kind}"`,
           );
         }
-        if (actual.primaryUnit !== expected.primaryUnit) {
-          errors.push(
-            `Entry "${entry.id}" verifiedStats.primaryUnit mismatch: curated="${actual.primaryUnit}", snapshot="${expected.primaryUnit}"`,
+        if (record.sourceUrl && entry.sourceUrl !== record.sourceUrl) {
+          recErrors.push(
+            `Entry "${entry.id}" sourceUrl mismatch: curated="${entry.sourceUrl}", snapshot="${record.sourceUrl}"`,
           );
         }
-        if (
-          typeof expected.secondaryValue === 'number' &&
-          (typeof actual.secondaryValue !== 'number' ||
-            Math.abs(actual.secondaryValue - expected.secondaryValue) > 0.05)
-        ) {
-          errors.push(
-            `Entry "${entry.id}" verifiedStats.secondaryValue drift: curated=${actual.secondaryValue}, snapshot=${expected.secondaryValue}`,
-          );
+        if (record.verifiedStats) {
+          const expected = record.verifiedStats;
+          const actual = entry.verifiedStats;
+          if (Math.abs(actual.primaryValue - expected.primaryValue) > 0.01) {
+            recErrors.push(
+              `Entry "${entry.id}" verifiedStats.primaryValue drift: curated=${actual.primaryValue}, snapshot=${expected.primaryValue}`,
+            );
+          }
+          if (actual.primaryUnit !== expected.primaryUnit) {
+            recErrors.push(
+              `Entry "${entry.id}" verifiedStats.primaryUnit mismatch: curated="${actual.primaryUnit}", snapshot="${expected.primaryUnit}"`,
+            );
+          }
+          if (
+            typeof expected.secondaryValue === 'number' &&
+            (typeof actual.secondaryValue !== 'number' ||
+              Math.abs(actual.secondaryValue - expected.secondaryValue) > 0.05)
+          ) {
+            recErrors.push(
+              `Entry "${entry.id}" verifiedStats.secondaryValue drift: curated=${actual.secondaryValue}, snapshot=${expected.secondaryValue}`,
+            );
+          }
+          if (expected.secondaryUnit && actual.secondaryUnit !== expected.secondaryUnit) {
+            recErrors.push(
+              `Entry "${entry.id}" verifiedStats.secondaryUnit mismatch: curated="${actual.secondaryUnit}", snapshot="${expected.secondaryUnit}"`,
+            );
+          }
+          if (actual.label !== expected.label) {
+            recErrors.push(
+              `Entry "${entry.id}" verifiedStats.label mismatch: curated="${actual.label}", snapshot="${expected.label}"`,
+            );
+          }
         }
-        if (expected.secondaryUnit && actual.secondaryUnit !== expected.secondaryUnit) {
-          errors.push(
-            `Entry "${entry.id}" verifiedStats.secondaryUnit mismatch: curated="${actual.secondaryUnit}", snapshot="${expected.secondaryUnit}"`,
-          );
-        }
-        if (actual.label !== expected.label) {
-          errors.push(
-            `Entry "${entry.id}" verifiedStats.label mismatch: curated="${actual.label}", snapshot="${expected.label}"`,
-          );
-        }
+        return recErrors;
+      };
+
+      const attemptResults = candidatesToMatch.map((rec) => checkAgainstRecord(rec));
+      const matchedAny = attemptResults.some((errs) => errs.length === 0);
+      if (!matchedAny) {
+        errors.push(...attemptResults[0]);
       }
     }
 
@@ -309,6 +401,84 @@ export function validateRadarIssueAgainstSnapshot(
           `Entry "${entry.id}" monetizationHook.providerId "${pid}" does not exist in config/monetization.json`,
         );
       }
+    }
+  }
+
+  return errors;
+}
+
+export function validatePodcastEpisode(
+  data,
+  expectedDate,
+  knownRadarIds,
+  monetizationConfig,
+  options = {},
+) {
+  const errors = [];
+  const allowUnsynthesized = Boolean(options.allowUnsynthesized);
+  const schema = allowUnsynthesized ? CuratedPodcastDraftSchema : CuratedPodcastEpisodeSchema;
+
+  const parsed = schema.safeParse(data);
+  if (!parsed.success) {
+    for (const issue of parsed.error.issues) {
+      errors.push(`Schema error at ${issue.path.join('.') || '<root>'}: ${issue.message}`);
+    }
+    return errors;
+  }
+
+  const doc = parsed.data;
+
+  if (expectedDate && doc.date !== expectedDate) {
+    errors.push(`Date mismatch: file expects "${expectedDate}" but JSON has "${doc.date}"`);
+  }
+
+  const expectedSlug = `episode-${doc.date}`;
+  if (doc.slug !== expectedSlug) {
+    errors.push(`Slug mismatch: expected "${expectedSlug}" for date "${doc.date}", got "${doc.slug}"`);
+  }
+
+  errors.push(...findPlaceholders(doc));
+
+  // Verify dual-host presence, total char count (1000..2800), and zero Markdown syntax
+  const speakersSeen = new Set();
+  let totalDialogueChars = 0;
+  doc.dialogue.forEach((turn, idx) => {
+    speakersSeen.add(turn.speaker);
+    const trimmed = turn.text.trim();
+    totalDialogueChars += trimmed.length;
+    if (trimmed.length < 20) {
+      errors.push(`dialogue[${idx}].text trimmed length is ${trimmed.length} (min 20 chars)`);
+    }
+    for (const rule of FORBIDDEN_PODCAST_MARKDOWN_PATTERNS) {
+      if (rule.regex.test(trimmed)) {
+        errors.push(`dialogue[${idx}].text contains forbidden ${rule.name}`);
+      }
+    }
+  });
+
+  if (!speakersSeen.has('host_a') || !speakersSeen.has('host_b')) {
+    errors.push('dialogue must include both host_a and host_b speakers');
+  }
+
+  if (totalDialogueChars < 1000 || totalDialogueChars > 2800) {
+    errors.push(
+      `dialogue total length ${totalDialogueChars} chars is outside allowed range 1000..2800 chars`,
+    );
+  }
+
+  // Verify featuredRadarIds exist in known curated radar / snapshot / archive
+  const radarIdSet = knownRadarIds instanceof Set ? knownRadarIds : new Set(knownRadarIds || []);
+  for (const radarId of doc.featuredRadarIds) {
+    if (!radarIdSet.has(radarId)) {
+      errors.push(`featuredRadarIds contains unknown radar entry id "${radarId}"`);
+    }
+  }
+
+  // Verify monetizationProviderIds exist in config/monetization.json
+  const validProviders = new Set(Object.keys(monetizationConfig?.providers || {}));
+  for (const pid of doc.monetizationProviderIds) {
+    if (!validProviders.has(pid)) {
+      errors.push(`monetizationProviderIds "${pid}" does not exist in config/monetization.json`);
     }
   }
 
@@ -329,15 +499,18 @@ function collectJsonFiles(dir) {
   return out.sort();
 }
 
-export function runValidation(rootDir = ROOT_DIR) {
+export function runValidation(rootDir = ROOT_DIR, options = {}) {
+  const allowUnsynthesized = Boolean(options.allowUnsynthesized);
   const gpuPath = path.join(rootDir, 'data', 'snapshots', 'gpu-pricing.json');
   const llmPath = path.join(rootDir, 'data', 'snapshots', 'llm-pricing.json');
+  const pricingArchivePath = path.join(rootDir, 'data', 'snapshots', 'pricing-archive-index.json');
   const radarSnapPath = path.join(rootDir, 'data', 'snapshots', 'radar-candidates.json');
   const radarArchiveIndexPath = path.join(rootDir, 'data', 'snapshots', 'radar-archive-index.json');
   const monetizationPath = path.join(rootDir, 'config', 'monetization.json');
   const curatedDir = path.join(rootDir, 'data', 'curated');
   const comparisonsDir = path.join(curatedDir, 'comparisons');
   const radarDir = path.join(curatedDir, 'radar');
+  const podcastsDir = path.join(curatedDir, 'podcasts');
 
   if (!fs.existsSync(gpuPath) || !fs.existsSync(llmPath)) {
     throw new Error('Missing pricing snapshots. Run "pnpm run fetch:pricing" first.');
@@ -345,6 +518,9 @@ export function runValidation(rootDir = ROOT_DIR) {
 
   const gpuSnapshot = JSON.parse(fs.readFileSync(gpuPath, 'utf8'));
   const llmSnapshot = JSON.parse(fs.readFileSync(llmPath, 'utf8'));
+  const pricingArchive = fs.existsSync(pricingArchivePath)
+    ? JSON.parse(fs.readFileSync(pricingArchivePath, 'utf8'))
+    : null;
   const monetizationConfig = fs.existsSync(monetizationPath)
     ? JSON.parse(fs.readFileSync(monetizationPath, 'utf8'))
     : { providers: {} };
@@ -354,6 +530,25 @@ export function runValidation(rootDir = ROOT_DIR) {
   const knownArchiveCandidates = fs.existsSync(radarArchiveIndexPath)
     ? JSON.parse(fs.readFileSync(radarArchiveIndexPath, 'utf8')).candidates || []
     : [];
+
+  // Collect all known real radar entry IDs across curated radar issues, live snapshot, and archive index
+  const knownRadarIds = new Set();
+  for (const c of radarSnapshot?.candidates || []) {
+    if (c?.id) knownRadarIds.add(c.id);
+  }
+  for (const c of knownArchiveCandidates) {
+    if (c?.id) knownRadarIds.add(c.id);
+  }
+  for (const radarFile of collectJsonFiles(radarDir)) {
+    try {
+      const parsedRadar = JSON.parse(fs.readFileSync(radarFile, 'utf8'));
+      for (const entry of parsedRadar?.entries || []) {
+        if (entry?.id) knownRadarIds.add(entry.id);
+      }
+    } catch {
+      // Malformed radar files will be reported below during validation
+    }
+  }
 
   const files = collectJsonFiles(curatedDir);
   if (files.length === 0) {
@@ -378,6 +573,7 @@ export function runValidation(rootDir = ROOT_DIR) {
         expectedSlug,
         gpuSnapshot,
         llmSnapshot,
+        { pricingArchive },
       );
       for (const e of errs) {
         allErrors.push(`${rel}: ${e}`);
@@ -398,8 +594,22 @@ export function runValidation(rootDir = ROOT_DIR) {
       for (const e of errs) {
         allErrors.push(`${rel}: ${e}`);
       }
+    } else if (file.startsWith(podcastsDir + path.sep)) {
+      const expectedDate = path.basename(file, '.json');
+      const errs = validatePodcastEpisode(
+        parsedJson,
+        expectedDate,
+        knownRadarIds,
+        monetizationConfig,
+        { allowUnsynthesized },
+      );
+      for (const e of errs) {
+        allErrors.push(`${rel}: ${e}`);
+      }
     } else {
-      allErrors.push(`${rel}: Unexpected curated JSON outside data/curated/comparisons/ or data/curated/radar/`);
+      allErrors.push(
+        `${rel}: Unexpected curated JSON outside data/curated/comparisons/, data/curated/radar/, or data/curated/podcasts/`,
+      );
     }
   }
 
@@ -408,7 +618,8 @@ export function runValidation(rootDir = ROOT_DIR) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   try {
-    const result = runValidation(ROOT_DIR);
+    const allowUnsynthesized = process.argv.includes('--allow-unsynthesized');
+    const result = runValidation(ROOT_DIR, { allowUnsynthesized });
     if (result.errors.length > 0) {
       console.error(`[validate] FAILED with ${result.errors.length} error(s):`);
       for (const err of result.errors) {
@@ -416,7 +627,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
       }
       process.exit(1);
     }
-    console.log(`[validate] PASSED: Verified ${result.checkedFiles} curated JSON file(s) against live snapshots.`);
+    console.log(
+      `[validate] PASSED: Verified ${result.checkedFiles} curated JSON file(s) against live snapshots${allowUnsynthesized ? ' (unsynthesized podcast drafts allowed)' : ''}.`,
+    );
   } catch (err) {
     console.error(`[validate] Fatal error: ${err.message}`);
     process.exit(1);

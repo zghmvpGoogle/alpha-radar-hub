@@ -1,0 +1,949 @@
+{
+  "meta": {
+    "updatedAt": "2026-12-07T09:27:20.378Z",
+    "totalGpuRecords": 80,
+    "totalLlmRecords": 23
+  },
+  "gpu": {
+    "vastai-rtx-3090-on-demand": [
+      {
+        "hourlyPriceUsd": 0.21,
+        "monthlyPriceUsd": 153.3,
+        "vramGb": 24,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      },
+      {
+        "hourlyPriceUsd": 0.25,
+        "monthlyPriceUsd": 182.5,
+        "vramGb": 24,
+        "capturedAt": "2026-12-07T09:27:01.907359Z"
+      }
+    ],
+    "vastai-rtx-3090-spot": [
+      {
+        "hourlyPriceUsd": 0.21,
+        "monthlyPriceUsd": 153.3,
+        "vramGb": 24,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      },
+      {
+        "hourlyPriceUsd": 0.25,
+        "monthlyPriceUsd": 182.5,
+        "vramGb": 24,
+        "capturedAt": "2026-12-07T09:27:01.907359Z"
+      }
+    ],
+    "tensordock-rtx-3090-on-demand": [
+      {
+        "hourlyPriceUsd": 0.22,
+        "monthlyPriceUsd": 160.6,
+        "vramGb": 24,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "runpod-rtx-3090-on-demand": [
+      {
+        "hourlyPriceUsd": 0.26,
+        "monthlyPriceUsd": 189.8,
+        "vramGb": 24,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "hetzner-rtx-4000-ada-on-demand": [
+      {
+        "hourlyPriceUsd": 0.29,
+        "monthlyPriceUsd": 211.7,
+        "vramGb": 20,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "runpod-rtx-4090-spot": [
+      {
+        "hourlyPriceUsd": 0.31,
+        "monthlyPriceUsd": 226.3,
+        "vramGb": 24,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "vastai-a100-40gb-spot": [
+      {
+        "hourlyPriceUsd": 0.36,
+        "monthlyPriceUsd": 262.8,
+        "vramGb": 40,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      },
+      {
+        "hourlyPriceUsd": 0.49,
+        "monthlyPriceUsd": 357.7,
+        "vramGb": 40,
+        "capturedAt": "2026-12-07T09:27:01.907359Z"
+      }
+    ],
+    "tensordock-rtx-4090-on-demand": [
+      {
+        "hourlyPriceUsd": 0.38,
+        "monthlyPriceUsd": 277.4,
+        "vramGb": 24,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "vastai-rtx-4090-on-demand": [
+      {
+        "hourlyPriceUsd": 0.38,
+        "monthlyPriceUsd": 277.4,
+        "vramGb": 24,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      },
+      {
+        "hourlyPriceUsd": 0.33,
+        "monthlyPriceUsd": 240.9,
+        "vramGb": 24,
+        "capturedAt": "2026-12-07T09:27:01.907359Z"
+      },
+      {
+        "hourlyPriceUsd": 0.43,
+        "monthlyPriceUsd": 313.9,
+        "vramGb": 24,
+        "capturedAt": "2026-12-07T09:27:20.325772Z"
+      }
+    ],
+    "vastai-rtx-a6000-spot": [
+      {
+        "hourlyPriceUsd": 0.38,
+        "monthlyPriceUsd": 277.4,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "vastai-rtx-4090-spot": [
+      {
+        "hourlyPriceUsd": 0.39,
+        "monthlyPriceUsd": 284.7,
+        "vramGb": 24,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      },
+      {
+        "hourlyPriceUsd": 0.28,
+        "monthlyPriceUsd": 204.4,
+        "vramGb": 24,
+        "capturedAt": "2026-12-07T09:27:01.907359Z"
+      },
+      {
+        "hourlyPriceUsd": 0.43,
+        "monthlyPriceUsd": 313.9,
+        "vramGb": 24,
+        "capturedAt": "2026-12-07T09:27:20.325772Z"
+      }
+    ],
+    "runpod-rtx-4090-on-demand": [
+      {
+        "hourlyPriceUsd": 0.44,
+        "monthlyPriceUsd": 321.2,
+        "vramGb": 24,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "vastai-l40s-spot": [
+      {
+        "hourlyPriceUsd": 0.45,
+        "monthlyPriceUsd": 328.5,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      },
+      {
+        "hourlyPriceUsd": 0.7,
+        "monthlyPriceUsd": 511,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T09:27:20.325772Z"
+      }
+    ],
+    "verda-rtx-a6000-spot": [
+      {
+        "hourlyPriceUsd": 0.47,
+        "monthlyPriceUsd": 343.1,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "vastai-a100-40gb-on-demand": [
+      {
+        "hourlyPriceUsd": 0.49,
+        "monthlyPriceUsd": 357.7,
+        "vramGb": 40,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      },
+      {
+        "hourlyPriceUsd": 0.71,
+        "monthlyPriceUsd": 518.3,
+        "vramGb": 40,
+        "capturedAt": "2026-12-07T09:27:01.907359Z"
+      },
+      {
+        "hourlyPriceUsd": 0.83,
+        "monthlyPriceUsd": 605.9,
+        "vramGb": 40,
+        "capturedAt": "2026-12-07T09:27:20.325772Z"
+      }
+    ],
+    "vastai-l40s-on-demand": [
+      {
+        "hourlyPriceUsd": 0.49,
+        "monthlyPriceUsd": 357.7,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      },
+      {
+        "hourlyPriceUsd": 0.76,
+        "monthlyPriceUsd": 554.8,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T09:27:20.325772Z"
+      }
+    ],
+    "aws-l40s-spot": [
+      {
+        "hourlyPriceUsd": 0.58,
+        "monthlyPriceUsd": 423.4,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "vastai-a100-80gb-spot": [
+      {
+        "hourlyPriceUsd": 0.59,
+        "monthlyPriceUsd": 430.7,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      },
+      {
+        "hourlyPriceUsd": 0.23,
+        "monthlyPriceUsd": 167.9,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T09:27:01.907359Z"
+      },
+      {
+        "hourlyPriceUsd": 0.29,
+        "monthlyPriceUsd": 211.7,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T09:27:20.325772Z"
+      }
+    ],
+    "azure-a100-80gb-spot": [
+      {
+        "hourlyPriceUsd": 0.68,
+        "monthlyPriceUsd": 496.4,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "vastai-rtx-a6000-on-demand": [
+      {
+        "hourlyPriceUsd": 0.69,
+        "monthlyPriceUsd": 503.7,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "azure-a100-40gb-spot": [
+      {
+        "hourlyPriceUsd": 0.74,
+        "monthlyPriceUsd": 540.2,
+        "vramGb": 40,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "aws-a100-40gb-spot": [
+      {
+        "hourlyPriceUsd": 0.75,
+        "monthlyPriceUsd": 547.5,
+        "vramGb": 40,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      },
+      {
+        "hourlyPriceUsd": 0.73,
+        "monthlyPriceUsd": 532.9,
+        "vramGb": 40,
+        "capturedAt": "2026-12-07T09:27:01.907359Z"
+      }
+    ],
+    "nebius-l40s-spot": [
+      {
+        "hourlyPriceUsd": 0.75,
+        "monthlyPriceUsd": 547.5,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "nebius-h100-80gb-spot": [
+      {
+        "hourlyPriceUsd": 0.79,
+        "monthlyPriceUsd": 576.7,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "nebius-h200-141gb-spot": [
+      {
+        "hourlyPriceUsd": 0.79,
+        "monthlyPriceUsd": 576.7,
+        "vramGb": 141,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      },
+      {
+        "hourlyPriceUsd": 0.9,
+        "monthlyPriceUsd": 657,
+        "vramGb": 141,
+        "capturedAt": "2026-12-07T09:27:01.907359Z"
+      }
+    ],
+    "tensordock-l40s-on-demand": [
+      {
+        "hourlyPriceUsd": 0.79,
+        "monthlyPriceUsd": 576.7,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "runpod-l40s-on-demand": [
+      {
+        "hourlyPriceUsd": 0.86,
+        "monthlyPriceUsd": 627.8,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "verda-a100-40gb-spot": [
+      {
+        "hourlyPriceUsd": 0.88,
+        "monthlyPriceUsd": 642.4,
+        "vramGb": 40,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "verda-rtx-a6000-on-demand": [
+      {
+        "hourlyPriceUsd": 0.94,
+        "monthlyPriceUsd": 686.2,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "verda-l40s-spot": [
+      {
+        "hourlyPriceUsd": 1,
+        "monthlyPriceUsd": 730,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "gcp-h100-80gb-spot": [
+      {
+        "hourlyPriceUsd": 1.09,
+        "monthlyPriceUsd": 795.7,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "lambdalabs-rtx-a6000-on-demand": [
+      {
+        "hourlyPriceUsd": 1.09,
+        "monthlyPriceUsd": 795.7,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "vastai-a100-80gb-on-demand": [
+      {
+        "hourlyPriceUsd": 1.12,
+        "monthlyPriceUsd": 817.6,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      },
+      {
+        "hourlyPriceUsd": 0.57,
+        "monthlyPriceUsd": 416.1,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T09:27:01.907359Z"
+      }
+    ],
+    "runpod-a100-80gb-spot": [
+      {
+        "hourlyPriceUsd": 1.19,
+        "monthlyPriceUsd": 868.7,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "vastai-h100-80gb-spot": [
+      {
+        "hourlyPriceUsd": 1.25,
+        "monthlyPriceUsd": 912.5,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "verda-a100-80gb-spot": [
+      {
+        "hourlyPriceUsd": 1.29,
+        "monthlyPriceUsd": 941.7,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "vastai-h200-141gb-spot": [
+      {
+        "hourlyPriceUsd": 1.52,
+        "monthlyPriceUsd": 1109.6,
+        "vramGb": 141,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      },
+      {
+        "hourlyPriceUsd": 1.5,
+        "monthlyPriceUsd": 1095,
+        "vramGb": 141,
+        "capturedAt": "2026-12-07T09:27:20.325772Z"
+      }
+    ],
+    "nebius-l40s-on-demand": [
+      {
+        "hourlyPriceUsd": 1.55,
+        "monthlyPriceUsd": 1131.5,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "runpod-a100-80gb-on-demand": [
+      {
+        "hourlyPriceUsd": 1.64,
+        "monthlyPriceUsd": 1197.2,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "aws-a100-80gb-spot": [
+      {
+        "hourlyPriceUsd": 1.66,
+        "monthlyPriceUsd": 1211.8,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "vultr-l40s-on-demand": [
+      {
+        "hourlyPriceUsd": 1.67,
+        "monthlyPriceUsd": 1219.1,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "aws-h200-141gb-spot": [
+      {
+        "hourlyPriceUsd": 1.72,
+        "monthlyPriceUsd": 1255.6,
+        "vramGb": 141,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "gcp-a100-40gb-spot": [
+      {
+        "hourlyPriceUsd": 1.73,
+        "monthlyPriceUsd": 1262.9,
+        "vramGb": 40,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "verda-a100-40gb-on-demand": [
+      {
+        "hourlyPriceUsd": 1.75,
+        "monthlyPriceUsd": 1277.5,
+        "vramGb": 40,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "gcp-a100-80gb-spot": [
+      {
+        "hourlyPriceUsd": 1.84,
+        "monthlyPriceUsd": 1343.2,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "aws-l40s-on-demand": [
+      {
+        "hourlyPriceUsd": 1.86,
+        "monthlyPriceUsd": 1357.8,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "lambdalabs-a100-40gb-on-demand": [
+      {
+        "hourlyPriceUsd": 1.99,
+        "monthlyPriceUsd": 1452.7,
+        "vramGb": 40,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "verda-l40s-on-demand": [
+      {
+        "hourlyPriceUsd": 2,
+        "monthlyPriceUsd": 1460,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "vastai-h100-80gb-on-demand": [
+      {
+        "hourlyPriceUsd": 2.21,
+        "monthlyPriceUsd": 1613.3,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "gcp-a100-40gb-on-demand": [
+      {
+        "hourlyPriceUsd": 2.35,
+        "monthlyPriceUsd": 1715.5,
+        "vramGb": 40,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "vultr-a100-80gb-on-demand": [
+      {
+        "hourlyPriceUsd": 2.4,
+        "monthlyPriceUsd": 1752,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "verda-a100-80gb-on-demand": [
+      {
+        "hourlyPriceUsd": 2.58,
+        "monthlyPriceUsd": 1883.4,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "runpod-h100-80gb-on-demand": [
+      {
+        "hourlyPriceUsd": 2.69,
+        "monthlyPriceUsd": 1963.7,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "aws-a100-40gb-on-demand": [
+      {
+        "hourlyPriceUsd": 2.74,
+        "monthlyPriceUsd": 2000.2,
+        "vramGb": 40,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "verda-h100-80gb-spot": [
+      {
+        "hourlyPriceUsd": 2.78,
+        "monthlyPriceUsd": 2029.4,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "oci-a100-40gb-on-demand": [
+      {
+        "hourlyPriceUsd": 3.05,
+        "monthlyPriceUsd": 2226.5,
+        "vramGb": 40,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "aws-h100-80gb-spot": [
+      {
+        "hourlyPriceUsd": 3.05,
+        "monthlyPriceUsd": 2226.5,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "lambdalabs-a100-80gb-on-demand": [
+      {
+        "hourlyPriceUsd": 3.19,
+        "monthlyPriceUsd": 2328.7,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "gcp-a100-80gb-on-demand": [
+      {
+        "hourlyPriceUsd": 3.22,
+        "monthlyPriceUsd": 2350.6,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "digitalocean-h100-80gb-on-demand": [
+      {
+        "hourlyPriceUsd": 3.39,
+        "monthlyPriceUsd": 2474.7,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "azure-a100-40gb-on-demand": [
+      {
+        "hourlyPriceUsd": 3.4,
+        "monthlyPriceUsd": 2482,
+        "vramGb": 40,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "aws-a100-80gb-on-demand": [
+      {
+        "hourlyPriceUsd": 3.43,
+        "monthlyPriceUsd": 2503.9,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "oci-l40s-on-demand": [
+      {
+        "hourlyPriceUsd": 3.5,
+        "monthlyPriceUsd": 2555,
+        "vramGb": 48,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "runpod-h200-141gb-on-demand": [
+      {
+        "hourlyPriceUsd": 3.59,
+        "monthlyPriceUsd": 2620.7,
+        "vramGb": 141,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "azure-a100-80gb-on-demand": [
+      {
+        "hourlyPriceUsd": 3.67,
+        "monthlyPriceUsd": 2679.1,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "verda-h200-141gb-spot": [
+      {
+        "hourlyPriceUsd": 3.7,
+        "monthlyPriceUsd": 2701,
+        "vramGb": 141,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "lambdalabs-h100-80gb-on-demand": [
+      {
+        "hourlyPriceUsd": 3.79,
+        "monthlyPriceUsd": 2766.7,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "oci-a100-80gb-on-demand": [
+      {
+        "hourlyPriceUsd": 4,
+        "monthlyPriceUsd": 2920,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "nebius-h100-80gb-on-demand": [
+      {
+        "hourlyPriceUsd": 4.5,
+        "monthlyPriceUsd": 3285,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "vastai-h200-141gb-on-demand": [
+      {
+        "hourlyPriceUsd": 5,
+        "monthlyPriceUsd": 3650,
+        "vramGb": 141,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      },
+      {
+        "hourlyPriceUsd": 5.01,
+        "monthlyPriceUsd": 3657.3,
+        "vramGb": 141,
+        "capturedAt": "2026-12-07T09:27:01.907359Z"
+      },
+      {
+        "hourlyPriceUsd": 4.79,
+        "monthlyPriceUsd": 3496.7,
+        "vramGb": 141,
+        "capturedAt": "2026-12-07T09:27:20.325772Z"
+      }
+    ],
+    "gcp-h100-80gb-on-demand": [
+      {
+        "hourlyPriceUsd": 5.38,
+        "monthlyPriceUsd": 3927.4,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "nebius-h200-141gb-on-demand": [
+      {
+        "hourlyPriceUsd": 5.4,
+        "monthlyPriceUsd": 3942,
+        "vramGb": 141,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "verda-h100-80gb-on-demand": [
+      {
+        "hourlyPriceUsd": 5.56,
+        "monthlyPriceUsd": 4058.8,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "aws-h100-80gb-on-demand": [
+      {
+        "hourlyPriceUsd": 6.88,
+        "monthlyPriceUsd": 5022.4,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "verda-h200-141gb-on-demand": [
+      {
+        "hourlyPriceUsd": 7.4,
+        "monthlyPriceUsd": 5402,
+        "vramGb": 141,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "aws-h200-141gb-on-demand": [
+      {
+        "hourlyPriceUsd": 7.91,
+        "monthlyPriceUsd": 5774.3,
+        "vramGb": 141,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "oci-h100-80gb-on-demand": [
+      {
+        "hourlyPriceUsd": 10,
+        "monthlyPriceUsd": 7300,
+        "vramGb": 80,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "oci-h200-141gb-on-demand": [
+      {
+        "hourlyPriceUsd": 10,
+        "monthlyPriceUsd": 7300,
+        "vramGb": 141,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "azure-h200-141gb-on-demand": [
+      {
+        "hourlyPriceUsd": 10.6,
+        "monthlyPriceUsd": 7738,
+        "vramGb": 141,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ],
+    "azure-h200-141gb-spot": [
+      {
+        "hourlyPriceUsd": 10.6,
+        "monthlyPriceUsd": 7738,
+        "vramGb": 141,
+        "capturedAt": "2026-12-07T08:17:39.306415Z"
+      }
+    ]
+  },
+  "llm": {
+    "openrouter-deepseek-v4-flash": [
+      {
+        "inputPer1M": 0.09,
+        "outputPer1M": 0.18,
+        "cacheReadPer1M": 0.018,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "gpt-4.1-nano": [
+      {
+        "inputPer1M": 0.1,
+        "outputPer1M": 0.4,
+        "cacheReadPer1M": 0.025,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "deepseek-chat": [
+      {
+        "inputPer1M": 0.28,
+        "outputPer1M": 0.42,
+        "cacheReadPer1M": 0.028,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "deepseek-reasoner": [
+      {
+        "inputPer1M": 0.28,
+        "outputPer1M": 0.42,
+        "cacheReadPer1M": 0.028,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "gpt-4o-mini": [
+      {
+        "inputPer1M": 0.15,
+        "outputPer1M": 0.6,
+        "cacheReadPer1M": 0.075,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "mistral-small": [
+      {
+        "inputPer1M": 0.15,
+        "outputPer1M": 0.6,
+        "cacheReadPer1M": 0.015,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "llama-3-3-70b-fireworks": [
+      {
+        "inputPer1M": 0.9,
+        "outputPer1M": 0.9,
+        "cacheReadPer1M": null,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "deepseek-v3-fireworks": [
+      {
+        "inputPer1M": 0.9,
+        "outputPer1M": 0.9,
+        "cacheReadPer1M": null,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "gpt-4.1-mini": [
+      {
+        "inputPer1M": 0.4,
+        "outputPer1M": 1.6,
+        "cacheReadPer1M": 0.1,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "llama-3-3-70b-together": [
+      {
+        "inputPer1M": 1.04,
+        "outputPer1M": 1.04,
+        "cacheReadPer1M": null,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "qwen-2-5-72b-together": [
+      {
+        "inputPer1M": 1.2,
+        "outputPer1M": 1.2,
+        "cacheReadPer1M": null,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "deepseek-r1-together": [
+      {
+        "inputPer1M": 1.25,
+        "outputPer1M": 1.25,
+        "cacheReadPer1M": null,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "gemini-2.5-flash": [
+      {
+        "inputPer1M": 0.3,
+        "outputPer1M": 2.5,
+        "cacheReadPer1M": 0.03,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "mistral-large": [
+      {
+        "inputPer1M": 0.7,
+        "outputPer1M": 2.1,
+        "cacheReadPer1M": 0.07,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "grok-4-3": [
+      {
+        "inputPer1M": 1.25,
+        "outputPer1M": 2.5,
+        "cacheReadPer1M": 0.2,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "o3-mini": [
+      {
+        "inputPer1M": 1.1,
+        "outputPer1M": 4.4,
+        "cacheReadPer1M": 0.55,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "o4-mini": [
+      {
+        "inputPer1M": 1.1,
+        "outputPer1M": 4.4,
+        "cacheReadPer1M": 0.275,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "claude-haiku-4-5": [
+      {
+        "inputPer1M": 1,
+        "outputPer1M": 5,
+        "cacheReadPer1M": 0.1,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "gpt-4.1": [
+      {
+        "inputPer1M": 2,
+        "outputPer1M": 8,
+        "cacheReadPer1M": 0.5,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "gemini-2.5-pro": [
+      {
+        "inputPer1M": 1.25,
+        "outputPer1M": 10,
+        "cacheReadPer1M": 0.125,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "gpt-4o": [
+      {
+        "inputPer1M": 2.5,
+        "outputPer1M": 10,
+        "cacheReadPer1M": 1.25,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "claude-sonnet-4-6": [
+      {
+        "inputPer1M": 3,
+        "outputPer1M": 15,
+        "cacheReadPer1M": 0.3,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ],
+    "claude-opus-4-6": [
+      {
+        "inputPer1M": 5,
+        "outputPer1M": 25,
+        "cacheReadPer1M": 0.5,
+        "capturedAt": "2026-12-07T08:17:35.028Z"
+      }
+    ]
+  }
+}
