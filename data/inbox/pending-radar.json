@@ -1,0 +1,818 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-07T08:40:35.345Z",
+    "targetDate": "2026-12-07",
+    "snapshotFetchedAt": "2026-12-07T08:39:02.767Z",
+    "totalCandidates": 22,
+    "alreadyCuratedCount": 8,
+    "pendingCount": 14,
+    "existingIssueDates": [
+      "2026-12-07"
+    ],
+    "validProviderIds": [
+      "anthropic",
+      "appsumo",
+      "aws",
+      "azure",
+      "crusoe",
+      "deepseek",
+      "digitalocean",
+      "fireworks",
+      "gcp",
+      "google",
+      "groq",
+      "hetzner",
+      "lambdalabs",
+      "mistral",
+      "nebius",
+      "oci",
+      "openai",
+      "openrouter",
+      "runpod",
+      "tensordock",
+      "together",
+      "vastai",
+      "verda",
+      "vultr",
+      "xai"
+    ],
+    "rulesForGrok": [
+      "NEVER fabricate or modify lockedFields (id, kind, sourceUrl, verifiedStats). Copy them verbatim.",
+      "Evaluate wrapperRiskScore (integer 1-10): 1-3 hardcore original engineering, 4-6 practical wrapper/integration, 7-10 thin shell / pure prompt wrapper / docs-only alert.",
+      "codeAuditNotes (>=45 chars) MUST cite concrete evidence from auditContext.topLevelEntries, repoSignals, or readmeExcerpt.",
+      "monetizationHook is optional; when included, providerId MUST come from meta.validProviderIds.",
+      "Only create/edit files under data/curated/radar/<YYYY-MM-DD>.json, then run: pnpm run validate && pnpm run check:grok-boundary"
+    ]
+  },
+  "workOrders": [
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "gh-larpcity-larp",
+        "kind": "github-alpha",
+        "sourceUrl": "https://github.com/larpcity/larp",
+        "verifiedStats": {
+          "primaryValue": 7034,
+          "primaryUnit": "stars",
+          "secondaryValue": 3702.1,
+          "secondaryUnit": "stars/day",
+          "label": "★ 7,034 · 3702.1/day"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "larpcity/larp",
+        "description": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
+        "language": "HLSL",
+        "license": "GPL-3.0",
+        "createdAt": "2026-12-05T11:09:19Z",
+        "topics": [],
+        "hnDiscussionUrl": null,
+        "topLevelEntries": [
+          ".cargo/",
+          ".gitattributes",
+          ".github/",
+          ".gitignore",
+          ".larp-root",
+          "AGENTS.md",
+          "CONTRIBUTING.md",
+          "Cargo.lock",
+          "Cargo.toml",
+          "LICENSE",
+          "README.md",
+          "apps/",
+          "crates/",
+          "docs/",
+          "locales/",
+          "rust-toolchain.toml",
+          "rustfmt.toml",
+          "shaders/",
+          "tools/"
+        ],
+        "repoSignals": {
+          "hasTests": false,
+          "hasPackageManifest": [
+            "Cargo.toml"
+          ],
+          "hasSrcDir": true,
+          "hasCiWorkflows": true,
+          "hasDockerfile": false,
+          "entryCount": 19,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "# larp (Community Enhanced Fork)\n\n[![CI](https://github.com/gamingwithhomie/larp/actions/workflows/ci.yml/badge.svg)](https://github.com/gamingwithhomie/larp/actions/workflows/ci.yml)\n[![Latest Release](https://img.shields.io/github/v/release/gamingwithhomie/larp?label=latest%20stable)](https://github.com/gamingwithhomie/larp/releases/latest)\n[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)\n\nA modified version of [VIctory](https://github.com/Marvisak/VIctory), a\ncompatibility layer that runs an Xbox Series title natively on Windows from\nfiles the user supplies.\n\n**This repository contains no game files, code or assets.** You need your own\ncopy of the game. It is not affiliated with or endorsed by the game's\ndeveloper or publisher.\n\n> **Questions, Saves & Setup Help:** Use **[GitHub Discussions (Q&A)](https://github.com/gamingwithhomie/larp/discussions)** or join **[Fluxer](https://fluxer.gg/AIsq2bg7)** (keep **GitHub Issues** for bug reports with `zip-logs`).\n>\n> **Want to Help Review or Contribute?** Read **[CONTRIBUTING.md](CONTRIBUTING.md)** and check the **[Maintainer & Triage Call (#909)](https://github.com/gamingwithhomie/larp/discussions/909)**.\n>\n> **Radicle P2P Mirror (backup if GitHub is unavailable):** **`rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn`** — browse on **[app.radicle.xyz](https://app.radicle.xyz/nodes/iris.radicle.xyz/rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn)** or clone directly via `rad clone rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn` / `git clone https://iris.radicle.xyz/z2nvNqdyYH5xcH1zYiBKDdUS7C2cn.git`.\n\n---\n\n## Documentation Hub\n\n| Guide | What It Covers |\n|---|---|\n| **[Releases — Which One Do I Download?](docs/releases.md)** | Stable vs AMD channels, FULL vs UPDATE zips, updating without recompiling shaders, verifying SHA-256 |\n| **[Setup, Quick Start & Save Migration](docs/setup-and-quickstart.md)** | Required `Larp\\` folder structure, `nv-profile`, VRAM presets (`series-s` vs `series-x`), laptop iGPU fix, save transfers, AmericasLauncher, [MFG Unlocker + Streamline](docs/setup-and-quickstart.md#6-mfg-unlocker-and-streamline-dlss-frame-generation) |\n| **[Troubleshooting, Exit Codes & Crash Offsets](docs/troubleshooting-and-crashes.md)** | Instant fixes for `-2005270523`, `-1073741819` (AMD), `-1073740791` (`WaterTarget`), `-2147483645` (`+0x3e42541`, `+0x247af2d`, etc.) |\n| **[Controls, Mouse & Keyboard, DualSense & Mods](docs/controls-and-input.md)** | Raw Input mouse capture, default PC action-game keys, custom [`controls.example.ini`](docs/controls.example.ini), native DualSense USB/BT, `mods\\` loader |\n| **[Community FAQ (Q&A)](docs/faq.md)** | Why RAM/FPS is better (UMA), Ray Tracing & resolution defaults, 5–10 min 8 GB crash fix, Profile Inspector `victory.exe` mistake, building from source |\n| **[CLI & Environment Variables Reference](docs/environment-variables.md)** | Every `larp.exe` command and `LARP_*` environment switch |\n\n---\n\n## Original Stock Source vs. Enhanced Fork\n\n",
+        "dataSource": "github_api_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "gh-mxhm11cr-wsm",
+        "kind": "github-alpha",
+        "sourceUrl": "https://github.com/mxhm11cr/WSM",
+        "verifiedStats": {
+          "primaryValue": 4674,
+          "primaryUnit": "stars",
+          "secondaryValue": 934.8,
+          "secondaryUnit": "stars/day",
+          "label": "★ 4,674 · 934.8/day"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "mxhm11cr/WSM",
+        "description": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
+        "language": "C++",
+        "license": "Apache-2.0",
+        "createdAt": "2026-12-02T08:36:55Z",
+        "topics": [],
+        "hnDiscussionUrl": null,
+        "topLevelEntries": [
+          ".gitattributes",
+          ".github/",
+          ".gitignore",
+          "CMakeLists.txt",
+          "CODE_OF_CONDUCT.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "LICENSES/",
+          "NOTICE",
+          "README.md",
+          "SECURITY.md",
+          "SUPPORT.md",
+          "THIRD_PARTY_NOTICES.md",
+          "assets/",
+          "docs/",
+          "packaging/",
+          "scripts/",
+          "src/",
+          "tests/"
+        ],
+        "repoSignals": {
+          "hasTests": true,
+          "hasPackageManifest": [
+            "CMakeLists.txt"
+          ],
+          "hasSrcDir": true,
+          "hasCiWorkflows": true,
+          "hasDockerfile": false,
+          "entryCount": 19,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "<p align=\"center\"><img src=\"assets/branding/wsm-icon.png\" width=\"128\" alt=\"WSM icon\"></p>\n<h1 align=\"center\">WSM</h1>\n<p align=\"center\"><strong>Windows Subsystem for macOS</strong><br>Like WSL — but for macOS apps.</p>\n<p align=\"center\"><img src=\"assets/branding/release-badge.svg\" alt=\"Release 0.2.6\"> <img src=\"assets/branding/platform-badge.svg\" alt=\"Windows x64 and Windows on ARM64\"> <img src=\"assets/branding/runtime-badge.svg\" alt=\"macOS Tahoe\"></p>\n\nWSM brings macOS applications to your Windows desktop. Inspired by the convenience of WSL, it manages a virtualized macOS runtime in the background and presents supported apps in their own windows alongside your Windows applications.\n\nAfter setup, add an app through the WSM library or open a supported Mac installer from File Explorer. WSM integrates app windows with the Windows taskbar, offers Start menu and desktop shortcuts, and provides shared clipboard and Windows drive access. The runtime can pause when idle and resume when needed.\n\n> **Still in development — for users and media:** WSM is not yet fully stable or a finished product. Version 0.2.6 improves responsiveness with approximately 60 fps app streaming and roughly 30 ms input-to-picture response in development measurements. It adds AMD and Windows-on-ARM support paths and regular iOS Simulator support. Hardware and application compatibility still vary; physical AMD/ARM64 validation remains limited, and software emulation on ARM64 is substantially slower.\n\nPlease search existing [issues](https://github.com/mxhm11cr/WSM/issues) before opening a new one. Add useful details and diagnostics to an existing report when it matches your problem, rather than posting duplicates or repeated requests for updates. This project is still at the beginning: we need time to investigate, test and improve it. Thank you for giving us room to work and helping with clear, respectful reports.\n\n[Download 0.2.6](https://github.com/mxhm11cr/WSM/releases/download/v0.2.6/WSM-Setup-0.2.6.exe) · [Getting started](#getting-started) · [Discord](https://discord.gg/xYSAg4SfAJ) · [Features](#features) · [Screenshots](#screenshots) · [Performance](#performance) · [How it works](#how-it-works) · [FAQ](#faq)\n\n## See it running\n\n### iOS Simulator on Windows\n\nhttps://github.com/user-attachments/assets/9007e6b3-848b-4b0f-9528-843d5ef581c4\n\n[Watch the full iOS Simulator video](docs/media/ios.mp4)\n\niOS Simulator is now a supported feature, rather than experimental. For the best experience, use a PC with **at least 16 GB RAM**, and allocate **at least 8 GB RAM and preferably 6 or more vCPUs** to the macOS runtime in WSM Settings.\n\n### Xcode on Windows\n\nhttps://github.com/user-attachments/assets/7b23a0ef-dd69-4a2f-863e-96a033fb521e\n\n[Watch the full Xcode video](docs/media/xcode.mp4)\n\n### GarageBand on Windows\n\nhttps://github.com/user-attachments/assets/bd40b507-60a3-48b9-a1b2-0593067ff6a4\n\n[Watch the full GarageBand video](docs/media/garage.mp4)\n\n### Logic Pro — community screenshot",
+        "dataSource": "github_api_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "gh-futureppo-fuck-baidunetdisk",
+        "kind": "github-alpha",
+        "sourceUrl": "https://github.com/Futureppo/fuck_baidunetdisk",
+        "verifiedStats": {
+          "primaryValue": 1326,
+          "primaryUnit": "stars",
+          "secondaryValue": 192.2,
+          "secondaryUnit": "stars/day",
+          "label": "★ 1,326 · 192.2/day"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "Futureppo/fuck_baidunetdisk",
+        "description": "去你妈的限速，百度网盘不限速下载！",
+        "language": "Go",
+        "license": "Unspecified",
+        "createdAt": "2026-11-30T11:52:19Z",
+        "topics": [
+          "baidu",
+          "baidu-api",
+          "baidu-netdisk",
+          "baidu-pan",
+          "baidunetdisk",
+          "baidupan"
+        ],
+        "hnDiscussionUrl": null,
+        "topLevelEntries": [
+          ".github/",
+          ".gitignore",
+          "LICENSE",
+          "README.ja.md",
+          "README.md",
+          "README.zh-CN.md",
+          "assets/",
+          "go.mod",
+          "go.sum",
+          "internal/",
+          "main.go",
+          "tests/"
+        ],
+        "repoSignals": {
+          "hasTests": true,
+          "hasPackageManifest": [
+            "go.mod"
+          ],
+          "hasSrcDir": true,
+          "hasCiWorkflows": true,
+          "hasDockerfile": false,
+          "entryCount": 12,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "<h1 align=\"center\">fuck_baidunetdisk</h1>\n\n<p align=\"center\">\n  <strong>Baidu Netdisk client accelerated download tool</strong><br>\n  <sub>Unlimited acceleration tickets · Unlimited acceleration time</sub>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/Futureppo/fuck_baidunetdisk\">Project</a> ·\n  <a href=\"https://github.com/Futureppo/fuck_baidunetdisk/releases\">Releases</a> ·\n  <a href=\"LICENSE\">License</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/Futureppo/fuck_baidunetdisk/releases\"><img alt=\"Release\" src=\"https://img.shields.io/github/v/release/Futureppo/fuck_baidunetdisk?display_name=tag&sort=semver\"></a>\n  <img alt=\"License\" src=\"https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue\">\n  <img alt=\"Platform\" src=\"https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey\">\n  <img alt=\"Go\" src=\"https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go&logoColor=white\">\n</p>\n\n<p align=\"center\">\n  <a href=\"https://trendshift.io/repositories/392561?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-392561\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"assets/trendshift-go-daily-3.svg\" alt=\"Futureppo%2Ffuck_baidunetdisk | Trendshift\" width=\"250\" height=\"55\"/></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"README.zh-CN.md\">简体中文</a> | <a href=\"README.md\">English</a> | <a href=\"README.ja.md\">日本語</a>\n</p>\n\n---\n\n> [!WARNING]\n> **Read before use:** This tool installs a local CA certificate, modifies the client proxy or system hosts, listens on local ports, and terminates/restarts the Baidu Netdisk client process. These are high-privilege, high-risk operations. Be sure to read the full Disclaimer below; continued use means you have read and agree to it.\n\n## Disclaimer\n\n> Read this disclaimer in full before use. By downloading, running, or continuing to use this tool, you confirm that you understand and voluntarily accept all of the following. If you do not agree, stop using it immediately and delete this tool and related files.\n\n1. **Unofficial nature**: This is a personal open-source project with no affiliation to Baidu or the official Baidu Netdisk team. It is not authorized, endorsed, or supported by them. Names and trademarks mentioned belong to their respective owners.\n2. **Purpose**: This tool is for personal learning, research, and technical exchange only. It must not be used for commercial purposes, resale, paid downloading services, illegal profit, or any use that violates laws, regulations, or public order.\n3. **Terms of service risk**: Using this tool may violate Baidu Netdisk's user agreement, terms of service, or operating rules, and may result in rate limiting, restricted features, abnormal membership benefits, warnings, or account bans.\n4. **Data and account risk**: This tool uses a local proxy and an HTTPS man-in-the-middle certificate and rewrites specific requests. This mechanism may be abused, misconfigured, or leak the certificate private ke",
+        "dataSource": "github_api_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "gh-paipiange-uncensored-nsfw-ai-zh",
+        "kind": "github-alpha",
+        "sourceUrl": "https://github.com/paipiange/uncensored-nsfw-ai-zh",
+        "verifiedStats": {
+          "primaryValue": 1312,
+          "primaryUnit": "stars",
+          "secondaryValue": 222.4,
+          "secondaryUnit": "stars/day",
+          "label": "★ 1,312 · 222.4/day"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "paipiange/uncensored-nsfw-ai-zh",
+        "description": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
+        "language": "HTML",
+        "license": "MIT",
+        "createdAt": "2026-12-01T11:45:03Z",
+        "topics": [],
+        "hnDiscussionUrl": null,
+        "topLevelEntries": [
+          ".gitignore",
+          ".nojekyll",
+          "LICENSE",
+          "README.md",
+          "i18n.js",
+          "index.html",
+          "locales/",
+          "media/"
+        ],
+        "repoSignals": {
+          "hasTests": false,
+          "hasPackageManifest": [],
+          "hasSrcDir": false,
+          "hasCiWorkflows": false,
+          "hasDockerfile": false,
+          "entryCount": 8,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "# 无审查 NSFW AI 工具导航（八语完整开源版）\n\n[![LINUX DO](https://img.shields.io/badge/LINUX_DO-社区认可-111111?style=flat-square)](https://linux.do/)\n[![GitHub Pages](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2ea44f?style=flat-square)](https://paipiange.github.io/uncensored-nsfw-ai-zh/)\n[![Languages](https://img.shields.io/badge/Languages-8_Languages_%2B_RTL-0969da?style=flat-square)](#多语言直达)\n[![Tools](https://img.shields.io/badge/Tools-64_Tools_%2F_8_Guides-6f42c1?style=flat-square)](#8-款精选开源模型显存速查)\n[![License: MIT](https://img.shields.io/badge/License-MIT-black?style=flat-square)](./LICENSE)\n\n> **18+ 提示与底线说明**：本项目面向成年开发者与 AI 创作者，收录 **64 款**无审查 AI 图像、视频与大语言模型工具，以及 **8 款**主流开源模型的本地部署参数与示例教程。**不收录**任何涉及未成年人、未经同意的真实人物换脸/深度伪造（Deepfake）、脱衣（Undress / Nudify）应用及盗版内容。\n\n- **在线体验（GitHub Pages）**：https://paipiange.github.io/uncensored-nsfw-ai-zh/\n- **开源仓库**：https://github.com/paipiange/uncensored-nsfw-ai-zh（**全部代码、语言包与静态资源 100% 完整开源，无任何未开源后端或付费限制**）\n- **特别致谢社区**：感谢 **[LINUX DO](https://linux.do/)** 社区与各位佬友的支持与反馈，本项目遵循社区开源精神完整开放，欢迎 Fork、魔改与二开。\n- **英文原站致谢**：原始内容清单与原始视觉设计来自 [@alannnfx](https://x.com/alannnfx) 的 [uncensored-nsfw-ai.pages.dev](https://uncensored-nsfw-ai.pages.dev/)，本项目在其基础上完成了离线镜像化与八语工程改造。\n\n---\n\n## 相比原站做了哪些二次增强\n\n| 对比维度 | 英文原站 | 本开源版 |\n| :--- | :--- | :--- |\n| **多语言支持** | 仅英文单页 | **8 国语言实时无缝切换**（中/英/西/日/韩/法/越/阿），含**阿拉伯语完整 RTL 布局** |\n| **搜索检索** | 仅英文关键词 | **本土语言 + 英文双语混合检索**（切到任意语言都能用本地词或英文原名搜） |\n| **静态资源** | 仅在线站点 | **60 个媒体文件全量离线镜像**（56 WebP + 1 PNG + 3 MP4，总计仅 `2.29 MB`） |\n| **开源与自部署** | 无公开仓库 | **零依赖纯静态完整开源**，无需打包构建，Fork 后 30 秒即可上线 GitHub / Cloudflare Pages |\n| **中文与多语细节** | 无 | 年龄弹窗按语言自动重排年月日/日月年；提示词代码块保留英文原词方便直接复制进 ComfyUI / Forge |\n\n---\n\n## 核心数据一览\n\n- **64 款工具全收录**：`42` 款可在本地 PC 离线运行 · `46` 款完全免费 · `26` 款支持视频生成\n- **10 款 Qwen4-35B-A3B 无审查 GGUF**：覆盖 Uncensored、Heretic、Abliterated 与 UD 版本，附带近 30 天下载量和硬件提示\n- **8 款主流模型保姆级教程**：覆盖 SDXL、Pony、Illustrious、Chroma、Wan 2.2，附显存门槛、采样器/CFG 参数和一键复制 Prompt\n- **12 张快速上手卡片**：8 款免安装在线平台 3 步指引 + 4 款本地一键/进阶方案\n\n<a id=\"多语言直达\"></a>\n### 多语言直达（支持 `?lang=` 参数与自动记忆）\n\n| 中文（默认） | English | Español | 日本語 | 한국어 | Français | Tiếng Việt | العربية (RTL) |\n| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| [打开](https://paipiange.github.io/uncensored-nsfw-ai-zh/?lang=zh) | [Open](https://paipiange.github.io/uncensored-nsfw-ai-zh/?lang=en) | [Abrir](https://paipiange.github.io/uncensored-nsfw-ai-zh/?lang=es) | [開く](https://paipiange.github.io/uncensored-nsfw-ai-zh/?lang=ja) | [열기](https://paipiange.github.io/uncensored-nsfw-ai-zh/?lang=ko) | [Ouvrir](https://paipiange.github.io/uncensored-nsfw-ai-zh/?lang=fr) | [Mở](https://paipiange.github.io/uncensored-nsfw-ai-zh/?lang=vi) | [فتح](https://paipiange.github.io/uncensored-nsfw-ai-zh/?lang=ar) |\n\n---\n\n<a id=\"8-款精选开源模型显存速查\"></a>\n## 8 款精选开源模型显存速查\n\n| # | 模型 | 类型 | 建议显存（VRAM） | 推荐前端 | 核心特点 |\n| :---: | :--- | :--- | :--- | :--- | :--- |\n| 01 | **Lustify SDXL** | 图像 · 写实 | 6–8 GB（v10 需 8–24 GB） | Forge Neo / ComfyUI | 写实人像与光影自然，提示词门槛低 |\n| 02 | **Juggernaut XL Ragnarok** | 图像 · 写实",
+        "dataSource": "github_api_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "gh-hkuds-game-anything",
+        "kind": "github-alpha",
+        "sourceUrl": "https://github.com/HKUDS/Game-Anything",
+        "verifiedStats": {
+          "primaryValue": 1305,
+          "primaryUnit": "stars",
+          "secondaryValue": 1186.4,
+          "secondaryUnit": "stars/day",
+          "label": "★ 1,305 · 1186.4/day"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "HKUDS/Game-Anything",
+        "description": "Game-Anything: Play Games. Learn Anything",
+        "language": "JavaScript",
+        "license": "MIT",
+        "createdAt": "2026-12-06T05:12:35Z",
+        "topics": [
+          "agentic-ai",
+          "ai-agents",
+          "browser-games",
+          "edtech",
+          "game-based-learning",
+          "game-development",
+          "game-generation",
+          "llm"
+        ],
+        "hnDiscussionUrl": null,
+        "topLevelEntries": [
+          ".claude-plugin/",
+          ".codebuddy-plugin/",
+          ".codex-plugin/",
+          ".gitattributes",
+          ".github/",
+          ".gitignore",
+          "CHANGELOG.md",
+          "CITATION.cff",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "README.md",
+          "README_zh.md",
+          "SECURITY.md",
+          "THIRD_PARTY_NOTICES.md",
+          "assets/",
+          "eval/",
+          "gamehub/",
+          "games/",
+          "gemini-extension.json",
+          "harness/",
+          "integrations/",
+          "npm-shrinkwrap.json",
+          "package.json",
+          "scripts/",
+          "site.json"
+        ],
+        "repoSignals": {
+          "hasTests": false,
+          "hasPackageManifest": [
+            "package.json"
+          ],
+          "hasSrcDir": false,
+          "hasCiWorkflows": true,
+          "hasDockerfile": false,
+          "entryCount": 25,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "<div align=\"center\">\n\nEnglish · [简体中文](README_zh.md)\n\n<img src=\"assets/readme/avatar.webp\" width=\"96\" height=\"96\" alt=\"Game-Anything logo\">\n\n<h1>Game-Anything: Play Games. Learn Anything</h1>\n\n<p><strong>Turn anything you want to learn into an interactive game—with AI.</strong></p>\n\n<p><strong>\"寓教于乐，玩中学，学中玩\"</strong></p>\n\n<p><a href=\"https://agx.cool/\"><img src=\"assets/readme/agx-mark.svg\" height=\"28\" align=\"absmiddle\" alt=\"AGX logo\"></a> <a href=\"https://agx.cool/\"><b>AGX: Agent-native Gaming Platform for Learning</b></a></p>\n\n<!-- BEGIN SITE BADGES -->\n\n[![Node.js 20.10 or later](https://img.shields.io/badge/Node.js-20.10%2B-339933?style=flat&logo=nodedotjs&logoColor=white)][node-requirement] [![Python 3.10 or later](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat&logo=python&logoColor=white)][python-requirement] [![CI workflow](https://img.shields.io/github/actions/workflow/status/HKUDS/Game-Anything/test.yml?style=flat&logo=githubactions&logoColor=white&label=CI)][ci-workflow] [![MIT License](https://img.shields.io/badge/License-MIT-yellow?style=flat)][project-license]\n\n<!-- END SITE BADGES -->\n\n[![Play on GameHub](https://img.shields.io/badge/Play-on%20GameHub-D97706?style=flat&logo=googlechrome&logoColor=white)][gamehub] [![Make your own](https://img.shields.io/badge/Make-your%20own-57534E?style=flat&logo=gnubash&logoColor=white)](#make-your-own-game) [![WeChat Group](https://img.shields.io/badge/WeChat-Join%20Group-07C160?style=flat&logo=wechat&logoColor=white)](#wechat-group)\n\n[Learn by Playing](#learn-by-playing) · [Build Your Own Game](#make-your-own-game) · [Explore GameHub](#gamehub-build-a-game-submit-a-pr-share-it-with-everyone) · [Quick Start](#quick-start) · [AI Practice](#ai-practice)\n\n</div>\n\n## Learn by Playing\n\n**Learn through play, and apply your knowledge in realistic interactive game environments.**\n\n- 🎮 **Learn through decisions:** Apply concepts directly instead of memorizing them.\n- ⚡ **Get immediate feedback:** See how each choice affects the outcome.\n- 🔁 **Improve through replay:** Experiment, adapt, and try different strategies.\n- 🧠 **No passive quizzes:** The knowledge is embedded in the rules of the game.\n\n<table>\n<tr>\n<td width=\"33%\" valign=\"top\">\n<img src=\"games/sorter/store/play.gif\" width=\"100%\" alt=\"Big-O Warehouse gameplay\"><br>\n<b>Algorithms → Big-O Warehouse</b><br>\nChoose sorting methods and experience <strong>best-case, worst-case, and n log n complexity</strong> through real comparisons.\n</td>\n\n<td width=\"33%\" valign=\"top\">\n<img src=\"games/harmony/store/play.gif\" width=\"100%\" alt=\"Street Band gameplay\"><br>\n<b>Music Theory → Street Band</b><br>\nChoose chords and discover how <strong>tonic, subdominant, and dominant functions</strong> shape a melody.\n</td>\n\n<td width=\"33%\" valign=\"top\">\n<img src=\"games/objection/store/play.gif\" width=\"100%\" alt=\"Objection! gameplay\"><br>\n<b>Courtroom Evidence → Objection!</b><br>\nIdentify <strong>hearsay, leading questions, and relevance</strong> through c",
+        "dataSource": "github_api_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "gh-echostretch-kstuff-ng",
+        "kind": "github-alpha",
+        "sourceUrl": "https://github.com/EchoStretch/kstuff-ng",
+        "verifiedStats": {
+          "primaryValue": 1229,
+          "primaryUnit": "stars",
+          "secondaryValue": 168.4,
+          "secondaryUnit": "stars/day",
+          "label": "★ 1,229 · 168.4/day"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "EchoStretch/kstuff-ng",
+        "description": "",
+        "language": "C",
+        "license": "GPL-3.0",
+        "createdAt": "2026-11-30T01:52:39Z",
+        "topics": [],
+        "hnDiscussionUrl": null,
+        "topLevelEntries": [
+          ".gitattributes",
+          ".github/",
+          ".gitignore",
+          ".gitmodules",
+          "LICENSE",
+          "Makefile",
+          "include/",
+          "module/",
+          "src/"
+        ],
+        "repoSignals": {
+          "hasTests": false,
+          "hasPackageManifest": [
+            "Makefile"
+          ],
+          "hasSrcDir": true,
+          "hasCiWorkflows": true,
+          "hasDockerfile": false,
+          "entryCount": 9,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "",
+        "dataSource": "github_api_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "gh-lumineresearch-lumine2",
+        "kind": "github-alpha",
+        "sourceUrl": "https://github.com/LumineResearch/Lumine2",
+        "verifiedStats": {
+          "primaryValue": 1161,
+          "primaryUnit": "stars",
+          "secondaryValue": 170.7,
+          "secondaryUnit": "stars/day",
+          "label": "★ 1,161 · 170.7/day"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "LumineResearch/Lumine2",
+        "description": "",
+        "language": "Python",
+        "license": "Apache-2.0",
+        "createdAt": "2026-11-30T13:16:58Z",
+        "topics": [],
+        "hnDiscussionUrl": null,
+        "topLevelEntries": [
+          ".gitattributes",
+          ".gitignore",
+          "LICENSE",
+          "README.md",
+          "README.zh-CN.md",
+          "client/",
+          "docs/",
+          "server/"
+        ],
+        "repoSignals": {
+          "hasTests": false,
+          "hasPackageManifest": [],
+          "hasSrcDir": true,
+          "hasCiWorkflows": false,
+          "hasDockerfile": false,
+          "entryCount": 8,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "<h1 align=\"center\">Lumine 2: The First Generalist Agent that Completes Full-Length AAA Games</h1>\n\n<p align=\"center\">\n  <a href=\"https://www.lumine2-ai.org/\"><img src=\"https://img.shields.io/badge/Project_Page-0077ff?style=for-the-badge&logo=googlechrome&logoColor=white\" alt=\"Project Page\"></a>\n  <a href=\"https://huggingface.co/LumineResearch/Lumine2\"><img src=\"https://img.shields.io/badge/Model-ffd21e?style=for-the-badge&logo=huggingface&logoColor=white\" alt=\"Model Weights\"></a>\n  <a href=\"https://huggingface.co/datasets/LumineResearch/Lumine2-data\"><img src=\"https://img.shields.io/badge/Dataset-ffd21e?style=for-the-badge&logo=huggingface&logoColor=white\" alt=\"Dataset\"></a>\n  <a href=\"https://arxiv.org/abs/2612.02332\"><img src=\"https://img.shields.io/badge/Technical_Report-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white\" alt=\"Technical Report\"></a>\n</p>\n\n<p align=\"center\"><strong>English</strong> · <a href=\"README.zh-CN.md\">简体中文</a></p>\n\n<p align=\"center\">\n  <a href=\"docs/teaser.jpg\"><img src=\"docs/teaser.jpg\" width=\"100%\" alt=\"Lumine 2: real-time generalist agent completing full-length AAA games\"></a>\n</p>\n\n**Lumine 2** is an open-source generalist game agent that watches the screen, plays with a keyboard and mouse, and thinks adaptively when needed just like a human. It completes full-length modern AAA games in real time and plays games it never saw during training. Built on **Qwen3.5-9B**, it observes 720p gameplay at 5 Hz and outputs keyboard and mouse actions at 30 Hz, using **SASH** two-timescale memory to combine the last 24 seconds of frames with thoughts from minutes ago. Powered by our custom real-time serving engine, it runs smoothly alongside the game on a **single RTX 5090 D v2** GPU.\n\n<a id=\"overview\"></a>\n<a id=\"highlights\"></a>\n\n## Overview\n\n- **First Agent to Complete Full AAA Main Storylines:** Completes the entire main storylines of *Cyberpunk 2077* (**23.7 h**, faster than the average human player) and *Marvel’s Spider-Man 2* (**~23 h**) autonomously from start to finish. Starting from a fresh account, it completes the Mondstadt storyline of *Genshin Impact* in **14.3 h** (Adventure Rank 19) and levels a new *World of Warcraft* character to **Level 31 in 21 h**.\n- **Zero-Shot Cross-Game Generalization:** Finishes the main storyline of the *Cyberpunk 2077: Phantom Liberty* expansion without having seen it during training. Across **35 evaluated games** (including **14 unseen titles** such as *Honkai: Star Rail* and *Phantom Blade Zero*), Lumine 2 sustains hours of progression.\n- **Runs on a Single Consumer GPU:** Runs stably in real time (5 Hz observation, 30 Hz actions within a 200 ms budget) on a **single RTX 5090 D v2 (24 GB)** shared with the game itself, peaking at **14.1 GB VRAM** and averaging **136 ms** per action turn while co-running *Genshin Impact*.\n- **Two-Timescale Memory & Dual Modes:** [SASH](server/docs/ARCHITECTURE.md) maintains up to **24 s of recent frames** and **15 reasoning episodes** spanning minut",
+        "dataSource": "github_api_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "gh-wangdev0-ebti",
+        "kind": "github-alpha",
+        "sourceUrl": "https://github.com/Wangdev0/ebti",
+        "verifiedStats": {
+          "primaryValue": 1150,
+          "primaryUnit": "stars",
+          "secondaryValue": 171.6,
+          "secondaryUnit": "stars/day",
+          "label": "★ 1,150 · 171.6/day"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "Wangdev0/ebti",
+        "description": "Open-source market event engine. Solana, Robinhood Chain, and file imports become one record: who, action, asset, time, and a proof you can recompute.",
+        "language": "TypeScript",
+        "license": "MIT",
+        "createdAt": "2026-11-30T16:12:36Z",
+        "topics": [
+          "blockchain",
+          "cli",
+          "cryptocurrency",
+          "defi",
+          "ethereum",
+          "market-data",
+          "open-source",
+          "solana"
+        ],
+        "hnDiscussionUrl": null,
+        "topLevelEntries": [
+          ".github/",
+          ".gitignore",
+          "LICENSE",
+          "README.md",
+          "assets/",
+          "docs/",
+          "fixtures/",
+          "package-lock.json",
+          "package.json",
+          "src/",
+          "test/",
+          "tsconfig.json",
+          "tsconfig.test.json"
+        ],
+        "repoSignals": {
+          "hasTests": true,
+          "hasPackageManifest": [
+            "package.json"
+          ],
+          "hasSrcDir": true,
+          "hasCiWorkflows": true,
+          "hasDockerfile": false,
+          "entryCount": 13,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/logo.png\" />\n    <img src=\"assets/logo-light.png\" alt=\"Ebti\" width=\"400\" />\n  </picture>\n</p>\n\n<h1 align=\"center\">Ebti</h1>\n\n<p align=\"center\">\n  <strong>One story for every market.</strong><br />\n  Solana, Robinhood Chain, and a spreadsheet become the same kind of sentence.\n</p>\n\n<p align=\"center\">\n  <img alt=\"License\" src=\"https://img.shields.io/badge/license-MIT-blue\" />\n  <img alt=\"Node\" src=\"https://img.shields.io/badge/node-%3E%3D22-339933\" />\n  <img alt=\"Tests\" src=\"https://github.com/Wangdev0/ebti/actions/workflows/test.yml/badge.svg\" />\n</p>\n\nA trade on Solana, a mint on Robinhood Chain, and a buy in a brokerage file do not look alike. Ebti reads all three and writes one line you can read:\n\n> 2026-11-30 00:00 UTC — 7EqQ…F6nL on Solana swapped 2 SOL for 250 USDC.\n\nEach line still has a proof. Change the record, and the proof no longer matches.\n\n## Try it\n\nNode 22 or newer.\n\n```bash\nnpm install\nnpm test\nnpm run demo\n```\n\nThe demo builds one log from the three samples and checks it. You will see who did what, then: `All 8 records match their proof.`\n\nYour own files:\n\n```bash\nnpx ebti build --out out/events.jsonl \\\n  --solana fixtures/solana.json \\\n  --robinhood fixtures/robinhood.json \\\n  --file fixtures/trades.csv\n\nnpx ebti show --events out/events.jsonl\nnpx ebti report --events out/events.jsonl\nnpx ebti verify --events out/events.jsonl\n```\n\n`show` is the story. `report` is the short count plus the story. `verify` checks that nobody edited a row. `query` prints the raw records when you want the data.\n\n```bash\nnpx ebti show --events out/events.jsonl --asset USDC\nnpx ebti query --events out/events.jsonl --action swap\n```\n\n## What the demo says\n\n```text\n8 records.\n\nWhere they came from\n  Robinhood Chain — 4\n  Solana — 2\n  Brokerage file — 1\n  File — 1\n\nWhat happened\n  swap — 3\n  mint — 2\n  buy — 1\n  list — 1\n  sell — 1\n\nIn plain words\n2026-11-30 00:00 UTC — 7EqQ…F6nL on Solana swapped 2 SOL for 250 USDC.\n2026-11-30 00:01 UTC — 7EqQ…F6nL on Solana minted 1 WIDGET #1.\n2026-11-30 00:10 UTC — 0x11…1111 on Robinhood Chain minted 1 WIDGET #7.\n2026-11-30 00:11 UTC — 0x11…1111 on Robinhood Chain swapped 25 USDC for 0.001 ETH.\n2026-11-30 15:04 UTC — acct-1 in a brokerage file bought 10 AAPL for 25000 USD.\n```\n\nSOL is shown in SOL, not lamports. USDC is shown in USDC. ETH is shown in ETH. A stock with no decimals stays as the number in the file. Set `decimals` on the asset when you know them.\n\n## The record underneath\n\nThe sentence comes from one JSON record. `id` is a hash of that record. The sample below is the first Solana swap.\n\n```json\n{\n  \"id\": \"89fa49dc0383f184fec18af001d5ce51c2758ecb4e8a6a72cc52e7b2453ae378\",\n  \"venue\": \"solana\",\n  \"account\": \"7EqQdEULxWcraVx3mXKFjc84LhCkMG78XXQqHj3nF6nL\",\n  \"action\": \"swap\",\n  \"asset\": { \"kind\": \"token\", \"symbol\": \"USDC\", \"address\": \"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v\" },\n  \"amount\": \"250000000\",\n  \"quoteAs",
+        "dataSource": "github_api_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "hn-50788058-german-enigma-machine-walkthroug",
+        "kind": "show-hn-tool",
+        "sourceUrl": "https://raemond.com/enigma/",
+        "verifiedStats": {
+          "primaryValue": 126,
+          "primaryUnit": "points",
+          "secondaryValue": 10,
+          "secondaryUnit": "comments",
+          "label": "▲ 126 pts · 10 comments"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "German Enigma Machine Walkthrough",
+        "description": "Show HN: German Enigma Machine Walkthrough",
+        "language": "Web / Tool",
+        "license": "Web / Proprietary or OSS",
+        "createdAt": "2026-12-06T21:36:50Z",
+        "topics": [
+          "show-hn"
+        ],
+        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50788058",
+        "topLevelEntries": [],
+        "repoSignals": {
+          "hasTests": false,
+          "hasPackageManifest": [],
+          "hasSrcDir": false,
+          "hasCiWorkflows": false,
+          "hasDockerfile": false,
+          "entryCount": 0,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "",
+        "dataSource": "hn_algolia_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "hn-50772972-post-quantum-secure-boot-for-the",
+        "kind": "show-hn-tool",
+        "sourceUrl": "https://github.com/microtun/microtun-boot",
+        "verifiedStats": {
+          "primaryValue": 91,
+          "primaryUnit": "points",
+          "secondaryValue": 31,
+          "secondaryUnit": "comments",
+          "label": "▲ 91 pts · 31 comments"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "Post-quantum secure boot for the ESP32 and Pico 2",
+        "description": "Show HN: Post-quantum secure boot for the ESP32 and Pico 2",
+        "language": "Open-Source",
+        "license": "See GitHub",
+        "createdAt": "2026-12-05T12:50:49Z",
+        "topics": [
+          "show-hn"
+        ],
+        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50772972",
+        "topLevelEntries": [
+          ".github/",
+          ".gitignore",
+          "CONTRIBUTING.md",
+          "Cargo.lock",
+          "Cargo.toml",
+          "LICENSE",
+          "README.md",
+          "SECURITY.md",
+          "SIGNING.md",
+          "THREAT-MODEL.md",
+          "assets/",
+          "boards/",
+          "chips/",
+          "deny.toml",
+          "examples/",
+          "microtun-boot-build/",
+          "microtun-boot-core/",
+          "microtun-boot-esp/",
+          "microtun-boot-qemu/",
+          "microtun-boot-rp/",
+          "testing/",
+          "tools/"
+        ],
+        "repoSignals": {
+          "hasTests": false,
+          "hasPackageManifest": [
+            "Cargo.toml"
+          ],
+          "hasSrcDir": false,
+          "hasCiWorkflows": true,
+          "hasDockerfile": false,
+          "entryCount": 22,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "# microtun boot\n\n<p align=\"center\">\n  <img src=\"assets/microtun-boot-mascot.png\" alt=\"microtun boot mascot: a microchip superhero with a security shield climbing toward an upgrade arrow\" width=\"280\">\n</p>\n\nA secure boot bootloader written in Rust, using\n[MCUboot](https://github.com/mcu-tools/mcuboot)'s on-flash formats (image\nheader, TLVs, trailer) with a post-quantum signature. On every boot it\nauthenticates the application before starting it, carries out any pending\nupgrade, and never boots an image that fails verification.\n\n- **Signatures:** FN-DSA-512 over SHA-256 only (pre-standard FIPS 206 draft). Images\n  are built by `imgtool` and signed by the board tools through\n  [microtun-signer](SIGNING.md). Encrypted and compressed images are rejected.\n- **Upgrade strategies:** swap-using-scratch (test/permanent, revert,\n  power-fail resume), overwrite-only, direct-XIP with or without revert.\n- **Policy:** downgrade prevention, minimum version, hardware security counter\n  (anti-rollback), imgtool `--vid`/`--cid`.\n- **Boards:** ESP32-C3, ESP32-C5, ESP32-C6, RP2350 Pico 2 / Pico 2 W and\n  QEMU (tests only); see the [board index](boards/README.md).\n\nmicrotun boot is an experimental prototype and an independent project, not\naffiliated with MCUboot. Read [SECURITY.md](SECURITY.md) and\n[THREAT-MODEL.md](THREAT-MODEL.md) before using it in a product.\n\n## Where to start\n\n- **Run an application on a released bootloader:** follow a\n  [blinky example](examples/README.md).\n- **Build and flash your own bootloader:** follow the\n  [board index](boards/README.md).\n- **Try it without hardware:** use the [QEMU board](boards/qemu/README.md).\n\n## Requirements\n\nYou need Rust **1.95+**, `imgtool` and the\n[microtun-signer](https://github.com/microtun/microtun-signer) CLI (0.18+) on\nyour `PATH`. Each board README lists its Rust target and any extra tools.\n\n```sh\npython3 -m pip install imgtool\ncargo test            # host-side tests; no hardware needed\n```\n\nAll signing goes through `microtun-signer`, using development keys on your\nmachine by default or a signer service for release keys. See\n[SIGNING.md](SIGNING.md).\n\n## Building\n\nBuild embedded images from inside a board or example directory, which selects\nthe right target. `cargo run --release` there builds, signs and flashes;\n`NO_FLASH=1` stops after signing:\n\n```sh\ncd boards/esp32-c3-mini-1/firmware\nNO_FLASH=1 cargo run --release\n```\n\nNever use `cargo build --workspace` for embedded images: it mixes incompatible\ntargets.\n\n## Repository layout\n\n| Path | Contents |\n|---|---|\n| [`microtun-boot-core`](microtun-boot-core/README.md) | Platform-independent boot logic and the application-side updater |\n| [`microtun-boot-esp`](microtun-boot-esp/README.md), [`microtun-boot-rp`](microtun-boot-rp/README.md), [`microtun-boot-qemu`](microtun-boot-qemu/README.md) | Platform crates for bootloaders and applications, each with its host tool in its own `tools/` subdirectory |\n| [`microtun-boot-build`](microtun-boot-build/README.md) | `buil",
+        "dataSource": "hn_algolia_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "hn-50765469-plastic-disk-force-chain-simulat",
+        "kind": "show-hn-tool",
+        "sourceUrl": "https://forcechains.jkool.dev/",
+        "verifiedStats": {
+          "primaryValue": 49,
+          "primaryUnit": "points",
+          "secondaryValue": 15,
+          "secondaryUnit": "comments",
+          "label": "▲ 49 pts · 15 comments"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "runpod",
+        "providerName": "RunPod",
+        "defaultCtaLabel": "前往 RunPod 租用"
+      },
+      "auditContext": {
+        "title": "Plastic disk force chain simulator",
+        "description": "I watched a video from Steve Mould about how stresses in plastic disk can be visualized with a polarizer filter and decided to work with codex and gemini to create a webapp that shows the process. You can add disks or increase pressure and see how the force redistibutes itself th",
+        "language": "Web / Tool",
+        "license": "Web / Proprietary or OSS",
+        "createdAt": "2026-12-04T19:15:57Z",
+        "topics": [
+          "show-hn"
+        ],
+        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50765469",
+        "topLevelEntries": [],
+        "repoSignals": {
+          "hasTests": false,
+          "hasPackageManifest": [],
+          "hasSrcDir": false,
+          "hasCiWorkflows": false,
+          "hasDockerfile": false,
+          "entryCount": 0,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "I watched a video from Steve Mould about how stresses in plastic disk can be visualized with a polarizer filter and decided to work with codex and gemini to create a webapp that shows the process. You can add disks or increase pressure and see how the force redistibutes itself through the pile.",
+        "dataSource": "hn_algolia_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "hn-50778122-d20-bench-code-graded-benchmar",
+        "kind": "show-hn-tool",
+        "sourceUrl": "https://d20bench.com",
+        "verifiedStats": {
+          "primaryValue": 33,
+          "primaryUnit": "points",
+          "secondaryValue": 2,
+          "secondaryUnit": "comments",
+          "label": "▲ 33 pts · 2 comments"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "D20 Bench – Code-Graded Benchmark for LLMs as 5E Game Masters",
+        "description": "Show HN: D20 Bench – Code-Graded Benchmark for LLMs as 5E Game Masters",
+        "language": "Web / Tool",
+        "license": "Web / Proprietary or OSS",
+        "createdAt": "2026-12-05T21:38:56Z",
+        "topics": [
+          "show-hn"
+        ],
+        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50778122",
+        "topLevelEntries": [],
+        "repoSignals": {
+          "hasTests": false,
+          "hasPackageManifest": [],
+          "hasSrcDir": false,
+          "hasCiWorkflows": false,
+          "hasDockerfile": false,
+          "entryCount": 0,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "",
+        "dataSource": "hn_algolia_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "hn-50784033-rootbar-a-bar-above-the-macos",
+        "kind": "show-hn-tool",
+        "sourceUrl": "https://rootbar.app/",
+        "verifiedStats": {
+          "primaryValue": 32,
+          "primaryUnit": "points",
+          "secondaryValue": 20,
+          "secondaryUnit": "comments",
+          "label": "▲ 32 pts · 20 comments"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "Rootbar – A bar above the macOS Dock that sorts windows by project",
+        "description": "Show HN: Rootbar – A bar above the macOS Dock that sorts windows by project",
+        "language": "Web / Tool",
+        "license": "Web / Proprietary or OSS",
+        "createdAt": "2026-12-06T14:23:59Z",
+        "topics": [
+          "show-hn"
+        ],
+        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50784033",
+        "topLevelEntries": [],
+        "repoSignals": {
+          "hasTests": false,
+          "hasPackageManifest": [],
+          "hasSrcDir": false,
+          "hasCiWorkflows": false,
+          "hasDockerfile": false,
+          "entryCount": 0,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "",
+        "dataSource": "hn_algolia_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "hn-50785564-opsh-a-terminal-ai-assistant-f",
+        "kind": "show-hn-tool",
+        "sourceUrl": "https://opsh.dev/",
+        "verifiedStats": {
+          "primaryValue": 30,
+          "primaryUnit": "points",
+          "secondaryValue": 18,
+          "secondaryUnit": "comments",
+          "label": "▲ 30 pts · 18 comments"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "Opsh – A terminal AI assistant for Linux servers over SSH",
+        "description": "Show HN: Opsh – A terminal AI assistant for Linux servers over SSH",
+        "language": "Web / Tool",
+        "license": "Web / Proprietary or OSS",
+        "createdAt": "2026-12-06T17:20:26Z",
+        "topics": [
+          "show-hn"
+        ],
+        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50785564",
+        "topLevelEntries": [],
+        "repoSignals": {
+          "hasTests": false,
+          "hasPackageManifest": [],
+          "hasSrcDir": false,
+          "hasCiWorkflows": false,
+          "hasDockerfile": false,
+          "entryCount": 0,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "",
+        "dataSource": "hn_algolia_live"
+      }
+    }
+  ]
+}

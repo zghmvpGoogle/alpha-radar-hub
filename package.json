@@ -12,7 +12,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "fetch:pricing": "node scripts/fetch-pricing.mjs",
+    "fetch:radar": "node scripts/fetch-radar.mjs",
     "grok:prepare-comparisons": "node scripts/prepare-grok-comparisons.mjs",
+    "grok:prepare-radar": "node scripts/prepare-grok-radar.mjs",
+    "publish:telegram": "node scripts/publish-telegram.mjs",
     "validate": "node scripts/validate-curated.mjs",
     "check:grok-boundary": "node scripts/check-grok-boundary.mjs"
   },

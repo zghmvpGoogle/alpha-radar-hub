@@ -5,13 +5,24 @@ import {
   formatUtcDate,
   getCuratedComparisons,
   getGpuSnapshot,
+  getLatestRadarIssue,
   getLlmSnapshot,
   withBase,
+  type RadarVerdictTag,
 } from '../lib/data';
 
 const gpuSnap = getGpuSnapshot();
 const llmSnap = getLlmSnapshot();
 const comparisons = getCuratedComparisons();
+const latestRadar = getLatestRadarIssue();
+const featuredRadarEntries = (latestRadar?.entries ?? []).slice(0, 6);
+
+const radarVerdictLabels: Record<RadarVerdictTag, { label: string; cls: string }> = {
+  'hardcore-alpha': { label: '硬核黑马', cls: 'badge-live' },
+  'practical-tool': { label: '实用利器', cls: 'badge-accent' },
+  'watch-only': { label: '观望观察', cls: 'badge-seed' },
+  'wrapper-warning': { label: '套壳排雷', cls: 'badge-danger' },
+};
 
 const cheapest4090 = gpuSnap.summaryByGpu.find((g) => g.gpuModel === 'RTX 4090');
 const cheapestA100 = gpuSnap.summaryByGpu.find((g) => g.gpuModel === 'A100 80GB');
@@ -28,11 +39,11 @@ const deepseekV3 = llmSnap.models.find((m) => m.id === 'deepseek-chat') ?? cheap
   currentPath="/"
 >
   <section class="page-hero">
-    <span class="eyebrow">阶段一 · 确定性算力与 API 情报底座</span>
-    <h1>云算力 GPU 与 AI API 实时性价比雷达</h1>
+    <span class="eyebrow">阶段一 &amp; 阶段二 · 确定性算力底座 + 早期开源黑马雷达</span>
+    <h1>云算力 GPU、AI API 性价比与开源黑马雷达</h1>
     <p class="lead">
-      聚合 {gpuSnap.meta.totalOffers} 条多云 GPU 报价（{gpuSnap.meta.liveProvidersSucceeded.length} 家云厂商实时拉取）与{' '}
-      {llmSnap.meta.selectedCount} 款主流 LLM API 官方价格，用确定性数学模型帮你算出每一分钱的算力最优解。
+      聚合 {gpuSnap.meta.totalOffers} 条多云 GPU 报价（{gpuSnap.meta.liveProvidersSucceeded.length} 家云厂商实时拉取）、{' '}
+      {llmSnap.meta.selectedCount} 款主流 LLM API 官方价格，以及每日防套壳审计的早期开源黑马雷达，帮你算出每一分钱的算力最优解。
     </p>
   </section>
 
@@ -169,21 +180,96 @@ const deepseekV3 = llmSnap.models.find((m) => m.id === 'deepseek-chat') ?? cheap
     }
   </section>
 
+  {
+    latestRadar && (
+      <>
+        <div class="section-header">
+          <div>
+            <h2>开源黑马与限免雷达 · 最新一期（{latestRadar.date}）</h2>
+            <p>{latestRadar.dailySummary}</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+            <a href={withBase('/radar/rss.xml')} style="font-size: 0.84rem; font-weight: 600;">
+              RSS 订阅
+            </a>
+            <a href={withBase('/radar/')} style="font-size: 0.86rem; font-weight: 600;">
+              进入完整雷达筛选 →
+            </a>
+          </div>
+        </div>
+
+        <section class="card-grid cols-3" aria-label="最新一期开源黑马与限免雷达精选">
+          {featuredRadarEntries.map((entry) => {
+            const vMeta = radarVerdictLabels[entry.verdictTag];
+            return (
+              <article
+                class="card card-interactive"
+                style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;"
+              >
+                <div>
+                  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px;">
+                    <span class={`badge ${vMeta.cls}`}>{vMeta.label}</span>
+                    <span class="badge badge-spot mono">{entry.verifiedStats.label}</span>
+                  </div>
+                  <h3 style="margin-bottom: 8px; overflow-wrap: anywhere;">
+                    <a
+                      href={entry.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style="color: var(--text);"
+                    >
+                      {entry.title}
+                    </a>
+                  </h3>
+                  <p class="text-muted" style="font-size: 0.85rem; margin: 0 0 10px;">
+                    {entry.oneLinePitch}
+                  </p>
+                  <div class="radar-tags">
+                    <span class="radar-tag">防套壳指数 {entry.wrapperRiskScore}/10</span>
+                    {entry.tags.slice(0, 3).map((tag) => (
+                      <span class="radar-tag">#{tag}</span>
+                    ))}
+                  </div>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border);">
+                  <a
+                    class="btn btn-secondary btn-sm"
+                    href={entry.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    原项目 ↗
+                  </a>
+                  <a class="btn btn-primary btn-sm" href={withBase('/radar/')}>
+                    查看审计详情 →
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </section>
+      </>
+    )
+  }
+
   <div class="section-header">
     <div>
-      <h2>路线图预告（阶段二 &amp; 阶段三）</h2>
+      <h2>下一阶段路线图（阶段三预告）</h2>
       <p>持续扩展面向开发者的开源与技术雷达生态</p>
     </div>
   </div>
 
   <section class="card-grid cols-2">
     <article class="card">
-      <span class="badge badge-spot" style="margin-bottom: 8px;">Stage 2 · 即将上线</span>
-      <h3>开源黑马雷达（Early-Alpha Open-Source Radar）</h3>
+      <span class="badge badge-live" style="margin-bottom: 8px;">Stage 2 · 已上线</span>
+      <h3>开源黑马与限免工具雷达（静态归档 + RSS + Telegram）</h3>
       <p class="text-muted" style="font-size: 0.88rem; margin: 0 0 12px;">
-        每日追踪 GitHub 新锐推理引擎、量化框架与 AI Infra 项目的 Star 增速、社区活跃度与可落地性评分。
+        基于 GitHub REST API 与 Show HN 官方信号源，结合顶层代码树做防套壳审计，支持零风控 RSS 与 Telegram Bot 频道推送。
       </p>
-      <a class="btn btn-secondary btn-sm" href={withBase('/radar/')}>查看阶段二预告 →</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <a class="btn btn-primary btn-sm" href={withBase('/radar/')}>打开开源雷达 →</a>
+        <a class="btn btn-secondary btn-sm" href={withBase('/radar/rss.xml')}>订阅 RSS 2.0</a>
+      </div>
     </article>
 
     <article class="card">

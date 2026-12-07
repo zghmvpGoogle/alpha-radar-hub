@@ -1,5 +1,8 @@
 {
   "utmSource": "alpha-radar-hub",
+  "channels": {
+    "telegramUrl": ""
+  },
   "providers": {
     "runpod": {
       "id": "runpod",

@@ -60,3 +60,38 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  notify-telegram:
+    name: Optional Telegram Radar Push
+    runs-on: ubuntu-latest
+    needs: deploy
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect latest radar issue date
+        id: radar_meta
+        run: |
+          LATEST_DATE=$(ls -1 data/curated/radar/*.json 2>/dev/null | sort | tail -n 1 | xargs -r basename -s .json || true)
+          echo "latest_date=${LATEST_DATE}" >> "$GITHUB_OUTPUT"
+
+      - name: Restore Telegram publish deduplication state
+        if: steps.radar_meta.outputs.latest_date != ''
+        uses: actions/cache@v4
+        with:
+          path: .cache/telegram-last-published.json
+          key: telegram-radar-sent-${{ steps.radar_meta.outputs.latest_date }}
+          restore-keys: |
+            telegram-radar-sent-
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Publish latest radar issue to Telegram (if secrets configured)
+        if: steps.radar_meta.outputs.latest_date != ''
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/publish-telegram.mjs --date "${{ steps.radar_meta.outputs.latest_date }}" --state-file .cache/telegram-last-published.json

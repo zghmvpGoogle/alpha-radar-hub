@@ -18,8 +18,13 @@ export interface SponsorConfig {
   enabled: boolean;
 }
 
+export interface ChannelsConfig {
+  telegramUrl?: string;
+}
+
 export interface MonetizationConfig {
   utmSource: string;
+  channels?: ChannelsConfig;
   providers: Record<string, ProviderMonetizationConfig>;
   sponsors: SponsorConfig[];
 }
@@ -63,6 +68,10 @@ export function getProviderConfig(
 
 export function getSponsors(config: MonetizationConfig = DEFAULT_CONFIG): SponsorConfig[] {
   return (config.sponsors ?? []).filter((item) => item.enabled && Boolean(item.url?.trim()));
+}
+
+export function getTelegramChannelUrl(config: MonetizationConfig = DEFAULT_CONFIG): string {
+  return (config.channels?.telegramUrl || '').trim();
 }
 
 /**
