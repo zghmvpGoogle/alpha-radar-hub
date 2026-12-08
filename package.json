@@ -21,6 +21,7 @@
     "grok:prepare-prewarm": "node scripts/prepare-grok-prewarm.mjs",
     "gateway:start": "node packages/live-gateway/src/server.mjs",
     "gateway:keys": "node scripts/gateway-keys.mjs",
+    "gateway:vouchers": "node scripts/gateway-vouchers.mjs",
     "gateway:install-launchd": "node scripts/install-gateway-launchd.mjs",
     "gateway:nps": "node scripts/nps-tunnel-ctl.mjs",
     "cards:render-png": "node scripts/render-social-cards.mjs",

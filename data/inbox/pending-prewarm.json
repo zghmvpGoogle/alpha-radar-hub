@@ -1,11 +1,18 @@
 {
   "meta": {
     "module": "module-6-prewarmed-audits",
-    "generatedAt": "2026-12-07T13:39:57.390Z",
-    "date": "2026-12-07",
-    "totalCandidates": 14,
-    "pendingCount": 11,
-    "doneCount": 3,
+    "generatedAt": "2026-12-08T02:46:21.310Z",
+    "date": "2026-12-08",
+    "radarSnapshotFetchedAt": "2026-12-07T13:39:46.031Z",
+    "totalCandidates": 31,
+    "pendingCount": 27,
+    "doneCount": 4,
+    "existingSlugs": [
+      "alpha-radar-hub-seo-geo",
+      "docs-anthropic-com-seo-geo",
+      "openai-mcpfs-repo",
+      "vllm-project-vllm-repo"
+    ],
     "allowedProviderIds": [
       "anthropic",
       "appsumo",
@@ -42,41 +49,12 @@
   },
   "items": [
     {
-      "slug": "alpha-radar-hub-seo-geo",
-      "kind": "seo-geo",
-      "target": "https://alpha.19970128.xyz/",
-      "suggestedTitle": "Alpha Radar Hub 官网 AI-SEO 与 GEO 预热体检",
-      "recommendedProviderId": "runpod",
-      "status": "done",
-      "existingUpdatedAt": "2026-12-07",
-      "outputPath": "data/curated/prewarmed-audits/alpha-radar-hub-seo-geo.json",
-      "lockedFields": {
-        "slug": "alpha-radar-hub-seo-geo",
-        "kind": "seo-geo",
-        "target": "https://alpha.19970128.xyz/"
-      }
-    },
-    {
-      "slug": "docs-anthropic-com-seo-geo",
-      "kind": "seo-geo",
-      "target": "https://docs.anthropic.com/",
-      "suggestedTitle": "Anthropic Claude 开发者文档站 AI-SEO 与 GEO 预热体检",
-      "recommendedProviderId": "anthropic",
-      "status": "done",
-      "existingUpdatedAt": "2026-12-07",
-      "outputPath": "data/curated/prewarmed-audits/docs-anthropic-com-seo-geo.json",
-      "lockedFields": {
-        "slug": "docs-anthropic-com-seo-geo",
-        "kind": "seo-geo",
-        "target": "https://docs.anthropic.com/"
-      }
-    },
-    {
       "slug": "openrouter-ai-seo-geo",
       "kind": "seo-geo",
       "target": "https://openrouter.ai/",
       "suggestedTitle": "OpenRouter 模型聚合网关 AI-SEO 与 GEO 预热体检",
       "recommendedProviderId": "openrouter",
+      "source": "seed",
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/openrouter-ai-seo-geo.json",
@@ -92,6 +70,7 @@
       "target": "https://www.runpod.io/",
       "suggestedTitle": "RunPod 云 GPU 平台官网 AI-SEO 与 GEO 预热体检",
       "recommendedProviderId": "runpod",
+      "source": "seed",
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/runpod-io-seo-geo.json",
@@ -107,6 +86,7 @@
       "target": "https://www.deepseek.com/",
       "suggestedTitle": "DeepSeek 官网 AI-SEO 与 GEO 预热体检",
       "recommendedProviderId": "deepseek",
+      "source": "seed",
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/deepseek-com-seo-geo.json",
@@ -117,26 +97,12 @@
       }
     },
     {
-      "slug": "vllm-project-vllm-repo",
-      "kind": "github-repo",
-      "target": "vllm-project/vllm",
-      "suggestedTitle": "vLLM 推理引擎仓库防套壳审计与云 GPU 部署预热档案",
-      "recommendedProviderId": "vastai",
-      "status": "done",
-      "existingUpdatedAt": "2026-12-07",
-      "outputPath": "data/curated/prewarmed-audits/vllm-project-vllm-repo.json",
-      "lockedFields": {
-        "slug": "vllm-project-vllm-repo",
-        "kind": "github-repo",
-        "target": "vllm-project/vllm"
-      }
-    },
-    {
       "slug": "sgl-project-sglang-repo",
       "kind": "github-repo",
       "target": "sgl-project/sglang",
       "suggestedTitle": "SGLang 高性能推理框架仓库防套壳审计预热档案",
       "recommendedProviderId": "runpod",
+      "source": "seed",
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/sgl-project-sglang-repo.json",
@@ -152,6 +118,7 @@
       "target": "ggml-org/llama.cpp",
       "suggestedTitle": "llama.cpp 端侧与边缘推理引擎防套壳审计预热档案",
       "recommendedProviderId": "hetzner",
+      "source": "seed",
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/ggml-org-llama-cpp-repo.json",
@@ -162,11 +129,384 @@
       }
     },
     {
+      "slug": "wrong-nebula-sculta-repo",
+      "kind": "github-repo",
+      "target": "wrong-nebula/sculta",
+      "suggestedTitle": "wrong-nebula/sculta 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-wrong-nebula-sculta",
+      "stars": 12234,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/wrong-nebula-sculta-repo.json",
+      "lockedFields": {
+        "slug": "wrong-nebula-sculta-repo",
+        "kind": "github-repo",
+        "target": "wrong-nebula/sculta"
+      }
+    },
+    {
+      "slug": "larpcity-larp-repo",
+      "kind": "github-repo",
+      "target": "larpcity/larp",
+      "suggestedTitle": "larpcity/larp 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-larpcity-larp",
+      "stars": 7892,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/larpcity-larp-repo.json",
+      "lockedFields": {
+        "slug": "larpcity-larp-repo",
+        "kind": "github-repo",
+        "target": "larpcity/larp"
+      }
+    },
+    {
+      "slug": "mxhm11cr-wsm-repo",
+      "kind": "github-repo",
+      "target": "mxhm11cr/WSM",
+      "suggestedTitle": "mxhm11cr/WSM 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-mxhm11cr-wsm",
+      "stars": 4805,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/mxhm11cr-wsm-repo.json",
+      "lockedFields": {
+        "slug": "mxhm11cr-wsm-repo",
+        "kind": "github-repo",
+        "target": "mxhm11cr/WSM"
+      }
+    },
+    {
+      "slug": "ibelick-skills-repo",
+      "kind": "github-repo",
+      "target": "ibelick/skills",
+      "suggestedTitle": "ibelick/skills 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-ibelick-skills",
+      "stars": 2244,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/ibelick-skills-repo.json",
+      "lockedFields": {
+        "slug": "ibelick-skills-repo",
+        "kind": "github-repo",
+        "target": "ibelick/skills"
+      }
+    },
+    {
+      "slug": "luka0x12-lyra-repo",
+      "kind": "github-repo",
+      "target": "luka0x12/Lyra",
+      "suggestedTitle": "luka0x12/Lyra 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-luka0x12-lyra",
+      "stars": 1780,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/luka0x12-lyra-repo.json",
+      "lockedFields": {
+        "slug": "luka0x12-lyra-repo",
+        "kind": "github-repo",
+        "target": "luka0x12/Lyra"
+      }
+    },
+    {
+      "slug": "hkuds-game-anything-repo",
+      "kind": "github-repo",
+      "target": "HKUDS/Game-Anything",
+      "suggestedTitle": "HKUDS/Game-Anything 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-hkuds-game-anything",
+      "stars": 1749,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/hkuds-game-anything-repo.json",
+      "lockedFields": {
+        "slug": "hkuds-game-anything-repo",
+        "kind": "github-repo",
+        "target": "HKUDS/Game-Anything"
+      }
+    },
+    {
+      "slug": "okimesem1983-blender-ai-mcp-addon-repo",
+      "kind": "github-repo",
+      "target": "okimesem1983/blender-ai-mcp-addon",
+      "suggestedTitle": "okimesem1983/blender-ai-mcp-addon 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-okimesem1983-blender-ai-mcp-addon",
+      "stars": 1581,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/okimesem1983-blender-ai-mcp-addon-repo.json",
+      "lockedFields": {
+        "slug": "okimesem1983-blender-ai-mcp-addon-repo",
+        "kind": "github-repo",
+        "target": "okimesem1983/blender-ai-mcp-addon"
+      }
+    },
+    {
+      "slug": "futureppo-fuck-baidunetdisk-repo",
+      "kind": "github-repo",
+      "target": "Futureppo/fuck_baidunetdisk",
+      "suggestedTitle": "Futureppo/fuck_baidunetdisk 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-futureppo-fuck-baidunetdisk",
+      "stars": 1356,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/futureppo-fuck-baidunetdisk-repo.json",
+      "lockedFields": {
+        "slug": "futureppo-fuck-baidunetdisk-repo",
+        "kind": "github-repo",
+        "target": "Futureppo/fuck_baidunetdisk"
+      }
+    },
+    {
+      "slug": "paipiange-uncensored-nsfw-ai-zh-repo",
+      "kind": "github-repo",
+      "target": "paipiange/uncensored-nsfw-ai-zh",
+      "suggestedTitle": "paipiange/uncensored-nsfw-ai-zh 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-paipiange-uncensored-nsfw-ai-zh",
+      "stars": 1342,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/paipiange-uncensored-nsfw-ai-zh-repo.json",
+      "lockedFields": {
+        "slug": "paipiange-uncensored-nsfw-ai-zh-repo",
+        "kind": "github-repo",
+        "target": "paipiange/uncensored-nsfw-ai-zh"
+      }
+    },
+    {
+      "slug": "xikhar-pixelcore-repo",
+      "kind": "github-repo",
+      "target": "xikhar/pixelcore",
+      "suggestedTitle": "xikhar/pixelcore 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-xikhar-pixelcore",
+      "stars": 1298,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/xikhar-pixelcore-repo.json",
+      "lockedFields": {
+        "slug": "xikhar-pixelcore-repo",
+        "kind": "github-repo",
+        "target": "xikhar/pixelcore"
+      }
+    },
+    {
+      "slug": "lumineresearch-lumine2-repo",
+      "kind": "github-repo",
+      "target": "LumineResearch/Lumine2",
+      "suggestedTitle": "LumineResearch/Lumine2 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-lumineresearch-lumine2",
+      "stars": 1278,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/lumineresearch-lumine2-repo.json",
+      "lockedFields": {
+        "slug": "lumineresearch-lumine2-repo",
+        "kind": "github-repo",
+        "target": "LumineResearch/Lumine2"
+      }
+    },
+    {
+      "slug": "seearms-keystone-repo",
+      "kind": "github-repo",
+      "target": "seeARMS/keystone",
+      "suggestedTitle": "seeARMS/keystone 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-seearms-keystone",
+      "stars": 1252,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/seearms-keystone-repo.json",
+      "lockedFields": {
+        "slug": "seearms-keystone-repo",
+        "kind": "github-repo",
+        "target": "seeARMS/keystone"
+      }
+    },
+    {
+      "slug": "echostretch-kstuff-ng-repo",
+      "kind": "github-repo",
+      "target": "EchoStretch/kstuff-ng",
+      "suggestedTitle": "EchoStretch/kstuff-ng 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-echostretch-kstuff-ng",
+      "stars": 1240,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/echostretch-kstuff-ng-repo.json",
+      "lockedFields": {
+        "slug": "echostretch-kstuff-ng-repo",
+        "kind": "github-repo",
+        "target": "EchoStretch/kstuff-ng"
+      }
+    },
+    {
+      "slug": "weavon-weavon-repo",
+      "kind": "github-repo",
+      "target": "weavon/weavon",
+      "suggestedTitle": "weavon/weavon 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "hn-50762625-weavon-99-93-pandoc-in-9-3-mb",
+      "stars": 348,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/weavon-weavon-repo.json",
+      "lockedFields": {
+        "slug": "weavon-weavon-repo",
+        "kind": "github-repo",
+        "target": "weavon/weavon"
+      }
+    },
+    {
+      "slug": "raemond-com-enigma-seo-geo",
+      "kind": "seo-geo",
+      "target": "https://raemond.com/enigma/",
+      "suggestedTitle": "German Enigma Machine Walkthrough 官网 AI-SEO 与 GEO 预热体检",
+      "recommendedProviderId": "openrouter",
+      "source": "radar-candidates",
+      "radarCandidateId": "hn-50788058-german-enigma-machine-walkthroug",
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/raemond-com-enigma-seo-geo.json",
+      "lockedFields": {
+        "slug": "raemond-com-enigma-seo-geo",
+        "kind": "seo-geo",
+        "target": "https://raemond.com/enigma/"
+      }
+    },
+    {
+      "slug": "microtun-microtun-boot-repo",
+      "kind": "github-repo",
+      "target": "microtun/microtun-boot",
+      "suggestedTitle": "microtun/microtun-boot 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "hn-50772972-post-quantum-secure-boot-for-the",
+      "stars": 92,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/microtun-microtun-boot-repo.json",
+      "lockedFields": {
+        "slug": "microtun-microtun-boot-repo",
+        "kind": "github-repo",
+        "target": "microtun/microtun-boot"
+      }
+    },
+    {
+      "slug": "forcechains-jkool-dev-seo-geo",
+      "kind": "seo-geo",
+      "target": "https://forcechains.jkool.dev/",
+      "suggestedTitle": "Plastic disk force chain simulator 官网 AI-SEO 与 GEO 预热体检",
+      "recommendedProviderId": "openrouter",
+      "source": "radar-candidates",
+      "radarCandidateId": "hn-50765469-plastic-disk-force-chain-simulat",
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/forcechains-jkool-dev-seo-geo.json",
+      "lockedFields": {
+        "slug": "forcechains-jkool-dev-seo-geo",
+        "kind": "seo-geo",
+        "target": "https://forcechains.jkool.dev/"
+      }
+    },
+    {
+      "slug": "offlaneai-com-seo-geo",
+      "kind": "seo-geo",
+      "target": "https://offlaneai.com/",
+      "suggestedTitle": "AI tools that run in browser via WebGPU with no  官网 AI-SEO 与 GEO 预热体检",
+      "recommendedProviderId": "openrouter",
+      "source": "radar-candidates",
+      "radarCandidateId": "hn-50766754-ai-tools-that-run-in-browser-via",
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/offlaneai-com-seo-geo.json",
+      "lockedFields": {
+        "slug": "offlaneai-com-seo-geo",
+        "kind": "seo-geo",
+        "target": "https://offlaneai.com/"
+      }
+    },
+    {
+      "slug": "d20bench-com-seo-geo",
+      "kind": "seo-geo",
+      "target": "https://d20bench.com/",
+      "suggestedTitle": "D20 Bench – Code-Graded Benchmark for LLMs as 5E 官网 AI-SEO 与 GEO 预热体检",
+      "recommendedProviderId": "openrouter",
+      "source": "radar-candidates",
+      "radarCandidateId": "hn-50778122-d20-bench-code-graded-benchmar",
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/d20bench-com-seo-geo.json",
+      "lockedFields": {
+        "slug": "d20bench-com-seo-geo",
+        "kind": "seo-geo",
+        "target": "https://d20bench.com/"
+      }
+    },
+    {
+      "slug": "rootbar-app-seo-geo",
+      "kind": "seo-geo",
+      "target": "https://rootbar.app/",
+      "suggestedTitle": "Rootbar – A bar above the macOS Dock that sorts  官网 AI-SEO 与 GEO 预热体检",
+      "recommendedProviderId": "openrouter",
+      "source": "radar-candidates",
+      "radarCandidateId": "hn-50784033-rootbar-a-bar-above-the-macos",
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/rootbar-app-seo-geo.json",
+      "lockedFields": {
+        "slug": "rootbar-app-seo-geo",
+        "kind": "seo-geo",
+        "target": "https://rootbar.app/"
+      }
+    },
+    {
+      "slug": "opsh-dev-seo-geo",
+      "kind": "seo-geo",
+      "target": "https://opsh.dev/",
+      "suggestedTitle": "Opsh – A terminal AI assistant for Linux servers 官网 AI-SEO 与 GEO 预热体检",
+      "recommendedProviderId": "openrouter",
+      "source": "radar-candidates",
+      "radarCandidateId": "hn-50785564-opsh-a-terminal-ai-assistant-f",
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/opsh-dev-seo-geo.json",
+      "lockedFields": {
+        "slug": "opsh-dev-seo-geo",
+        "kind": "seo-geo",
+        "target": "https://opsh.dev/"
+      }
+    },
+    {
       "slug": "wrong-nebula-forma-repo",
       "kind": "github-repo",
       "target": "wrong-nebula/forma",
       "suggestedTitle": "wrong-nebula/forma 开源黑马仓库防套壳预热审计档案",
       "recommendedProviderId": "runpod",
+      "source": "curated-radar",
       "radarAnchor": {
         "id": "gh-wrong-nebula-forma",
         "wrapperRiskScore": 1,
@@ -186,141 +526,6 @@
         "slug": "wrong-nebula-forma-repo",
         "kind": "github-repo",
         "target": "wrong-nebula/forma"
-      }
-    },
-    {
-      "slug": "openai-mcpfs-repo",
-      "kind": "github-repo",
-      "target": "openai/mcpfs",
-      "suggestedTitle": "openai/mcpfs 开源黑马仓库防套壳预热审计档案",
-      "recommendedProviderId": "openrouter",
-      "radarAnchor": {
-        "id": "gh-openai-mcpfs",
-        "wrapperRiskScore": 1,
-        "verdictTag": "hardcore-alpha",
-        "verifiedStats": {
-          "primaryValue": 2729,
-          "primaryUnit": "stars",
-          "secondaryValue": 505.4,
-          "secondaryUnit": "stars/day",
-          "label": "★ 2,729 · 505.4/day"
-        }
-      },
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/openai-mcpfs-repo.json",
-      "lockedFields": {
-        "slug": "openai-mcpfs-repo",
-        "kind": "github-repo",
-        "target": "openai/mcpfs"
-      }
-    },
-    {
-      "slug": "luka0x12-lyra-repo",
-      "kind": "github-repo",
-      "target": "luka0x12/Lyra",
-      "suggestedTitle": "luka0x12/Lyra 开源黑马仓库防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "radarAnchor": {
-        "id": "gh-luka0x12-lyra",
-        "wrapperRiskScore": 2,
-        "verdictTag": "hardcore-alpha",
-        "verifiedStats": {
-          "primaryValue": 1752,
-          "primaryUnit": "stars",
-          "secondaryValue": 389.3,
-          "secondaryUnit": "stars/day",
-          "label": "★ 1,752 · 389.3/day"
-        }
-      },
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/luka0x12-lyra-repo.json",
-      "lockedFields": {
-        "slug": "luka0x12-lyra-repo",
-        "kind": "github-repo",
-        "target": "luka0x12/Lyra"
-      }
-    },
-    {
-      "slug": "seearms-keystone-repo",
-      "kind": "github-repo",
-      "target": "seeARMS/keystone",
-      "suggestedTitle": "seeARMS/keystone 开源黑马仓库防套壳预热审计档案",
-      "recommendedProviderId": "vastai",
-      "radarAnchor": {
-        "id": "gh-seearms-keystone",
-        "wrapperRiskScore": 3,
-        "verdictTag": "practical-tool",
-        "verifiedStats": {
-          "primaryValue": 1232,
-          "primaryUnit": "stars",
-          "secondaryValue": 224,
-          "secondaryUnit": "stars/day",
-          "label": "★ 1,232 · 224/day"
-        }
-      },
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/seearms-keystone-repo.json",
-      "lockedFields": {
-        "slug": "seearms-keystone-repo",
-        "kind": "github-repo",
-        "target": "seeARMS/keystone"
-      }
-    },
-    {
-      "slug": "ibelick-skills-repo",
-      "kind": "github-repo",
-      "target": "ibelick/skills",
-      "suggestedTitle": "ibelick/skills 开源黑马仓库防套壳预热审计档案",
-      "recommendedProviderId": "anthropic",
-      "radarAnchor": {
-        "id": "gh-ibelick-skills",
-        "wrapperRiskScore": 6,
-        "verdictTag": "watch-only",
-        "verifiedStats": {
-          "primaryValue": 2094,
-          "primaryUnit": "stars",
-          "secondaryValue": 299.1,
-          "secondaryUnit": "stars/day",
-          "label": "★ 2,094 · 299.1/day"
-        }
-      },
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/ibelick-skills-repo.json",
-      "lockedFields": {
-        "slug": "ibelick-skills-repo",
-        "kind": "github-repo",
-        "target": "ibelick/skills"
-      }
-    },
-    {
-      "slug": "okimesem1983-blender-ai-mcp-addon-repo",
-      "kind": "github-repo",
-      "target": "okimesem1983/blender-ai-mcp-addon",
-      "suggestedTitle": "okimesem1983/blender-ai-mcp-addon 开源黑马仓库防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "radarAnchor": {
-        "id": "gh-okimesem1983-blender-ai-mcp-addon",
-        "wrapperRiskScore": 9,
-        "verdictTag": "wrapper-warning",
-        "verifiedStats": {
-          "primaryValue": 1580,
-          "primaryUnit": "stars",
-          "secondaryValue": 585.2,
-          "secondaryUnit": "stars/day",
-          "label": "★ 1,580 · 585.2/day"
-        }
-      },
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/okimesem1983-blender-ai-mcp-addon-repo.json",
-      "lockedFields": {
-        "slug": "okimesem1983-blender-ai-mcp-addon-repo",
-        "kind": "github-repo",
-        "target": "okimesem1983/blender-ai-mcp-addon"
       }
     }
   ]

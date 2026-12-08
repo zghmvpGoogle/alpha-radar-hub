@@ -1,0 +1,849 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/data';
+import { getDistributionChannels, getLiveApiBaseUrl } from '../lib/monetization';
+
+const channels = getDistributionChannels();
+const liveApiBaseUrl = getLiveApiBaseUrl() || 'https://alpha-api.19970128.xyz';
+
+const hasCommercialCheckout = Boolean(
+  channels.afdianUrl || channels.gumroadUrl || channels.skillPayUrl || channels.rapidApiUrl,
+);
+
+const sampleMcpConfig = JSON.stringify(
+  {
+    mcpServers: {
+      'alpha-radar-live': {
+        type: 'streamable-http',
+        url: `${liveApiBaseUrl}/mcp`,
+        headers: {
+          Authorization: 'Bearer ak_live_REDEEM_YOUR_VOUCHER_BELOW',
+        },
+      },
+    },
+  },
+  null,
+  2,
+);
+
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Alpha Radar Hub API 定价与卡密自助兑换',
+  description:
+    '对比 Free 免费层与 Pro / Max API & Remote MCP Pass 权益，支持一次性卡密全自助秒发 ak_live_ API Key、一键复制 Claude/Cursor mcpServers 配置及实时查询剩余点数。',
+  url: 'https://alpha.19970128.xyz/pricing/',
+};
+---
+
+<BaseLayout
+  title="API 定价与卡密自助兑换"
+  description="对比 Free 免费试用与 Pro / Max API & Remote MCP Pass 权益；输入卡密即时自助签发 ak_live_ API Key，一键复制 Claude / Cursor 远程 MCP 配置并随时查询剩余点数。"
+  currentPath="/pricing/"
+  jsonLd={pageJsonLd}
+>
+  <section class="page-hero">
+    <span class="eyebrow">零客服全自助交付 · SHA-256 哈希防爆破核销 · Remote Streamable HTTP MCP</span>
+    <h1>API 定价与卡密自助兑换</h1>
+    <p class="lead">
+      免费层每日提供 3 次实时体检体验；升级至 <strong>Pro / Max API &amp; Remote MCP Pass</strong>
+      即可解锁完整可复制修复代码模板、沙箱 Grok 深度架构点评与 Claude Desktop / Cursor 远程 HTTP MCP 接入权限。购得卡密后在下方 3 秒自助签发 <code>ak_live_</code> Key。
+    </p>
+  </section>
+
+  <!-- Pricing Tiers Comparison -->
+  <section class="pr-tiers-grid" aria-label="方案与权益对比">
+    <!-- Free Tier -->
+    <article class="card pr-tier-card">
+      <div>
+        <div class="pr-tier-head">
+          <span class="badge badge-seed">Free 免费试用</span>
+          <span class="mono pr-price">$0</span>
+        </div>
+        <h2>开发者快速体验</h2>
+        <p class="text-muted pr-desc">无需注册或信用卡，打开控制台或直接调 HTTP 接口即刻体验实时检测。</p>
+        <ul class="pr-feature-list">
+          <li>每日每 IP <strong>3 次</strong>实时 AI-SEO / GEO 或 GitHub 防套壳体检</li>
+          <li>免费不限次浏览全部 GPU / LLM 实时比价与显存回本计算器</li>
+          <li>免费查看 Module 6 高频预热缓存档案摘要</li>
+          <li class="pr-muted">不含完整可复制 <code>/llms.txt</code> / JSON-LD 修复代码模板</li>
+          <li class="pr-muted">不含沙箱 Grok 深度架构点评（需 Pro / Max Key）</li>
+        </ul>
+      </div>
+      <div class="pr-tier-footer">
+        <a class="btn btn-secondary pr-full-btn" href={withBase('/live-audit/')}>
+          免费打开在线体检控制台 →
+        </a>
+      </div>
+    </article>
+
+    <!-- Pro Tier -->
+    <article class="card pr-tier-card pr-tier-featured">
+      <div>
+        <div class="pr-tier-head">
+          <span class="badge badge-live">推荐 · Pro Pass</span>
+          <span class="mono pr-price">500 点数</span>
+        </div>
+        <h2>Pro API &amp; Remote MCP Pass</h2>
+        <p class="text-muted pr-desc">面向独立开发者、SEO 工程师与 AI Agent 用户的永久有效按次计费通行证。</p>
+        <ul class="pr-feature-list">
+          <li><strong>500 点数永不过期</strong>（标准体检 1 点/次 · Grok 深度点评 3 点/次）</li>
+          <li>全量解锁可复制 <code>/llms.txt</code>、<code>robots.txt</code>、Schema.org JSON-LD 修复代码模板</li>
+          <li>解锁工具隔离沙箱 <strong>Grok 深度架构与 GEO 引用率点评</strong></li>
+          <li>解锁 <strong>Claude Desktop / Cursor / Codex</strong> 远程 Streamable HTTP MCP 权限</li>
+          <li>卡密一次性原子核销，秒发 <code>ak_live_</code> Key，无需等待人工发货</li>
+        </ul>
+      </div>
+      <div class="pr-tier-footer">
+        {channels.afdianUrl && (
+          <a class="btn btn-primary pr-full-btn" href={channels.afdianUrl} target="_blank" rel="noopener noreferrer">
+            前往爱发电获取 Pro 卡密 ↗
+          </a>
+        )}
+        {channels.gumroadUrl && (
+          <a class="btn btn-primary pr-full-btn" href={channels.gumroadUrl} target="_blank" rel="noopener noreferrer">
+            前往 Gumroad 购买 Pro 卡密 ↗
+          </a>
+        )}
+        {channels.skillPayUrl && (
+          <a class="btn btn-secondary pr-full-btn" href={channels.skillPayUrl} target="_blank" rel="noopener noreferrer">
+            SkillPay 获取点数 ↗
+          </a>
+        )}
+        {channels.rapidApiUrl && (
+          <a class="btn btn-secondary pr-full-btn" href={channels.rapidApiUrl} target="_blank" rel="noopener noreferrer">
+            RapidAPI 订阅通道 ↗
+          </a>
+        )}
+        {!hasCommercialCheckout && (
+          <a class="btn btn-primary pr-full-btn" href="#voucher-redeem-card">
+            已有卡密？立即下方自助兑换 →
+          </a>
+        )}
+      </div>
+    </article>
+
+    <!-- Max Tier -->
+    <article class="card pr-tier-card">
+      <div>
+        <div class="pr-tier-head">
+          <span class="badge badge-accent">Max 团队增强</span>
+          <span class="mono pr-price">2000+ 点数</span>
+        </div>
+        <h2>Max 批量巡检与团队 MCP Pass</h2>
+        <p class="text-muted pr-desc">适合多站点 GEO 监控、CI/CD 自动化流水线与高频多终端研发团队。</p>
+        <ul class="pr-feature-list">
+          <li>包含 Pro 全部修复模板、Grok 深度点评与远程 MCP 工具权限</li>
+          <li>支持单次大额卡密签发或向现有 <code>ak_live_</code> Key 累加充值</li>
+          <li>适合批量巡检数百个落地页与每日高星 GitHub 开源防套壳监控</li>
+          <li>支持多台研发终端共用同一远程 <code>/mcp</code> 端点并按需随时查余量</li>
+        </ul>
+      </div>
+      <div class="pr-tier-footer">
+        <a class="btn btn-secondary pr-full-btn" href="#voucher-redeem-card">
+          使用 Max 卡密激活或续充 →
+        </a>
+      </div>
+    </article>
+  </section>
+
+  {!hasCommercialCheckout && (
+    <section class="card pr-checkout-notice" aria-label="卡密获取引导">
+      <div>
+        <strong>如何获取 Pro / Max 一次性充值卡密？</strong>
+        <p class="text-muted" style="margin: 6px 0 0; font-size: 0.86rem;">
+          当前自助收银台外链尚未绑定公开商品页；您可通过合作发卡平台（面包多 / 爱发电 / Gumroad）或联系项目维护者（
+          <a href="https://github.com/zghmvpGoogle/alpha-radar-hub/issues" target="_blank" rel="noopener noreferrer">
+            GitHub Issues ↗
+          </a>
+          ）获取 <code>ARH-PRO-...</code> / <code>ARH-MAX-...</code> 一次性激活码，随后在下方 3 秒完成零客服自助签发。
+        </p>
+      </div>
+      <a class="btn btn-secondary btn-sm" href={withBase('/live-audit/')}>
+        先体验每日 3 次免费额度 →
+      </a>
+    </section>
+  )}
+
+  <!-- Self-Service Voucher Redemption + Quota Inspector -->
+  <section class="pr-interactive-grid" aria-label="卡密自助兑换与额度查询">
+    <!-- Left: Voucher Redemption Card -->
+    <div id="voucher-redeem-card" class="card pr-panel">
+      <div>
+        <div class="pr-panel-head">
+          <span class="badge badge-live">即时生效</span>
+          <span id="pr-gateway-indicator" class="mono text-muted" style="font-size: 0.76rem;">
+            直连：{liveApiBaseUrl}
+          </span>
+        </div>
+        <h2 style="margin: 8px 0 6px; font-size: 1.2rem;">卡密 / 激活码自助兑换 API Key</h2>
+        <p class="text-muted" style="margin: 0 0 14px; font-size: 0.86rem;">
+          提交一次性卡密后，网关在单次 SQLite 事务内原子核销并签发全新 <code>ak_live_</code> Key，同时自动保存至当前浏览器供 <a href={withBase('/live-audit/')}>/live-audit/</a> 免填使用。
+        </p>
+
+        <form id="form-voucher-redeem" class="pr-form">
+          <label class="pr-field">
+            <span class="pr-label">一次性卡密 / 激活码</span>
+            <input
+              id="voucher-code-input"
+              class="pr-input mono"
+              type="text"
+              required
+              placeholder="ARH-PRO-XXXX-XXXX-XXXX-XXXX-XXXX"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+
+          <label class="pr-field">
+            <span class="pr-label">备注标签（可选，用于区分个人设备或项目）</span>
+            <input
+              id="voucher-label-input"
+              class="pr-input"
+              type="text"
+              maxlength="60"
+              placeholder="例如：macbook-cursor 或 team-seo"
+              autocomplete="off"
+            />
+          </label>
+
+          <label class="pr-field">
+            <span class="pr-label">充值到已有 API Key（可选，留空则签发全新 Key）</span>
+            <input
+              id="voucher-existing-key-input"
+              class="pr-input mono"
+              type="text"
+              placeholder="留空生成新 Key，或填入已有 ak_live_..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+
+          <button id="btn-redeem-voucher" type="submit" class="btn btn-primary">
+            立即核销卡密并签发 API Key →
+          </button>
+        </form>
+
+        <div id="voucher-status-box" class="pr-status-box" hidden aria-live="polite"></div>
+
+        <!-- Minted Result Area -->
+        <div id="voucher-success-box" class="pr-success-box" hidden aria-live="polite">
+          <div class="pr-success-header">
+            <span class="badge badge-live">兑换成功 ✓</span>
+            <span id="minted-summary-meta" class="mono" style="font-size: 0.8rem; color: var(--success);"></span>
+          </div>
+
+          <div class="pr-result-block">
+            <div class="pr-result-row">
+              <strong style="font-size: 0.84rem;">您的专属 API Key（仅展示一次，已自动保存至本机浏览器）</strong>
+              <button id="btn-copy-api-key" type="button" class="btn btn-secondary btn-sm">复制 Key</button>
+            </div>
+            <pre id="minted-api-key-display" class="pr-pre mono"></pre>
+          </div>
+
+          <div class="pr-result-block">
+            <div class="pr-result-row">
+              <strong style="font-size: 0.84rem;">Claude Desktop / Cursor <code>mcpServers</code> 配置 JSON</strong>
+              <button id="btn-copy-mcp-json" type="button" class="btn btn-secondary btn-sm">复制 MCP JSON</button>
+            </div>
+            <pre id="minted-mcp-display" class="pr-pre mono"></pre>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
+            <a class="btn btn-primary btn-sm" href={withBase('/live-audit/')}>
+              携带此 Key 前往 /live-audit/ 立即体检 →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Built-in Quota Checker + Quick MCP Preview -->
+    <div class="card pr-panel">
+      <div>
+        <div class="pr-panel-head">
+          <span class="badge badge-accent">实时账本</span>
+          <span class="mono text-muted" style="font-size: 0.76rem;">GET /v1/quota</span>
+        </div>
+        <h2 style="margin: 8px 0 6px; font-size: 1.2rem;">API Key 实时额度查询器</h2>
+        <p class="text-muted" style="margin: 0 0 14px; font-size: 0.86rem;">
+          输入任意 <code>ak_live_</code> API Key 即可查询剩余点数、已用次数与所属档位；若本机浏览器已保存 Key 将自动填充。
+        </p>
+
+        <form id="form-quota-check" class="pr-form">
+          <label class="pr-field">
+            <span class="pr-label">API Key（<code>ak_live_...</code>）</span>
+            <input
+              id="quota-api-key-input"
+              class="pr-input mono"
+              type="text"
+              placeholder="ak_live_..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button id="btn-query-quota" type="submit" class="btn btn-primary btn-sm">
+              查询剩余点数
+            </button>
+            <button id="btn-save-local-key" type="button" class="btn btn-secondary btn-sm">
+              保存至浏览器
+            </button>
+            <button id="btn-clear-local-key" type="button" class="btn btn-secondary btn-sm">
+              清除本地 Key
+            </button>
+          </div>
+        </form>
+
+        <div id="quota-summary-cards" class="pr-quota-grid" hidden>
+          <div class="pr-quota-stat">
+            <span class="text-muted">剩余 / 总额度</span>
+            <strong id="qs-credits" class="mono">-</strong>
+          </div>
+          <div class="pr-quota-stat">
+            <span class="text-muted">已消耗点数</span>
+            <strong id="qs-used" class="mono">-</strong>
+          </div>
+          <div class="pr-quota-stat">
+            <span class="text-muted">当前档位</span>
+            <strong id="qs-tier" class="mono">-</strong>
+          </div>
+        </div>
+
+        <pre id="quota-json-output" class="pr-pre mono" style="margin-top: 12px; min-height: 92px;">输入 API Key 点击「查询剩余点数」，或直接在左侧兑换卡密…</pre>
+
+        <details style="margin-top: 16px;">
+          <summary style="cursor: pointer; font-size: 0.84rem; font-weight: 600; color: var(--text);">
+            查看远程 MCP 接入示例（Claude Desktop / Cursor）
+          </summary>
+          <pre id="pr-sample-mcp" class="pr-pre mono" style="margin-top: 8px;"><code>{sampleMcpConfig}</code></pre>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Security & FAQ -->
+  <section class="card pr-faq-card" style="margin-top: 24px;" aria-label="安全与常见问题">
+    <h2 style="margin: 0 0 12px; font-size: 1.12rem;">卡密核销安全机制与常见说明</h2>
+    <div class="pr-faq-grid">
+      <div>
+        <h3>1. 服务端绝不存储明文卡密</h3>
+        <p class="text-muted">
+          所有卡密在入库时仅保存 <strong>SHA-256 不可逆哈希</strong>；兑换接口在单个 SQLite 事务内原子校验并标记核销，任何重复提交一律返回 <code>409 Conflict</code>。
+        </p>
+      </div>
+      <div>
+        <h3>2. 自动防爆破 IP 限流保护</h3>
+        <p class="text-muted">
+          网关对同一公网 IP 实施每小时最多 5 次失败尝试的防爆破限流（超限返回 <code>429 Too Many Requests</code>），同时完整保留正常付费用户的丝滑兑换体验。
+        </p>
+      </div>
+      <div>
+        <h3>3. 浏览器自动携带与跨工具通用</h3>
+        <p class="text-muted">
+          兑换成功后生成的 <code>ak_live_</code> Key 会自动保存在当前浏览器 <code>localStorage</code>，打开 <a href={withBase('/live-audit/')}>/live-audit/</a> 即可直接调用，也可同时用于 <code>curl</code> 与远程 <code>/mcp</code>。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script
+    id="pricing-bootstrap-data"
+    type="application/json"
+    set:html={JSON.stringify({
+      liveApiBaseUrl,
+    })}
+  />
+
+  <script is:inline>
+    (function () {
+      var STORAGE_KEY = 'arh_live_api_key';
+      var bootEl = document.getElementById('pricing-bootstrap-data');
+      var boot = { liveApiBaseUrl: 'https://alpha-api.19970128.xyz' };
+      try {
+        boot = JSON.parse(bootEl ? bootEl.textContent || '{}' : '{}');
+      } catch (e) {}
+
+      var apiBase = String(boot.liveApiBaseUrl || 'https://alpha-api.19970128.xyz').replace(/\/+$/, '');
+      var formRedeem = document.getElementById('form-voucher-redeem');
+      var codeInput = document.getElementById('voucher-code-input');
+      var labelInput = document.getElementById('voucher-label-input');
+      var existingKeyInput = document.getElementById('voucher-existing-key-input');
+      var btnRedeem = document.getElementById('btn-redeem-voucher');
+      var statusBox = document.getElementById('voucher-status-box');
+      var successBox = document.getElementById('voucher-success-box');
+      var mintedSummaryMeta = document.getElementById('minted-summary-meta');
+      var mintedApiKeyDisplay = document.getElementById('minted-api-key-display');
+      var mintedMcpDisplay = document.getElementById('minted-mcp-display');
+      var btnCopyApiKey = document.getElementById('btn-copy-api-key');
+      var btnCopyMcpJson = document.getElementById('btn-copy-mcp-json');
+
+      var formQuota = document.getElementById('form-quota-check');
+      var quotaKeyInput = document.getElementById('quota-api-key-input');
+      var btnSaveLocalKey = document.getElementById('btn-save-local-key');
+      var btnClearLocalKey = document.getElementById('btn-clear-local-key');
+      var quotaSummaryCards = document.getElementById('quota-summary-cards');
+      var qsCredits = document.getElementById('qs-credits');
+      var qsUsed = document.getElementById('qs-used');
+      var qsTier = document.getElementById('qs-tier');
+      var quotaJsonOutput = document.getElementById('quota-json-output');
+
+      function readSavedKey() {
+        try {
+          return String(localStorage.getItem(STORAGE_KEY) || '').trim();
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function saveKeyLocally(key) {
+        var clean = String(key || '').trim();
+        try {
+          if (clean) {
+            localStorage.setItem(STORAGE_KEY, clean);
+          } else {
+            localStorage.removeItem(STORAGE_KEY);
+          }
+        } catch (e) {}
+      }
+
+      function showStatus(message, isError) {
+        if (!statusBox) return;
+        statusBox.hidden = false;
+        statusBox.className = 'pr-status-box ' + (isError ? 'pr-status-error' : 'pr-status-info');
+        statusBox.textContent = message;
+      }
+
+      function hideStatus() {
+        if (statusBox) statusBox.hidden = true;
+      }
+
+      function bindCopy(btn, targetEl, defaultLabel) {
+        if (!btn || !targetEl) return;
+        btn.addEventListener('click', async function () {
+          try {
+            await navigator.clipboard.writeText(targetEl.textContent || '');
+            btn.textContent = '已复制 ✓';
+            setTimeout(function () {
+              btn.textContent = defaultLabel;
+            }, 1600);
+          } catch (e) {
+            btn.textContent = '请手动复制';
+          }
+        });
+      }
+
+      bindCopy(btnCopyApiKey, mintedApiKeyDisplay, '复制 Key');
+      bindCopy(btnCopyMcpJson, mintedMcpDisplay, '复制 MCP JSON');
+
+      async function queryQuota(rawKey) {
+        var key = String(rawKey || (quotaKeyInput ? quotaKeyInput.value : '')).trim();
+        if (quotaJsonOutput) quotaJsonOutput.textContent = '正在向网关查询实时额度…';
+        try {
+          var headers = {};
+          if (key) {
+            headers['Authorization'] = 'Bearer ' + key;
+          }
+          var res = await fetch(apiBase + '/v1/quota', { headers: headers });
+          var data = await res.json();
+          if (quotaJsonOutput) {
+            quotaJsonOutput.textContent = JSON.stringify(data, null, 2);
+          }
+          if (res.ok && data && data.ok) {
+            if (quotaSummaryCards) quotaSummaryCards.hidden = false;
+            if (data.mode === 'api-key') {
+              var totalAlloc =
+                typeof data.totalAllocated === 'number'
+                  ? data.totalAllocated
+                  : Number(data.creditsRemaining || 0) + Number(data.totalUsed || 0);
+              if (qsCredits) qsCredits.textContent = data.creditsRemaining + ' / ' + totalAlloc;
+              if (qsUsed) qsUsed.textContent = String(data.totalUsed || 0);
+              if (qsTier) qsTier.textContent = String(data.planTier || data.tier || 'pro').toUpperCase();
+            } else {
+              if (qsCredits) qsCredits.textContent = (data.remaining ?? 0) + ' / ' + (data.limit ?? 3);
+              if (qsUsed) qsUsed.textContent = String(data.used ?? 0);
+              if (qsTier) qsTier.textContent = 'FREE (IP)';
+            }
+          } else {
+            if (quotaSummaryCards) quotaSummaryCards.hidden = true;
+          }
+        } catch (err) {
+          if (quotaSummaryCards) quotaSummaryCards.hidden = true;
+          if (quotaJsonOutput) {
+            quotaJsonOutput.textContent = '查询失败：' + (err.message || 'Network error');
+          }
+        }
+      }
+
+      if (formRedeem) {
+        formRedeem.addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          var code = String(codeInput ? codeInput.value : '').trim();
+          if (!code) return;
+
+          var payload = { code: code };
+          var label = String(labelInput ? labelInput.value : '').trim();
+          if (label) payload.label = label;
+          var existingKey = String(existingKeyInput ? existingKeyInput.value : '').trim();
+          if (existingKey) payload.existingApiKey = existingKey;
+
+          if (btnRedeem) btnRedeem.disabled = true;
+          if (successBox) successBox.hidden = true;
+          showStatus('正在安全核销卡密并生成专属 API Key…', false);
+
+          try {
+            var res = await fetch(apiBase + '/v1/billing/redeem', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            var data = await res.json();
+            if (!res.ok || !data.ok) {
+              var msg = (data && data.message) || '兑换失败 (HTTP ' + res.status + ')';
+              if (res.status === 409) {
+                msg = '该卡密已被核销使用（HTTP 409），每个卡密仅限兑换一次。';
+              } else if (res.status === 429) {
+                msg = '尝试过于频繁，当前 IP 已触发防爆破限流（HTTP 429），请 1 小时后再试。';
+              } else if (res.status === 410) {
+                msg = '该卡密批次已被吊销（HTTP 410），无法兑换。';
+              }
+              showStatus(msg, true);
+              return;
+            }
+
+            hideStatus();
+            var activeKey = data.apiKey || existingKey || '';
+            if (activeKey) {
+              saveKeyLocally(activeKey);
+              if (quotaKeyInput) quotaKeyInput.value = activeKey;
+            }
+
+            if (mintedSummaryMeta) {
+              var tierText = String(data.tier || 'pro').toUpperCase();
+              mintedSummaryMeta.textContent =
+                '档位: ' + tierText + ' · 本次到账 +' + data.creditsGranted + ' 点 · 当前余额 ' + data.credits + ' 点';
+            }
+            if (mintedApiKeyDisplay) {
+              mintedApiKeyDisplay.textContent = activeKey || (data.keyPrefix + '... (已充值至现有 Key)');
+            }
+            var mcpObj = data.mcpConfig || {
+              mcpServers: data.mcpServers || {
+                'alpha-radar-live': {
+                  type: 'streamable-http',
+                  url: apiBase + '/mcp',
+                  headers: { Authorization: 'Bearer ' + activeKey },
+                },
+              },
+            };
+            if (mintedMcpDisplay) {
+              mintedMcpDisplay.textContent = JSON.stringify(mcpObj, null, 2);
+            }
+            if (successBox) successBox.hidden = false;
+            if (codeInput) codeInput.value = '';
+
+            if (activeKey) {
+              await queryQuota(activeKey);
+            }
+          } catch (err) {
+            showStatus('网络异常，无法连接兑换网关：' + (err.message || 'Network error'), true);
+          } finally {
+            if (btnRedeem) btnRedeem.disabled = false;
+          }
+        });
+      }
+
+      if (formQuota) {
+        formQuota.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          queryQuota();
+        });
+      }
+
+      if (btnSaveLocalKey) {
+        btnSaveLocalKey.addEventListener('click', function () {
+          var key = String(quotaKeyInput ? quotaKeyInput.value : '').trim();
+          if (!key) return;
+          saveKeyLocally(key);
+          btnSaveLocalKey.textContent = '已保存 ✓';
+          setTimeout(function () {
+            btnSaveLocalKey.textContent = '保存至浏览器';
+          }, 1500);
+        });
+      }
+
+      if (btnClearLocalKey) {
+        btnClearLocalKey.addEventListener('click', function () {
+          saveKeyLocally('');
+          if (quotaKeyInput) quotaKeyInput.value = '';
+          if (quotaSummaryCards) quotaSummaryCards.hidden = true;
+          if (quotaJsonOutput) quotaJsonOutput.textContent = '已清除本地浏览器保存的 API Key。';
+        });
+      }
+
+      // Initialize from saved key in localStorage
+      var saved = readSavedKey();
+      if (saved && quotaKeyInput) {
+        quotaKeyInput.value = saved;
+        queryQuota(saved);
+      }
+    })();
+  </script>
+
+  <style>
+    .pr-tiers-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .pr-tiers-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .pr-tier-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .pr-tier-featured {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2), var(--shadow);
+    }
+
+    .pr-tier-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pr-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .pr-tier-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.12rem;
+    }
+
+    .pr-desc {
+      margin: 0 0 12px;
+      font-size: 0.85rem;
+    }
+
+    .pr-feature-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.84rem;
+    }
+
+    .pr-feature-list .pr-muted {
+      color: var(--text-subtle);
+    }
+
+    .pr-tier-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pr-full-btn {
+      width: 100%;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .pr-checkout-notice {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      border-color: var(--border-strong);
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .pr-interactive-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 900px) {
+      .pr-interactive-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      }
+    }
+
+    .pr-panel {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pr-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pr-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pr-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .pr-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .pr-input {
+      width: 100%;
+      max-width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+
+    .pr-status-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      overflow-wrap: anywhere;
+    }
+
+    .pr-status-info {
+      border: 1px solid var(--border-strong);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--text);
+    }
+
+    .pr-status-error {
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      background: rgba(251, 113, 133, 0.1);
+      color: var(--danger);
+    }
+
+    .pr-success-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.07);
+    }
+
+    .pr-success-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pr-result-block {
+      margin-top: 10px;
+    }
+
+    .pr-result-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .pr-pre {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      max-width: 100%;
+      white-space: pre;
+    }
+
+    .pr-quota-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pr-quota-stat {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .pr-quota-stat span {
+      font-size: 0.72rem;
+    }
+
+    .pr-quota-stat strong {
+      font-size: 0.96rem;
+      color: var(--success);
+      overflow-wrap: anywhere;
+    }
+
+    .pr-faq-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .pr-faq-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .pr-faq-grid h3 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+    }
+
+    .pr-faq-grid p {
+      margin: 0;
+      font-size: 0.83rem;
+    }
+  </style>
+</BaseLayout>

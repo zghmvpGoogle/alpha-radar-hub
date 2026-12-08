@@ -83,7 +83,39 @@ export function runBatchInit(cwd = ROOT_DIR, pendingLimit = 15) {
   console.log('\n[grok:batch-init] DONE: Weekend batch comparison, extension, card & prewarm work orders are ready in data/inbox/.');
 }
 
-export function runPublish(cwd = ROOT_DIR, options = {}) {
+export async function triggerLocalGatewayReload(options = {}) {
+  const host = options.host || process.env.GATEWAY_HOST || '127.0.0.1';
+  const port = Number(options.port || process.env.GATEWAY_PORT || 18787);
+  const timeoutMs = Number(options.timeoutMs || 3000);
+  const fetchImpl = options.fetchImpl || globalThis.fetch;
+  const url = `http://${host}:${port}/v1/internal/reload`;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetchImpl(url, {
+      method: 'POST',
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      return { ok: false, status: res.status, skipped: false };
+    }
+    const data = await res.json().catch(() => ({}));
+    console.log(
+      `[grok:publish] Triggered local gateway hot-reload (${url}): prewarmedAuditsCount=${data.prewarmedAuditsCount ?? 'unknown'}.`,
+    );
+    return { ok: true, status: res.status, data };
+  } catch (err) {
+    console.log(
+      `[grok:publish] Local gateway hot-reload skipped (gateway not running or unreachable at ${url}: ${err.message}).`,
+    );
+    return { ok: false, skipped: true, error: err.message };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function runPublish(cwd = ROOT_DIR, options = {}) {
   const dryRun = Boolean(options.dryRun);
   console.log(`[grok:publish] Starting publish pipeline (mode=${dryRun ? 'DRY-RUN' : 'LIVE'})...`);
 
@@ -159,10 +191,17 @@ export function runPublish(cwd = ROOT_DIR, options = {}) {
   console.log(
     `\n[grok:publish] SUCCESS: Committed ${stagedCheck.files.length} data file(s) and pushed to origin/main.`,
   );
-  return { dryRun: false, pushed: true, stagedCount: stagedCheck.files.length };
+
+  const reloadResult = await triggerLocalGatewayReload(options.reloadOptions || {});
+  return {
+    dryRun: false,
+    pushed: true,
+    stagedCount: stagedCheck.files.length,
+    gatewayReload: reloadResult,
+  };
 }
 
-function main() {
+async function main() {
   const argv = process.argv.slice(2);
   const command = argv[0];
   const dryRun = argv.includes('--dry-run');
@@ -179,7 +218,7 @@ function main() {
   } else if (command === 'batch-init') {
     runBatchInit(ROOT_DIR, pendingLimit);
   } else if (command === 'publish') {
-    runPublish(ROOT_DIR, { dryRun });
+    await runPublish(ROOT_DIR, { dryRun });
   } else {
     console.error('Usage: node scripts/grok-pipeline.mjs <daily-init|batch-init|publish> [--dry-run] [--pending-limit N]');
     process.exit(1);
@@ -187,10 +226,8 @@ function main() {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
-  try {
-    main();
-  } catch (err) {
+  main().catch((err) => {
     console.error(`[grok-pipeline] Fatal error: ${err.message}`);
     process.exit(1);
-  }
+  });
 }
