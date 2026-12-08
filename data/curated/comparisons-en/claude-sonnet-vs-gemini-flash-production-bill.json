@@ -1,0 +1,124 @@
+{
+  "slug": "claude-sonnet-vs-gemini-flash-production-bill",
+  "lang": "en",
+  "title": "Claude Sonnet 4.6 vs Gemini 2.5 Flash Production API Bill",
+  "subtitle": "50,000 requests a day, 2,000 input and 600 output tokens, 40% cache hit, priced from the live litellm snapshot",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-08",
+  "updatedAt": "2026-12-08",
+  "summary": "At the work-order mix of 50,000 req/day, 2000 in / 600 out tokens, 40% cache hit, Claude Sonnet 4.6 costs $19,260.00/mo and Gemini 2.5 Flash costs $2,826.00/mo. Gemini saves 85.33% ($16,434.00/mo). List rates are $3.00/1M input and $15.00/1M output for Claude, against $0.30/1M input and $2.50/1M output for Gemini. Cache reads are $0.30/1M on Claude and $0.03/1M on Gemini. The month is 1,500,000 requests, 3 billion input tokens, and 900 million output tokens.",
+  "verdict": "Route high-volume extraction, classification, and short RAG answers to Gemini 2.5 Flash at $2,826.00/mo. Keep Claude Sonnet 4.6, at $19,260.00/mo on this mix, for turns that need its writing or tool-use quality. Output tokens dominate the Claude invoice: 900 million output tokens at $15.00/1M equal $13,500.00 of the $19,260.00 bill. Cached input narrows only the prompt portion, because both cache rates are 90% off list input and output stays uncached.",
+  "takeaways": [
+    "Gemini 2.5 Flash is $2,826.00/mo versus Claude Sonnet 4.6 at $19,260.00/mo on 50,000 requests/day, an 85.33% savings.",
+    "Claude output at $15.00/1M is 6x Gemini output at $2.50/1M, and that line alone is $13,500.00 of the Claude month.",
+    "Cache reads are $0.30/1M for Claude (list input $3.00) and $0.03/1M for Gemini (list input $0.30)."
+  ],
+  "primaryProviders": [
+    "anthropic",
+    "google"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "claude_input_1m",
+      "label": "Claude Sonnet 4.6 Input Rate",
+      "value": 3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_output_1m",
+      "label": "Claude Sonnet 4.6 Output Rate",
+      "value": 15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gemini_input_1m",
+      "label": "Gemini 2.5 Flash Input Rate",
+      "value": 0.3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gemini_output_1m",
+      "label": "Gemini 2.5 Flash Output Rate",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "Claude Sonnet 4.6",
+      "Gemini 2.5 Flash",
+      "Engineering Impact"
+    ],
+    "rows": [
+      [
+        "Input List Rate",
+        "$3.00/1M",
+        "$0.30/1M",
+        "Claude list input is 10x the Gemini Flash list input"
+      ],
+      [
+        "Output List Rate",
+        "$15.00/1M",
+        "$2.50/1M",
+        "Claude output is 6x Gemini output, and output is uncached"
+      ],
+      [
+        "Cache Read Rate",
+        "$0.30/1M",
+        "$0.03/1M",
+        "Both cache reads are 90% below list input on this snapshot"
+      ],
+      [
+        "Monthly Bill at 40% Cache Hit",
+        "$19,260.00/mo",
+        "$2,826.00/mo",
+        "Gemini saves 85.33% ($16,434.00) on this mix"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "Production month of 50,000 req/day, 2000 in / 600 out tokens, 40% cache hit, with cache reads priced from each model's snapshot cacheReadPer1M and output priced at the list output rate.",
+    "highlights": [
+      "Claude input bill is $5,760.00 and Claude output bill is $13,500.00, summing to the derived $19,260.00/mo.",
+      "Gemini input bill is $576.00 and Gemini output bill is $2,250.00, summing to the derived $2,826.00/mo.",
+      "The gap is $16,434.00/mo, which is the derived 85.33% savings of the lower bill against the higher bill."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default Volume Traffic to Gemini Flash",
+      "audience": "High-QPS product backends",
+      "reason": "At $0.30/1M input and $2.50/1M output, Gemini 2.5 Flash lands at $2,826.00/mo for 50,000 daily requests with a 40% cache hit, 85.33% under Claude on the same mix.",
+      "providerId": "google"
+    },
+    {
+      "title": "Reserve Claude Sonnet for Hard Turns",
+      "audience": "Tool-use and writing workloads",
+      "reason": "Claude Sonnet 4.6 lists $3.00/1M input and $15.00/1M output. On this mix that is $19,260.00/mo, so keep it on the turns where output quality earns the $13,500.00 output line.",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How does the 40% cache hit change the Claude versus Gemini bill?",
+      "answer": "Effective input becomes list input times 60% plus cache read times 40%. Claude cache read is $0.30/1M against $3.00/1M list, and Gemini cache read is $0.03/1M against $0.30/1M list. After that discount the month is still $19,260.00 versus $2,826.00, because 900 million output tokens are billed at the full output rate."
+    },
+    {
+      "question": "Which line item creates most of the $16,434 gap?",
+      "answer": "Claude output is $13,500.00 and Gemini output is $2,250.00 on the same 900 million tokens, because $15.00/1M is 6x $2.50/1M. Input contributes $5,760.00 versus $576.00. Together those lines reproduce the derived monthly totals and the 85.33% savings."
+    }
+  ]
+}

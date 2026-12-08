@@ -1,0 +1,104 @@
+{
+  "slug": "runpod-io-seo-geo",
+  "kind": "seo-geo",
+  "target": "https://www.runpod.io/",
+  "title": "RunPod 云 GPU 官网 AI-SEO 与 GEO 预热体检",
+  "updatedAt": "2026-12-08",
+  "overallScore": 97,
+  "grade": "A+",
+  "summary": "RunPod 官网本次预热体检返回 HTTP 200，最终地址 https://www.runpod.io/，综合得分 97/100（A+）。/llms.txt 为 8889 字节，含 H1、blockquote、5 个 H2 与 46 条带描述链接，清单分 27/30（未检测到 llms-full.txt）。robots.txt 允许 6 类爬虫、拦截 0、已声明 Sitemap，爬虫分 20/20。落地页含 2 个有效 JSON-LD，类型覆盖 WebPage、ItemList、FAQPage、Organization、WebSite，结构化数据 20/20。技术 SEO 30/30：标题 31 字符、描述 132 字符、单一 H1、canonical、Open Graph 与 Twitter Card 齐备，可见正文约 1783 词。",
+  "highlights": [
+    "AI 清单 27/30：/llms.txt 为 8889 字节，具备 H1、引用块、5 个二级标题和 46 条带描述链接",
+    "爬虫策略 20/20：robots.txt 允许 6、拦截 0，并声明 Sitemap；技术 SEO 30/30",
+    "结构化数据 20/20：2 个有效 JSON-LD，类型包括 WebPage、ItemList、FAQPage、Organization、WebSite"
+  ],
+  "recommendedProviderId": "runpod",
+  "auditPayload": {
+    "targetUrl": "https://www.runpod.io/",
+    "finalUrl": "https://www.runpod.io/",
+    "httpStatus": 200,
+    "overallScore": 97,
+    "grade": "A+",
+    "categoryScores": {
+      "llmsManifest": {
+        "score": 27,
+        "max": 30
+      },
+      "aiCrawlers": {
+        "score": 20,
+        "max": 20
+      },
+      "structuredData": {
+        "score": 20,
+        "max": 20
+      },
+      "technicalSeo": {
+        "score": 30,
+        "max": 30
+      }
+    },
+    "signals": {
+      "isHttps": true,
+      "hasOpenGraph": true,
+      "hasTwitterCard": true,
+      "hasLlmsFull": false,
+      "title": "The AI Developer Cloud | Runpod",
+      "titleLength": 31,
+      "descriptionLength": 132,
+      "canonical": "https://www.runpod.io",
+      "h1Count": 1,
+      "h1Text": "The AI Developer Cloud",
+      "wordCount": 1783,
+      "llmsTxt": {
+        "present": true,
+        "bytes": 8889,
+        "hasH1": true,
+        "hasBlockquote": true,
+        "h2Count": 5,
+        "describedLinkCount": 46,
+        "url": "https://www.runpod.io/llms.txt"
+      },
+      "robotsTxt": {
+        "present": true,
+        "hasSitemap": true,
+        "allowedCount": 6,
+        "blockedCount": 0,
+        "url": "https://www.runpod.io/robots.txt"
+      },
+      "jsonLd": {
+        "validCount": 2,
+        "invalidCount": 0,
+        "types": [
+          "WebPage",
+          "ItemList",
+          "FAQPage",
+          "Organization",
+          "WebSite"
+        ]
+      }
+    },
+    "issues": []
+  },
+  "remediationTemplates": {
+    "llmsTxt": "Already compliant — keep links synchronized with new releases.",
+    "robotsTxt": "Already AI-crawler friendly.",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "The AI Developer Cloud",
+          "url": "https://www.runpod.io",
+          "description": "AI infrastructure with on-demand GPUs and serverless compute. Run training, inference, and batch workloads on the cloud with Runpod."
+        },
+        {
+          "@type": "WebSite",
+          "name": "The AI Developer Cloud",
+          "url": "https://www.runpod.io/",
+          "description": "AI infrastructure with on-demand GPUs and serverless compute. Run training, inference, and batch workloads on the cloud with Runpod."
+        }
+      ]
+    },
+    "metaTagsPatch": "title: The AI Developer Cloud — Verified AI Reference & Developer Guide\nmeta[name=\"description\"]: AI infrastructure with on-demand GPUs and serverless compute. Run training, inference, and batch workloads on the cloud with Runpod.\nlink[rel=\"canonical\"]: https://www.runpod.io/\nmeta[property=\"og:title\"]: The AI Developer Cloud\nmeta[property=\"og:url\"]: https://www.runpod.io/"
+  }
+}

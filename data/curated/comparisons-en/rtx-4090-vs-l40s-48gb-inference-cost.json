@@ -1,0 +1,142 @@
+{
+  "slug": "rtx-4090-vs-l40s-48gb-inference-cost",
+  "lang": "en",
+  "title": "RTX 4090 vs L40S 48GB Cloud Inference Cost",
+  "subtitle": "One 48GB L40S versus one or two 24GB RTX 4090s, priced from Vast.ai, TensorDock, and AWS spot",
+  "category": "gpu-vs-gpu",
+  "publishedAt": "2026-12-08",
+  "updatedAt": "2026-12-08",
+  "summary": "On-demand RTX 4090 starts at $0.31/hr ($226.30/mo) on Vast.ai with 24GB. On-demand L40S starts at $0.79/hr ($576.70/mo) on TensorDock with 48GB, a 2.55x hourly ratio and $350.40 more per month. Two on-demand 4090s cost $0.62/hr ($452.60/mo) and also expose 48GB combined, which is $124.10/mo under one L40S. Spot is $0.29/hr on the 4090 (6.45% off) and $0.61/hr on the L40S via AWS.",
+  "verdict": "Choose one RTX 4090 at $0.31/hr when 24GB is enough. Choose two RTX 4090s at $0.62/hr when you can shard across 48GB and accept inter-GPU traffic. Choose one L40S at $0.79/hr when the allocator, KV cache, or framework needs a single 48GB address space. On this snapshot the single L40S is the more expensive way to reach 48GB: $576.70/mo versus $452.60/mo for two 4090s. Unit memory cost rounds to $0.01 per GB-hour on the 4090 and $0.02 per GB-hour on the L40S.",
+  "takeaways": [
+    "One L40S at $0.79/hr costs 2.55x one RTX 4090 at $0.31/hr, a $350.40 monthly gap.",
+    "Two on-demand RTX 4090s cost $0.62/hr ($452.60/mo) for 48GB combined, $124.10/mo under one L40S.",
+    "4090 spot is $0.29/hr (6.45% off). L40S spot on AWS is $0.61/hr."
+  ],
+  "primaryProviders": [
+    "vastai",
+    "tensordock"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "rtx4090_ondemand_hourly",
+      "label": "RTX 4090 Lowest On-Demand Hourly",
+      "value": 0.31,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-4090-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "rtx4090_ondemand_monthly",
+      "label": "RTX 4090 On-Demand Monthly (730h)",
+      "value": 226.3,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-4090-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "l40s_ondemand_hourly",
+      "label": "L40S Lowest On-Demand Hourly",
+      "value": 0.79,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "tensordock-l40s-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "l40s_ondemand_monthly",
+      "label": "L40S On-Demand Monthly (730h)",
+      "value": 576.7,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "tensordock-l40s-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "rtx4090_spot_hourly",
+      "label": "RTX 4090 Lowest Spot Hourly",
+      "value": 0.29,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-4090-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "l40s_spot_hourly",
+      "label": "L40S Lowest Spot Hourly",
+      "value": 0.61,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "aws-l40s-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "RTX 4090 24GB",
+      "L40S 48GB",
+      "Engineering Impact"
+    ],
+    "rows": [
+      [
+        "Lowest On-Demand Rate",
+        "$0.31/hr (Vast.ai)",
+        "$0.79/hr (TensorDock)",
+        "L40S is 2.55x one 4090 and still one address space"
+      ],
+      [
+        "730-Hour Monthly Cost",
+        "$226.30/mo",
+        "$576.70/mo",
+        "Single-card gap is $350.40/mo before any second 4090"
+      ],
+      [
+        "Two Consumer Cards vs One L40S",
+        "$0.62/hr for 2x 4090 (48GB)",
+        "$0.79/hr for 1x L40S (48GB)",
+        "Two 4090s are $124.10/mo cheaper and require tensor or pipeline split"
+      ],
+      [
+        "Lowest Spot Rate",
+        "$0.29/hr (Vast.ai)",
+        "$0.61/hr (AWS)",
+        "4090 spot saves 6.45% versus its own on-demand quote"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "730-hour inference month comparing one RTX 4090, two RTX 4090s, and one L40S at the lowest verified on-demand hourly rates.",
+    "highlights": [
+      "One RTX 4090 is $226.30/mo. One L40S is $576.70/mo. The single-card gap is $350.40 at a 2.55x hourly ratio.",
+      "Two RTX 4090s at $0.31/hr each sum to $0.62/hr ($452.60/mo), which undercuts one L40S by $124.10/mo while matching 48GB of aggregate memory.",
+      "Spot floors are $0.29/hr on the 4090 (6.45% under $0.31/hr) and $0.61/hr for the L40S on AWS."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Serve 24GB Models on One RTX 4090",
+      "audience": "Single-GPU inference teams",
+      "reason": "At $0.31/hr ($226.30/mo) on Vast.ai, one 24GB RTX 4090 is the low bill whenever the weights and KV cache fit without a second device.",
+      "providerId": "vastai"
+    },
+    {
+      "title": "Use One L40S for a Single 48GB Context",
+      "audience": "Long-context single-process teams",
+      "reason": "TensorDock lists the L40S at $0.79/hr ($576.70/mo). Choose it when a framework needs one 48GB address space. If sharding is acceptable, two 4090s at $0.62/hr are the lower 48GB aggregate bill.",
+      "providerId": "tensordock"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is one L40S cheaper than two RTX 4090s for 48GB of memory?",
+      "answer": "On these on-demand floors, no. Two RTX 4090s cost $0.62/hr ($452.60/mo) and expose 48GB combined. One L40S costs $0.79/hr ($576.70/mo) for 48GB. The L40S premium of $124.10/mo buys a single address space and removes inter-GPU splits."
+    },
+    {
+      "question": "How large is the L40S premium against a single RTX 4090?",
+      "answer": "The hourly ratio is 2.55 ($0.79 versus $0.31), or $350.40/mo over 730 hours. Rounded unit cost is $0.01 per GB-hour on the 24GB 4090 and $0.02 per GB-hour on the 48GB L40S. Spot trims the 4090 to $0.29/hr, a 6.45% discount."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "slug": "rtx-3090-vs-rtx-4090-cloud-gpu-value",
+  "lang": "en",
+  "title": "RTX 3090 vs RTX 4090 Cloud GPU Value at 24GB",
+  "subtitle": "Same 24GB capacity class on Vast.ai, and what the 1.48x Ada premium buys when VRAM does not change",
+  "category": "gpu-vs-gpu",
+  "publishedAt": "2026-12-08",
+  "updatedAt": "2026-12-08",
+  "summary": "Both cards ship 24GB in this snapshot. The lowest on-demand RTX 3090 is $0.21/hr ($153.30/mo) and the lowest on-demand RTX 4090 is $0.31/hr ($226.30/mo), a 1.48x ratio and $73.00 more per month. Unit memory cost rounds to $0.01 per GB-hour on each card. Spot is $0.21/hr on the 3090 (0% savings) and $0.29/hr on the 4090 (6.45% savings).",
+  "verdict": "Choose the RTX 3090 at $0.21/hr when the job is capacity-bound inside 24GB and throughput is already inside the SLO. Choose the RTX 4090 at $0.31/hr when Ada-generation kernels and lower step time are worth $73.00/mo on the same 24GB. Spot keeps the same order: $0.21/hr versus $0.29/hr. The 3090 spot savings figure is 0%, so preemption does not create a cheaper 3090 tier.",
+  "takeaways": [
+    "On the same 24GB class, the RTX 4090 at $0.31/hr costs 1.48x the RTX 3090 at $0.21/hr ($73.00/mo).",
+    "Rounded memory unit cost is $0.01 per GB-hour for both cards, so the premium is generation and throughput, not extra VRAM.",
+    "Spot quotes are $0.21/hr (3090, 0% off) and $0.29/hr (4090, 6.45% off)."
+  ],
+  "primaryProviders": [
+    "vastai",
+    "runpod"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "rtx3090_ondemand_hourly",
+      "label": "RTX 3090 Lowest On-Demand Hourly",
+      "value": 0.21,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-3090-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "rtx3090_ondemand_monthly",
+      "label": "RTX 3090 On-Demand Monthly (730h)",
+      "value": 153.3,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-3090-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "rtx4090_ondemand_hourly",
+      "label": "RTX 4090 Lowest On-Demand Hourly",
+      "value": 0.31,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-4090-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "rtx4090_ondemand_monthly",
+      "label": "RTX 4090 On-Demand Monthly (730h)",
+      "value": 226.3,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-4090-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "rtx3090_spot_hourly",
+      "label": "RTX 3090 Lowest Spot Hourly",
+      "value": 0.21,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-3090-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "rtx4090_spot_hourly",
+      "label": "RTX 4090 Lowest Spot Hourly",
+      "value": 0.29,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-4090-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "RTX 3090",
+      "RTX 4090",
+      "Engineering Impact"
+    ],
+    "rows": [
+      [
+        "Lowest On-Demand Rate",
+        "$0.21/hr (Vast.ai)",
+        "$0.31/hr (Vast.ai)",
+        "4090 is 1.48x the 3090 hourly rate on equal VRAM"
+      ],
+      [
+        "730-Hour Monthly Cost",
+        "$153.30/mo",
+        "$226.30/mo",
+        "Ada premium is $73.00/mo per GPU inside the same 24GB class"
+      ],
+      [
+        "Lowest Spot Rate",
+        "$0.21/hr (Vast.ai)",
+        "$0.29/hr (Vast.ai)",
+        "3090 spot saves 0%; 4090 spot saves 6.45%"
+      ],
+      [
+        "VRAM Capacity",
+        "24GB",
+        "24GB",
+        "Capacity ties, so model-fit decisions do not separate these two cards"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "Single-GPU 730-hour month inside the shared 24GB class, using the lowest Vast.ai on-demand quote and the lowest spot quote for each card.",
+    "highlights": [
+      "Monthly on-demand totals are $153.30 for the RTX 3090 and $226.30 for the RTX 4090, a 1.48x ratio.",
+      "Because both cards are 24GB, $0.21/hr and $0.31/hr both round to $0.01 per GB-hour.",
+      "Spot leaves the 3090 at $0.21/hr (0% savings) and trims the 4090 from $0.31/hr to $0.29/hr (6.45%)."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Park Capacity-Bound Jobs on the RTX 3090",
+      "audience": "Budget 24GB inference teams",
+      "reason": "At $0.21/hr ($153.30/mo) the RTX 3090 matches the RTX 4090 on 24GB capacity and saves $73.00/mo whenever kernel throughput is already acceptable.",
+      "providerId": "vastai"
+    },
+    {
+      "title": "Pay for the RTX 4090 When Step Time Matters",
+      "audience": "Latency-sensitive API teams",
+      "reason": "The RTX 4090 on-demand floor is $0.31/hr ($226.30/mo). On equal VRAM, that 1.48x rate is the Ada upgrade. Keep RunPod in reserve as the second provider for the same 24GB 4090 class.",
+      "providerId": "runpod"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "If VRAM matches, what am I paying for with the RTX 4090?",
+      "answer": "You are paying $73.00/mo ($226.30 versus $153.30) for the newer Ada board at the same 24GB. The snapshot does not include a tokens-per-second benchmark, so treat the 1.48x hourly ratio as a throughput budget, and stay on the $0.21/hr 3090 when the current SLO already holds."
+    },
+    {
+      "question": "Which spot quote wins for checkpointed fine-tunes?",
+      "answer": "The RTX 3090 spot floor is $0.21/hr, identical to on-demand, so savings are 0%. The RTX 4090 spot floor is $0.29/hr, 6.45% under its on-demand rate, and still $0.08/hr above the 3090."
+    }
+  ]
+}

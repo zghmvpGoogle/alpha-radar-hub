@@ -1,0 +1,142 @@
+{
+  "slug": "a100-40gb-vs-a100-80gb-cloud-pricing",
+  "lang": "en",
+  "title": "A100 40GB vs A100 80GB Cloud Pricing and VRAM Value",
+  "subtitle": "Doubling HBM from 40GB to 80GB costs 1.14x on the live Vast.ai on-demand quote",
+  "category": "gpu-vs-gpu",
+  "publishedAt": "2026-12-08",
+  "updatedAt": "2026-12-08",
+  "summary": "The lowest on-demand A100 40GB is $0.50/hr ($365.00/mo) on Vast.ai. The lowest on-demand A100 80GB is $0.57/hr ($416.10/mo) on Vast.ai. That is a 1.14x hourly ratio and only $51.10 more per month for twice the memory (40GB to 80GB). Both round to $0.01 per GB-hour. Spot is $0.49/hr on the 40GB card (2% off) and $0.51/hr on the 80GB card.",
+  "verdict": "Default to the A100 80GB at $0.57/hr. The 40GB card at $0.50/hr saves $51.10/mo and cuts memory in half, which is a poor trade once a KV cache or a 70B checkpoint crosses 40GB. Spot keeps the same conclusion: $0.49/hr versus $0.51/hr. Use the 40GB SKU when that exact board is the one in stock and the working set is already proven to fit.",
+  "takeaways": [
+    "A100 80GB at $0.57/hr is 1.14x the A100 40GB at $0.50/hr, or $51.10 more per month, for double the HBM.",
+    "Rounded unit cost is $0.01 per GB-hour on both SKUs, with a finer quotient of $0.0125 on 40GB and $0.0071 on 80GB.",
+    "Spot floors are $0.49/hr (40GB, 2% off on-demand) and $0.51/hr (80GB)."
+  ],
+  "primaryProviders": [
+    "vastai",
+    "runpod"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "a100_40gb_ondemand_hourly",
+      "label": "A100 40GB Lowest On-Demand Hourly",
+      "value": 0.5,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-40gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_40gb_ondemand_monthly",
+      "label": "A100 40GB On-Demand Monthly (730h)",
+      "value": 365,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-40gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_ondemand_hourly",
+      "label": "A100 80GB Lowest On-Demand Hourly",
+      "value": 0.57,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_ondemand_monthly",
+      "label": "A100 80GB On-Demand Monthly (730h)",
+      "value": 416.1,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "a100_40gb_spot_hourly",
+      "label": "A100 40GB Lowest Spot Hourly",
+      "value": 0.49,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-40gb-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_spot_hourly",
+      "label": "A100 80GB Lowest Spot Hourly",
+      "value": 0.51,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "A100 40GB",
+      "A100 80GB",
+      "Engineering Impact"
+    ],
+    "rows": [
+      [
+        "Lowest On-Demand Rate",
+        "$0.50/hr (Vast.ai)",
+        "$0.57/hr (Vast.ai)",
+        "80GB costs 1.14x the 40GB hourly rate"
+      ],
+      [
+        "730-Hour Monthly Cost",
+        "$365.00/mo",
+        "$416.10/mo",
+        "Doubling VRAM costs $51.10/mo at these floors"
+      ],
+      [
+        "Lowest Spot Rate",
+        "$0.49/hr (Vast.ai)",
+        "$0.51/hr (Vast.ai)",
+        "40GB spot saves 2%; 80GB spot is $0.51/hr"
+      ],
+      [
+        "Memory per Dollar",
+        "40GB at $0.0125/GB-hr",
+        "80GB at $0.0071/GB-hr",
+        "Both round to $0.01 per GB-hour in the work order"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "Single-GPU 730-hour month comparing the cheapest A100 40GB and A100 80GB on-demand offers, with spot as the preemptible alternative.",
+    "highlights": [
+      "Monthly on-demand cost is $365.00 for 40GB and $416.10 for 80GB. The gap is $51.10 at a 1.14x hourly ratio.",
+      "$0.50/40GB equals $0.0125/GB-hr and $0.57/80GB equals $0.0071/GB-hr. The derived rounding for both is $0.01 per GB-hour.",
+      "40GB spot is $0.49/hr, 2% under on-demand. 80GB spot is $0.51/hr against a $0.57/hr on-demand floor."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default New A100 Nodes to 80GB",
+      "audience": "Training and 70B serving teams",
+      "reason": "At $0.57/hr ($416.10/mo) the 80GB A100 adds 40GB for $51.10/mo over the $0.50/hr 40GB quote. That is the safer default for FP16 checkpoints and long KV caches.",
+      "providerId": "vastai"
+    },
+    {
+      "title": "Keep a 40GB SKU for Proven Small Jobs",
+      "audience": "Teams with fixed 40GB footprints",
+      "reason": "The A100 40GB floor is $0.50/hr ($365.00/mo), and spot is $0.49/hr. Use it when profiling already proves the working set fits in 40GB. Keep RunPod as the alternate marketplace for the same A100 class.",
+      "providerId": "runpod"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why is doubling A100 memory only a 1.14x price increase?",
+      "answer": "The verified floors are $0.50/hr for 40GB and $0.57/hr for 80GB, a 1.14x ratio and $51.10/mo. The finer per-GB quotients are $0.0125 and $0.0071, and the work order rounds both to $0.01 per GB-hour. On this snapshot, 80GB is the stronger default."
+    },
+    {
+      "question": "Do spot prices flip the 40GB versus 80GB decision?",
+      "answer": "They do not. A100 40GB spot is $0.49/hr (2% under $0.50/hr) and A100 80GB spot is $0.51/hr. The 80GB spot quote is only $0.02/hr above the 40GB spot quote, with twice the HBM."
+    }
+  ]
+}

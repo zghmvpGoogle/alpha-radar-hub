@@ -1,9 +1,9 @@
 {
   "meta": {
     "lang": "en",
-    "generatedAt": "2026-12-08T03:18:44.073Z",
-    "gpuSnapshotFetchedAt": "2026-12-08T03:18:43.876599Z",
-    "llmSnapshotFetchedAt": "2026-12-08T03:18:29.721Z",
+    "generatedAt": "2026-12-08T03:31:58.350Z",
+    "gpuSnapshotFetchedAt": "2026-12-08T03:31:58.253846Z",
+    "llmSnapshotFetchedAt": "2026-12-08T03:31:47.665Z",
     "totalCandidateCount": 370,
     "totalCandidatePoolSize": 370,
     "categoryCounts": {
@@ -11,11 +11,11 @@
       "llm-vs-llm": 280,
       "self-host-vs-api": 54
     },
-    "curatedCount": 3,
+    "curatedCount": 5,
     "staleRefreshCount": 0,
-    "totalPendingAvailable": 367,
-    "pendingInThisBatch": 6,
-    "pendingLimitApplied": 6,
+    "totalPendingAvailable": 365,
+    "pendingInThisBatch": 10,
+    "pendingLimitApplied": 10,
     "allowedSlugs": [
       "rtx-4090-vs-a100-80gb-cloud-pricing",
       "deepseek-vs-openai-gpt4o-api-cost",
@@ -523,26 +523,26 @@
       "priority": 95,
       "targetTitleHint": "H100 80GB vs H200 141GB Cloud Training Cost: Snapshot-Verified Cost & Engineering Breakdown",
       "primaryProviders": [
-        "vastai",
-        "runpod"
+        "runpod",
+        "aws"
       ],
       "verifiedMetrics": [
         {
           "key": "h100_ondemand_hourly",
           "label": "H100 80GB Lowest On-Demand Hourly",
-          "value": 2.21,
+          "value": 2.69,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-h100-80gb-on-demand",
+          "snapshotRefId": "runpod-h100-80gb-on-demand",
           "field": "hourlyPriceUsd"
         },
         {
           "key": "h100_ondemand_monthly",
           "label": "H100 80GB On-Demand Monthly (730h)",
-          "value": 1613.3,
+          "value": 1963.7,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-h100-80gb-on-demand",
+          "snapshotRefId": "runpod-h100-80gb-on-demand",
           "field": "monthlyPriceUsd"
         },
         {
@@ -575,21 +575,155 @@
         {
           "key": "h200_spot_hourly",
           "label": "H200 141GB Lowest Spot Hourly",
-          "value": 1.5,
+          "value": 1.72,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-h200-141gb-spot",
+          "snapshotRefId": "aws-h200-141gb-spot",
           "field": "hourlyPriceUsd"
         }
       ],
       "derivedCalculations": {
-        "h100MonthlyUsd": 1613.3,
+        "h100MonthlyUsd": 1963.7,
         "h200MonthlyUsd": 2620.7,
-        "costRatioBToA": 1.62,
+        "costRatioBToA": 1.33,
         "h100UsdPerGbHour": 0.03,
         "h200UsdPerGbHour": 0.03,
         "sameVramComparison": false,
-        "h100SpotSavingsPercent": 50.68
+        "h100SpotSavingsPercent": 59.48
+      },
+      "lang": "en"
+    },
+    {
+      "slug": "a100-80gb-vs-h100-80gb-training-roi",
+      "status": "curated",
+      "category": "gpu-vs-gpu",
+      "priority": 92,
+      "targetTitleHint": "A100 80GB vs H100 80GB Training Roi: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "vastai",
+        "runpod"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "a100_80gb_ondemand_hourly",
+          "label": "A100 80GB Lowest On-Demand Hourly",
+          "value": 0.57,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-a100-80gb-on-demand",
+          "field": "hourlyPriceUsd"
+        },
+        {
+          "key": "a100_80gb_ondemand_monthly",
+          "label": "A100 80GB On-Demand Monthly (730h)",
+          "value": 416.1,
+          "unit": "USD/mo",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-a100-80gb-on-demand",
+          "field": "monthlyPriceUsd"
+        },
+        {
+          "key": "h100_ondemand_hourly",
+          "label": "H100 80GB Lowest On-Demand Hourly",
+          "value": 2.69,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "runpod-h100-80gb-on-demand",
+          "field": "hourlyPriceUsd"
+        },
+        {
+          "key": "h100_ondemand_monthly",
+          "label": "H100 80GB On-Demand Monthly (730h)",
+          "value": 1963.7,
+          "unit": "USD/mo",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "runpod-h100-80gb-on-demand",
+          "field": "monthlyPriceUsd"
+        },
+        {
+          "key": "a100_80gb_spot_hourly",
+          "label": "A100 80GB Lowest Spot Hourly",
+          "value": 0.51,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-a100-80gb-spot",
+          "field": "hourlyPriceUsd"
+        },
+        {
+          "key": "h100_spot_hourly",
+          "label": "H100 80GB Lowest Spot Hourly",
+          "value": 1.09,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "gcp-h100-80gb-spot",
+          "field": "hourlyPriceUsd"
+        }
+      ],
+      "derivedCalculations": {
+        "a100_80gbMonthlyUsd": 416.1,
+        "h100MonthlyUsd": 1963.7,
+        "costRatioBToA": 4.72,
+        "a100_80gbUsdPerGbHour": 0.01,
+        "h100UsdPerGbHour": 0.03,
+        "sameVramComparison": true,
+        "a100_80gbSpotSavingsPercent": 10.53
+      },
+      "lang": "en"
+    },
+    {
+      "slug": "deepseek-r1-vs-openai-o4-mini-reasoning-cost",
+      "status": "curated",
+      "category": "llm-vs-llm",
+      "priority": 95,
+      "targetTitleHint": "Deepseek R1 vs Openai O4 Mini Reasoning Cost: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "deepseek",
+        "openai"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "deepseek_r1_input_1m",
+          "label": "DeepSeek R1 (Reasoner) Input Rate",
+          "value": 0.28,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "deepseek-reasoner",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "deepseek_r1_output_1m",
+          "label": "DeepSeek R1 (Reasoner) Output Rate",
+          "value": 0.42,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "deepseek-reasoner",
+          "field": "outputPer1M"
+        },
+        {
+          "key": "o4_mini_input_1m",
+          "label": "OpenAI o4-mini Input Rate",
+          "value": 1.1,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "o4-mini",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "o4_mini_output_1m",
+          "label": "OpenAI o4-mini Output Rate",
+          "value": 4.4,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "o4-mini",
+          "field": "outputPer1M"
+        }
+      ],
+      "derivedCalculations": {
+        "dailyRequests": 15000,
+        "scenario": "15,000 req/day, 1800 in / 1200 out tokens, 25% cache hit",
+        "deepseek_r1MonthlyUsd": 402.57,
+        "o4_miniMonthlyUsd": 3099.94,
+        "savingsPercent": 87.01
       },
       "lang": "en"
     },
@@ -607,7 +741,7 @@
         {
           "key": "rtx4090_ondemand_hourly",
           "label": "RTX 4090 Lowest On-Demand Hourly",
-          "value": 0.35,
+          "value": 0.31,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-rtx-4090-on-demand",
@@ -616,7 +750,7 @@
         {
           "key": "rtx4090_ondemand_monthly",
           "label": "RTX 4090 On-Demand Monthly (730h)",
-          "value": 255.5,
+          "value": 226.3,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-rtx-4090-on-demand",
@@ -643,10 +777,10 @@
         {
           "key": "rtx4090_spot_hourly",
           "label": "RTX 4090 Lowest Spot Hourly",
-          "value": 0.31,
+          "value": 0.29,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "runpod-rtx-4090-spot",
+          "snapshotRefId": "vastai-rtx-4090-spot",
           "field": "hourlyPriceUsd"
         },
         {
@@ -660,13 +794,13 @@
         }
       ],
       "derivedCalculations": {
-        "rtx4090MonthlyUsd": 255.5,
+        "rtx4090MonthlyUsd": 226.3,
         "a100_80gbMonthlyUsd": 416.1,
-        "costRatioBToA": 1.63,
+        "costRatioBToA": 1.84,
         "rtx4090UsdPerGbHour": 0.01,
         "a100_80gbUsdPerGbHour": 0.01,
         "sameVramComparison": false,
-        "rtx4090SpotSavingsPercent": 11.43
+        "rtx4090SpotSavingsPercent": 6.45
       },
       "lang": "en"
     },
@@ -779,7 +913,7 @@
         {
           "key": "rtx4090_ondemand_hourly",
           "label": "RTX 4090 Lowest On-Demand Hourly",
-          "value": 0.35,
+          "value": 0.31,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-rtx-4090-on-demand",
@@ -788,7 +922,7 @@
         {
           "key": "rtx4090_ondemand_monthly",
           "label": "RTX 4090 On-Demand Monthly (730h)",
-          "value": 255.5,
+          "value": 226.3,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-rtx-4090-on-demand",
@@ -806,17 +940,17 @@
         {
           "key": "rtx4090_spot_hourly",
           "label": "RTX 4090 Lowest Spot Hourly",
-          "value": 0.31,
+          "value": 0.29,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "runpod-rtx-4090-spot",
+          "snapshotRefId": "vastai-rtx-4090-spot",
           "field": "hourlyPriceUsd"
         }
       ],
       "derivedCalculations": {
         "rtx3090MonthlyUsd": 153.3,
-        "rtx4090MonthlyUsd": 255.5,
-        "costRatioBToA": 1.67,
+        "rtx4090MonthlyUsd": 226.3,
+        "costRatioBToA": 1.48,
         "rtx3090UsdPerGbHour": 0.01,
         "rtx4090UsdPerGbHour": 0.01,
         "sameVramComparison": true,
@@ -838,7 +972,7 @@
         {
           "key": "rtx4090_ondemand_hourly",
           "label": "RTX 4090 Lowest On-Demand Hourly",
-          "value": 0.35,
+          "value": 0.31,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-rtx-4090-on-demand",
@@ -847,7 +981,7 @@
         {
           "key": "rtx4090_ondemand_monthly",
           "label": "RTX 4090 On-Demand Monthly (730h)",
-          "value": 255.5,
+          "value": 226.3,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-rtx-4090-on-demand",
@@ -874,10 +1008,10 @@
         {
           "key": "rtx4090_spot_hourly",
           "label": "RTX 4090 Lowest Spot Hourly",
-          "value": 0.31,
+          "value": 0.29,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "runpod-rtx-4090-spot",
+          "snapshotRefId": "vastai-rtx-4090-spot",
           "field": "hourlyPriceUsd"
         },
         {
@@ -891,84 +1025,159 @@
         }
       ],
       "derivedCalculations": {
-        "rtx4090MonthlyUsd": 255.5,
+        "rtx4090MonthlyUsd": 226.3,
         "l40sMonthlyUsd": 576.7,
-        "costRatioBToA": 2.26,
+        "costRatioBToA": 2.55,
         "rtx4090UsdPerGbHour": 0.01,
         "l40sUsdPerGbHour": 0.02,
         "sameVramComparison": false,
-        "rtx4090SpotSavingsPercent": 11.43
+        "rtx4090SpotSavingsPercent": 6.45
       },
       "lang": "en"
     },
     {
-      "slug": "deepseek-r1-vs-openai-o4-mini-reasoning-cost",
+      "slug": "claude-sonnet-vs-gemini-flash-production-bill",
       "status": "pending",
       "category": "llm-vs-llm",
-      "priority": 95,
-      "targetTitleHint": "Deepseek R1 vs Openai O4 Mini Reasoning Cost: Snapshot-Verified Cost & Engineering Breakdown",
+      "priority": 92,
+      "targetTitleHint": "Claude Sonnet vs Gemini Flash Production Bill: Snapshot-Verified Cost & Engineering Breakdown",
       "primaryProviders": [
-        "deepseek",
-        "openai"
+        "anthropic",
+        "google"
       ],
       "verifiedMetrics": [
         {
-          "key": "deepseek_r1_input_1m",
-          "label": "DeepSeek R1 (Reasoner) Input Rate",
-          "value": 0.28,
+          "key": "claude_input_1m",
+          "label": "Claude Sonnet 4.6 Input Rate",
+          "value": 3,
           "unit": "USD/1M",
           "snapshotSource": "llm",
-          "snapshotRefId": "deepseek-reasoner",
+          "snapshotRefId": "claude-sonnet-4-6",
           "field": "inputPer1M"
         },
         {
-          "key": "deepseek_r1_output_1m",
-          "label": "DeepSeek R1 (Reasoner) Output Rate",
-          "value": 0.42,
+          "key": "claude_output_1m",
+          "label": "Claude Sonnet 4.6 Output Rate",
+          "value": 15,
           "unit": "USD/1M",
           "snapshotSource": "llm",
-          "snapshotRefId": "deepseek-reasoner",
+          "snapshotRefId": "claude-sonnet-4-6",
           "field": "outputPer1M"
         },
         {
-          "key": "o4_mini_input_1m",
-          "label": "OpenAI o4-mini Input Rate",
-          "value": 1.1,
+          "key": "gemini_input_1m",
+          "label": "Gemini 2.5 Flash Input Rate",
+          "value": 0.3,
           "unit": "USD/1M",
           "snapshotSource": "llm",
-          "snapshotRefId": "o4-mini",
+          "snapshotRefId": "gemini-2.5-flash",
           "field": "inputPer1M"
         },
         {
-          "key": "o4_mini_output_1m",
-          "label": "OpenAI o4-mini Output Rate",
-          "value": 4.4,
+          "key": "gemini_output_1m",
+          "label": "Gemini 2.5 Flash Output Rate",
+          "value": 2.5,
           "unit": "USD/1M",
           "snapshotSource": "llm",
-          "snapshotRefId": "o4-mini",
+          "snapshotRefId": "gemini-2.5-flash",
           "field": "outputPer1M"
         }
       ],
       "derivedCalculations": {
-        "dailyRequests": 15000,
-        "scenario": "15,000 req/day, 1800 in / 1200 out tokens, 25% cache hit",
-        "deepseek_r1MonthlyUsd": 402.57,
-        "o4_miniMonthlyUsd": 3099.94,
-        "savingsPercent": 87.01
+        "dailyRequests": 50000,
+        "scenario": "50,000 req/day, 2000 in / 600 out tokens, 40% cache hit",
+        "claudeMonthlyUsd": 19260,
+        "geminiMonthlyUsd": 2826,
+        "savingsPercent": 85.33
       },
       "lang": "en"
     },
     {
-      "slug": "a100-80gb-vs-h100-80gb-training-roi",
+      "slug": "gpt-4-1-vs-claude-sonnet-4-6-coding-bill",
       "status": "pending",
-      "category": "gpu-vs-gpu",
+      "category": "llm-vs-llm",
       "priority": 92,
-      "targetTitleHint": "A100 80GB vs H100 80GB Training Roi: Snapshot-Verified Cost & Engineering Breakdown",
+      "targetTitleHint": "GPT 4 1 vs Claude Sonnet 4 6 Coding Bill: Snapshot-Verified Cost & Engineering Breakdown",
       "primaryProviders": [
-        "vastai",
-        "gcp"
+        "openai",
+        "anthropic"
       ],
       "verifiedMetrics": [
+        {
+          "key": "gpt41_input_1m",
+          "label": "GPT-4.1 Input Rate",
+          "value": 2,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gpt-4.1",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "gpt41_output_1m",
+          "label": "GPT-4.1 Output Rate",
+          "value": 8,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gpt-4.1",
+          "field": "outputPer1M"
+        },
+        {
+          "key": "claude_sonnet_input_1m",
+          "label": "Claude Sonnet 4.6 Input Rate",
+          "value": 3,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "claude-sonnet-4-6",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "claude_sonnet_output_1m",
+          "label": "Claude Sonnet 4.6 Output Rate",
+          "value": 15,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "claude-sonnet-4-6",
+          "field": "outputPer1M"
+        }
+      ],
+      "derivedCalculations": {
+        "dailyRequests": 20000,
+        "scenario": "20,000 req/day, 4000 in / 800 out tokens, 50% cache hit",
+        "gpt41MonthlyUsd": 6840,
+        "claude_sonnetMonthlyUsd": 11160,
+        "savingsPercent": 38.71
+      },
+      "lang": "en"
+    },
+    {
+      "slug": "a100-40gb-vs-a100-80gb-cloud-pricing",
+      "status": "pending",
+      "category": "gpu-vs-gpu",
+      "priority": 90,
+      "targetTitleHint": "A100 40GB vs A100 80GB Cloud Pricing: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "vastai",
+        "runpod"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "a100_40gb_ondemand_hourly",
+          "label": "A100 40GB Lowest On-Demand Hourly",
+          "value": 0.5,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-a100-40gb-on-demand",
+          "field": "hourlyPriceUsd"
+        },
+        {
+          "key": "a100_40gb_ondemand_monthly",
+          "label": "A100 40GB On-Demand Monthly (730h)",
+          "value": 365,
+          "unit": "USD/mo",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-a100-40gb-on-demand",
+          "field": "monthlyPriceUsd"
+        },
         {
           "key": "a100_80gb_ondemand_hourly",
           "label": "A100 80GB Lowest On-Demand Hourly",
@@ -988,22 +1197,13 @@
           "field": "monthlyPriceUsd"
         },
         {
-          "key": "h100_ondemand_hourly",
-          "label": "H100 80GB Lowest On-Demand Hourly",
-          "value": 2.21,
+          "key": "a100_40gb_spot_hourly",
+          "label": "A100 40GB Lowest Spot Hourly",
+          "value": 0.49,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-h100-80gb-on-demand",
+          "snapshotRefId": "vastai-a100-40gb-spot",
           "field": "hourlyPriceUsd"
-        },
-        {
-          "key": "h100_ondemand_monthly",
-          "label": "H100 80GB On-Demand Monthly (730h)",
-          "value": 1613.3,
-          "unit": "USD/mo",
-          "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-h100-80gb-on-demand",
-          "field": "monthlyPriceUsd"
         },
         {
           "key": "a100_80gb_spot_hourly",
@@ -1013,25 +1213,227 @@
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-spot",
           "field": "hourlyPriceUsd"
-        },
+        }
+      ],
+      "derivedCalculations": {
+        "a100_40gbMonthlyUsd": 365,
+        "a100_80gbMonthlyUsd": 416.1,
+        "costRatioBToA": 1.14,
+        "a100_40gbUsdPerGbHour": 0.01,
+        "a100_80gbUsdPerGbHour": 0.01,
+        "sameVramComparison": false,
+        "a100_40gbSpotSavingsPercent": 2
+      },
+      "lang": "en"
+    },
+    {
+      "slug": "l40s-48gb-vs-a100-80gb-vram-efficiency",
+      "status": "pending",
+      "category": "gpu-vs-gpu",
+      "priority": 90,
+      "targetTitleHint": "L40S 48GB vs A100 80GB VRAM Efficiency: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "tensordock",
+        "vastai"
+      ],
+      "verifiedMetrics": [
         {
-          "key": "h100_spot_hourly",
-          "label": "H100 80GB Lowest Spot Hourly",
-          "value": 1.09,
+          "key": "l40s_ondemand_hourly",
+          "label": "L40S Lowest On-Demand Hourly",
+          "value": 0.79,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "gcp-h100-80gb-spot",
+          "snapshotRefId": "tensordock-l40s-on-demand",
+          "field": "hourlyPriceUsd"
+        },
+        {
+          "key": "l40s_ondemand_monthly",
+          "label": "L40S On-Demand Monthly (730h)",
+          "value": 576.7,
+          "unit": "USD/mo",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "tensordock-l40s-on-demand",
+          "field": "monthlyPriceUsd"
+        },
+        {
+          "key": "a100_80gb_ondemand_hourly",
+          "label": "A100 80GB Lowest On-Demand Hourly",
+          "value": 0.57,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-a100-80gb-on-demand",
+          "field": "hourlyPriceUsd"
+        },
+        {
+          "key": "a100_80gb_ondemand_monthly",
+          "label": "A100 80GB On-Demand Monthly (730h)",
+          "value": 416.1,
+          "unit": "USD/mo",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-a100-80gb-on-demand",
+          "field": "monthlyPriceUsd"
+        },
+        {
+          "key": "l40s_spot_hourly",
+          "label": "L40S Lowest Spot Hourly",
+          "value": 0.61,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "aws-l40s-spot",
+          "field": "hourlyPriceUsd"
+        },
+        {
+          "key": "a100_80gb_spot_hourly",
+          "label": "A100 80GB Lowest Spot Hourly",
+          "value": 0.51,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-a100-80gb-spot",
           "field": "hourlyPriceUsd"
         }
       ],
       "derivedCalculations": {
+        "l40sMonthlyUsd": 576.7,
         "a100_80gbMonthlyUsd": 416.1,
-        "h100MonthlyUsd": 1613.3,
-        "costRatioBToA": 3.88,
+        "costRatioBToA": 0.72,
+        "l40sUsdPerGbHour": 0.02,
         "a100_80gbUsdPerGbHour": 0.01,
-        "h100UsdPerGbHour": 0.03,
+        "sameVramComparison": false,
+        "l40sSpotSavingsPercent": 22.78
+      },
+      "lang": "en"
+    },
+    {
+      "slug": "rtx-a6000-vs-l40s-48gb-workstation-cloud",
+      "status": "pending",
+      "category": "gpu-vs-gpu",
+      "priority": 90,
+      "targetTitleHint": "RTX A6000 vs L40S 48GB Workstation Cloud: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "vastai",
+        "tensordock"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "a6000_ondemand_hourly",
+          "label": "RTX A6000 Lowest On-Demand Hourly",
+          "value": 0.76,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-rtx-a6000-on-demand",
+          "field": "hourlyPriceUsd"
+        },
+        {
+          "key": "a6000_ondemand_monthly",
+          "label": "RTX A6000 On-Demand Monthly (730h)",
+          "value": 554.8,
+          "unit": "USD/mo",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-rtx-a6000-on-demand",
+          "field": "monthlyPriceUsd"
+        },
+        {
+          "key": "l40s_ondemand_hourly",
+          "label": "L40S Lowest On-Demand Hourly",
+          "value": 0.79,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "tensordock-l40s-on-demand",
+          "field": "hourlyPriceUsd"
+        },
+        {
+          "key": "l40s_ondemand_monthly",
+          "label": "L40S On-Demand Monthly (730h)",
+          "value": 576.7,
+          "unit": "USD/mo",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "tensordock-l40s-on-demand",
+          "field": "monthlyPriceUsd"
+        },
+        {
+          "key": "a6000_spot_hourly",
+          "label": "RTX A6000 Lowest Spot Hourly",
+          "value": 0.48,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "verda-rtx-a6000-spot",
+          "field": "hourlyPriceUsd"
+        },
+        {
+          "key": "l40s_spot_hourly",
+          "label": "L40S Lowest Spot Hourly",
+          "value": 0.61,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "aws-l40s-spot",
+          "field": "hourlyPriceUsd"
+        }
+      ],
+      "derivedCalculations": {
+        "a6000MonthlyUsd": 554.8,
+        "l40sMonthlyUsd": 576.7,
+        "costRatioBToA": 1.04,
+        "a6000UsdPerGbHour": 0.02,
+        "l40sUsdPerGbHour": 0.02,
         "sameVramComparison": true,
-        "a100_80gbSpotSavingsPercent": 10.53
+        "a6000SpotSavingsPercent": 36.84
+      },
+      "lang": "en"
+    },
+    {
+      "slug": "gpt-4-1-mini-vs-gemini-2-5-flash-budget-api",
+      "status": "pending",
+      "category": "llm-vs-llm",
+      "priority": 90,
+      "targetTitleHint": "GPT 4 1 Mini vs Gemini 2 5 Flash Budget API: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "openai",
+        "google"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "gpt41_mini_input_1m",
+          "label": "GPT-4.1 mini Input Rate",
+          "value": 0.4,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gpt-4.1-mini",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "gpt41_mini_output_1m",
+          "label": "GPT-4.1 mini Output Rate",
+          "value": 1.6,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gpt-4.1-mini",
+          "field": "outputPer1M"
+        },
+        {
+          "key": "gemini_flash_input_1m",
+          "label": "Gemini 2.5 Flash Input Rate",
+          "value": 0.3,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gemini-2.5-flash",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "gemini_flash_output_1m",
+          "label": "Gemini 2.5 Flash Output Rate",
+          "value": 2.5,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gemini-2.5-flash",
+          "field": "outputPer1M"
+        }
+      ],
+      "derivedCalculations": {
+        "dailyRequests": 80000,
+        "scenario": "80,000 req/day, 1200 in / 400 out tokens, 35% cache hit",
+        "gpt41_miniMonthlyUsd": 2385.6,
+        "gemini_flashMonthlyUsd": 2991.84,
+        "savingsPercent": 20.26
       },
       "lang": "en"
     }

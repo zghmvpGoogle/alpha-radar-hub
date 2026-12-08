@@ -1,0 +1,101 @@
+{
+  "slug": "ggml-org-llama-cpp-repo",
+  "kind": "github-repo",
+  "target": "ggml-org/llama.cpp",
+  "title": "llama.cpp 推理引擎仓库防套壳审计与云 GPU 预热档案",
+  "updatedAt": "2026-12-08",
+  "overallScore": 100,
+  "grade": "A+",
+  "summary": "ggml-org/llama.cpp（LLM inference in C/C++）GitHub 实时审计为 138087 Stars、26807 Forks、2913 个未关闭 issue，仓库年龄 1368 天，日均增速 100.91 Stars，最近推送 2026-12-07T22:32:59Z。主语言 C++，许可证 MIT，防套壳风险 1/10（hardcore-alpha），综合分 100/100（A+）。顶层 59 个条目的样本含 CMakeLists.txt 与 .github，源码目录、测试目录、构建清单、CI 与许可证信号均为真。按推理负载匹配的最低 80GB 报价为 Vast.ai A100 80GB 竞价 $0.51/h（$372.3/月）与按需 $0.57/h（$416.1/月）。",
+  "highlights": [
+    "防套壳风险 1/10（hardcore-alpha）：C++ 主语言、MIT 许可，源码目录、测试目录、构建清单与 CI 信号均为真",
+    "社区规模：138087 Stars、26807 Forks、日均 100.91 Stars，最近推送 2026-12-07T22:32:59Z",
+    "云上推理锚点：Vast.ai A100 80GB 竞价 $0.51/h（月 $372.3），按需 $0.57/h（月 $416.1）"
+  ],
+  "recommendedProviderId": "vastai",
+  "auditPayload": {
+    "repo": "ggml-org/llama.cpp",
+    "sourceUrl": "https://github.com/ggml-org/llama.cpp",
+    "description": "LLM inference in C/C++",
+    "overallScore": 100,
+    "wrapperRiskScore": 1,
+    "verdictTag": "hardcore-alpha",
+    "stats": {
+      "stars": 138087,
+      "forks": 26807,
+      "openIssues": 2913,
+      "ageDays": 1368,
+      "starsPerDay": 100.91,
+      "pushedAt": "2026-12-07T22:32:59Z"
+    },
+    "signals": {
+      "hasSourceDir": true,
+      "hasTests": true,
+      "hasBuildManifest": true,
+      "hasCiWorkflow": true,
+      "hasLicense": true,
+      "isDocsOnly": false,
+      "primaryLanguage": "C++",
+      "license": "MIT",
+      "topLevelFilesCount": 59,
+      "topLevelSample": [
+        ".clang-format",
+        ".clang-tidy",
+        ".devops",
+        ".dockerignore",
+        ".ecrc",
+        ".editorconfig",
+        ".flake8",
+        ".gemini",
+        ".github",
+        ".gitignore",
+        ".gitmodules",
+        ".pi",
+        ".pre-commit-config.yaml",
+        "AGENTS.md",
+        "AUTHORS",
+        "CLAUDE.md",
+        "CMakeLists.txt",
+        "CMakePresets.json",
+        "CODEOWNERS",
+        "CONTRIBUTING.md"
+      ]
+    },
+    "gpuRecommendations": [
+      {
+        "gpuModel": "A100 80GB",
+        "vramGb": 80,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.51,
+        "monthlyPriceUsd": 372.3,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "A100 80GB",
+        "vramGb": 80,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.57,
+        "monthlyPriceUsd": 416.1,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "A100 80GB",
+        "vramGb": 80,
+        "provider": "azure",
+        "providerName": "Azure",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.68,
+        "monthlyPriceUsd": 496.4,
+        "outboundUrl": "https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux/"
+      }
+    ]
+  },
+  "remediationTemplates": {
+    "buildCommand": "cmake -B build -DGGML_CUDA=ON && cmake --build build --config Release -j",
+    "recommendedGpu": "80GB A100 80GB on Vast.ai at $0.51/hr spot ($372.3/mo) or $0.57/hr on-demand ($416.1/mo) for server-side llama.cpp inference"
+  }
+}

@@ -1,16 +1,17 @@
 {
   "meta": {
     "module": "module-6-prewarmed-audits",
-    "generatedAt": "2026-12-08T03:18:44.305Z",
+    "generatedAt": "2026-12-08T03:31:58.420Z",
     "date": "2026-12-08",
     "radarSnapshotFetchedAt": "2026-12-07T13:39:46.031Z",
     "totalCandidates": 31,
-    "pendingCount": 27,
-    "doneCount": 4,
+    "pendingCount": 26,
+    "doneCount": 5,
     "existingSlugs": [
       "alpha-radar-hub-seo-geo",
       "docs-anthropic-com-seo-geo",
       "openai-mcpfs-repo",
+      "sgl-project-sglang-repo",
       "vllm-project-vllm-repo"
     ],
     "allowedProviderIds": [
@@ -94,22 +95,6 @@
         "slug": "deepseek-com-seo-geo",
         "kind": "seo-geo",
         "target": "https://www.deepseek.com/"
-      }
-    },
-    {
-      "slug": "sgl-project-sglang-repo",
-      "kind": "github-repo",
-      "target": "sgl-project/sglang",
-      "suggestedTitle": "SGLang 高性能推理框架仓库防套壳审计预热档案",
-      "recommendedProviderId": "runpod",
-      "source": "seed",
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/sgl-project-sglang-repo.json",
-      "lockedFields": {
-        "slug": "sgl-project-sglang-repo",
-        "kind": "github-repo",
-        "target": "sgl-project/sglang"
       }
     },
     {

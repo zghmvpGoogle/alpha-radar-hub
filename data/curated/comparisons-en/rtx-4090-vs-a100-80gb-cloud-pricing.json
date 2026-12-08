@@ -1,0 +1,146 @@
+{
+  "slug": "rtx-4090-vs-a100-80gb-cloud-pricing",
+  "lang": "en",
+  "title": "RTX 4090 vs A100 80GB Cloud GPU Pricing for Inference",
+  "subtitle": "Live Vast.ai on-demand and spot quotes for 24GB versus 80GB, and when the 1.84x hourly premium is the right buy",
+  "category": "gpu-vs-gpu",
+  "publishedAt": "2026-12-08",
+  "updatedAt": "2026-12-08",
+  "summary": "In the 2026-12-08 gpuhunt snapshot, the lowest on-demand RTX 4090 is $0.31/hr ($226.30/mo over 730 hours) on Vast.ai, and the lowest on-demand A100 80GB is $0.57/hr ($416.10/mo) on Vast.ai. That is a 1.84x hourly ratio and $189.80 more per month. Both cards round to $0.01 per GB-hour. Spot floors are $0.29/hr for the 4090 and $0.51/hr for the A100 80GB.",
+  "verdict": "Choose the RTX 4090 at $0.31/hr ($226.30/mo) when the working set fits in 24GB: INT4 70B serving and FP16 7B-14B models sit in this class. Choose the A100 80GB at $0.57/hr ($416.10/mo) when weights, KV cache, or batch size need 80GB of HBM. The premium is $189.80/mo per card. The 4090 spot quote saves 6.45% ($0.29/hr versus $0.31/hr), which is a thin discount for a customer-facing API.",
+  "takeaways": [
+    "On-demand A100 80GB ($0.57/hr, $416.10/mo) costs 1.84x the RTX 4090 ($0.31/hr, $226.30/mo), a $189.80 monthly gap.",
+    "Both cards round to $0.01 per GB-hour ($0.31/24GB and $0.57/80GB), so the premium buys HBM capacity.",
+    "Vast.ai spot is $0.29/hr on the 4090 (6.45% off) and $0.51/hr on the A100 80GB, which stays above the 4090 on-demand rate."
+  ],
+  "primaryProviders": [
+    "vastai",
+    "runpod"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "rtx4090_ondemand_hourly",
+      "label": "RTX 4090 Lowest On-Demand Hourly",
+      "value": 0.31,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-4090-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "rtx4090_ondemand_monthly",
+      "label": "RTX 4090 On-Demand Monthly (730h)",
+      "value": 226.3,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-4090-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_ondemand_hourly",
+      "label": "A100 80GB Lowest On-Demand Hourly",
+      "value": 0.57,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_ondemand_monthly",
+      "label": "A100 80GB On-Demand Monthly (730h)",
+      "value": 416.1,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "rtx4090_spot_hourly",
+      "label": "RTX 4090 Lowest Spot Hourly",
+      "value": 0.29,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-4090-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_spot_hourly",
+      "label": "A100 80GB Lowest Spot Hourly",
+      "value": 0.51,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "RTX 4090 24GB",
+      "A100 80GB",
+      "Engineering Impact"
+    ],
+    "rows": [
+      [
+        "Lowest On-Demand Rate",
+        "$0.31/hr (Vast.ai)",
+        "$0.57/hr (Vast.ai)",
+        "A100 80GB carries a 1.84x hourly premium"
+      ],
+      [
+        "730-Hour Monthly Cost",
+        "$226.30/mo",
+        "$416.10/mo",
+        "A100 80GB adds $189.80/mo per card when 24GB is enough"
+      ],
+      [
+        "Lowest Spot Rate",
+        "$0.29/hr (Vast.ai)",
+        "$0.51/hr (Vast.ai)",
+        "4090 spot saves 6.45%; A100 spot remains above the 4090 on-demand rate"
+      ],
+      [
+        "VRAM Cost Efficiency",
+        "$0.01 / GB-hr (24GB)",
+        "$0.01 / GB-hr (80GB)",
+        "Rounded unit memory cost matches; the premium buys 56GB of extra HBM"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "Single-GPU continuous 730-hour month at the lowest live on-demand quote, with spot shown as the interruptible alternative for checkpointed jobs.",
+    "highlights": [
+      "Full-month on-demand rental is $226.30 on an RTX 4090 versus $416.10 on an A100 80GB (hourly ratio 1.84).",
+      "Dividing $0.31 by 24GB yields $0.0129/GB-hr and dividing $0.57 by 80GB yields $0.0071/GB-hr. Both round to $0.01 per GB-hour.",
+      "4090 spot at $0.29/hr saves 6.45% versus on-demand. A100 80GB spot is $0.51/hr against a $0.57/hr on-demand floor."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Standardize on the RTX 4090 for 24GB Serving",
+      "audience": "Cost-sensitive inference teams",
+      "reason": "At $0.31/hr ($226.30/mo) on Vast.ai, a 24GB RTX 4090 covers INT4 70B and FP16 7B-14B serving and avoids the extra $189.80/mo of an 80GB A100.",
+      "providerId": "vastai"
+    },
+    {
+      "title": "Move to A100 80GB When 24GB Spills",
+      "audience": "Long-context and FP16 70B teams",
+      "reason": "The verified A100 80GB on-demand floor is $0.57/hr ($416.10/mo) on Vast.ai. Use that 80GB card for FP16 70B weights and long KV caches, and keep RunPod as the second marketplace if the Vast.ai offer is gone.",
+      "providerId": "runpod"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is the A100 80GB worth the 1.84x hourly premium over an RTX 4090?",
+      "answer": "Pay the premium when the job needs 80GB. The cards round to the same $0.01 per GB-hour, so the $189.80 monthly gap ($416.10 versus $226.30) buys HBM capacity and a datacenter board. If the model already fits in 24GB, the RTX 4090 at $0.31/hr is the lower bill."
+    },
+    {
+      "question": "Should a production API run on the $0.29/hr RTX 4090 spot quote?",
+      "answer": "Spot saves 6.45% versus the $0.31/hr on-demand 4090. That is a small discount for preemption. Keep latency-sensitive APIs on the $0.31/hr 4090 or the $0.57/hr A100 80GB, and use the $0.29/hr and $0.51/hr spot quotes for checkpointed scoring and offline generation."
+    },
+    {
+      "question": "Why do both GPUs show $0.01 per GB-hour?",
+      "answer": "$0.31 divided by 24GB is $0.0129/GB-hr, and $0.57 divided by 80GB is $0.0071/GB-hr. The work-order rounding of both quotients is $0.01 per GB-hour, which is why the snapshot calls the unit memory cost a tie."
+    }
+  ]
+}

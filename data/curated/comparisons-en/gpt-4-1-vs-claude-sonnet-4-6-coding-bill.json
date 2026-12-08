@@ -1,0 +1,124 @@
+{
+  "slug": "gpt-4-1-vs-claude-sonnet-4-6-coding-bill",
+  "lang": "en",
+  "title": "GPT-4.1 vs Claude Sonnet 4.6 Coding API Monthly Bill",
+  "subtitle": "20,000 coding requests a day, 4,000 input and 800 output tokens, 50% cache hit, from the live snapshot",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-08",
+  "updatedAt": "2026-12-08",
+  "summary": "At the work-order mix of 20,000 req/day, 4000 in / 800 out tokens, 50% cache hit, GPT-4.1 costs $6,840.00/mo and Claude Sonnet 4.6 costs $11,160.00/mo. GPT-4.1 saves 38.71% ($4,320.00/mo). List rates are $2.00/1M input and $8.00/1M output for GPT-4.1, against $3.00/1M input and $15.00/1M output for Claude. Cache reads are $0.50/1M and $0.30/1M. The month is 600,000 requests, 2.4 billion input tokens, and 480 million output tokens.",
+  "verdict": "For this coding mix, GPT-4.1 is the lower invoice at $6,840.00/mo. Claude Sonnet 4.6 lands at $11,160.00/mo, and $7,200.00 of that is output at $15.00/1M. Use GPT-4.1 as the default coding router when the 38.71% gap matters, and send the repository-scale or tool-heavy turns to Claude when that quality is worth the $4,320.00 difference. A 50% cache hit already sits inside both derived totals.",
+  "takeaways": [
+    "GPT-4.1 is $6,840.00/mo and Claude Sonnet 4.6 is $11,160.00/mo on 20,000 coding requests/day, a 38.71% savings.",
+    "GPT-4.1 list rates are $2.00/1M input and $8.00/1M output. Claude lists $3.00/1M and $15.00/1M.",
+    "With a 50% cache hit, GPT-4.1 splits into $3,000.00 input and $3,840.00 output. Claude splits into $3,960.00 input and $7,200.00 output."
+  ],
+  "primaryProviders": [
+    "openai",
+    "anthropic"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "gpt41_input_1m",
+      "label": "GPT-4.1 Input Rate",
+      "value": 2,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt41_output_1m",
+      "label": "GPT-4.1 Output Rate",
+      "value": 8,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "claude_sonnet_input_1m",
+      "label": "Claude Sonnet 4.6 Input Rate",
+      "value": 3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_sonnet_output_1m",
+      "label": "Claude Sonnet 4.6 Output Rate",
+      "value": 15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "GPT-4.1",
+      "Claude Sonnet 4.6",
+      "Engineering Impact"
+    ],
+    "rows": [
+      [
+        "Input List Rate",
+        "$2.00/1M",
+        "$3.00/1M",
+        "Claude list input is 1.5x the GPT-4.1 list input"
+      ],
+      [
+        "Output List Rate",
+        "$8.00/1M",
+        "$15.00/1M",
+        "Claude output is 1.875x GPT-4.1 output on the same coding completions"
+      ],
+      [
+        "Cache Read Rate",
+        "$0.50/1M",
+        "$0.30/1M",
+        "GPT-4.1 cache read is 75% off list input; Claude cache read is 90% off list input"
+      ],
+      [
+        "Monthly Bill at 50% Cache Hit",
+        "$6,840.00/mo",
+        "$11,160.00/mo",
+        "GPT-4.1 saves 38.71% ($4,320.00) on this coding mix"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "Coding month of 20,000 req/day, 4000 in / 800 out tokens, 50% cache hit, billing uncached input plus cache reads at snapshot cacheReadPer1M and completions at the list output rate.",
+    "highlights": [
+      "GPT-4.1 input is $3,000.00 and GPT-4.1 output is $3,840.00, summing to the derived $6,840.00/mo.",
+      "Claude input is $3,960.00 and Claude output is $7,200.00, summing to the derived $11,160.00/mo.",
+      "The lower bill saves $4,320.00/mo, matching the derived savings of 38.71%."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Route Default Coding Turns to GPT-4.1",
+      "audience": "IDE and CI coding agents",
+      "reason": "At $2.00/1M input, $8.00/1M output, and $0.50/1M cache reads, GPT-4.1 costs $6,840.00/mo for 20,000 daily coding requests with a 50% cache hit.",
+      "providerId": "openai"
+    },
+    {
+      "title": "Send Hard Repo Turns to Claude Sonnet",
+      "audience": "Multi-file refactoring agents",
+      "reason": "Claude Sonnet 4.6 costs $11,160.00/mo on the same mix, $4,320.00 above GPT-4.1. Keep it for the turns where $15.00/1M output is justified by the patch quality.",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why is the coding gap only 38.71% when output rates differ more?",
+      "answer": "The mix is input-heavy: 2.4 billion input tokens versus 480 million output tokens, with half of the input billed at cache-read rates. GPT-4.1 cache read is $0.50/1M and Claude cache read is $0.30/1M. After that blend the derived bills are $6,840.00 and $11,160.00, a 38.71% savings."
+    },
+    {
+      "question": "How do the cache discounts compare on this snapshot?",
+      "answer": "GPT-4.1 cache read $0.50 is 75% below its $2.00 list input. Claude cache read $0.30 is 90% below its $3.00 list input. Output stays at $8.00/1M and $15.00/1M, which is why Claude's output line is still $7,200.00 inside a $11,160.00 month."
+    }
+  ]
+}

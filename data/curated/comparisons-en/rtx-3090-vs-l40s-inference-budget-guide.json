@@ -1,0 +1,142 @@
+{
+  "slug": "rtx-3090-vs-l40s-inference-budget-guide",
+  "lang": "en",
+  "title": "RTX 3090 vs L40S 48GB Inference Budget Guide",
+  "subtitle": "Vast.ai, TensorDock, and AWS spot quotes for a 24GB consumer card versus a 48GB data-center L40S",
+  "category": "gpu-vs-gpu",
+  "publishedAt": "2026-12-08",
+  "updatedAt": "2026-12-08",
+  "summary": "The lowest on-demand RTX 3090 is $0.21/hr ($153.30/mo) on Vast.ai. The lowest on-demand L40S is $0.79/hr ($576.70/mo) on TensorDock, a 3.76x hourly ratio and $423.40 more per month. Unit memory cost rounds to $0.01 per GB-hour on the 24GB 3090 and $0.02 per GB-hour on the 48GB L40S. RTX 3090 spot is also $0.21/hr (0% savings). L40S spot on AWS is $0.61/hr.",
+  "verdict": "Keep the RTX 3090 at $0.21/hr when the model fits in 24GB. The L40S at $0.79/hr is the 48GB card for jobs that need one address space above 24GB, and the bill is 3.76x higher with a worse per-GB rate. Spot does not rescue the 3090: its spot floor equals on-demand at $0.21/hr. The L40S spot quote of $0.61/hr on AWS is 22.78% under the TensorDock on-demand rate, which is the first L40S price that belongs in an interruptible budget.",
+  "takeaways": [
+    "L40S on-demand ($0.79/hr, $576.70/mo) costs 3.76x an RTX 3090 ($0.21/hr, $153.30/mo), or $423.40 more per month.",
+    "The 3090 rounds to $0.01 per GB-hour and the L40S rounds to $0.02 per GB-hour, so the L40S premium is larger than its extra VRAM.",
+    "RTX 3090 spot equals on-demand at $0.21/hr (0% savings), while AWS L40S spot at $0.61/hr is 22.78% under on-demand."
+  ],
+  "primaryProviders": [
+    "vastai",
+    "tensordock"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "rtx3090_ondemand_hourly",
+      "label": "RTX 3090 Lowest On-Demand Hourly",
+      "value": 0.21,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-3090-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "rtx3090_ondemand_monthly",
+      "label": "RTX 3090 On-Demand Monthly (730h)",
+      "value": 153.3,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-3090-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "l40s_ondemand_hourly",
+      "label": "L40S Lowest On-Demand Hourly",
+      "value": 0.79,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "tensordock-l40s-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "l40s_ondemand_monthly",
+      "label": "L40S On-Demand Monthly (730h)",
+      "value": 576.7,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "tensordock-l40s-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "rtx3090_spot_hourly",
+      "label": "RTX 3090 Lowest Spot Hourly",
+      "value": 0.21,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-3090-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "l40s_spot_hourly",
+      "label": "L40S Lowest Spot Hourly",
+      "value": 0.61,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "aws-l40s-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "RTX 3090 24GB",
+      "L40S 48GB",
+      "Engineering Impact"
+    ],
+    "rows": [
+      [
+        "Lowest On-Demand Rate",
+        "$0.21/hr (Vast.ai)",
+        "$0.79/hr (TensorDock)",
+        "L40S on-demand is 3.76x the 3090 hourly rate"
+      ],
+      [
+        "730-Hour Monthly Cost",
+        "$153.30/mo",
+        "$576.70/mo",
+        "L40S adds $423.40/mo for double the VRAM in one address space"
+      ],
+      [
+        "Lowest Spot Rate",
+        "$0.21/hr (Vast.ai)",
+        "$0.61/hr (AWS)",
+        "3090 spot saves 0%; L40S spot saves 22.78% versus its on-demand floor"
+      ],
+      [
+        "VRAM Cost Efficiency",
+        "$0.01 / GB-hr (24GB)",
+        "$0.02 / GB-hr (48GB)",
+        "The consumer card is the tighter memory unit price on this snapshot"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "Single-GPU 730-hour inference month comparing the cheapest on-demand RTX 3090 with the cheapest on-demand L40S, plus each card spot floor.",
+    "highlights": [
+      "A full month is $153.30 on the RTX 3090 versus $576.70 on the L40S, a 3.76x ratio and a $423.40 gap.",
+      "$0.21/24GB is $0.0087/GB-hr (rounds to $0.01). $0.79/48GB is $0.0165/GB-hr (rounds to $0.02).",
+      "RTX 3090 spot stays at $0.21/hr. L40S spot on AWS is $0.61/hr, 22.78% below the $0.79/hr on-demand quote."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default Inference Budget to the RTX 3090",
+      "audience": "24GB model-serving teams",
+      "reason": "At $0.21/hr ($153.30/mo) on Vast.ai, the 24GB RTX 3090 is the low on-demand floor in this pair, and its spot quote does not go any lower.",
+      "providerId": "vastai"
+    },
+    {
+      "title": "Buy the L40S Only for a 48GB Address Space",
+      "audience": "Single-GPU 48GB serving teams",
+      "reason": "TensorDock lists the L40S at $0.79/hr ($576.70/mo). Pay that 3.76x premium when 48GB on one device removes a second GPU. For interruptible work, the AWS spot floor is $0.61/hr.",
+      "providerId": "tensordock"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why is the L40S so much more expensive per gigabyte than the RTX 3090?",
+      "answer": "The snapshot ratio is 3.76x on hourly price ($0.79 versus $0.21) while VRAM only doubles from 24GB to 48GB. Rounded unit cost moves from $0.01 to $0.02 per GB-hour. The L40S buys a single 48GB address space and a data-center board, which is a different purchase from a 24GB consumer card."
+    },
+    {
+      "question": "Does RTX 3090 spot pricing change this comparison?",
+      "answer": "No. The lowest RTX 3090 spot quote is $0.21/hr, the same as on-demand, so the derived spot savings are 0%. The L40S is the card with a real spot discount: $0.61/hr on AWS, 22.78% under its $0.79/hr on-demand floor."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "slug": "l40s-48gb-vs-a100-80gb-vram-efficiency",
+  "lang": "en",
+  "title": "L40S 48GB vs A100 80GB VRAM Efficiency and Price",
+  "subtitle": "The cheapest A100 80GB quote is 0.72x the L40S hourly rate and still ships 32GB more memory",
+  "category": "gpu-vs-gpu",
+  "publishedAt": "2026-12-08",
+  "updatedAt": "2026-12-08",
+  "summary": "On this snapshot the L40S is the more expensive and the smaller card. TensorDock lists L40S on-demand at $0.79/hr ($576.70/mo) for 48GB. Vast.ai lists A100 80GB on-demand at $0.57/hr ($416.10/mo) for 80GB. The hourly ratio of A100 to L40S is 0.72, so the A100 saves $160.60/mo and adds 32GB. Unit cost rounds to $0.02 per GB-hour on the L40S and $0.01 per GB-hour on the A100. L40S spot on AWS is $0.61/hr (22.78% off). A100 spot is $0.51/hr.",
+  "verdict": "For memory-bound inference and fine-tuning, take the A100 80GB at $0.57/hr. It is cheaper per hour, cheaper per GB-hour, and larger than the L40S at $0.79/hr. L40S spot at $0.61/hr is still above the A100 on-demand floor of $0.57/hr. Keep the L40S when a specific software image or quota only exists on that SKU. Otherwise this snapshot does not support paying the L40S premium for less HBM.",
+  "takeaways": [
+    "A100 80GB on-demand is $0.57/hr ($416.10/mo) versus L40S at $0.79/hr ($576.70/mo), a 0.72x hourly ratio.",
+    "The A100 saves $160.60/mo and provides 80GB against 48GB on the L40S.",
+    "L40S spot at $0.61/hr saves 22.78% versus its on-demand rate and still sits above A100 spot at $0.51/hr."
+  ],
+  "primaryProviders": [
+    "tensordock",
+    "vastai"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "l40s_ondemand_hourly",
+      "label": "L40S Lowest On-Demand Hourly",
+      "value": 0.79,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "tensordock-l40s-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "l40s_ondemand_monthly",
+      "label": "L40S On-Demand Monthly (730h)",
+      "value": 576.7,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "tensordock-l40s-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_ondemand_hourly",
+      "label": "A100 80GB Lowest On-Demand Hourly",
+      "value": 0.57,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_ondemand_monthly",
+      "label": "A100 80GB On-Demand Monthly (730h)",
+      "value": 416.1,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "l40s_spot_hourly",
+      "label": "L40S Lowest Spot Hourly",
+      "value": 0.61,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "aws-l40s-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_spot_hourly",
+      "label": "A100 80GB Lowest Spot Hourly",
+      "value": 0.51,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "L40S 48GB",
+      "A100 80GB",
+      "Engineering Impact"
+    ],
+    "rows": [
+      [
+        "Lowest On-Demand Rate",
+        "$0.79/hr (TensorDock)",
+        "$0.57/hr (Vast.ai)",
+        "A100 hourly rate is 0.72x the L40S rate"
+      ],
+      [
+        "730-Hour Monthly Cost",
+        "$576.70/mo",
+        "$416.10/mo",
+        "A100 saves $160.60/mo and adds 32GB"
+      ],
+      [
+        "Lowest Spot Rate",
+        "$0.61/hr (AWS)",
+        "$0.51/hr (Vast.ai)",
+        "L40S spot saves 22.78% and remains above A100 on-demand"
+      ],
+      [
+        "VRAM Cost Efficiency",
+        "$0.02 / GB-hr (48GB)",
+        "$0.01 / GB-hr (80GB)",
+        "Finer quotients are $0.0165 and $0.0071 per GB-hour"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "Single-GPU 730-hour month for memory-bound inference, using the lowest L40S and A100 80GB on-demand quotes plus each spot floor.",
+    "highlights": [
+      "On-demand month is $576.70 for the L40S and $416.10 for the A100 80GB. The A100 is $160.60 cheaper and 0.72x the L40S hourly rate.",
+      "$0.79/48GB is $0.0165/GB-hr (rounds to $0.02). $0.57/80GB is $0.0071/GB-hr (rounds to $0.01).",
+      "AWS L40S spot is $0.61/hr, 22.78% under $0.79/hr. A100 80GB spot is $0.51/hr."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Prefer the A100 80GB on This Snapshot",
+      "audience": "Memory-bound training and serving teams",
+      "reason": "Vast.ai lists A100 80GB at $0.57/hr ($416.10/mo), under the L40S and with 80GB. That is the default card for FP16 70B and long-context KV caches in this pair.",
+      "providerId": "vastai"
+    },
+    {
+      "title": "Keep L40S for Image or Quota Constraints",
+      "audience": "Teams locked to an L40S image",
+      "reason": "TensorDock lists the L40S at $0.79/hr ($576.70/mo) for 48GB. Use it when the job image or the account quota is L40S-only. Interruptible capacity on AWS is $0.61/hr.",
+      "providerId": "tensordock"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How can the A100 80GB be cheaper than the L40S?",
+      "answer": "The verified floors are $0.57/hr on Vast.ai for the A100 80GB and $0.79/hr on TensorDock for the L40S. The derived ratio of those hourly rates is 0.72. Monthly, the A100 is $160.60 lower ($416.10 versus $576.70) and it includes 32GB more memory."
+    },
+    {
+      "question": "Does L40S spot undercut the A100 on-demand price?",
+      "answer": "It does not on this snapshot. L40S spot is $0.61/hr on AWS, which is 22.78% under the $0.79/hr L40S on-demand quote and still above the A100 on-demand floor of $0.57/hr. A100 spot is $0.51/hr."
+    }
+  ]
+}
