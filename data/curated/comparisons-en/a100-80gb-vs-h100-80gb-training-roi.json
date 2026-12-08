@@ -1,0 +1,118 @@
+{
+  "slug": "a100-80gb-vs-h100-80gb-training-roi",
+  "lang": "en",
+  "title": "A100 80GB vs H100 80GB Cloud Training Cost and ROI",
+  "subtitle": "Same 80GB VRAM class: Vast.ai on-demand monthly bills, per-GB-hour rates, and the cheapest spot quotes",
+  "category": "gpu-vs-gpu",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "summary": "In the current gpuhunt snapshot, the lowest A100 80GB on-demand quote is $0.57/hr ($416.10/mo over 730 hours) on Vast.ai. The lowest H100 80GB on-demand quote is $2.21/hr ($1,613.30/mo), also on Vast.ai, a 3.88x monthly ratio at the same 80GB. Derived VRAM unit cost is $0.01 per GB-hour on the A100 quote and $0.03 per GB-hour on the H100 quote. A100 spot on Vast.ai is $0.51/hr (10.53% under its on-demand rate). The lowest H100 80GB spot quote is $1.09/hr on Google Cloud.",
+  "verdict": "Stay on A100 80GB at $416.10/mo when weights, optimizer state, and the target batch already fit in 80GB and you have not measured a step-time gain that pays back a 3.88x bill. Move a card to H100 80GB at $1,613.30/mo only after your own run shows the extra hourly rate ($2.21 versus $0.57) is recovered. For interruptible jobs, Vast.ai A100 spot at $0.51/hr is the cheap floor, and Google Cloud H100 spot at $1.09/hr is the cheapest H100 80GB quote in this snapshot.",
+  "takeaways": [
+    "Lowest on-demand H100 80GB ($2.21/hr, $1,613.30/mo on Vast.ai) costs 3.88x the lowest A100 80GB on-demand bill ($0.57/hr, $416.10/mo on Vast.ai).",
+    "Derived on-demand VRAM unit cost is $0.01 per GB-hour for A100 80GB and $0.03 per GB-hour for H100 80GB, both at 80GB.",
+    "A100 spot on Vast.ai is $0.51/hr, 10.53% under its $0.57/hr on-demand rate. The lowest H100 80GB spot quote is $1.09/hr on Google Cloud."
+  ],
+  "primaryProviders": ["vastai", "gcp"],
+  "verifiedMetrics": [
+    {
+      "key": "a100_80gb_ondemand_hourly",
+      "label": "A100 80GB Lowest On-Demand Hourly",
+      "value": 0.57,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_ondemand_monthly",
+      "label": "A100 80GB On-Demand Monthly (730h)",
+      "value": 416.1,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "h100_ondemand_hourly",
+      "label": "H100 80GB Lowest On-Demand Hourly",
+      "value": 2.21,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-h100-80gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "h100_ondemand_monthly",
+      "label": "H100 80GB On-Demand Monthly (730h)",
+      "value": 1613.3,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-h100-80gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_spot_hourly",
+      "label": "A100 80GB Lowest Spot Hourly",
+      "value": 0.51,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "h100_spot_hourly",
+      "label": "H100 80GB Lowest Spot Hourly",
+      "value": 1.09,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "gcp-h100-80gb-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["Metric", "A100 80GB", "H100 80GB", "Engineering Impact"],
+    "rows": [
+      ["Lowest On-Demand Rate", "$0.57/hr (Vast.ai)", "$2.21/hr (Vast.ai)", "H100 on-demand is the 3.88x monthly card in this pair"],
+      ["730-Hour Monthly Cost", "$416.10/mo", "$1,613.30/mo", "Same 80GB class; the premium is throughput, not extra VRAM"],
+      ["Lowest Spot Rate", "$0.51/hr (Vast.ai)", "$1.09/hr (Google Cloud)", "A100 spot is 10.53% under its own on-demand rate"],
+      ["VRAM Unit Cost", "$0.01 / GB-hr", "$0.03 / GB-hr", "Derived on-demand unit rates at 80GB on both cards"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "Single-GPU 730-hour month using the lowest live on-demand quotes for A100 80GB and H100 80GB, plus the lowest spot hourly quotes in the same snapshot.",
+    "highlights": [
+      "Full-month on-demand rental is $416.10 on A100 80GB versus $1,613.30 on H100 80GB, a 3.88x ratio at 80GB on both cards.",
+      "Derived VRAM unit cost is $0.01 per GB-hour on the A100 on-demand quote and $0.03 per GB-hour on the H100 on-demand quote.",
+      "Interruptible capacity is cheaper still: Vast.ai A100 spot is $0.51/hr (10.53% under the $0.57/hr on-demand quote) and Google Cloud H100 spot is $1.09/hr."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Keep capacity-bound jobs on A100 80GB",
+      "audience": "Fine-tunes and serving that fit in 80GB",
+      "reason": "At $0.57/hr ($416.10/mo) on Vast.ai, A100 80GB is the low on-demand bill when the working set already fits. Spot at $0.51/hr cuts another 10.53% for checkpointed jobs that can be preempted.",
+      "providerId": "vastai"
+    },
+    {
+      "title": "Buy H100 80GB only after a measured payback",
+      "audience": "Training runs that can use Hopper throughput",
+      "reason": "The lowest H100 80GB on-demand quote is $2.21/hr ($1,613.30/mo) on Vast.ai, 3.88x the A100 month, with no extra VRAM. Use Google Cloud spot at $1.09/hr when the job can restart, and only after step time on your workload covers that premium.",
+      "providerId": "gcp"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does H100 80GB include more memory than A100 80GB in this snapshot?",
+      "answer": "No. Both offers are 80GB. The on-demand monthly bills are $416.10 for A100 and $1,613.30 for H100, a 3.88x ratio. The derived per-GB-hour rates are $0.01 and $0.03. You are paying for the card class, not for additional VRAM."
+    },
+    {
+      "question": "How large is the A100 spot discount versus its on-demand rate?",
+      "answer": "The work order records a 10.53% spot savings on A100 80GB. Vast.ai lists that spot quote at $0.51/hr against the $0.57/hr on-demand quote. The H100 spot figure in this snapshot is a separate Google Cloud quote at $1.09/hr, not a percent off the Vast.ai H100 on-demand rate."
+    },
+    {
+      "question": "When is the 3.88x H100 monthly bill justified?",
+      "answer": "Only when measured step time or tokens per second on your job recovers $2.21/hr versus $0.57/hr. If the run is memory-capacity bound inside 80GB and throughput is already acceptable, the A100 on-demand bill of $416.10/mo is the lower cash cost in this snapshot."
+    }
+  ]
+}

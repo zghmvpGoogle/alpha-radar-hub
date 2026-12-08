@@ -1,0 +1,101 @@
+{
+  "slug": "sgl-project-sglang-repo",
+  "kind": "github-repo",
+  "target": "sgl-project/sglang",
+  "title": "SGLang 推理框架仓库防套壳审计与云 GPU 部署预热档案",
+  "updatedAt": "2026-12-07",
+  "overallScore": 100,
+  "grade": "A+",
+  "summary": "sgl-project/sglang 实时审计为 39,543 Stars（日均 37.13 Stars/天）、11,277 Forks、8,071 个开放 Issue，仓库年龄 1,065 天。主语言 Python，协议 Apache-2.0，顶层 27 项，hasSourceDir、hasTests、hasCiWorkflow、hasLicense 均为真，hasBuildManifest 为假，isDocsOnly 为假。防套壳风险 1/10（hardcore-alpha），综合分 100（A+）。部署锚点为 Vast.ai A100 80GB 竞价 $0.51/h（$372.30/月）或按需 $0.57/h（$416.10/月）。",
+  "highlights": [
+    "防套壳风险 1/10（hardcore-alpha）：综合分 100，主语言 Python，Apache-2.0，顶层 27 项，并非纯文档仓库",
+    "实时快照：39,543 Stars，日均 37.13，Forks 11,277，开放 Issue 8,071，年龄 1,065 天",
+    "信号：hasSourceDir、hasTests、hasCiWorkflow、hasLicense 为真，hasBuildManifest 为假，isDocsOnly 为假",
+    "云算力锚点：A100 80GB 在 Vast.ai 竞价 $0.51/h（$372.30/月）、按需 $0.57/h（$416.10/月）"
+  ],
+  "recommendedProviderId": "vastai",
+  "auditPayload": {
+    "repo": "sgl-project/sglang",
+    "sourceUrl": "https://github.com/sgl-project/sglang",
+    "description": "SGLang is a high-performance serving framework for large language models and multimodal models.",
+    "overallScore": 100,
+    "wrapperRiskScore": 1,
+    "verdictTag": "hardcore-alpha",
+    "stats": {
+      "stars": 39543,
+      "forks": 11277,
+      "openIssues": 8071,
+      "ageDays": 1065,
+      "starsPerDay": 37.13,
+      "pushedAt": "2026-12-08T03:18:35Z"
+    },
+    "signals": {
+      "hasSourceDir": true,
+      "hasTests": true,
+      "hasBuildManifest": false,
+      "hasCiWorkflow": true,
+      "hasLicense": true,
+      "isDocsOnly": false,
+      "primaryLanguage": "Python",
+      "license": "Apache-2.0",
+      "topLevelFilesCount": 27,
+      "topLevelSample": [
+        ".agents",
+        ".claude",
+        ".codespellrc",
+        ".coveragerc",
+        ".devcontainer",
+        ".dockerignore",
+        ".git-blame-ignore-revs",
+        ".github",
+        ".gitignore",
+        ".isort.cfg",
+        ".pre-commit-config.yaml",
+        "3rdparty",
+        "CODE_OF_CONDUCT.md",
+        "LICENSE",
+        "README.md",
+        "assets",
+        "benchmark",
+        "docker",
+        "docs",
+        "examples"
+      ]
+    },
+    "gpuRecommendations": [
+      {
+        "gpuModel": "A100 80GB",
+        "vramGb": 80,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.51,
+        "monthlyPriceUsd": 372.3,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "A100 80GB",
+        "vramGb": 80,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.57,
+        "monthlyPriceUsd": 416.1,
+        "outboundUrl": "https://cloud.vast.ai/"
+      }
+    ]
+  },
+  "remediationTemplates": {
+    "deployCommand": "docker pull lmsysorg/sglang:latest",
+    "recommendedGpu": "1x A100 80GB (Vast.ai $0.51/h Spot or $0.57/h On-Demand) for SGLang serving",
+    "quickstartUrl": "https://docs.sglang.io/docs/get-started/quickstart",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "SGLang",
+      "codeRepository": "https://github.com/sgl-project/sglang",
+      "programmingLanguage": "Python",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  }
+}

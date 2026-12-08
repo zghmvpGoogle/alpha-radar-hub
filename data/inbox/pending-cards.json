@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generatedAt": "2026-12-08T02:46:21.384Z",
-    "gpuSnapshotFetchedAt": "2026-12-07T13:39:45.925091Z",
-    "llmSnapshotFetchedAt": "2026-12-07T13:39:34.086Z",
+    "generatedAt": "2026-12-08T03:18:44.226Z",
+    "gpuSnapshotFetchedAt": "2026-12-08T03:18:43.876599Z",
+    "llmSnapshotFetchedAt": "2026-12-08T03:18:29.721Z",
     "latestRadarDate": "2026-12-07",
     "scannedRadarIssueCount": 1,
     "scannedComparisonCount": 8,
@@ -578,10 +578,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.32,
+          "rtx4090OnDemandUsd": 0.35,
           "rtx4090SpotUsd": 0.31,
           "a100OnDemandUsd": 0.57,
-          "a100SpotUsd": 0.5,
+          "a100SpotUsd": 0.51,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -645,10 +645,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.32,
+          "rtx4090OnDemandUsd": 0.35,
           "rtx4090SpotUsd": 0.31,
           "a100OnDemandUsd": 0.57,
-          "a100SpotUsd": 0.5,
+          "a100SpotUsd": 0.51,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -712,10 +712,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.32,
+          "rtx4090OnDemandUsd": 0.35,
           "rtx4090SpotUsd": 0.31,
           "a100OnDemandUsd": 0.57,
-          "a100SpotUsd": 0.5,
+          "a100SpotUsd": 0.51,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -779,10 +779,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.32,
+          "rtx4090OnDemandUsd": 0.35,
           "rtx4090SpotUsd": 0.31,
           "a100OnDemandUsd": 0.57,
-          "a100SpotUsd": 0.5,
+          "a100SpotUsd": 0.51,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -846,10 +846,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.32,
+          "rtx4090OnDemandUsd": 0.35,
           "rtx4090SpotUsd": 0.31,
           "a100OnDemandUsd": 0.57,
-          "a100SpotUsd": 0.5,
+          "a100SpotUsd": 0.51,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1468,10 +1468,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.32,
+          "rtx4090OnDemandUsd": 0.35,
           "rtx4090SpotUsd": 0.31,
           "a100OnDemandUsd": 0.57,
-          "a100SpotUsd": 0.5,
+          "a100SpotUsd": 0.51,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,

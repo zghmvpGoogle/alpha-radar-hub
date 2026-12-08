@@ -1,0 +1,93 @@
+{
+  "slug": "claude-sonnet-vs-gemini-flash-production-bill",
+  "title": "Claude Sonnet 4.6 与 Gemini 2.5 Flash 生产 API 月账单对比",
+  "subtitle": "日均 5 万次请求、每次 2000 入 600 出、40% 缓存命中下的官方单价与派生月花费",
+  "category": "llm-vs-llm",
+  "updatedAt": "2026-12-07",
+  "summary": "依据 litellm 定价快照，Claude Sonnet 4.6 输入 3 USD/1M、输出 15 USD/1M，缓存读取 0.3 USD/1M；Gemini 2.5 Flash 输入 0.3 USD/1M、输出 2.5 USD/1M，缓存读取 0.03 USD/1M。工单场景为日均 50,000 次请求、每次输入 2000 token、输出 600 token、缓存命中 40%，派生月账单 Claude 为 19260 美元、Gemini 为 2826 美元，节省比例 85.33%。",
+  "verdict": "高频文本生产流量上，Gemini 2.5 Flash 在这套日均 50,000 次请求里月花费 2826 美元，Claude Sonnet 4.6 为 19260 美元，派生节省比例 85.33%。输出单价是主要杠杆：Gemini 为 2.5 USD/1M，Claude 为 15 USD/1M。能接受 Flash 质量的分类、抽取和常规改写应默认走 Gemini；需要更长工具链或既有 Anthropic 评测锁时，再把难例留在 Sonnet 4.6。",
+  "primaryProviders": ["anthropic", "google"],
+  "verifiedMetrics": [
+    {
+      "key": "claude_input_1m",
+      "label": "Claude Sonnet 4.6 输入单价",
+      "value": 3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_output_1m",
+      "label": "Claude Sonnet 4.6 输出单价",
+      "value": 15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gemini_input_1m",
+      "label": "Gemini 2.5 Flash 输入单价",
+      "value": 0.3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gemini_output_1m",
+      "label": "Gemini 2.5 Flash 输出单价",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "Claude Sonnet 4.6", "Gemini 2.5 Flash", "差异与结论"],
+    "rows": [
+      ["输入单价", "3 USD/1M", "0.3 USD/1M", "快照输入单价 Sonnet 4.6 为 3，Flash 为 0.3"],
+      ["输出单价", "15 USD/1M", "2.5 USD/1M", "快照输出单价 Sonnet 4.6 为 15，Flash 为 2.5"],
+      ["缓存读取单价", "0.3 USD/1M", "0.03 USD/1M", "cacheReadPer1M 原样为 0.3 与 0.03"],
+      ["基准月账单", "19260 USD/mo", "2826 USD/mo", "派生节省比例为 85.33%"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "日均 50,000 次请求，每次输入 2000 token、输出 600 token，缓存命中率 40%，月账单直接采用工单派生结果。",
+    "highlights": [
+      "Claude Sonnet 4.6 在该场景下的派生月账单为 19260 美元，输入单价 3 USD/1M，输出单价 15 USD/1M，缓存读取 0.3 USD/1M。",
+      "Gemini 2.5 Flash 在同一场景下的派生月账单为 2826 美元，输入单价 0.3 USD/1M，输出单价 2.5 USD/1M，缓存读取 0.03 USD/1M。",
+      "两边月账单的派生节省比例为 85.33%。输出单价从 2.5 到 15 是 600 token 出参场景里账单被拉开的主要公开价差。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "常规生产流量默认走 Gemini Flash",
+      "audience": "高频分类与抽取工程团队",
+      "reason": "在日均 50,000 次、2000 入 600 出、40% 缓存命中的工单场景里，Gemini 2.5 Flash 月账单为 2826 美元。输出单价 2.5 USD/1M，适合先把可接受 Flash 质量的主流量压在这条线路上。",
+      "providerId": "google"
+    },
+    {
+      "title": "难例再留在 Claude Sonnet 4.6",
+      "audience": "已锁定 Anthropic 评测的团队",
+      "reason": "Claude Sonnet 4.6 同一场景月账单为 19260 美元，输出单价 15 USD/1M。当现有工具调用协议、评测集或企业合同要求留在 Anthropic 时，用它承接无法迁移的难例，而不是把全部 5 万次日请求都打在这条单价上。",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "这组月账单包含 40% 缓存命中吗？",
+      "answer": "包含。工单场景写明日均 50,000 次请求、每次输入 2000 token、输出 600 token、缓存命中 40%。派生月账单因此是 Claude Sonnet 4.6 19260 美元、Gemini 2.5 Flash 2826 美元，节省比例 85.33%。缓存读取单价分别是快照中的 0.3 与 0.03 USD/1M。"
+    },
+    {
+      "question": "为什么输出单价比输入单价更值得先看？",
+      "answer": "该场景每次请求写出 600 token。快照里 Sonnet 4.6 输出是 15 USD/1M，Flash 输出是 2.5 USD/1M。输入价差是 3 对 0.3，输出价差按绝对美元更大，所以生成类生产流量应先看输出单价再决定路由。"
+    },
+    {
+      "question": "上下文窗口是否改变这张月账单？",
+      "answer": "不改变工单派生金额。快照里 Claude Sonnet 4.6 上下文窗口为 1000000、最大输出 128000；Gemini 2.5 Flash 上下文窗口为 1048576、最大输出 65536。月账单仍按 2000 入 600 出和 40% 缓存命中计算，分别是 19260 美元与 2826 美元。"
+    }
+  ]
+}
