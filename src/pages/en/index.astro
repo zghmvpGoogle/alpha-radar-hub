@@ -1,0 +1,256 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PagefindSearch from '../../components/PagefindSearch.astro';
+import {
+  formatUtcDate,
+  getCuratedComparisonsEn,
+  getGpuSnapshot,
+  getLlmSnapshot,
+  getPrewarmedAudits,
+  withBase,
+} from '../../lib/data';
+import { getApifyActorUrl, getLiveApiBaseUrl } from '../../lib/monetization';
+
+const gpuSnap = getGpuSnapshot();
+const llmSnap = getLlmSnapshot();
+const comparisonsEn = getCuratedComparisonsEn();
+const prewarmedAudits = getPrewarmedAudits();
+const apifyActorUrl = getApifyActorUrl();
+const liveApiBaseUrl = getLiveApiBaseUrl() || 'https://alpha-api.19970128.xyz';
+
+const cheapest4090 = gpuSnap.summaryByGpu.find((g) => g.gpuModel === 'RTX 4090');
+const cheapestA100 = gpuSnap.summaryByGpu.find((g) => g.gpuModel === 'A100 80GB');
+const cheapestH100 = gpuSnap.summaryByGpu.find((g) => g.gpuModel === 'H100 80GB');
+const cheapestH200 = gpuSnap.summaryByGpu.find((g) => g.gpuModel === 'H200 141GB');
+const cheapestLlm = [...llmSnap.models].sort(
+  (a, b) => a.inputPer1M + a.outputPer1M - (b.inputPer1M + b.outputPer1M),
+)[0];
+const deepseekV3 = llmSnap.models.find((m) => m.id === 'deepseek-chat') ?? cheapestLlm;
+---
+
+<BaseLayout
+  lang="en"
+  title="Cloud GPU Pricing, LLM API Cost & Live MCP Hub"
+  description="Deterministic multi-cloud GPU leaderboard (H100, H200, A100, RTX 4090), LLM API bill calculator, VRAM payback sizing, verified benchmarks, and live AI-SEO / MCP API."
+  currentPath="/en/"
+>
+  <section class="page-hero">
+    <span class="eyebrow">Multi-Cloud GPU · LLM API Economics · VRAM Sizing · OpenAPI 3.1 &amp; Remote MCP</span>
+    <h1>Cloud GPU Pricing, LLM API Cost &amp; Live AI-SEO Infrastructure Hub</h1>
+    <p class="lead">
+      Track {gpuSnap.meta.totalOffers} verified cloud GPU offers across {gpuSnap.meta.liveProvidersSucceeded.length} live providers (dstackai/gpuhunt), model monthly token spend across {llmSnap.meta.selectedCount} LLM APIs (BerriAI/litellm), and connect coding agents directly via OpenAPI 3.1 or Streamable HTTP MCP.
+    </p>
+  </section>
+
+  <section class="kpi-grid" aria-label="Live pricing snapshot highlights">
+    <div class="kpi-card">
+      <div class="kpi-label">RTX 4090 (24GB) On-Demand / Spot</div>
+      <div class="kpi-value">
+        ${cheapest4090?.cheapestOnDemandUsd?.toFixed(2) ?? '0.32'}/hr
+      </div>
+      <div class="kpi-sub">
+        On-demand {cheapest4090?.cheapestOnDemandProvider ?? 'Vast.ai'} · Spot $
+        {cheapest4090?.cheapestSpotUsd?.toFixed(2) ?? '0.31'}/hr
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">A100 80GB On-Demand / Spot</div>
+      <div class="kpi-value">
+        ${cheapestA100?.cheapestOnDemandUsd?.toFixed(2) ?? '0.57'}/hr
+      </div>
+      <div class="kpi-sub">
+        On-demand {cheapestA100?.cheapestOnDemandProvider ?? 'Vast.ai'} · Spot $
+        {cheapestA100?.cheapestSpotUsd?.toFixed(2) ?? '0.50'}/hr
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">H100 80GB / H200 141GB</div>
+      <div class="kpi-value">
+        ${cheapestH100?.cheapestOnDemandUsd?.toFixed(2) ?? '2.09'}/hr
+      </div>
+      <div class="kpi-sub">
+        H100 Spot ${cheapestH100?.cheapestSpotUsd?.toFixed(2) ?? '0.90'}/hr · H200 $
+        {cheapestH200?.cheapestOnDemandUsd?.toFixed(2) ?? '3.59'}/hr
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">{deepseekV3?.name ?? 'Lowest LLM API'}</div>
+      <div class="kpi-value">${deepseekV3?.inputPer1M.toFixed(2) ?? '0.28'}/1M</div>
+      <div class="kpi-sub">
+        In ${deepseekV3?.inputPer1M} · Out ${deepseekV3?.outputPer1M} · Cache $
+        {deepseekV3?.cacheReadPer1M ?? '—'}
+      </div>
+    </div>
+  </section>
+
+  <PagefindSearch lang="en" />
+
+  <div class="section-header">
+    <div>
+      <h2>Interactive Compute &amp; API Calculators</h2>
+      <p>Static millisecond rendering · backed by reproducible pricing snapshots</p>
+    </div>
+    <span class="badge badge-live">
+      Snapshot Updated: {formatUtcDate(gpuSnap.meta.fetchedAt)}
+    </span>
+  </div>
+
+  <section class="card-grid cols-2">
+    <article class="card card-interactive">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <span class="badge badge-accent">Live Leaderboard</span>
+        <span class="mono text-muted" style="font-size: 0.78rem;">{gpuSnap.meta.totalOffers} offers</span>
+      </div>
+      <h3>Cloud GPU Compute Leaderboard</h3>
+      <p class="text-muted" style="font-size: 0.88rem; margin: 0 0 14px;">
+        Filter H100, H200, A100 80GB, L40S, RTX A6000, and RTX 4090 instances by VRAM, on-demand vs spot, provider, hourly/monthly cap, and $/GB-hour efficiency.
+      </p>
+      <a class="btn btn-primary btn-sm" href={withBase('/en/gpu/')}>Open GPU Leaderboard →</a>
+    </article>
+
+    <article class="card card-interactive">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <span class="badge badge-accent">Token Economics</span>
+        <span class="mono text-muted" style="font-size: 0.78rem;">{llmSnap.meta.selectedCount} models</span>
+      </div>
+      <h3>LLM API Monthly Cost Calculator</h3>
+      <p class="text-muted" style="font-size: 0.88rem; margin: 0 0 14px;">
+        Plug in daily request volume, input/output token shapes, and prompt cache hit rates to rank monthly invoices across OpenAI, Anthropic, Google, DeepSeek, and open-weights hosts.
+      </p>
+      <a class="btn btn-primary btn-sm" href={withBase('/en/llm/')}>Calculate API Spend →</a>
+    </article>
+
+    <article class="card card-interactive">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <span class="badge badge-accent">Self-Host vs API</span>
+        <span class="mono text-muted" style="font-size: 0.78rem;">7B – 671B</span>
+      </div>
+      <h3>VRAM &amp; Self-Hosting Payback Calculator</h3>
+      <p class="text-muted" style="font-size: 0.88rem; margin: 0 0 14px;">
+        Size quantized weights, GQA/MLA KV cache, and CUDA overhead for 7B–671B models, then compute the exact daily token threshold where renting GPUs beats serverless APIs.
+      </p>
+      <a class="btn btn-primary btn-sm" href={withBase('/en/tools/vram-calculator/')}>Size VRAM &amp; Payback →</a>
+    </article>
+
+    <article class="card card-interactive">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <span class="badge badge-live">Live API · Streamable HTTP MCP</span>
+        <span class="mono text-muted" style="font-size: 0.78rem;">/v1/* &amp; /mcp</span>
+      </div>
+      <h3>Live AI-SEO &amp; GitHub Repo Audit Console</h3>
+      <p class="text-muted" style="font-size: 0.88rem; margin: 0 0 14px;">
+        Audit any public URL for <code>/llms.txt</code>, AI crawler policy, and Schema.org JSON-LD, or check any GitHub repo for anti-wrapper signals with {prewarmedAudits.length} prewarmed benchmarks.
+      </p>
+      <a class="btn btn-primary btn-sm" href={withBase('/en/live-audit/')}>Launch Audit Console →</a>
+    </article>
+  </section>
+
+  <!-- Machine & Agent Discovery Callout -->
+  <section class="highlight-banner" style="margin-top: 26px;" aria-label="Machine discovery for AI coding agents">
+    <div style="max-width: 72ch;">
+      <div class="badge badge-live" style="margin-bottom: 6px;">Machine-Readable Agent Discovery</div>
+      <h2 style="margin: 0 0 6px; font-size: 1.2rem;">Connect Cursor, Claude, Windsurf, or Antigravity in 10 Seconds</h2>
+      <p class="text-muted" style="margin: 0; font-size: 0.88rem;">
+        Our live gateway at <code>{liveApiBaseUrl}</code> exposes a standard Streamable HTTP MCP server (4 live tools) and an OpenAPI 3.1.0 REST specification — mirrored on both domains for zero-friction discovery.
+      </p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <a class="btn btn-primary btn-sm" href={withBase('/en/pricing/')}>Get API Key / MCP Config →</a>
+      <a class="btn btn-secondary btn-sm" href={withBase('/.well-known/mcp.json')}>/.well-known/mcp.json</a>
+      <a class="btn btn-secondary btn-sm" href={withBase('/openapi.json')}>/openapi.json</a>
+    </div>
+  </section>
+
+  <!-- Verified English Engineering Comparisons -->
+  <div class="section-header">
+    <div>
+      <h2>Verified Engineering Comparisons</h2>
+      <p>Every headline metric is cross-checked by Zod against live gpuhunt and litellm snapshots</p>
+    </div>
+    <a href={withBase('/en/compare/')} style="font-size: 0.86rem; font-weight: 600;">Browse all comparisons →</a>
+  </div>
+
+  <section class="card-grid cols-3">
+    {
+      comparisonsEn.map((item) => (
+        <article class="card card-interactive" style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px;">
+              <span class="badge badge-live">{item.category}</span>
+              <span class="text-muted mono" style="font-size: 0.75rem;">{item.publishedAt || item.updatedAt}</span>
+            </div>
+            <h3 style="margin-bottom: 8px;">
+              <a href={withBase(`/en/compare/${item.slug}/`)} style="color: var(--text);">
+                {item.title}
+              </a>
+            </h3>
+            <p class="text-muted" style="font-size: 0.85rem; margin: 0;">
+              {item.summary}
+            </p>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--border);">
+            <span class="mono" style="font-size: 0.76rem; color: var(--success);">
+              {item.verifiedMetrics.length} verified metrics
+            </span>
+            <a class="btn btn-secondary btn-sm" href={withBase(`/en/compare/${item.slug}/`)}>
+              Read breakdown →
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  {
+    apifyActorUrl && (
+      <section class="apify-promo-card" style="margin-top: 26px;" aria-label="Open-source AI-SEO Auditor Actor">
+        <div style="max-width: 68ch;">
+          <span class="badge badge-live" style="margin-bottom: 8px;">Open-Source AI-SEO &amp; GEO Auditor</span>
+          <h2 style="margin: 0 0 6px; font-size: 1.2rem;">Measure Your Site's Citation Readiness Across ChatGPT, Claude &amp; Perplexity</h2>
+          <p class="text-muted" style="margin: 0; font-size: 0.88rem;">
+            Audit <code>/llms.txt</code>, <code>robots.txt</code> crawler directives, Schema.org JSON-LD, and technical SEO in one call — either via our live API console or our open-source Apify Actor.
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a class="btn btn-primary btn-sm" href={withBase('/en/live-audit/')}>Run Free Live Audit →</a>
+          <a class="btn btn-secondary btn-sm" href={apifyActorUrl} target="_blank" rel="noopener noreferrer">
+            GitHub / Apify Actor ↗
+          </a>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="geo-summary-box" aria-label="Alpha Radar Hub data methodology">
+    <h2>Deterministic Infrastructure Pricing &amp; Machine Discovery Architecture</h2>
+    <div class="geo-summary-grid">
+      <div class="geo-summary-item">
+        <h3>Snapshot-Verified GPU &amp; LLM Data</h3>
+        <p>
+          Every rate on Alpha Radar Hub is pulled automatically from dstackai/gpuhunt ({gpuSnap.meta.totalOffers} GPU offers) and BerriAI/litellm ({llmSnap.meta.selectedCount} LLM models), eliminating manual spreadsheet drift.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Zero-Drift Comparison Guardrails</h3>
+        <p>
+          All English engineering guides under /en/compare/ pass strict Zod schema validation and numerical reconciliation against live snapshots before CI builds the site.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Streamable HTTP MCP &amp; OpenAPI 3.1</h3>
+        <p>
+          AI coding agents discover our 4 live tools via /.well-known/mcp.json and REST schemas via /openapi.json, sharing one unified bearer-token credit ledger with instant voucher redemption.
+        </p>
+      </div>
+      <div class="geo-summary-item">
+        <h3>Full Chinese Ecosystem Companion</h3>
+        <p>
+          Looking for our daily anti-wrapper open-source radar, dual-host micro-podcast, developer userscripts, or 3:4 visual card decks? Switch to the Chinese hub anytime from the header.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

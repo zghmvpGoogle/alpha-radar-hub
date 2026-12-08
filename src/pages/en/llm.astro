@@ -1,0 +1,391 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatUtcDate, getLlmSnapshot, withBase } from '../../lib/data';
+import { getLocalizedProviderCtaLabel } from '../../lib/monetization';
+import { calculateLlmBill } from '../../lib/vram';
+
+const llmSnap = getLlmSnapshot();
+const enModels = llmSnap.models.map((m) => ({
+  ...m,
+  ctaLabel: getLocalizedProviderCtaLabel(m.provider, 'en', m.providerName),
+}));
+
+const defaultInput = {
+  dailyRequests: 10000,
+  avgInputTokens: 1500,
+  avgOutputTokens: 500,
+  cacheHitRate: 0.3,
+};
+
+const baselineModel =
+  enModels.find((m) => m.id === 'gpt-4o') ?? enModels[enModels.length - 1];
+const baselineBill = calculateLlmBill(baselineModel, defaultInput);
+
+const initialRows = enModels
+  .map((m) => {
+    const bill = calculateLlmBill(m, defaultInput);
+    const savePct =
+      baselineBill.monthlyCostUsd > 0
+        ? Math.round(((baselineBill.monthlyCostUsd - bill.monthlyCostUsd) / baselineBill.monthlyCostUsd) * 1000) /
+          10
+        : 0;
+    return { model: m, bill, savePct };
+  })
+  .sort((a, b) => a.bill.monthlyCostUsd - b.bill.monthlyCostUsd);
+
+const bestAlt = initialRows[0];
+---
+
+<BaseLayout
+  lang="en"
+  title="LLM API Monthly Cost & Prompt Cache Calculator"
+  description="Estimate monthly LLM API bills across OpenAI, Anthropic, Google Gemini, DeepSeek, Groq, and OpenRouter using live BerriAI/litellm rates and cache hit modeling."
+  currentPath="/en/llm/"
+>
+  <section class="page-hero">
+    <span class="eyebrow">API Cost Modeling · BerriAI/litellm Snapshots</span>
+    <h1>Interactive LLM API Monthly Cost Calculator</h1>
+    <p class="lead">
+      Tracks {llmSnap.meta.selectedCount} production frontier, balanced, budget, and hosted open-weights LLM APIs distilled from {llmSnap.meta.totalRawModels.toLocaleString('en-US')} BerriAI/litellm pricing records. Adjust daily requests, token shapes, and prompt cache hit rates to rank true monthly spend. Snapshot: {formatUtcDate(llmSnap.meta.fetchedAt)}.
+    </p>
+  </section>
+
+  <section class="controls-panel" aria-label="LLM API billing inputs" data-pagefind-ignore>
+    <div class="controls-grid cols-3">
+      <div class="field">
+        <label for="llm-daily-req">
+          <span>Daily Requests (Req/Day)</span>
+          <span id="llm-daily-req-label" class="mono">10,000</span>
+        </label>
+        <input id="llm-daily-req" type="number" min="10" max="50000000" step="100" value="10000" />
+      </div>
+
+      <div class="field">
+        <label for="llm-avg-in">
+          <span>Avg Input Tokens / Req</span>
+          <span id="llm-avg-in-label" class="mono">1,500</span>
+        </label>
+        <input id="llm-avg-in" type="number" min="10" max="500000" step="100" value="1500" />
+      </div>
+
+      <div class="field">
+        <label for="llm-avg-out">
+          <span>Avg Output Tokens / Req</span>
+          <span id="llm-avg-out-label" class="mono">500</span>
+        </label>
+        <input id="llm-avg-out" type="number" min="10" max="64000" step="50" value="500" />
+      </div>
+
+      <div class="field">
+        <label for="llm-cache-hit">
+          <span>Prompt Cache Hit Rate</span>
+          <span id="llm-cache-hit-label" class="mono">30%</span>
+        </label>
+        <input id="llm-cache-hit" type="range" min="0" max="95" step="5" value="30" />
+      </div>
+
+      <div class="field">
+        <label for="llm-baseline">Baseline Model</label>
+        <select id="llm-baseline">
+          {
+            enModels.map((m) => (
+              <option value={m.id} selected={m.id === baselineModel.id}>
+                {m.name} ({m.providerName})
+              </option>
+            ))
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="llm-tier-filter">Model Tier</label>
+        <select id="llm-tier-filter">
+          <option value="all">All Models ({enModels.length})</option>
+          <option value="frontier">Frontier</option>
+          <option value="balanced">Balanced</option>
+          <option value="budget">Budget / High-QPS</option>
+          <option value="open-weights">Hosted Open-Weights</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="highlight-banner" aria-live="polite">
+    <div>
+      <div class="badge badge-live" style="margin-bottom: 6px;">Lowest-Cost Option</div>
+      <div style="font-size: 1.02rem; font-weight: 700;" id="llm-rec-title">
+        Routing to {bestAlt.model.name} cuts monthly spend to ${bestAlt.bill.monthlyCostUsd.toFixed(2)} ({bestAlt.savePct}% less than {baselineModel.name})
+      </div>
+      <div class="text-muted" style="font-size: 0.84rem; margin-top: 4px;" id="llm-rec-sub">
+        Baseline {baselineModel.name}: ${baselineBill.monthlyCostUsd.toFixed(2)}/mo · Volume:{' '}
+        {((defaultInput.dailyRequests * (defaultInput.avgInputTokens + defaultInput.avgOutputTokens) * 30) / 1e6).toFixed(0)}M tokens/month
+      </div>
+    </div>
+    <a
+      id="llm-rec-cta"
+      class="btn btn-primary"
+      href={bestAlt.model.outboundUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {bestAlt.model.ctaLabel} →
+    </a>
+  </section>
+
+  <!-- Desktop Table -->
+  <div class="table-wrap desktop-only">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Rank / Model</th>
+          <th>Provider &amp; Tier</th>
+          <th>In / Out ($/1M)</th>
+          <th>Cache Read</th>
+          <th>Context</th>
+          <th>Est. Monthly</th>
+          <th>vs Baseline</th>
+          <th>Docs</th>
+        </tr>
+      </thead>
+      <tbody id="llm-table-body">
+        {
+          initialRows.map((row, idx) => (
+            <tr>
+              <td>
+                <span class="mono text-muted" style="margin-right: 6px;">#{idx + 1}</span>
+                <strong>{row.model.name}</strong>
+              </td>
+              <td>
+                <div>{row.model.providerName}</div>
+                <span class="badge">{row.model.tier}</span>
+              </td>
+              <td class="mono">
+                ${row.model.inputPer1M} / ${row.model.outputPer1M}
+              </td>
+              <td class="mono text-muted">
+                {row.model.cacheReadPer1M !== null ? `$${row.model.cacheReadPer1M}` : 'Input rate'}
+              </td>
+              <td class="mono">{Math.round(row.model.contextWindow / 1000)}K</td>
+              <td class="mono text-success" style="font-weight: 700;">
+                ${row.bill.monthlyCostUsd.toFixed(2)}
+              </td>
+              <td class={`mono ${row.savePct >= 0 ? 'text-success' : 'text-warning'}`}>
+                {row.savePct > 0 ? `Save ${row.savePct}%` : row.savePct < 0 ? `+${Math.abs(row.savePct)}%` : 'Baseline'}
+              </td>
+              <td>
+                <a
+                  class="btn btn-secondary btn-sm"
+                  href={row.model.outboundUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Pricing
+                </a>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mobile Cards -->
+  <div id="llm-mobile-list" class="mobile-only">
+    {
+      initialRows.map((row, idx) => (
+        <article class="offer-mobile-card">
+          <div class="offer-mobile-top">
+            <div>
+              <span class="mono text-muted">#{idx + 1}</span> <strong>{row.model.name}</strong>
+              <div class="text-muted" style="font-size: 0.78rem;">
+                {row.model.providerName} · {Math.round(row.model.contextWindow / 1000)}K ctx
+              </div>
+            </div>
+            <div style="text-align: right;">
+              <div class="mono text-success" style="font-weight: 700; font-size: 1.05rem;">
+                ${row.bill.monthlyCostUsd.toFixed(2)}/mo
+              </div>
+              <div class="mono" style="font-size: 0.75rem; color: var(--accent);">
+                {row.savePct > 0 ? `Save ${row.savePct}%` : row.savePct < 0 ? `+${Math.abs(row.savePct)}%` : 'Baseline'}
+              </div>
+            </div>
+          </div>
+          <div class="offer-mobile-meta">
+            <span class="badge">In ${row.model.inputPer1M}/1M</span>
+            <span class="badge">Out ${row.model.outputPer1M}/1M</span>
+            <span class="badge">{row.model.tier}</span>
+          </div>
+          <div class="offer-mobile-bottom">
+            <span class="mono text-muted" style="font-size: 0.74rem;">
+              ${row.bill.costPer1kRequestsUsd.toFixed(4)} / 1K req
+            </span>
+            <a
+              class="btn btn-primary btn-sm"
+              href={row.model.outboundUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {row.model.ctaLabel}
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <section class="card" style="margin-top: 20px;">
+    <h2 style="font-size: 1.12rem; margin-bottom: 6px;">Evaluating Dedicated GPUs vs Serverless APIs?</h2>
+    <p class="text-muted" style="margin: 0 0 12px; font-size: 0.86rem;">
+      Check our snapshot-verified LLM API comparisons or model exact self-hosting payback thresholds for 7B–671B open-weights models.
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <a class="btn btn-primary btn-sm" href={withBase('/en/tools/vram-calculator/')}>
+        VRAM &amp; Payback Calculator →
+      </a>
+      <a class="btn btn-secondary btn-sm" href={withBase('/en/compare/')}>
+        Verified Engineering Comparisons
+      </a>
+    </div>
+  </section>
+
+  <script id="llm-snapshot-data" type="application/json" set:html={JSON.stringify(enModels)} />
+
+  <script>
+    import { calculateLlmBill, type LlmModelPrice } from '../../lib/vram';
+
+    interface EnrichedClientModel extends LlmModelPrice {
+      outboundUrl: string;
+      ctaLabel: string;
+    }
+
+    const dataNode = document.getElementById('llm-snapshot-data');
+    if (dataNode) {
+      const models = JSON.parse(dataNode.textContent || '[]') as EnrichedClientModel[];
+
+      const elReq = document.getElementById('llm-daily-req') as HTMLInputElement;
+      const elIn = document.getElementById('llm-avg-in') as HTMLInputElement;
+      const elOut = document.getElementById('llm-avg-out') as HTMLInputElement;
+      const elCache = document.getElementById('llm-cache-hit') as HTMLInputElement;
+      const elBaseline = document.getElementById('llm-baseline') as HTMLSelectElement;
+      const elTier = document.getElementById('llm-tier-filter') as HTMLSelectElement;
+
+      const lblReq = document.getElementById('llm-daily-req-label')!;
+      const lblIn = document.getElementById('llm-avg-in-label')!;
+      const lblOut = document.getElementById('llm-avg-out-label')!;
+      const lblCache = document.getElementById('llm-cache-hit-label')!;
+
+      const elRecTitle = document.getElementById('llm-rec-title')!;
+      const elRecSub = document.getElementById('llm-rec-sub')!;
+      const elRecCta = document.getElementById('llm-rec-cta') as HTMLAnchorElement;
+      const elTbody = document.getElementById('llm-table-body')!;
+      const elMobile = document.getElementById('llm-mobile-list')!;
+
+      const esc = (str: string) =>
+        String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+
+      function render() {
+        const dailyRequests = Math.max(1, Number(elReq.value) || 0);
+        const avgInputTokens = Math.max(1, Number(elIn.value) || 0);
+        const avgOutputTokens = Math.max(1, Number(elOut.value) || 0);
+        const hitPct = Math.min(95, Math.max(0, Number(elCache.value) || 0));
+        const cacheHitRate = hitPct / 100;
+        const tier = elTier.value;
+
+        lblReq.textContent = dailyRequests.toLocaleString('en-US');
+        lblIn.textContent = avgInputTokens.toLocaleString('en-US');
+        lblOut.textContent = avgOutputTokens.toLocaleString('en-US');
+        lblCache.textContent = `${hitPct}%`;
+
+        const billInput = { dailyRequests, avgInputTokens, avgOutputTokens, cacheHitRate };
+        const baseline = models.find((m) => m.id === elBaseline.value) || models[0];
+        const baseBill = calculateLlmBill(baseline, billInput);
+
+        const filtered = models.filter((m) => (tier === 'all' ? true : m.tier === tier));
+        const ranked = filtered
+          .map((m) => {
+            const bill = calculateLlmBill(m, billInput);
+            const savePct =
+              baseBill.monthlyCostUsd > 0
+                ? Math.round(((baseBill.monthlyCostUsd - bill.monthlyCostUsd) / baseBill.monthlyCostUsd) * 1000) /
+                  10
+                : 0;
+            return { model: m, bill, savePct };
+          })
+          .sort((a, b) => a.bill.monthlyCostUsd - b.bill.monthlyCostUsd);
+
+        if (ranked.length > 0) {
+          const best = ranked[0];
+          const totalMonthlyMTok = ((dailyRequests * (avgInputTokens + avgOutputTokens) * 30) / 1e6).toFixed(1);
+          elRecTitle.textContent =
+            `Routing to ${best.model.name} brings monthly spend to $${best.bill.monthlyCostUsd.toFixed(2)} (` +
+            (best.savePct >= 0
+              ? `${best.savePct}% less than ${baseline.name})`
+              : `${Math.abs(best.savePct)}% more than ${baseline.name})`);
+          elRecSub.textContent = `Baseline ${baseline.name}: $${baseBill.monthlyCostUsd.toFixed(2)}/mo · Volume: ${totalMonthlyMTok}M tokens/mo · ${hitPct}% cache hit`;
+          elRecCta.href = best.model.outboundUrl;
+          elRecCta.textContent = `${best.model.ctaLabel} →`;
+        }
+
+        elTbody.innerHTML = ranked
+          .map((row, idx) => {
+            const saveText =
+              row.model.id === baseline.id
+                ? 'Baseline'
+                : row.savePct > 0
+                  ? `Save ${row.savePct}%`
+                  : `+${Math.abs(row.savePct)}%`;
+            const saveClass = row.savePct >= 0 ? 'text-success' : 'text-warning';
+            const cacheText =
+              row.model.cacheReadPer1M !== null && row.model.cacheReadPer1M !== undefined
+                ? `$${row.model.cacheReadPer1M}`
+                : 'Input rate';
+            return (
+              `<tr>` +
+              `<td><span class="mono text-muted" style="margin-right:6px;">#${idx + 1}</span><strong>${esc(row.model.name)}</strong></td>` +
+              `<td><div>${esc(row.model.providerName)}</div><span class="badge">${esc(row.model.tier)}</span></td>` +
+              `<td class="mono">$${row.model.inputPer1M} / $${row.model.outputPer1M}</td>` +
+              `<td class="mono text-muted">${cacheText}</td>` +
+              `<td class="mono">${Math.round(row.model.contextWindow / 1000)}K</td>` +
+              `<td class="mono text-success" style="font-weight:700;">$${row.bill.monthlyCostUsd.toFixed(2)}</td>` +
+              `<td class="mono ${saveClass}">${saveText}</td>` +
+              `<td><a class="btn btn-secondary btn-sm" href="${esc(row.model.outboundUrl)}" target="_blank" rel="noopener noreferrer">Pricing</a></td>` +
+              `</tr>`
+            );
+          })
+          .join('');
+
+        elMobile.innerHTML = ranked
+          .map((row, idx) => {
+            const saveText =
+              row.model.id === baseline.id
+                ? 'Baseline'
+                : row.savePct > 0
+                  ? `Save ${row.savePct}%`
+                  : `+${Math.abs(row.savePct)}%`;
+            return (
+              `<article class="offer-mobile-card">` +
+              `<div class="offer-mobile-top">` +
+              `<div><span class="mono text-muted">#${idx + 1}</span> <strong>${esc(row.model.name)}</strong>` +
+              `<div class="text-muted" style="font-size:0.78rem;">${esc(row.model.providerName)} · ${Math.round(row.model.contextWindow / 1000)}K ctx</div></div>` +
+              `<div style="text-align:right;"><div class="mono text-success" style="font-weight:700;font-size:1.05rem;">$${row.bill.monthlyCostUsd.toFixed(2)}/mo</div>` +
+              `<div class="mono" style="font-size:0.75rem;color:var(--accent);">${saveText}</div></div></div>` +
+              `<div class="offer-mobile-meta"><span class="badge">In $${row.model.inputPer1M}/1M</span>` +
+              `<span class="badge">Out $${row.model.outputPer1M}/1M</span><span class="badge">${esc(row.model.tier)}</span></div>` +
+              `<div class="offer-mobile-bottom"><span class="mono text-muted" style="font-size:0.74rem;">$${row.bill.costPer1kRequestsUsd.toFixed(4)} / 1K req</span>` +
+              `<a class="btn btn-primary btn-sm" href="${esc(row.model.outboundUrl)}" target="_blank" rel="noopener noreferrer">${esc(row.model.ctaLabel)}</a></div></article>`
+            );
+          })
+          .join('');
+      }
+
+      [elReq, elIn, elOut, elCache].forEach((el) => el.addEventListener('input', render));
+      [elBaseline, elTier].forEach((el) => el.addEventListener('change', render));
+
+      render();
+    }
+  </script>
+</BaseLayout>

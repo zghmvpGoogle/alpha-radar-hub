@@ -1,0 +1,100 @@
+{
+  "slug": "self-hosted-70b-gpu-vs-llm-api-breakeven",
+  "lang": "en",
+  "title": "Self-Hosted 70B LLM on A100 80GB vs Serverless API Payback Threshold",
+  "subtitle": "Exact token breakeven analysis comparing a single $0.57/hr Vast.ai A100 80GB node against Together AI Llama 3.3 70B serverless pricing at $1.04/1M tokens",
+  "category": "self-host-vs-api",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "summary": "Running a quantized INT4 70B model at concurrency 4 requires 46.8 GB of VRAM, fitting cleanly on a single A100 80GB node priced at $0.57/hr ($416.10/mo over 730 hours) on Vast.ai. Against Together AI's Llama 3.3 70B serverless rate of $1.04/1M input and $1.04/1M output, self-hosting breaks even at exactly 400.10M tokens/month (13.34M tokens/day).",
+  "verdict": "Stay on serverless Llama 3.3 70B API ($1.04/1M tokens) whenever sustained traffic is below 13.34M tokens/day (~6,670 requests/day at 2K tokens each) so you never pay for idle GPU hours. Once volume clears 13.34M tokens/day — or if zero-data-egress compliance mandates dedicated infrastructure — renting a single $416.10/mo A100 80GB running vLLM or SGLang slashes marginal token cost toward zero.",
+  "takeaways": [
+    "An INT4 70B deployment at concurrency 4 needs 46.8 GB VRAM, leaving 33.2 GB of KV-cache headroom on a single 80GB A100.",
+    "At $0.57/hr ($416.10/mo) vs $1.04/1M blended serverless tokens, the exact financial payback threshold is 400.10M tokens/month or 13.34M tokens/day.",
+    "Factoring in 2x high-availability redundancy ($832.20/mo) doubles the operational breakeven to ~26.68M tokens/day before self-hosting wins purely on cost."
+  ],
+  "primaryProviders": ["vastai", "together"],
+  "verifiedMetrics": [
+    {
+      "key": "a100_80gb_monthly",
+      "label": "1× A100 80GB On-Demand Monthly (730h)",
+      "value": 416.1,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_hourly",
+      "label": "1× A100 80GB On-Demand Hourly",
+      "value": 0.57,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "llama70b_input_1m",
+      "label": "Llama 3.3 70B (Together) Input Rate",
+      "value": 1.04,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "llama-3-3-70b-together",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "llama70b_output_1m",
+      "label": "Llama 3.3 70B (Together) Output Rate",
+      "value": 1.04,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "llama-3-3-70b-together",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["Dimension", "Self-Hosted 1× A100 80GB", "Together AI 70B API", "Payback Note"],
+    "rows": [
+      ["Billing Unit", "$0.57/hr ($416.10/mo)", "$1.04 / 1M in & out", "Fixed monthly capacity vs linear pay-per-token"],
+      ["VRAM Footprint (INT4, c=4)", "46.8 GB / 80 GB used", "Managed serverless", "33.2 GB headroom on A100 for batching & prefix cache"],
+      ["Monthly Payback Volume", "400.10M tokens/mo", "$416.10 API spend", "Above 400.10M tok/mo, self-hosted unit cost drops sharply"],
+      ["Daily Payback Volume", "13.34M tokens/day", "~6,670 req/day (2K tok)", "Below 13.34M tok/day, API avoids off-peak GPU waste"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "70B INT4 inference with 8K context and concurrency 4 (46.8 GB VRAM requirement) served on 1x on-demand A100 80GB (730 hours/month) compared against Together AI Llama 3.3 70B serverless API.",
+    "highlights": [
+      "Dedicated A100 80GB fixed rental is $0.57/hr × 730 hours = $416.10/mo regardless of whether the GPU serves 1M or 1B tokens.",
+      "Together AI charges a flat $1.04/1M for both input and output tokens, giving a blended rate of $1.04/1M tokens across any prompt-to-completion ratio.",
+      "Dividing $416.10/mo by $1.04/1M yields an exact payback point of 400.10M tokens/month (13.34M tokens/day); at 30M tokens/day, self-hosting saves ~$520/mo per replica."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Self-Host on A100 80GB Above 13.34M Daily Tokens",
+      "audience": "High-utilization & privacy-regulated teams",
+      "reason": "At $0.57/hr ($416.10/mo), a single A100 80GB comfortably fits INT4 70B weights plus KV cache (46.8 GB) and delivers predictable unit costs once daily throughput clears 13.34M tokens.",
+      "providerId": "vastai"
+    },
+    {
+      "title": "Use Together AI Serverless API for Spiky or Early-Stage Traffic",
+      "audience": "Startups & bursty SaaS workloads",
+      "reason": "At $1.04/1M input and output tokens, Together AI eliminates idle overnight GPU charges, autoscaling headaches, and on-call vLLM maintenance while volume remains below 400.10M tokens/month.",
+      "providerId": "together"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does a 46.8 GB VRAM estimate leave enough room for production vLLM serving on an 80GB A100?",
+      "answer": "Yes. An A100 80GB provides 33.2 GB of spare HBM2e above the 46.8 GB baseline (INT4 weights, concurrency-4 KV cache, and CUDA workspace), giving vLLM ample paged-attention blocks for continuous batching and automatic prefix caching."
+    },
+    {
+      "question": "What happens to the breakeven threshold if we deploy two A100 nodes for failover?",
+      "answer": "Running an active-active pair of A100 80GB nodes doubles fixed GPU spend to $832.20/mo, moving the pure cost breakeven from 13.34M to 26.68M tokens/day (800.20M tokens/month). Many teams keep one dedicated A100 and burst overflow to Together AI."
+    },
+    {
+      "question": "How do I recalculate payback for FP8 or higher concurrency like 16 or 32?",
+      "answer": "Use the interactive VRAM & Self-Hosting Payback Calculator on Alpha Radar Hub to switch quantization between INT4, INT8/FP8, and FP16 and drag concurrency up to 64 with live gpuhunt and litellm snapshots."
+    }
+  ]
+}

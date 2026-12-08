@@ -1181,11 +1181,54 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
   return unique;
 }
 
+export function localizeComparisonOrderForEn(order) {
+  if (!order) return order;
+  const localizeMetricLabel = (metric) => {
+    const label = String(metric.label || '');
+    const cleaned = label
+      .replace(/最低按需时租/g, 'Lowest On-Demand Hourly')
+      .replace(/按需月成本\s*\(730h\)/g, 'On-Demand Monthly (730h)')
+      .replace(/按需月成本/g, 'On-Demand Monthly (730h)')
+      .replace(/按需时租/g, 'On-Demand Hourly')
+      .replace(/最低竞价时租/g, 'Lowest Spot Hourly')
+      .replace(/输入单价/g, 'Input Rate')
+      .replace(/输出单价/g, 'Output Rate')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return { ...metric, label: cleaned };
+  };
+
+  const slugWords = String(order.slug || '')
+    .split('-')
+    .map((w) => {
+      if (/^(rtx|a100|h100|h200|l40s|a6000|gpu|llm|api|vram|gpt|o3|o4)$/i.test(w)) {
+        return w.toUpperCase();
+      }
+      if (/^\d+(gb|b|k)$/i.test(w)) return w.toUpperCase();
+      if (w === 'vs') return 'vs';
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    })
+    .join(' ');
+
+  return {
+    ...order,
+    lang: 'en',
+    targetTitleHint: `${slugWords}: Snapshot-Verified Cost & Engineering Breakdown`,
+    verifiedMetrics: (order.verifiedMetrics || []).map(localizeMetricLabel),
+  };
+}
+
 export function prepareGrokComparisons(rootDir = ROOT_DIR, options = {}) {
+  const lang = options.lang === 'en' ? 'en' : 'zh-CN';
+  const curatedSubdir = options.curatedSubdir || (lang === 'en' ? 'comparisons-en' : 'comparisons');
+  const defaultOutFile =
+    lang === 'en' ? 'pending-comparisons-en.json' : 'pending-comparisons.json';
+  const defaultLimit = options.defaultPendingLimit ?? DEFAULT_PENDING_LIMIT;
+
   const gpuSnapshotPath = path.join(rootDir, 'data', 'snapshots', 'gpu-pricing.json');
   const llmSnapshotPath = path.join(rootDir, 'data', 'snapshots', 'llm-pricing.json');
-  const curatedDir = path.join(rootDir, 'data', 'curated', 'comparisons');
-  const outPath = options.outPath || path.join(rootDir, 'data', 'inbox', 'pending-comparisons.json');
+  const curatedDir = path.join(rootDir, 'data', 'curated', curatedSubdir);
+  const outPath = options.outPath || path.join(rootDir, 'data', 'inbox', defaultOutFile);
 
   const gpuSnapshot = readJson(gpuSnapshotPath);
   const llmSnapshot = readJson(llmSnapshotPath);
@@ -1201,7 +1244,9 @@ export function prepareGrokComparisons(rootDir = ROOT_DIR, options = {}) {
     }
   }
 
-  const allCandidates = buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingSlugs);
+  const rawCandidates = buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingSlugs);
+  const allCandidates =
+    lang === 'en' ? rawCandidates.map(localizeComparisonOrderForEn) : rawCandidates;
 
   // Evaluate 14-day + >5% price drift re-review rule on curated entries
   const driftReports = new Map();
@@ -1247,7 +1292,7 @@ export function prepareGrokComparisons(rootDir = ROOT_DIR, options = {}) {
   } else if (typeof options.pendingLimit === 'number' && options.pendingLimit > 0) {
     pendingLimit = options.pendingLimit;
   } else {
-    pendingLimit = DEFAULT_PENDING_LIMIT;
+    pendingLimit = defaultLimit;
   }
 
   const selectedPending = pendingLimit ? allPendingOrders.slice(0, pendingLimit) : allPendingOrders;
@@ -1261,8 +1306,26 @@ export function prepareGrokComparisons(rootDir = ROOT_DIR, options = {}) {
     { 'gpu-vs-gpu': 0, 'llm-vs-llm': 0, 'self-host-vs-api': 0 },
   );
 
+  const rulesForGrok =
+    lang === 'en'
+      ? [
+          'Write strictly in authentic, technical developer English. ZERO CJK characters (\\u4e00-\\u9fff) allowed anywhere.',
+          'Set "lang": "en", ISO "publishedAt": "YYYY-MM-DD", ISO "updatedAt": "YYYY-MM-DD", and at least 2 concise "takeaways".',
+          'NEVER invent or round prices manually. Copy every value, unit, snapshotSource, snapshotRefId, and field in verifiedMetrics verbatim.',
+          'Prioritize items marked needsRefresh=true (stale >14 days with >5% snapshot price drift) before new slugs.',
+          'Only create or edit files under data/curated/comparisons-en/<slug>.json matching allowedSlugs.',
+          'After writing, always run: pnpm run validate && pnpm run check:grok-boundary',
+        ]
+      : [
+          'NEVER calculate or invent prices manually. Copy every value in verifiedMetrics verbatim.',
+          'Prioritize items marked needsRefresh=true (stale >14 days with >5% snapshot price drift) before new slugs.',
+          'Only create or edit files under data/curated/comparisons/<slug>.json matching allowedSlugs.',
+          'After writing, always run: pnpm run validate && pnpm run check:grok-boundary',
+        ];
+
   const output = {
     meta: {
+      lang,
       generatedAt: new Date().toISOString(),
       gpuSnapshotFetchedAt: gpuSnapshot.meta.fetchedAt,
       llmSnapshotFetchedAt: llmSnapshot.meta.fetchedAt,
@@ -1275,25 +1338,21 @@ export function prepareGrokComparisons(rootDir = ROOT_DIR, options = {}) {
       pendingInThisBatch: selectedPending.length,
       pendingLimitApplied: pendingLimit,
       allowedSlugs: enrichedCandidates.map((w) => w.slug),
-      rulesForGrok: [
-        'NEVER calculate or invent prices manually. Copy every value in verifiedMetrics verbatim.',
-        'Prioritize items marked needsRefresh=true (stale >14 days with >5% snapshot price drift) before new slugs.',
-        'Only create or edit files under data/curated/comparisons/<slug>.json matching allowedSlugs.',
-        'After writing, always run: pnpm run validate && pnpm run check:grok-boundary',
-      ],
+      rulesForGrok,
     },
     workOrders,
   };
 
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + '\n', 'utf8');
+  const tag = lang === 'en' ? 'grok:prepare-comparisons-en' : 'grok:prepare-comparisons';
   console.log(
-    `[grok:prepare-comparisons] Pool=${enrichedCandidates.length} | Curated=${curatedOrders.length} | StaleRefresh=${staleRefreshCount} | Pending in inbox=${selectedPending.length}/${allPendingOrders.length} -> ${path.relative(rootDir, outPath)}`,
+    `[${tag}] Pool=${enrichedCandidates.length} | Curated=${curatedOrders.length} | StaleRefresh=${staleRefreshCount} | Pending in inbox=${selectedPending.length}/${allPendingOrders.length} -> ${path.relative(rootDir, outPath)}`,
   );
   return output;
 }
 
-function parsePendingLimit(argv) {
+export function parsePendingLimit(argv, fallbackLimit = DEFAULT_PENDING_LIMIT) {
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === '--pending-limit' && argv[i + 1]) {
       if (argv[i + 1] === 'all') return null;
@@ -1307,7 +1366,7 @@ function parsePendingLimit(argv) {
       if (Number.isFinite(n) && n > 0) return n;
     }
   }
-  return DEFAULT_PENDING_LIMIT;
+  return fallbackLimit;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {

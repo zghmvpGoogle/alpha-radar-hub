@@ -14,6 +14,7 @@
     "fetch:pricing": "node scripts/fetch-pricing.mjs",
     "fetch:radar": "node scripts/fetch-radar.mjs",
     "grok:prepare-comparisons": "node scripts/prepare-grok-comparisons.mjs",
+    "grok:prepare-comparisons-en": "node scripts/prepare-grok-comparisons-en.mjs",
     "grok:prepare-radar": "node scripts/prepare-grok-radar.mjs",
     "grok:prepare-podcast": "node scripts/prepare-grok-podcast.mjs",
     "grok:prepare-extensions": "node scripts/prepare-grok-extensions.mjs",
@@ -33,7 +34,9 @@
     "extensions:ego-greasyfork": "node scripts/ego-assist-greasyfork.mjs",
     "grok:daily-init": "node scripts/grok-pipeline.mjs daily-init",
     "grok:batch-init": "node scripts/grok-pipeline.mjs batch-init",
+    "grok:en-batch-init": "node scripts/grok-pipeline.mjs en-batch-init",
     "grok:publish": "node scripts/grok-pipeline.mjs publish",
+    "seo:indexnow": "node scripts/ping-indexnow.mjs",
     "publish:telegram": "node scripts/publish-telegram.mjs",
     "validate": "node scripts/validate-curated.mjs",
     "check:grok-boundary": "node scripts/check-grok-boundary.mjs"

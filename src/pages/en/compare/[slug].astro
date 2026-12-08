@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getCuratedComparisonsEn, withBase, type CuratedComparison } from '../../../lib/data';
+import {
+  buildOutboundUrl,
+  getLocalizedProviderCtaLabel,
+  getProviderConfig,
+} from '../../../lib/monetization';
+import { buildCanonicalUrl } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  const comparisons = getCuratedComparisonsEn();
+  return comparisons.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+interface Props {
+  item: CuratedComparison;
+}
+
+const { item } = Astro.props;
+const canonicalUrl = buildCanonicalUrl(`/en/compare/${item.slug}/`);
+const takeaways = item.takeaways?.length ? item.takeaways : item.costBreakdown.highlights;
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: 'en',
+  mainEntity: item.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.answer,
+    },
+  })),
+};
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  inLanguage: 'en',
+  headline: item.title,
+  description: item.summary,
+  url: canonicalUrl,
+  datePublished: item.publishedAt || item.updatedAt,
+  dateModified: item.updatedAt,
+  author: {
+    '@type': 'Organization',
+    name: 'Alpha Radar Hub',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Alpha Radar Hub',
+  },
+};
+---
+
+<BaseLayout
+  lang="en"
+  ogType="article"
+  title={item.title}
+  description={item.summary}
+  currentPath={`/en/compare/${item.slug}/`}
+  jsonLd={[articleJsonLd, faqJsonLd]}
+>
+  <nav style="margin-bottom: 14px; font-size: 0.84rem;" aria-label="Breadcrumb">
+    <a href={withBase('/en/')}>Overview</a>
+    <span class="text-muted"> / </span>
+    <a href={withBase('/en/compare/')}>Comparisons</a>
+    <span class="text-muted"> / </span>
+    <span class="text-muted">{item.slug}</span>
+  </nav>
+
+  <section class="page-hero">
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+      <span class="badge badge-live">{item.category}</span>
+      <span class="badge badge-accent">Snapshot Verified · {item.publishedAt || item.updatedAt}</span>
+    </div>
+    <h1>{item.title}</h1>
+    <p class="lead">{item.subtitle}</p>
+  </section>
+
+  <!-- Executive Verdict -->
+  <section class="highlight-banner">
+    <div style="max-width: 78ch;">
+      <div class="badge badge-live" style="margin-bottom: 6px;">Executive Verdict (TL;DR)</div>
+      <p style="margin: 0; font-size: 0.95rem; color: var(--text); font-weight: 500;">
+        {item.verdict}
+      </p>
+    </div>
+  </section>
+
+  <!-- Verified Metrics Strip -->
+  <section class="kpi-grid" aria-label="Snapshot-verified metrics">
+    {
+      item.verifiedMetrics.map((m) => (
+        <div class="kpi-card">
+          <div class="kpi-label">{m.label}</div>
+          <div class="kpi-value">
+            {m.unit.startsWith('USD') ? `$${m.value}` : m.value}
+          </div>
+          <div class="kpi-sub">
+            {m.unit} · {m.snapshotSource.toUpperCase()} ({m.snapshotRefId})
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  <!-- Key Engineering Takeaways -->
+  <section class="card prose" style="margin-bottom: 24px;">
+    <h2>Key Engineering Takeaways</h2>
+    <ul>
+      {takeaways.map((point) => <li>{point}</li>)}
+    </ul>
+  </section>
+
+  <!-- Structured Comparison Table -->
+  <section style="margin-bottom: 26px;">
+    <h2>Structured Metric Comparison</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            {item.comparisonTable.columns.map((col) => <th>{col}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            item.comparisonTable.rows.map((row) => (
+              <tr>
+                {row.map((cell, idx) => (
+                  <td class={idx === 0 ? '' : 'mono'}>
+                    {idx === 0 ? <strong>{cell}</strong> : cell}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Cost Breakdown -->
+  <section class="card prose" style="margin-bottom: 24px;">
+    <h2>Cost Modeling &amp; Assumptions</h2>
+    <p><strong>Benchmark Scenario:</strong> {item.costBreakdown.scenario}</p>
+    <ul>
+      {item.costBreakdown.highlights.map((h) => <li>{h}</li>)}
+    </ul>
+  </section>
+
+  <!-- Use-case Recommendations with Outbound CTAs -->
+  <section style="margin-bottom: 28px;">
+    <h2>Workload Recommendations</h2>
+    <div class="card-grid cols-2">
+      {
+        item.recommendations.map((rec) => {
+          const cfg = getProviderConfig(rec.providerId);
+          const href = buildOutboundUrl(rec.providerId, cfg?.officialUrl ?? '');
+          const ctaLabel = getLocalizedProviderCtaLabel(rec.providerId, 'en', cfg?.name);
+          return (
+            <article class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+              <div>
+                <span class="badge badge-accent" style="margin-bottom: 8px;">{rec.audience}</span>
+                <h3>{rec.title}</h3>
+                <p class="text-muted" style="font-size: 0.88rem; margin: 0;">{rec.reason}</p>
+              </div>
+              {href && (
+                <div>
+                  <a class="btn btn-primary btn-sm" href={href} target="_blank" rel="noopener noreferrer">
+                    {ctaLabel} →
+                  </a>
+                </div>
+              )}
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <!-- FAQ Section (matches FAQPage JSON-LD) -->
+  <section class="card" style="margin-bottom: 24px;">
+    <h2>Frequently Asked Questions</h2>
+    <div>
+      {
+        item.faqs.map((faq) => (
+          <div class="faq-item">
+            <div class="faq-q">{faq.question}</div>
+            <p class="faq-a">{faq.answer}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="card" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+    <div>
+      <strong>Want to run these numbers against your exact workload?</strong>
+      <div class="text-muted" style="font-size: 0.85rem;">Customize VRAM sizing, daily requests, and cache hit rates interactively.</div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <a class="btn btn-secondary btn-sm" href={withBase('/en/gpu/')}>GPU Leaderboard</a>
+      <a class="btn btn-secondary btn-sm" href={withBase('/en/llm/')}>LLM Cost Calculator</a>
+      <a class="btn btn-primary btn-sm" href={withBase('/en/tools/vram-calculator/')}>VRAM &amp; Payback Tool</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -3,11 +3,13 @@
  * Fixed automated Grok pipeline runner (`scripts/grok-pipeline.mjs`).
  *
  * Modes:
- *   1. `daily-init`  (`pnpm run grok:daily-init`):
- *      fetch:pricing -> fetch:radar -> grok:prepare-comparisons -> grok:prepare-radar -> grok:prepare-podcast -> grok:prepare-extensions -> grok:prepare-cards -> grok:prepare-prewarm
- *   2. `batch-init`  (`pnpm run grok:batch-init`):
- *      fetch:pricing -> grok:prepare-comparisons --pending-limit 15 -> grok:prepare-extensions -> grok:prepare-cards -> grok:prepare-prewarm
- *   3. `publish`     (`pnpm run grok:publish [-- --dry-run]`):
+ *   1. `daily-init`    (`pnpm run grok:daily-init`):
+ *      fetch:pricing -> fetch:radar -> grok:prepare-comparisons -> grok:prepare-comparisons-en -> grok:prepare-radar -> grok:prepare-podcast -> grok:prepare-extensions -> grok:prepare-cards -> grok:prepare-prewarm
+ *   2. `batch-init`    (`pnpm run grok:batch-init`):
+ *      fetch:pricing -> grok:prepare-comparisons --pending-limit 15 -> grok:prepare-comparisons-en --pending-limit 12 -> grok:prepare-extensions -> grok:prepare-cards -> grok:prepare-prewarm
+ *   3. `en-batch-init` (`pnpm run grok:en-batch-init`):
+ *      fetch:pricing -> grok:prepare-comparisons-en --pending-limit 12 -> grok:prepare-prewarm
+ *   4. `publish`       (`pnpm run grok:publish [-- --dry-run] [-- --indexnow]`):
  *      - Auto-detects any unsynthesized podcast JSON under `data/curated/podcasts/` and runs
  *        `podcast:publish-audio` (in `--dry-run`, reports status without uploading/pushing).
  *      - Strictly runs `validate` -> `check:grok-boundary` -> `test` -> `build`.
@@ -59,17 +61,18 @@ export function runDailyInit(cwd = ROOT_DIR) {
   runPnpm('fetch:pricing', [], cwd);
   runPnpm('fetch:radar', [], cwd);
   runPnpm('grok:prepare-comparisons', [], cwd);
+  runPnpm('grok:prepare-comparisons-en', [], cwd);
   runPnpm('grok:prepare-radar', [], cwd);
   runPnpm('grok:prepare-podcast', [], cwd);
   runPnpm('grok:prepare-extensions', [], cwd);
   runPnpm('grok:prepare-cards', [], cwd);
   runPnpm('grok:prepare-prewarm', [], cwd);
-  console.log('\n[grok:daily-init] DONE: All daily snapshots and inbox work orders are ready.');
+  console.log('\n[grok:daily-init] DONE: All daily snapshots and inbox work orders (Modules 1-7) are ready.');
 }
 
 export function runBatchInit(cwd = ROOT_DIR, pendingLimit = 15) {
   console.log(
-    `[grok:batch-init] Refreshing pricing snapshots and preparing up to ${pendingLimit} pending comparison, extension, card & prewarm work orders...`,
+    `[grok:batch-init] Refreshing pricing snapshots and preparing up to ${pendingLimit} pending comparison (ZH+EN), extension, card & prewarm work orders...`,
   );
   runPnpm('fetch:pricing', [], cwd);
   runCmd(
@@ -77,10 +80,37 @@ export function runBatchInit(cwd = ROOT_DIR, pendingLimit = 15) {
     [path.join(cwd, 'scripts', 'prepare-grok-comparisons.mjs'), '--pending-limit', String(pendingLimit)],
     cwd,
   );
+  runCmd(
+    'node',
+    [
+      path.join(cwd, 'scripts', 'prepare-grok-comparisons-en.mjs'),
+      '--pending-limit',
+      String(Math.min(pendingLimit, 12)),
+    ],
+    cwd,
+  );
   runPnpm('grok:prepare-extensions', [], cwd);
   runPnpm('grok:prepare-cards', [], cwd);
   runPnpm('grok:prepare-prewarm', [], cwd);
-  console.log('\n[grok:batch-init] DONE: Weekend batch comparison, extension, card & prewarm work orders are ready in data/inbox/.');
+  console.log('\n[grok:batch-init] DONE: Weekend batch comparison (ZH+EN), extension, card & prewarm work orders are ready in data/inbox/.');
+}
+
+export function runEnBatchInit(cwd = ROOT_DIR, pendingLimit = 12) {
+  console.log(
+    `[grok:en-batch-init] Refreshing pricing snapshots and preparing up to ${pendingLimit} pending English comparison & prewarm work orders...`,
+  );
+  runPnpm('fetch:pricing', [], cwd);
+  runCmd(
+    'node',
+    [
+      path.join(cwd, 'scripts', 'prepare-grok-comparisons-en.mjs'),
+      '--pending-limit',
+      String(pendingLimit),
+    ],
+    cwd,
+  );
+  runPnpm('grok:prepare-prewarm', [], cwd);
+  console.log('\n[grok:en-batch-init] DONE: English global comparison & prewarm work orders are ready in data/inbox/.');
 }
 
 export async function triggerLocalGatewayReload(options = {}) {
@@ -161,6 +191,11 @@ export async function runPublish(cwd = ROOT_DIR, options = {}) {
     console.log(
       '\n[grok:publish] DRY-RUN PASSED: Validation, boundary check, unit tests, and build all succeeded. Skipping git add/commit/push.',
     );
+    if (options.indexnow) {
+      runCmd('node', [path.join(cwd, 'scripts', 'ping-indexnow.mjs'), '--dry-run'], cwd);
+    } else {
+      console.log('[grok:publish] Tip: GitHub Pages deploy.yml auto-pings IndexNow after push, or pass --indexnow to preview locally.');
+    }
     return { dryRun: true, pushed: false };
   }
 
@@ -193,6 +228,15 @@ export async function runPublish(cwd = ROOT_DIR, options = {}) {
   );
 
   const reloadResult = await triggerLocalGatewayReload(options.reloadOptions || {});
+  if (options.indexnow) {
+    try {
+      runCmd('node', [path.join(cwd, 'scripts', 'ping-indexnow.mjs')], cwd);
+    } catch (err) {
+      console.log(`[grok:publish] Optional local IndexNow ping warning (deploy.yml will retry post-deploy): ${err.message}`);
+    }
+  } else {
+    console.log('[grok:publish] Post-deploy IndexNow ping will run automatically via .github/workflows/deploy.yml (or run `pnpm run seo:indexnow`).');
+  }
   return {
     dryRun: false,
     pushed: true,
@@ -205,8 +249,9 @@ async function main() {
   const argv = process.argv.slice(2);
   const command = argv[0];
   const dryRun = argv.includes('--dry-run');
+  const indexnow = argv.includes('--indexnow');
 
-  let pendingLimit = 15;
+  let pendingLimit = command === 'en-batch-init' ? 12 : 15;
   const limitIdx = argv.indexOf('--pending-limit');
   if (limitIdx !== -1 && argv[limitIdx + 1]) {
     const parsed = Number.parseInt(argv[limitIdx + 1], 10);
@@ -217,10 +262,12 @@ async function main() {
     runDailyInit(ROOT_DIR);
   } else if (command === 'batch-init') {
     runBatchInit(ROOT_DIR, pendingLimit);
+  } else if (command === 'en-batch-init') {
+    runEnBatchInit(ROOT_DIR, pendingLimit);
   } else if (command === 'publish') {
-    await runPublish(ROOT_DIR, { dryRun });
+    await runPublish(ROOT_DIR, { dryRun, indexnow });
   } else {
-    console.error('Usage: node scripts/grok-pipeline.mjs <daily-init|batch-init|publish> [--dry-run] [--pending-limit N]');
+    console.error('Usage: node scripts/grok-pipeline.mjs <daily-init|batch-init|en-batch-init|publish> [--dry-run] [--indexnow] [--pending-limit N]');
     process.exit(1);
   }
 }

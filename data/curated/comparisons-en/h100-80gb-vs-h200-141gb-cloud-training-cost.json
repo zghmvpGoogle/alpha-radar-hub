@@ -1,0 +1,118 @@
+{
+  "slug": "h100-80gb-vs-h200-141gb-cloud-training-cost",
+  "lang": "en",
+  "title": "H100 80GB vs H200 141GB Cloud GPU Pricing & Training Value Study",
+  "subtitle": "Comparing live Vast.ai H100, RunPod H200, and Nebius spot rates to determine when paying 1.72x more for 141GB HBM3e actually lowers training and inference unit costs",
+  "category": "gpu-vs-gpu",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "summary": "In today's verified gpuhunt snapshot, H100 80GB starts at $2.09/hr ($1,525.70/mo over 730 hours) on Vast.ai, while H200 141GB starts at $3.59/hr ($2,620.70/mo) on RunPod — a 1.72x monthly cost ratio with an identical $0.03/GB-hour VRAM rate. On Nebius spot instances, H100 drops to $0.90/hr (56.94% below on-demand) and H200 drops to $0.99/hr, making spot H200 unusually compelling for checkpointed 70B+ training runs.",
+  "verdict": "Choose H100 80GB ($2.09/hr on-demand, $1,525.70/mo) whenever model weights, optimizer states, and target batch sizes fit comfortably inside 80GB VRAM. Upgrade to H200 141GB ($3.59/hr, $2,620.70/mo) specifically when 141GB HBM3e eliminates tensor-parallel sharding across two GPUs or unlocks higher batch throughput — or run interruptible fine-tuning on Nebius spot where H200 ($0.99/hr) costs only $0.09/hr more than H100 spot ($0.90/hr).",
+  "takeaways": [
+    "On-demand H200 141GB ($3.59/hr) costs 1.72x more per month than H100 80GB ($2.09/hr), yet both normalize to the same $0.03 per GB-hour of VRAM.",
+    "Nebius spot pricing compresses the H100 vs H200 spread to just $0.09/hr ($0.90/hr vs $0.99/hr), cutting H100 on-demand spend by 56.94% for checkpointed training jobs.",
+    "A single H200 141GB avoids two-card NVLink/PCIe communication overhead for FP8 70B serving and long-context KV caches that spill past 80GB."
+  ],
+  "primaryProviders": ["vastai", "runpod"],
+  "verifiedMetrics": [
+    {
+      "key": "h100_ondemand_hourly",
+      "label": "H100 80GB Lowest On-Demand Hourly",
+      "value": 2.09,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-h100-80gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "h100_ondemand_monthly",
+      "label": "H100 80GB On-Demand Monthly (730h)",
+      "value": 1525.7,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-h100-80gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "h200_ondemand_hourly",
+      "label": "H200 141GB Lowest On-Demand Hourly",
+      "value": 3.59,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "runpod-h200-141gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "h200_ondemand_monthly",
+      "label": "H200 141GB On-Demand Monthly (730h)",
+      "value": 2620.7,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "runpod-h200-141gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "h100_spot_hourly",
+      "label": "H100 80GB Lowest Spot Hourly",
+      "value": 0.9,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "nebius-h100-80gb-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "h200_spot_hourly",
+      "label": "H200 141GB Lowest Spot Hourly",
+      "value": 0.99,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "nebius-h200-141gb-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["Metric", "H100 80GB", "H200 141GB", "Engineering Impact"],
+    "rows": [
+      ["Lowest On-Demand Rate", "$2.09/hr (Vast.ai)", "$3.59/hr (RunPod)", "H200 carries a 1.72x hourly premium on dedicated nodes"],
+      ["730-Hour Monthly Cost", "$1,525.70/mo", "$2,620.70/mo", "H100 saves $1,095/mo per card when 80GB is sufficient"],
+      ["Lowest Spot Rate", "$0.90/hr (Nebius)", "$0.99/hr (Nebius)", "H100 spot cuts 56.94% off on-demand; H200 spot adds 61GB for $0.09/hr"],
+      ["VRAM Cost Efficiency", "$0.03 / GB-hr", "$0.03 / GB-hr", "Identical unit memory economics; premium buys headroom and HBM3e bandwidth"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "Single-GPU continuous 730-hour monthly operation comparing lowest live on-demand cloud quotes alongside lowest preemptible spot quotes for training and inference.",
+    "highlights": [
+      "Full-month on-demand rental totals $1,525.70 on H100 80GB versus $2,620.70 on H200 141GB (a 1.72x monthly ratio).",
+      "Normalized by memory capacity, both GPUs cost $0.03 per GB-hour on demand, meaning H200 pricing scales linearly with VRAM capacity.",
+      "Preemptible spot tiers change the trade-off dramatically: Nebius lists H100 spot at $0.90/hr (56.94% savings) and H200 spot at $0.99/hr, making H200 the default pick for fault-tolerant fine-tuning."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Standardize on H100 80GB for 8B–70B INT4 Serving",
+      "audience": "Latency-sensitive production API teams",
+      "reason": "At $2.09/hr ($1,525.70/mo), H100 80GB handles FP8/INT4 70B inference and medium-context batching without paying $1,095/mo extra for unused HBM capacity.",
+      "providerId": "vastai"
+    },
+    {
+      "title": "Pick H200 141GB for Single-Card FP8 70B or Long Context",
+      "audience": "LLM training & 64K–128K context teams",
+      "reason": "At $3.59/hr ($2,620.70/mo), one H200 replaces a 2x H100 node ($4.18/hr combined) for memory-bound FP8 weights and massive KV caches, saving money while avoiding multi-GPU communication overhead.",
+      "providerId": "runpod"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is H200 141GB actually cheaper than 2x H100 80GB for memory-bound inference?",
+      "answer": "Yes. Two on-demand H100 80GB GPUs at $2.09/hr each cost $4.18/hr ($3,051.40/mo), whereas a single on-demand H200 141GB on RunPod costs $3.59/hr ($2,620.70/mo) with simpler single-device serving and zero inter-GPU tensor-parallel latency."
+    },
+    {
+      "question": "Should production inference workloads run on Nebius $0.90/hr H100 or $0.99/hr H200 spot instances?",
+      "answer": "Spot instances are ideal for checkpointed LoRA fine-tuning, synthetic data generation, and offline evaluations, where H100 spot saves 56.94% over on-demand. Real-time customer APIs should remain on on-demand nodes ($2.09/hr H100 or $3.59/hr H200) to avoid sudden preemption."
+    },
+    {
+      "question": "Why do H100 80GB and H200 141GB both show $0.03 per GB-hour?",
+      "answer": "Dividing $2.09/hr by 80GB yields $0.0261/GB-hr and dividing $3.59/hr by 141GB yields $0.0255/GB-hr, both rounding to $0.03/GB-hr. You are paying proportionately for extra HBM3e capacity rather than a steep scarcity markup."
+    }
+  ]
+}

@@ -69,12 +69,15 @@ export interface VerifiedMetricItem {
 
 export interface CuratedComparison {
   slug: string;
+  lang?: 'zh-CN' | 'en';
   title: string;
   subtitle: string;
   category: 'gpu-vs-gpu' | 'llm-vs-llm' | 'self-host-vs-api';
+  publishedAt?: string;
   updatedAt: string;
   summary: string;
   verdict: string;
+  takeaways?: string[];
   primaryProviders: string[];
   verifiedMetrics: VerifiedMetricItem[];
   comparisonTable: {
@@ -406,6 +409,30 @@ export function getCuratedComparisons(): CuratedComparison[] {
   return files.map((file) => {
     const raw = fs.readFileSync(path.join(curatedDir, file), 'utf8');
     return JSON.parse(raw) as CuratedComparison;
+  });
+}
+
+export function getCuratedComparisonsEn(): CuratedComparison[] {
+  const curatedDir = path.resolve(process.cwd(), 'data', 'curated', 'comparisons-en');
+  if (!fs.existsSync(curatedDir)) {
+    return [];
+  }
+  const files = fs
+    .readdirSync(curatedDir)
+    .filter((f) => f.endsWith('.json'))
+    .sort();
+
+  const items = files.map((file) => {
+    const raw = fs.readFileSync(path.join(curatedDir, file), 'utf8');
+    return JSON.parse(raw) as CuratedComparison;
+  });
+
+  return items.sort((a, b) => {
+    const dateA = a.publishedAt || a.updatedAt || '';
+    const dateB = b.publishedAt || b.updatedAt || '';
+    const cmp = dateB.localeCompare(dateA);
+    if (cmp !== 0) return cmp;
+    return a.slug.localeCompare(b.slug);
   });
 }
 

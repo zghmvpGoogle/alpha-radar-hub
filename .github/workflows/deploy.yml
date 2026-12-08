@@ -95,3 +95,34 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node scripts/publish-telegram.mjs --date "${{ steps.radar_meta.outputs.latest_date }}" --state-file .cache/telegram-last-published.json
+
+  notify-indexnow:
+    name: Submit Updated Sitemap to IndexNow
+    runs-on: ubuntu-latest
+    needs: deploy
+    continue-on-error: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Wait for GitHub Pages propagation & ping IndexNow
+        run: |
+          KEY=$(node -e "console.log(JSON.parse(require('fs').readFileSync('config/indexnow.json','utf8')).key)")
+          KEY_URL="https://alpha.19970128.xyz/${KEY}.txt"
+          SITEMAP_URL="https://alpha.19970128.xyz/sitemap.xml"
+          for i in $(seq 1 12); do
+            KEY_CODE=$(curl -sS -o /dev/null -w "%{http_code}" "${KEY_URL}" || echo 000)
+            MAP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" "${SITEMAP_URL}" || echo 000)
+            if [ "${KEY_CODE}" = "200" ] && [ "${MAP_CODE}" = "200" ]; then
+              echo "Pages propagation verified on attempt ${i}."
+              break
+            fi
+            echo "Waiting for Pages propagation (attempt ${i}: key=${KEY_CODE}, sitemap=${MAP_CODE})..."
+            sleep 5
+          done
+          node scripts/ping-indexnow.mjs --sitemap "${SITEMAP_URL}" --verify-key-url
