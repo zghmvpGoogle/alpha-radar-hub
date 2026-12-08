@@ -19,9 +19,21 @@ import { DatabaseSync } from 'node:sqlite';
 import { DEFAULT_DB_PATH, normalizeTargetKey } from '../config-loader.mjs';
 
 export const DEFAULT_FREE_DAILY_LIMIT = 3;
+export const DEFAULT_REDEEM_MAX_FAILURES_PER_HOUR = 5;
+export const ALLOWED_VOUCHER_TIERS = new Set(['pro', 'max']);
 
 function hashSecret(raw) {
   return crypto.createHash('sha256').update(String(raw || '')).digest('hex');
+}
+
+export function normalizeVoucherCode(raw) {
+  return String(raw || '').trim().toUpperCase();
+}
+
+export function generateVoucherCode(tier = 'pro') {
+  const tierTag = String(tier || 'pro').toUpperCase() === 'MAX' ? 'MAX' : 'PRO';
+  const token = crypto.randomBytes(10).toString('hex').toUpperCase();
+  return `ARH-${tierTag}-${token.slice(0, 4)}-${token.slice(4, 8)}-${token.slice(8, 12)}-${token.slice(12, 16)}-${token.slice(16, 20)}`;
 }
 
 function todayUtc() {
@@ -56,6 +68,14 @@ export class GatewayLedger {
     this.freeDailyLimit = Math.max(
       1,
       Number(options.freeDailyLimit ?? process.env.GATEWAY_FREE_DAILY_LIMIT ?? DEFAULT_FREE_DAILY_LIMIT),
+    );
+    this.redeemMaxFailuresPerHour = Math.max(
+      1,
+      Number(
+        options.redeemMaxFailuresPerHour ??
+          process.env.GATEWAY_REDEEM_MAX_FAILURES_PER_HOUR ??
+          DEFAULT_REDEEM_MAX_FAILURES_PER_HOUR,
+      ),
     );
 
     if (this.dbPath !== ':memory:') {
@@ -141,6 +161,32 @@ export class GatewayLedger {
 
       CREATE INDEX IF NOT EXISTS idx_prewarmed_lookup
         ON prewarmed_audits (kind, normalized_target);
+
+      CREATE TABLE IF NOT EXISTS vouchers (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        code_hash TEXT NOT NULL UNIQUE,
+        batch_id TEXT NOT NULL,
+        tier TEXT NOT NULL DEFAULT 'pro',
+        credits INTEGER NOT NULL,
+        status TEXT NOT NULL DEFAULT 'unused',
+        note TEXT,
+        redeemed_key_prefix TEXT,
+        created_at TEXT NOT NULL,
+        redeemed_at TEXT
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_vouchers_batch
+        ON vouchers (batch_id, status);
+
+      CREATE TABLE IF NOT EXISTS redeem_failures (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        ip TEXT NOT NULL,
+        reason TEXT NOT NULL,
+        created_at_ms INTEGER NOT NULL
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_redeem_failures_ip_time
+        ON redeem_failures (ip, created_at_ms);
     `);
   }
 
@@ -421,11 +467,319 @@ export class GatewayLedger {
 
     return {
       ok: true,
+      source: 'redemption_code',
       provider: row.provider,
+      tier: 'pro',
       creditsGranted: credits,
       mintedNewKey,
       ...keyResult,
     };
+  }
+
+  // --- Self-Service One-Time Vouchers (SHA-256 hash-only storage, atomic redemption) ---
+
+  generateVoucherBatch({ count = 1, credits = 500, tier = 'pro', batchId = null, note = '' } = {}) {
+    const safeCount = Math.floor(Number(count));
+    const safeCredits = Math.floor(Number(credits));
+    const safeTier = String(tier || 'pro').trim().toLowerCase();
+    if (!Number.isFinite(safeCount) || safeCount < 1 || safeCount > 10000) {
+      throw new Error('Voucher count must be an integer between 1 and 10000.');
+    }
+    if (!Number.isFinite(safeCredits) || safeCredits < 1) {
+      throw new Error('Voucher credits must be a positive integer.');
+    }
+    if (!ALLOWED_VOUCHER_TIERS.has(safeTier)) {
+      throw new Error(`Invalid voucher tier "${tier}". Must be "pro" or "max".`);
+    }
+
+    const now = new Date().toISOString();
+    const resolvedBatchId =
+      String(batchId || '').trim() ||
+      `batch-${now.slice(0, 10).replace(/-/g, '')}-${crypto.randomBytes(3).toString('hex')}`;
+    const safeNote = String(note || '').trim().slice(0, 200);
+    const codes = [];
+
+    const insertStmt = this.db.prepare(
+      `INSERT INTO vouchers (code_hash, batch_id, tier, credits, status, note, created_at)
+       VALUES (?, ?, ?, ?, 'unused', ?, ?)`,
+    );
+
+    this.db.exec('BEGIN IMMEDIATE;');
+    try {
+      for (let i = 0; i < safeCount; i += 1) {
+        const plainCode = generateVoucherCode(safeTier);
+        const codeHash = hashSecret(normalizeVoucherCode(plainCode));
+        insertStmt.run(codeHash, resolvedBatchId, safeTier, safeCredits, safeNote || null, now);
+        codes.push(plainCode);
+      }
+      this.db.exec('COMMIT;');
+    } catch (err) {
+      try {
+        this.db.exec('ROLLBACK;');
+      } catch {
+        // ignore rollback error
+      }
+      throw err;
+    }
+
+    return {
+      batchId: resolvedBatchId,
+      tier: safeTier,
+      credits: safeCredits,
+      note: safeNote,
+      count: codes.length,
+      createdAt: now,
+      codes,
+    };
+  }
+
+  getVoucherStats() {
+    const summaryRow = this.db
+      .prepare(
+        `SELECT COUNT(*) AS total,
+                SUM(CASE WHEN status = 'unused' THEN 1 ELSE 0 END) AS unused,
+                SUM(CASE WHEN status = 'redeemed' THEN 1 ELSE 0 END) AS redeemed,
+                SUM(CASE WHEN status = 'revoked' THEN 1 ELSE 0 END) AS revoked,
+                COALESCE(SUM(CASE WHEN status = 'unused' THEN credits ELSE 0 END), 0) AS unusedCredits,
+                COALESCE(SUM(CASE WHEN status = 'redeemed' THEN credits ELSE 0 END), 0) AS redeemedCredits
+         FROM vouchers`,
+      )
+      .get();
+
+    const batchRows = this.db
+      .prepare(
+        `SELECT batch_id AS batchId,
+                tier,
+                credits,
+                MAX(note) AS note,
+                MIN(created_at) AS createdAt,
+                COUNT(*) AS total,
+                SUM(CASE WHEN status = 'unused' THEN 1 ELSE 0 END) AS unused,
+                SUM(CASE WHEN status = 'redeemed' THEN 1 ELSE 0 END) AS redeemed,
+                SUM(CASE WHEN status = 'revoked' THEN 1 ELSE 0 END) AS revoked
+         FROM vouchers
+         GROUP BY batch_id, tier, credits
+         ORDER BY createdAt DESC`,
+      )
+      .all();
+
+    return {
+      total: Number(summaryRow?.total || 0),
+      unused: Number(summaryRow?.unused || 0),
+      redeemed: Number(summaryRow?.redeemed || 0),
+      revoked: Number(summaryRow?.revoked || 0),
+      unusedCredits: Number(summaryRow?.unusedCredits || 0),
+      redeemedCredits: Number(summaryRow?.redeemedCredits || 0),
+      batches: batchRows.map((b) => ({
+        batchId: b.batchId,
+        tier: b.tier,
+        credits: Number(b.credits),
+        note: b.note || '',
+        createdAt: b.createdAt,
+        total: Number(b.total || 0),
+        unused: Number(b.unused || 0),
+        redeemed: Number(b.redeemed || 0),
+        revoked: Number(b.revoked || 0),
+      })),
+    };
+  }
+
+  revokeVoucherBatch(batchId) {
+    const target = String(batchId || '').trim();
+    if (!target) {
+      return { batchId: '', revokedCount: 0 };
+    }
+    const res = this.db
+      .prepare(`UPDATE vouchers SET status = 'revoked' WHERE batch_id = ? AND status = 'unused'`)
+      .run(target);
+    return {
+      batchId: target,
+      revokedCount: Number(res.changes || 0),
+    };
+  }
+
+  checkRedeemRateLimit(ip, options = {}) {
+    const cleanIp = String(ip || '127.0.0.1').trim();
+    const nowMs = Number(options.nowMs ?? Date.now());
+    const windowMs = Number(options.windowMs ?? 3600_000);
+    const maxFailures = Number(options.maxFailures ?? this.redeemMaxFailuresPerHour);
+    const cutoffMs = nowMs - windowMs;
+
+    const row = this.db
+      .prepare(
+        `SELECT COUNT(*) AS cnt, MIN(created_at_ms) AS oldestMs
+         FROM redeem_failures
+         WHERE ip = ? AND created_at_ms > ?`,
+      )
+      .get(cleanIp, cutoffMs);
+
+    const failures = Number(row?.cnt || 0);
+    const oldestMs = row?.oldestMs ? Number(row.oldestMs) : nowMs;
+    const retryAfterSeconds =
+      failures >= maxFailures ? Math.max(1, Math.ceil((oldestMs + windowMs - nowMs) / 1000)) : 0;
+
+    return {
+      allowed: failures < maxFailures,
+      failures,
+      limit: maxFailures,
+      remaining: Math.max(0, maxFailures - failures),
+      retryAfterSeconds,
+    };
+  }
+
+  recordRedeemFailure(ip, reason = 'INVALID_CODE', nowMs = Date.now()) {
+    const cleanIp = String(ip || '127.0.0.1').trim();
+    const cutoffMs = nowMs - 24 * 3600_000;
+    this.db.prepare(`DELETE FROM redeem_failures WHERE created_at_ms < ?`).run(cutoffMs);
+    this.db
+      .prepare(`INSERT INTO redeem_failures (ip, reason, created_at_ms) VALUES (?, ?, ?)`)
+      .run(cleanIp, String(reason || 'INVALID_CODE').slice(0, 64), nowMs);
+  }
+
+  redeemVoucher({ code, existingApiKey = null, label = 'voucher-redeem' }) {
+    const normalizedCode = normalizeVoucherCode(code);
+    if (!normalizedCode) {
+      return { ok: false, status: 400, error: 'INVALID_CODE', message: 'Voucher code is required.' };
+    }
+    const codeHash = hashSecret(normalizedCode);
+    const now = new Date().toISOString();
+
+    this.db.exec('BEGIN IMMEDIATE;');
+    let committed = false;
+    try {
+      const row = this.db
+        .prepare(
+          `SELECT id, batch_id, tier, credits, status, redeemed_key_prefix, redeemed_at
+           FROM vouchers WHERE code_hash = ?`,
+        )
+        .get(codeHash);
+
+      if (!row) {
+        this.db.exec('ROLLBACK;');
+        // Backward compatibility: fall back to legacy redemption_codes table
+        const legacy = this.redeemCode({ code, existingApiKey, label });
+        if (!legacy.ok) {
+          return {
+            ...legacy,
+            status: legacy.error === 'ALREADY_REDEEMED' ? 409 : 400,
+          };
+        }
+        return legacy;
+      }
+
+      if (row.status === 'redeemed') {
+        this.db.exec('ROLLBACK;');
+        return {
+          ok: false,
+          status: 409,
+          error: 'ALREADY_REDEEMED',
+          message: 'This voucher code has already been redeemed.',
+        };
+      }
+
+      if (row.status === 'revoked') {
+        this.db.exec('ROLLBACK;');
+        return {
+          ok: false,
+          status: 410,
+          error: 'VOUCHER_REVOKED',
+          message: 'This voucher code has been revoked.',
+        };
+      }
+
+      if (row.status !== 'unused') {
+        this.db.exec('ROLLBACK;');
+        return {
+          ok: false,
+          status: 400,
+          error: 'INVALID_CODE',
+          message: 'Voucher code is not valid for redemption.',
+        };
+      }
+
+      const credits = Number(row.credits);
+      const tier = String(row.tier || 'pro');
+      let keyResult;
+      let mintedNewKey = false;
+
+      if (existingApiKey) {
+        const toppedUp = this.addCreditsToApiKey(existingApiKey, credits);
+        if (!toppedUp) {
+          this.db.exec('ROLLBACK;');
+          return {
+            ok: false,
+            status: 400,
+            error: 'INVALID_API_KEY',
+            message: 'Provided existingApiKey does not exist or is revoked.',
+          };
+        }
+        keyResult = {
+          apiKey: null,
+          keyPrefix: toppedUp.keyPrefix,
+          credits: toppedUp.credits,
+          label: toppedUp.label,
+          tier: toppedUp.tier,
+        };
+      } else {
+        const created = this.createApiKey({
+          credits,
+          label: `voucher:${row.batch_id}:${String(label || 'web').slice(0, 32)}`,
+          tier,
+        });
+        keyResult = {
+          apiKey: created.apiKey,
+          keyPrefix: created.keyPrefix,
+          credits: created.credits,
+          label: created.label,
+          tier: created.tier,
+        };
+        mintedNewKey = true;
+      }
+
+      const updateRes = this.db
+        .prepare(
+          `UPDATE vouchers
+           SET status = 'redeemed', redeemed_key_prefix = ?, redeemed_at = ?
+           WHERE id = ? AND status = 'unused'`,
+        )
+        .run(keyResult.keyPrefix, now, row.id);
+
+      if (Number(updateRes.changes) !== 1) {
+        this.db.exec('ROLLBACK;');
+        return {
+          ok: false,
+          status: 409,
+          error: 'ALREADY_REDEEMED',
+          message: 'This voucher code has already been redeemed.',
+        };
+      }
+
+      this.db.exec('COMMIT;');
+      committed = true;
+
+      return {
+        ok: true,
+        source: 'voucher',
+        batchId: row.batch_id,
+        tier: keyResult.tier,
+        creditsGranted: credits,
+        credits: keyResult.credits,
+        apiKey: keyResult.apiKey,
+        keyPrefix: keyResult.keyPrefix,
+        label: keyResult.label,
+        mintedNewKey,
+        redeemedAt: now,
+      };
+    } catch (err) {
+      if (!committed) {
+        try {
+          this.db.exec('ROLLBACK;');
+        } catch {
+          // ignore
+        }
+      }
+      throw err;
+    }
   }
 
   recordWebhookGrant({ eventId, provider, eventType, orderId, credits, label, payload }) {

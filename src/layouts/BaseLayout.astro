@@ -48,6 +48,7 @@ const navItems = [
   { label: '微插件与技能', href: withBase('/extensions/'), match: '/extensions/' },
   { label: '视觉图卡', href: withBase('/cards/'), match: '/cards/' },
   { label: '在线体检 API', href: withBase('/live-audit/'), match: '/live-audit/' },
+  { label: '定价与兑换', href: withBase('/pricing/'), match: '/pricing/' },
 ];
 
 function isActive(match: string): boolean {
@@ -201,6 +202,7 @@ const jsonLdList = [globalJsonLd, ...pageJsonLdList];
               <a href={withBase('/extensions/')}>微插件、油猴脚本与 Agent Skills</a>
               <a href={withBase('/cards/')}>3:4 视觉情报套卡画廊</a>
               <a href={withBase('/live-audit/')}>在线体检 API 与远程 MCP 控制台</a>
+              <a href={withBase('/pricing/')}>API 定价与卡密自助兑换</a>
               {apifyActorUrl && (
                 <a href={apifyActorUrl} target="_blank" rel="noopener noreferrer">
                   AI-SEO &amp; GEO Auditor Actor ↗

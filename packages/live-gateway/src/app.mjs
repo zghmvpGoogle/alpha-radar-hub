@@ -24,6 +24,7 @@ import { adviseCompute } from './auditors/compute.mjs';
 import { auditGitHubRepo } from './auditors/github-repo.mjs';
 import { auditWebsiteSeoGeo } from './auditors/seo-geo.mjs';
 import {
+  computeDataFingerprint,
   DEFAULT_ENV_FILE,
   DEFAULT_REPO_ROOT,
   loadGatewayEnvFile,
@@ -253,6 +254,37 @@ function extractApiKeyFromHeaders(getHeader) {
   return xKey.trim();
 }
 
+export function isDirectLoopbackRequest(c, options = {}) {
+  const getHeader = (name) => {
+    if (typeof c?.req?.header === 'function') return c.req.header(name) || '';
+    if (typeof c?.header === 'function') return c.header(name) || '';
+    return '';
+  };
+
+  // Reject any request carrying reverse-proxy / external forwarding headers
+  // (e.g. Nginx + NPS tunnel requests or spoofed X-Forwarded-For headers).
+  const proxyHeaders = ['x-forwarded-for', 'x-real-ip', 'cf-connecting-ip', 'forwarded'];
+  for (const h of proxyHeaders) {
+    if (String(getHeader(h) || '').trim() !== '') {
+      return false;
+    }
+  }
+
+  const bindings = c?.env?.server ? c.env.server : c?.env;
+  const rawSocketIp =
+    options.socketRemoteAddress ??
+    bindings?.incoming?.socket?.remoteAddress ??
+    bindings?.incoming?.connection?.remoteAddress ??
+    '';
+
+  if (rawSocketIp) {
+    return isLoopbackClientIp(rawSocketIp);
+  }
+
+  // Synthetic Hono app.request() without TCP socket bindings is only allowed if no incoming socket object exists
+  return !bindings?.incoming;
+}
+
 export function createGatewayApp(options = {}) {
   const startedAtMs = Date.now();
   const repoRoot = options.repoRoot || DEFAULT_REPO_ROOT;
@@ -268,13 +300,93 @@ export function createGatewayApp(options = {}) {
     new GatewayLedger({
       dbPath: options.dbPath,
       freeDailyLimit: options.freeDailyLimit,
+      redeemMaxFailuresPerHour: options.redeemMaxFailuresPerHour,
     });
 
+  const hasCustomSnapshots = Boolean(options.snapshots);
   const snapshots = options.snapshots || loadSnapshots(repoRoot);
   const monetizationConfig = options.monetizationConfig || loadMonetizationConfig(repoRoot);
 
   // Sync Grok Module 6 prewarmed audits into SQLite on startup
   const prewarmedSyncedCount = ledger.syncPrewarmedAudits(snapshots.prewarmedAudits || []);
+  let lastReloadedAt = new Date().toISOString();
+  let lastFingerprint = hasCustomSnapshots ? '' : computeDataFingerprint(repoRoot);
+
+  function reloadData({ force = false } = {}) {
+    if (hasCustomSnapshots && !force) {
+      return {
+        reloaded: false,
+        changed: false,
+        reason: 'custom-snapshots',
+        prewarmedAuditsCount: ledger.getStats().prewarmedCount,
+        lastReloadedAt,
+      };
+    }
+
+    const nextFingerprint = computeDataFingerprint(repoRoot);
+    if (!force && nextFingerprint === lastFingerprint) {
+      return {
+        reloaded: false,
+        changed: false,
+        prewarmedAuditsCount: ledger.getStats().prewarmedCount,
+        lastReloadedAt,
+      };
+    }
+
+    const fresh = loadSnapshots(repoRoot);
+    snapshots.gpuSnapshot = fresh.gpuSnapshot;
+    snapshots.llmSnapshot = fresh.llmSnapshot;
+    snapshots.latestRadar = fresh.latestRadar;
+    snapshots.prewarmedAudits = fresh.prewarmedAudits;
+
+    if (!options.monetizationConfig) {
+      const freshMonetization = loadMonetizationConfig(repoRoot);
+      Object.assign(monetizationConfig, freshMonetization);
+    }
+
+    const syncedCount = ledger.syncPrewarmedAudits(fresh.prewarmedAudits || []);
+    lastFingerprint = nextFingerprint;
+    lastReloadedAt = new Date().toISOString();
+    const stats = ledger.getStats();
+
+    return {
+      reloaded: true,
+      changed: true,
+      syncedPrewarmedCount: syncedCount,
+      prewarmedAuditsCount: stats.prewarmedCount,
+      lastReloadedAt,
+      snapshots: {
+        gpuOffers: snapshots.gpuSnapshot?.meta?.totalOffers || 0,
+        llmModels: snapshots.llmSnapshot?.meta?.selectedCount || 0,
+        latestRadarDate: snapshots.latestRadar?.date || null,
+      },
+    };
+  }
+
+  const defaultIntervalMs = hasCustomSnapshots ? 0 : 60_000;
+  const reloadIntervalMs = Number(
+    options.reloadIntervalMs ?? process.env.GATEWAY_RELOAD_INTERVAL_MS ?? defaultIntervalMs,
+  );
+  let reloadTimer = null;
+  if (Number.isFinite(reloadIntervalMs) && reloadIntervalMs > 0) {
+    reloadTimer = setInterval(() => {
+      try {
+        reloadData({ force: false });
+      } catch {
+        // Never crash background poller on transient partial writes
+      }
+    }, reloadIntervalMs);
+    if (typeof reloadTimer.unref === 'function') {
+      reloadTimer.unref();
+    }
+  }
+
+  function stopHotReload() {
+    if (reloadTimer) {
+      clearInterval(reloadTimer);
+      reloadTimer = null;
+    }
+  }
 
   const getSecret = (name, optKey) =>
     options[optKey] !== undefined ? options[optKey] : process.env[name] || '';
@@ -512,6 +624,7 @@ export function createGatewayApp(options = {}) {
       uptimeSeconds: Math.round((Date.now() - startedAtMs) / 1000),
       listen: `${host}:${port}`,
       prewarmedAuditsCount: stats.prewarmedCount,
+      lastReloadedAt,
       snapshots: {
         gpuOffers: snapshots.gpuSnapshot?.meta?.totalOffers || 0,
         llmModels: snapshots.llmSnapshot?.meta?.selectedCount || 0,
@@ -540,7 +653,10 @@ export function createGatewayApp(options = {}) {
         nodeVersion: process.version,
         sqliteEngine: 'node:sqlite (DatabaseSync)',
         uptimeSeconds: Math.round((Date.now() - startedAtMs) / 1000),
+        reloadIntervalMs,
       },
+      prewarmedAuditsCount: stats.prewarmedCount,
+      lastReloadedAt,
       snapshots: {
         gpuFetchedAt: snapshots.gpuSnapshot?.meta?.fetchedAt || '',
         gpuOffers: snapshots.gpuSnapshot?.meta?.totalOffers || 0,
@@ -551,6 +667,7 @@ export function createGatewayApp(options = {}) {
       prewarmedCache: {
         syncedOnStartup: prewarmedSyncedCount,
         totalCached: stats.prewarmedCount,
+        lastReloadedAt,
         entries: prewarmed,
       },
       pricingAndQuotas: {
@@ -577,6 +694,7 @@ export function createGatewayApp(options = {}) {
         meta: 'GET /v1/meta',
         quota: 'GET /v1/quota',
         prewarmed: 'GET /v1/prewarmed',
+        internalReload: 'POST /v1/internal/reload',
         seoGeoAudit: 'POST /v1/audit/seo-geo',
         githubRepoAudit: 'POST /v1/audit/github-repo',
         computeAdvisor: 'POST /v1/advisor/compute',
@@ -587,6 +705,24 @@ export function createGatewayApp(options = {}) {
       mcpTools: MCP_TOOL_NAMES,
       channels: monetizationConfig?.channels || {},
     });
+  });
+
+  // 2a. Internal loopback-only immediate hot-reload endpoint
+  app.post('/v1/internal/reload', (c) => {
+    if (!isDirectLoopbackRequest(c)) {
+      return c.json(
+        {
+          ok: false,
+          error: 'FORBIDDEN_NON_LOOPBACK',
+          message:
+            'POST /v1/internal/reload is restricted to direct loopback (127.0.0.1 / ::1) requests without proxy forwarding headers.',
+        },
+        403,
+      );
+    }
+
+    const result = reloadData({ force: true });
+    return c.json({ ok: true, ...result }, 200);
   });
 
   // 2b. Quota inspection for frontend API Key panel
@@ -600,6 +736,7 @@ export function createGatewayApp(options = {}) {
       return c.json({
         ok: true,
         tier: 'paid',
+        planTier: 'rapidapi',
         mode: 'rapidapi',
         user: auth.rapidUser,
         meteredBy: 'RapidAPI',
@@ -609,11 +746,13 @@ export function createGatewayApp(options = {}) {
       return c.json({
         ok: true,
         tier: 'paid',
+        planTier: auth.keyRecord.tier || 'pro',
         mode: 'api-key',
         keyPrefix: auth.keyRecord.keyPrefix,
         label: auth.keyRecord.label,
         creditsRemaining: auth.keyRecord.credits,
         totalUsed: auth.keyRecord.totalUsed,
+        totalAllocated: auth.keyRecord.credits + auth.keyRecord.totalUsed,
         lastUsedAt: auth.keyRecord.lastUsedAt,
       });
     }
@@ -621,6 +760,7 @@ export function createGatewayApp(options = {}) {
     return c.json({
       ok: true,
       tier: 'free',
+      planTier: 'free',
       mode: 'free-ip',
       dayUtc: ipQuota.dayUtc,
       limit: ipQuota.limit,
@@ -894,25 +1034,70 @@ export function createGatewayApp(options = {}) {
     });
   });
 
-  // 6. POST /v1/billing/redeem
+  // 6. POST /v1/billing/redeem (One-time Voucher Code + Anti-Bruteforce IP Rate Limit)
   app.post('/v1/billing/redeem', async (c) => {
+    const ip = extractCallerIp(c, { trustedProxies });
+    const rate = ledger.checkRedeemRateLimit(ip);
+    if (!rate.allowed) {
+      c.header('Retry-After', String(rate.retryAfterSeconds));
+      return c.json(
+        {
+          ok: false,
+          error: 'REDEEM_RATE_LIMITED',
+          message: `Too many failed voucher redemption attempts from this IP (max ${rate.limit}/hour). Please retry later.`,
+          rateLimit: rate,
+        },
+        429,
+      );
+    }
+
     let body;
     try {
       body = await c.req.json();
     } catch {
+      ledger.recordRedeemFailure(ip, 'INVALID_JSON');
       return c.json({ ok: false, error: 'INVALID_JSON', message: 'Request body must be valid JSON.' }, 400);
     }
 
     const parsed = RedeemRequestSchema.safeParse(body);
     if (!parsed.success) {
+      ledger.recordRedeemFailure(ip, 'VALIDATION_ERROR');
       return c.json({ ok: false, error: 'VALIDATION_ERROR', issues: parsed.error.issues }, 400);
     }
 
-    const result = ledger.redeemCode(parsed.data);
+    const result = ledger.redeemVoucher(parsed.data);
     if (!result.ok) {
-      return c.json(result, result.error === 'ALREADY_REDEEMED' ? 409 : 400);
+      ledger.recordRedeemFailure(ip, result.error || 'REDEEM_FAILED');
+      const status = result.status || (result.error === 'ALREADY_REDEEMED' ? 409 : 400);
+      return c.json(result, status);
     }
-    return c.json(result, 200);
+
+    const publicBase = String(
+      monetizationConfig?.channels?.liveApiBaseUrl || 'https://alpha-api.19970128.xyz',
+    )
+      .trim()
+      .replace(/\/+$/, '');
+    const activeKeyForMcp = result.apiKey || parsed.data.existingApiKey || 'ak_live_YOUR_API_KEY';
+    const mcpConfig = {
+      mcpServers: {
+        'alpha-radar-live': {
+          type: 'streamable-http',
+          url: `${publicBase}/mcp`,
+          headers: {
+            Authorization: `Bearer ${activeKeyForMcp}`,
+          },
+        },
+      },
+    };
+
+    return c.json(
+      {
+        ...result,
+        mcpConfig,
+        mcpServers: mcpConfig.mcpServers,
+      },
+      200,
+    );
   });
 
   // 7. POST /v1/billing/webhook (SkillPay / LemonSqueezy / Gumroad)
@@ -1029,6 +1214,9 @@ export function createGatewayApp(options = {}) {
     snapshots,
     monetizationConfig,
     prewarmedSyncedCount,
+    reloadData,
+    stopHotReload,
+    getLastReloadedAt: () => lastReloadedAt,
     host,
     port,
   };

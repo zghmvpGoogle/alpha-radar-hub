@@ -3,12 +3,13 @@
  * Deterministic comparison work-order generator for Grok (`pnpm run grok:prepare-comparisons`).
  *
  * Reads verified snapshots (`data/snapshots/gpu-pricing.json` & `data/snapshots/llm-pricing.json`),
- * computes exact numerical comparison metrics in Node.js (ZERO LLM math) across 25+ unique
- * GPU×GPU, LLM×LLM, and self-host-vs-API combinations, and writes structured tickets to
- * `data/inbox/pending-comparisons.json`.
+ * algorithmically derives 200+ high-search-intent GPU×GPU, LLM×LLM (across 1k/10k/50k/200k daily
+ * request tiers), and 8B/14B/32B/70B/671B self-host-vs-API breakeven combinations in Node.js
+ * (ZERO LLM math), checks existing curated files for >14-day + >5% price drift, and writes a
+ * bounded batch of work orders to `data/inbox/pending-comparisons.json`.
  *
  * Options:
- *   --pending-limit <N>  Include at most N uncovered `pending` tickets (e.g. 15 for weekend batch)
+ *   --pending-limit <N>  Include at most N `pending` tickets in the output inbox (default: 15)
  */
 
 import fs from 'node:fs';
@@ -19,8 +20,43 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
+export const DEFAULT_PENDING_LIMIT = 15;
+export const PRICE_DRIFT_MAX_AGE_DAYS = 14;
+export const PRICE_DRIFT_THRESHOLD = 0.05;
+
+const LLM_REQUEST_TIERS = [
+  { key: '1k', label: '日均 1K 请求', dailyRequests: 1000, avgInputTokens: 1500, avgOutputTokens: 500, cacheHitRate: 0.2 },
+  { key: '10k', label: '日均 10K 请求', dailyRequests: 10000, avgInputTokens: 1500, avgOutputTokens: 500, cacheHitRate: 0.3 },
+  { key: '50k', label: '日均 50K 请求', dailyRequests: 50000, avgInputTokens: 2000, avgOutputTokens: 600, cacheHitRate: 0.35 },
+  { key: '200k', label: '日均 200K 请求', dailyRequests: 200000, avgInputTokens: 1500, avgOutputTokens: 450, cacheHitRate: 0.4 },
+];
+
+const SELF_HOST_MODEL_TIERS = [
+  { label: '8B', paramsB: 8, contextLength: 8192 },
+  { label: '14B', paramsB: 14, contextLength: 8192 },
+  { label: '32B', paramsB: 32, contextLength: 8192 },
+  { label: '70B', paramsB: 70, contextLength: 8192 },
+  { label: '671B', paramsB: 671, contextLength: 8192 },
+];
+
+const SELF_HOST_CONCURRENCIES = [1, 4, 16, 32];
+
 function round2(n) {
   return Math.round(n * 100) / 100;
+}
+
+function slugifyToken(raw) {
+  return String(raw || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function metricKeyToken(raw) {
+  return String(raw || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '');
 }
 
 function readJson(filePath) {
@@ -30,6 +66,15 @@ function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, 'utf8'));
 }
 
+function readJsonSafe(filePath) {
+  if (!fs.existsSync(filePath)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
 function findCheapestGpu(offers, gpuModel, pricingType = null) {
   const matches = offers.filter(
     (o) => o.gpuModel === gpuModel && (pricingType ? o.pricingType === pricingType : true),
@@ -37,6 +82,34 @@ function findCheapestGpu(offers, gpuModel, pricingType = null) {
   if (matches.length === 0) return null;
   matches.sort((a, b) => a.hourlyPriceUsd - b.hourlyPriceUsd);
   return matches[0];
+}
+
+function listAvailableGpuCatalog(gpuSnapshot) {
+  const offers = gpuSnapshot?.offers || [];
+  const modelNames = Array.from(
+    new Set([
+      ...(gpuSnapshot?.summaryByGpu || []).map((g) => g.gpuModel),
+      ...offers.map((o) => o.gpuModel),
+    ]),
+  ).filter(Boolean);
+
+  const catalog = [];
+  for (const gpuModel of modelNames) {
+    const onDemand = findCheapestGpu(offers, gpuModel, 'on-demand') || findCheapestGpu(offers, gpuModel, null);
+    if (!onDemand) continue;
+    const spot = findCheapestGpu(offers, gpuModel, 'spot');
+    catalog.push({
+      gpuModel,
+      slug: slugifyToken(gpuModel),
+      key: metricKeyToken(gpuModel),
+      vramGb: Number(onDemand.vramGb || 0),
+      onDemand,
+      spot,
+    });
+  }
+
+  catalog.sort((a, b) => a.vramGb - b.vramGb || a.onDemand.hourlyPriceUsd - b.onDemand.hourlyPriceUsd);
+  return catalog;
 }
 
 function findLlm(models, id) {
@@ -50,6 +123,40 @@ function monthlyLlmCost(model, dailyRequests, avgInputTokens, avgOutputTokens, c
   return round2(perReq * dailyRequests * 30);
 }
 
+function estimateInt4VramGb(paramsB, contextLength, concurrency) {
+  // Deterministic INT4 weights + activation + KV cache estimate matching src/lib/vram.ts assumptions
+  const weightsGb = paramsB * 0.52;
+  const overheadGb = Math.max(1.5, weightsGb * 0.14);
+  const kvPerSessionGb = paramsB * 0.0022 * (contextLength / 1024);
+  return round2(weightsGb + overheadGb + kvPerSessionGb * concurrency);
+}
+
+function findCheapestClusterForVram(gpuCatalog, requiredVramGb) {
+  const gpuCounts = [1, 2, 4, 8];
+  let best = null;
+
+  for (const entry of gpuCatalog) {
+    if (!entry.onDemand || entry.vramGb <= 0) continue;
+    for (const count of gpuCounts) {
+      if (entry.vramGb * count < requiredVramGb) continue;
+      const clusterHourlyUsd = round2(entry.onDemand.hourlyPriceUsd * count);
+      const clusterMonthlyUsd = round2(entry.onDemand.monthlyPriceUsd * count);
+      if (!best || clusterHourlyUsd < best.clusterHourlyUsd) {
+        best = {
+          entry,
+          gpu: entry.onDemand,
+          gpuCount: count,
+          totalVramGb: entry.vramGb * count,
+          clusterHourlyUsd,
+          clusterMonthlyUsd,
+        };
+      }
+      break;
+    }
+  }
+  return best;
+}
+
 function gpuPairOrder({
   slug,
   targetTitleHint,
@@ -61,6 +168,7 @@ function gpuPairOrder({
   keyB,
   existingSlugs,
   includeMonthly = true,
+  priority = 50,
 }) {
   if (!gpuA || !gpuB) return null;
   const metrics = [
@@ -148,6 +256,7 @@ function gpuPairOrder({
     slug,
     status: existingSlugs.has(slug) ? 'curated' : 'pending',
     category: 'gpu-vs-gpu',
+    priority,
     targetTitleHint,
     primaryProviders,
     verifiedMetrics: metrics,
@@ -157,6 +266,7 @@ function gpuPairOrder({
       costRatioBToA: round2(gpuB.hourlyPriceUsd / Math.max(0.01, gpuA.hourlyPriceUsd)),
       [`${keyA}UsdPerGbHour`]: round2(gpuA.hourlyPriceUsd / Math.max(1, gpuA.vramGb)),
       [`${keyB}UsdPerGbHour`]: round2(gpuB.hourlyPriceUsd / Math.max(1, gpuB.vramGb)),
+      sameVramComparison: gpuA.vramGb === gpuB.vramGb,
       ...(spotA
         ? {
             [`${keyA}SpotSavingsPercent`]: round2(
@@ -180,6 +290,7 @@ function llmPairOrder({
   avgOutputTokens = 500,
   cacheHitRate = 0.3,
   existingSlugs,
+  priority = 50,
 }) {
   if (!modelA || !modelB) return null;
   const monthlyA = monthlyLlmCost(modelA, dailyRequests, avgInputTokens, avgOutputTokens, cacheHitRate);
@@ -197,6 +308,7 @@ function llmPairOrder({
     slug,
     status: existingSlugs.has(slug) ? 'curated' : 'pending',
     category: 'llm-vs-llm',
+    priority,
     targetTitleHint,
     primaryProviders,
     verifiedMetrics: [
@@ -238,6 +350,7 @@ function llmPairOrder({
       },
     ],
     derivedCalculations: {
+      dailyRequests,
       scenario: `${dailyRequests.toLocaleString('en-US')} req/day, ${avgInputTokens} in / ${avgOutputTokens} out tokens, ${Math.round(cacheHitRate * 100)}% cache hit`,
       [`${keyA}MonthlyUsd`]: monthlyA,
       [`${keyB}MonthlyUsd`]: monthlyB,
@@ -254,11 +367,17 @@ function selfHostVsApiOrder({
   gpuKey,
   apiKey,
   vramRequirementGb,
+  gpuCount = 1,
+  concurrency = 4,
+  modelSizeLabel = null,
   existingSlugs,
+  priority = 50,
 }) {
   if (!gpu || !apiModel) return null;
+  const clusterMonthlyUsd = round2(gpu.monthlyPriceUsd * gpuCount);
+  const clusterHourlyUsd = round2(gpu.hourlyPriceUsd * gpuCount);
   const blendedApi = round2(apiModel.inputPer1M * 0.75 + apiModel.outputPer1M * 0.25);
-  const breakevenMonthlyMTokens = round2(gpu.monthlyPriceUsd / Math.max(0.01, blendedApi));
+  const breakevenMonthlyMTokens = round2(clusterMonthlyUsd / Math.max(0.01, blendedApi));
   const breakevenDailyMTokens = round2(breakevenMonthlyMTokens / 30);
 
   const primaryProviders = Array.from(new Set([gpu.provider, apiModel.provider]));
@@ -270,6 +389,7 @@ function selfHostVsApiOrder({
     slug,
     status: existingSlugs.has(slug) ? 'curated' : 'pending',
     category: 'self-host-vs-api',
+    priority,
     targetTitleHint,
     primaryProviders,
     verifiedMetrics: [
@@ -311,6 +431,11 @@ function selfHostVsApiOrder({
       },
     ],
     derivedCalculations: {
+      ...(modelSizeLabel ? { modelSizeLabel } : {}),
+      concurrency,
+      gpuCount,
+      clusterHourlyUsd,
+      clusterMonthlyUsd,
       vramRequirementGb,
       blendedApiPer1M: blendedApi,
       breakevenMonthlyMillionsTokens: breakevenMonthlyMTokens,
@@ -319,9 +444,105 @@ function selfHostVsApiOrder({
   };
 }
 
+/**
+ * Checks whether an existing curated comparison file is older than `maxAgeDays` (default 14)
+ * AND has at least one verified metric whose underlying snapshot baseline drifted by more than
+ * `driftThreshold` (default 5%).
+ */
+export function detectPriceDriftForComparison(
+  curatedDoc,
+  gpuSnapshot,
+  llmSnapshot,
+  options = {},
+) {
+  const nowMs = options.now instanceof Date ? options.now.getTime() : Number(options.now || Date.now());
+  const maxAgeDays = options.maxAgeDays ?? PRICE_DRIFT_MAX_AGE_DAYS;
+  const driftThreshold = options.driftThreshold ?? PRICE_DRIFT_THRESHOLD;
+
+  const updatedAt = String(curatedDoc?.updatedAt || '').trim();
+  const parsedMs = /^\d{4}-\d{2}-\d{2}$/.test(updatedAt) ? Date.parse(`${updatedAt}T00:00:00Z`) : NaN;
+  const staleDays = Number.isFinite(parsedMs) ? Math.floor((nowMs - parsedMs) / 86_400_000) : 0;
+
+  if (!Number.isFinite(parsedMs) || staleDays <= maxAgeDays) {
+    return {
+      needsRefresh: false,
+      staleDays,
+      maxDriftPercent: 0,
+      driftedMetrics: [],
+      previousUpdatedAt: updatedAt || null,
+    };
+  }
+
+  const gpuOffers = gpuSnapshot?.offers || [];
+  const llmModels = llmSnapshot?.models || [];
+  const gpuById = new Map(gpuOffers.map((o) => [o.id, o]));
+  const llmById = new Map(llmModels.map((m) => [m.id, m]));
+
+  const driftedMetrics = [];
+  let maxDriftRatio = 0;
+
+  for (const metric of curatedDoc?.verifiedMetrics || []) {
+    const oldVal = Number(metric?.value);
+    if (!Number.isFinite(oldVal) || oldVal <= 0) continue;
+
+    let currentVal = null;
+    if (metric.snapshotSource === 'gpu') {
+      const exact = gpuById.get(metric.snapshotRefId);
+      if (exact && typeof exact[metric.field] === 'number') {
+        currentVal = exact[metric.field];
+      } else {
+        // Fallback: if exact offer id changed provider, match same GPU model & pricing type from label/id
+        const isSpot = /spot/i.test(String(metric.snapshotRefId || metric.key || ''));
+        const matched = gpuOffers
+          .filter(
+            (o) =>
+              String(metric.label || '').toLowerCase().includes(String(o.gpuModel || '').toLowerCase()) &&
+              (isSpot ? o.pricingType === 'spot' : o.pricingType === 'on-demand'),
+          )
+          .sort((a, b) => a.hourlyPriceUsd - b.hourlyPriceUsd)[0];
+        if (matched && typeof matched[metric.field] === 'number') {
+          currentVal = matched[metric.field];
+        }
+      }
+    } else if (metric.snapshotSource === 'llm') {
+      const exact = llmById.get(metric.snapshotRefId);
+      if (exact && typeof exact[metric.field] === 'number') {
+        currentVal = exact[metric.field];
+      }
+    }
+
+    if (currentVal === null || !Number.isFinite(currentVal)) continue;
+
+    const driftRatio = Math.abs(currentVal - oldVal) / Math.max(1e-9, Math.abs(oldVal));
+    if (driftRatio > maxDriftRatio) {
+      maxDriftRatio = driftRatio;
+    }
+    if (driftRatio > driftThreshold) {
+      driftedMetrics.push({
+        key: metric.key,
+        snapshotSource: metric.snapshotSource,
+        snapshotRefId: metric.snapshotRefId,
+        field: metric.field,
+        previousValue: oldVal,
+        currentValue: currentVal,
+        driftPercent: round2(driftRatio * 100),
+      });
+    }
+  }
+
+  return {
+    needsRefresh: driftedMetrics.length > 0,
+    staleDays,
+    maxDriftPercent: round2(maxDriftRatio * 100),
+    driftedMetrics,
+    previousUpdatedAt: updatedAt,
+  };
+}
+
 export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingSlugs = new Set()) {
   const offers = gpuSnapshot?.offers || [];
   const models = llmSnapshot?.models || [];
+  const gpuCatalog = listAvailableGpuCatalog(gpuSnapshot);
 
   const rtx4000AdaOd = findCheapestGpu(offers, 'RTX 4000 Ada', 'on-demand');
   const rtx3090Od = findCheapestGpu(offers, 'RTX 3090', 'on-demand');
@@ -364,7 +585,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
   const claudeOpus = findLlm(models, 'claude-opus-4-6');
 
   const candidates = [
-    // === Core Stage 1 Slugs (keep slugs identical) ===
+    // === 1. Core Stage 1 & Seeded High-Priority Slugs (keep slugs identical) ===
     gpuPairOrder({
       slug: 'rtx-4090-vs-a100-80gb-cloud-pricing',
       targetTitleHint: 'RTX 4090 vs A100 80GB 云算力实时价格与性价比深度对比',
@@ -375,6 +596,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       keyA: 'rtx4090',
       keyB: 'a100_80gb',
       existingSlugs,
+      priority: 100,
     }),
     llmPairOrder({
       slug: 'deepseek-vs-openai-gpt4o-api-cost',
@@ -388,6 +610,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       avgOutputTokens: 500,
       cacheHitRate: 0.3,
       existingSlugs,
+      priority: 100,
     }),
     selfHostVsApiOrder({
       slug: 'self-hosted-70b-gpu-vs-llm-api-breakeven',
@@ -397,10 +620,11 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       gpuKey: 'a100_80gb',
       apiKey: 'llama70b',
       vramRequirementGb: 46.8,
+      modelSizeLabel: '70B',
+      concurrency: 4,
       existingSlugs,
+      priority: 100,
     }),
-
-    // === GPU × GPU Long-Tail Pool ===
     gpuPairOrder({
       slug: 'h100-80gb-vs-h200-141gb-cloud-training-cost',
       targetTitleHint: 'H100 80GB vs H200 141GB 旗舰云算力按需价格与显存单价对比',
@@ -411,6 +635,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       keyA: 'h100',
       keyB: 'h200',
       existingSlugs,
+      priority: 95,
     }),
     gpuPairOrder({
       slug: 'rtx-3090-vs-l40s-inference-budget-guide',
@@ -422,6 +647,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       keyA: 'rtx3090',
       keyB: 'l40s',
       existingSlugs,
+      priority: 95,
     }),
     gpuPairOrder({
       slug: 'rtx-3090-vs-rtx-4090-cloud-gpu-value',
@@ -433,6 +659,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       keyA: 'rtx3090',
       keyB: 'rtx4090',
       existingSlugs,
+      priority: 95,
     }),
     gpuPairOrder({
       slug: 'rtx-4090-vs-l40s-48gb-inference-cost',
@@ -444,6 +671,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       keyA: 'rtx4090',
       keyB: 'l40s',
       existingSlugs,
+      priority: 95,
     }),
     gpuPairOrder({
       slug: 'a100-40gb-vs-a100-80gb-cloud-pricing',
@@ -455,6 +683,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       keyA: 'a100_40gb',
       keyB: 'a100_80gb',
       existingSlugs,
+      priority: 90,
     }),
     gpuPairOrder({
       slug: 'l40s-48gb-vs-a100-80gb-vram-efficiency',
@@ -466,6 +695,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       keyA: 'l40s',
       keyB: 'a100_80gb',
       existingSlugs,
+      priority: 90,
     }),
     gpuPairOrder({
       slug: 'rtx-a6000-vs-l40s-48gb-workstation-cloud',
@@ -477,6 +707,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       keyA: 'a6000',
       keyB: 'l40s',
       existingSlugs,
+      priority: 90,
     }),
     gpuPairOrder({
       slug: 'a100-80gb-vs-h100-80gb-training-roi',
@@ -488,6 +719,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       keyA: 'a100_80gb',
       keyB: 'h100',
       existingSlugs,
+      priority: 92,
     }),
     gpuPairOrder({
       slug: 'rtx-4000-ada-vs-rtx-3090-entry-gpu-cloud',
@@ -498,6 +730,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       keyA: 'rtx4000ada',
       keyB: 'rtx3090',
       existingSlugs,
+      priority: 85,
     }),
     gpuPairOrder({
       slug: 'rtx-a6000-vs-a100-40gb-finetune-cost',
@@ -509,9 +742,8 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       keyA: 'a6000',
       keyB: 'a100_40gb',
       existingSlugs,
+      priority: 85,
     }),
-
-    // === LLM × LLM Long-Tail Pool ===
     llmPairOrder({
       slug: 'claude-sonnet-vs-gemini-flash-production-bill',
       targetTitleHint: `${claudeSonnet?.name || 'Claude Sonnet'} vs ${geminiFlash?.name || 'Gemini Flash'} 高频生产 API 月度账单测算`,
@@ -524,6 +756,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       avgOutputTokens: 600,
       cacheHitRate: 0.4,
       existingSlugs,
+      priority: 92,
     }),
     llmPairOrder({
       slug: 'deepseek-r1-vs-openai-o4-mini-reasoning-cost',
@@ -537,6 +770,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       avgOutputTokens: 1200,
       cacheHitRate: 0.25,
       existingSlugs,
+      priority: 95,
     }),
     llmPairOrder({
       slug: 'gpt-4-1-vs-claude-sonnet-4-6-coding-bill',
@@ -550,6 +784,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       avgOutputTokens: 800,
       cacheHitRate: 0.5,
       existingSlugs,
+      priority: 92,
     }),
     llmPairOrder({
       slug: 'gpt-4-1-mini-vs-gemini-2-5-flash-budget-api',
@@ -563,6 +798,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       avgOutputTokens: 400,
       cacheHitRate: 0.35,
       existingSlugs,
+      priority: 90,
     }),
     llmPairOrder({
       slug: 'claude-haiku-4-5-vs-gpt-4o-mini-high-qps-cost',
@@ -576,6 +812,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       avgOutputTokens: 250,
       cacheHitRate: 0.3,
       existingSlugs,
+      priority: 90,
     }),
     llmPairOrder({
       slug: 'gemini-2-5-pro-vs-claude-opus-4-6-frontier-api',
@@ -589,6 +826,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       avgOutputTokens: 1200,
       cacheHitRate: 0.4,
       existingSlugs,
+      priority: 88,
     }),
     llmPairOrder({
       slug: 'deepseek-v4-flash-vs-gpt-4-1-nano-ultra-low-cost',
@@ -602,6 +840,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       avgOutputTokens: 300,
       cacheHitRate: 0.2,
       existingSlugs,
+      priority: 88,
     }),
     llmPairOrder({
       slug: 'mistral-large-vs-gpt-4-1-enterprise-api-bill',
@@ -615,6 +854,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       avgOutputTokens: 600,
       cacheHitRate: 0.3,
       existingSlugs,
+      priority: 86,
     }),
     llmPairOrder({
       slug: 'grok-4-3-vs-gpt-4o-long-context-cost',
@@ -628,6 +868,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       avgOutputTokens: 700,
       cacheHitRate: 0.35,
       existingSlugs,
+      priority: 86,
     }),
     llmPairOrder({
       slug: 'llama-3-3-70b-fireworks-vs-together-api-cost',
@@ -641,6 +882,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       avgOutputTokens: 500,
       cacheHitRate: 0,
       existingSlugs,
+      priority: 85,
     }),
     llmPairOrder({
       slug: 'deepseek-v3-official-vs-fireworks-hosting-cost',
@@ -654,6 +896,7 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       avgOutputTokens: 600,
       cacheHitRate: 0.4,
       existingSlugs,
+      priority: 85,
     }),
     llmPairOrder({
       slug: 'mistral-small-vs-gpt-4o-mini-budget-routing',
@@ -667,9 +910,8 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       avgOutputTokens: 350,
       cacheHitRate: 0.3,
       existingSlugs,
+      priority: 85,
     }),
-
-    // === Self-Host vs API Breakeven Pool ===
     selfHostVsApiOrder({
       slug: 'self-hosted-rtx-4090-vs-deepseek-v3-api-breakeven',
       targetTitleHint: '单卡 RTX 4090 自建 14B/32B 量化推理 vs DeepSeek V3 API 回本测算',
@@ -678,7 +920,10 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       gpuKey: 'rtx4090',
       apiKey: 'deepseek_v3',
       vramRequirementGb: 19.6,
+      modelSizeLabel: '14B',
+      concurrency: 4,
       existingSlugs,
+      priority: 90,
     }),
     selfHostVsApiOrder({
       slug: 'self-hosted-l40s-vs-qwen-72b-api-breakeven',
@@ -688,7 +933,10 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       gpuKey: 'l40s',
       apiKey: 'qwen72b',
       vramRequirementGb: 42.5,
+      modelSizeLabel: '32B',
+      concurrency: 8,
       existingSlugs,
+      priority: 88,
     }),
     selfHostVsApiOrder({
       slug: 'self-hosted-h100-vs-claude-sonnet-api-breakeven',
@@ -698,7 +946,10 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       gpuKey: 'h100',
       apiKey: 'claude_sonnet',
       vramRequirementGb: 68.0,
+      modelSizeLabel: '70B',
+      concurrency: 8,
       existingSlugs,
+      priority: 88,
     }),
     selfHostVsApiOrder({
       slug: 'self-hosted-a100-40gb-vs-gpt-4-1-mini-breakeven',
@@ -708,7 +959,10 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       gpuKey: 'a100_40gb',
       apiKey: 'gpt41_mini',
       vramRequirementGb: 32.0,
+      modelSizeLabel: '32B',
+      concurrency: 4,
       existingSlugs,
+      priority: 85,
     }),
     selfHostVsApiOrder({
       slug: 'self-hosted-h200-141gb-vs-deepseek-r1-api-breakeven',
@@ -718,14 +972,207 @@ export function buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingS
       gpuKey: 'h200',
       apiKey: 'deepseek_r1',
       vramRequirementGb: 118.0,
+      modelSizeLabel: '70B',
+      concurrency: 16,
       existingSlugs,
+      priority: 88,
     }),
   ].filter(Boolean);
 
-  // Deduplicate strictly by slug
+  // Track covered GPU pairs from core orders so we don't duplicate the same pair unnecessarily
+  const coveredGpuPairs = new Set();
+  for (const c of candidates) {
+    if (c.category === 'gpu-vs-gpu' && c.verifiedMetrics.length >= 2) {
+      const refs = Array.from(new Set(c.verifiedMetrics.map((m) => m.snapshotRefId)));
+      const pairModels = refs
+        .map((id) => offers.find((o) => o.id === id)?.gpuModel)
+        .filter(Boolean);
+      const uniqueModels = Array.from(new Set(pairModels));
+      if (uniqueModels.length >= 2) {
+        coveredGpuPairs.add([uniqueModels[0], uniqueModels[1]].sort().join('::'));
+      }
+    }
+  }
+
+  // === 2. Algorithmic GPU × GPU Full Matrix (same-VRAM + cross-gen training/inference) ===
+  for (let i = 0; i < gpuCatalog.length; i += 1) {
+    for (let j = i + 1; j < gpuCatalog.length; j += 1) {
+      const a = gpuCatalog[i];
+      const b = gpuCatalog[j];
+      const pairKey = [a.gpuModel, b.gpuModel].sort().join('::');
+      if (coveredGpuPairs.has(pairKey)) continue;
+      coveredGpuPairs.add(pairKey);
+
+      const sameVram = a.vramGb === b.vramGb;
+      const slug = sameVram
+        ? `${a.slug}-vs-${b.slug}-same-vram-cloud-cost`
+        : `${a.slug}-vs-${b.slug}-cloud-gpu-cost`;
+      const targetTitleHint = sameVram
+        ? `${a.gpuModel} vs ${b.gpuModel} 同 ${a.vramGb}GB 显存云算力时租与性价比深度对比`
+        : `${a.gpuModel} (${a.vramGb}GB) vs ${b.gpuModel} (${b.vramGb}GB) 跨代云端训练与推理成本对比`;
+
+      candidates.push(
+        gpuPairOrder({
+          slug,
+          targetTitleHint,
+          gpuA: a.onDemand,
+          gpuB: b.onDemand,
+          spotA: a.spot,
+          spotB: b.spot,
+          keyA: a.key,
+          keyB: b.key,
+          existingSlugs,
+          priority: sameVram ? 84 : 76,
+        }),
+      );
+    }
+  }
+
+  // === 3. Algorithmic LLM × LLM Tiered Monthly Bill Matrix (1k / 10k / 50k / 200k req/day) ===
+  const flagshipMatchupIds = [
+    ['deepseek-chat', 'gpt-4o'],
+    ['deepseek-chat', 'claude-sonnet-4-6'],
+    ['deepseek-chat', 'gemini-2.5-flash'],
+    ['deepseek-reasoner', 'o4-mini'],
+    ['deepseek-reasoner', 'claude-sonnet-4-6'],
+    ['gpt-4.1', 'claude-sonnet-4-6'],
+    ['gpt-4.1-mini', 'gemini-2.5-flash'],
+    ['gpt-4o-mini', 'claude-haiku-4-5'],
+    ['gemini-2.5-pro', 'gpt-4.1'],
+    ['grok-4-3', 'claude-sonnet-4-6'],
+    ['llama-3-3-70b-together', 'deepseek-chat'],
+    ['qwen-2-5-72b-together', 'gpt-4.1-mini'],
+    ['openrouter-deepseek-v4-flash', 'gpt-4.1-nano'],
+    ['claude-opus-4-6', 'gpt-4o'],
+  ];
+
+  for (const [idA, idB] of flagshipMatchupIds) {
+    const modelA = findLlm(models, idA);
+    const modelB = findLlm(models, idB);
+    if (!modelA || !modelB) continue;
+    const slugA = slugifyToken(modelA.id);
+    const slugB = slugifyToken(modelB.id);
+    const keyA = metricKeyToken(modelA.id);
+    const keyB = metricKeyToken(modelB.id);
+
+    for (const tier of LLM_REQUEST_TIERS) {
+      const slug = `${slugA}-vs-${slugB}-${tier.key}-daily-req-bill`;
+      candidates.push(
+        llmPairOrder({
+          slug,
+          targetTitleHint: `${modelA.name} vs ${modelB.name} ${tier.label}月度 API 账单与缓存成本对比`,
+          modelA,
+          modelB,
+          keyA,
+          keyB,
+          dailyRequests: tier.dailyRequests,
+          avgInputTokens: tier.avgInputTokens,
+          avgOutputTokens: tier.avgOutputTokens,
+          cacheHitRate: tier.cacheHitRate,
+          existingSlugs,
+          priority: 80,
+        }),
+      );
+    }
+  }
+
+  // Cross-provider pairwise LLM comparisons covering all 23+ models
+  const sortedModels = [...models].sort(
+    (a, b) => a.inputPer1M + a.outputPer1M - (b.inputPer1M + b.outputPer1M) || a.id.localeCompare(b.id),
+  );
+  const coveredCrossLlmPairs = new Set();
+
+  for (let i = 0; i < sortedModels.length; i += 1) {
+    for (let j = i + 1; j < sortedModels.length; j += 1) {
+      const modelA = sortedModels[i];
+      const modelB = sortedModels[j];
+      if (!modelA || !modelB) continue;
+      if (modelA.provider === modelB.provider) continue;
+
+      const pairKey = [modelA.id, modelB.id].sort().join('::');
+      if (coveredCrossLlmPairs.has(pairKey)) continue;
+
+      const blendA = Math.max(0.05, modelA.inputPer1M * 0.75 + modelA.outputPer1M * 0.25);
+      const blendB = Math.max(0.05, modelB.inputPer1M * 0.75 + modelB.outputPer1M * 0.25);
+      const priceRatio = Math.max(blendA, blendB) / Math.min(blendA, blendB);
+      // Keep comparisons within realistic competitive range (up to 25x) so long-tail pages stay relevant
+      if (priceRatio > 25) continue;
+
+      coveredCrossLlmPairs.add(pairKey);
+      const slugA = slugifyToken(modelA.id);
+      const slugB = slugifyToken(modelB.id);
+      const tier = LLM_REQUEST_TIERS[(i + j) % LLM_REQUEST_TIERS.length];
+
+      candidates.push(
+        llmPairOrder({
+          slug: `${slugA}-vs-${slugB}-api-pricing`,
+          targetTitleHint: `${modelA.name} vs ${modelB.name} API 单价与${tier.label}月账单对比`,
+          modelA,
+          modelB,
+          keyA: metricKeyToken(modelA.id),
+          keyB: metricKeyToken(modelB.id),
+          dailyRequests: tier.dailyRequests,
+          avgInputTokens: tier.avgInputTokens,
+          avgOutputTokens: tier.avgOutputTokens,
+          cacheHitRate: tier.cacheHitRate,
+          existingSlugs,
+          priority: 65,
+        }),
+      );
+    }
+  }
+
+  // === 4. Algorithmic Self-Host vs API Matrix (8B / 14B / 32B / 70B / 671B × Concurrency) ===
+  const breakevenApiBenchmarks = [
+    deepseekV3,
+    gpt41Mini,
+    claudeSonnet,
+    llama70bTogether || llama70bFireworks,
+  ].filter(Boolean);
+
+  for (const modelTier of SELF_HOST_MODEL_TIERS) {
+    for (const concurrency of SELF_HOST_CONCURRENCIES) {
+      const vramReq = estimateInt4VramGb(modelTier.paramsB, modelTier.contextLength, concurrency);
+      const cluster = findCheapestClusterForVram(gpuCatalog, vramReq);
+      if (!cluster) continue;
+
+      // Pick 2 representative API benchmarks per (size, concurrency): 1 low-cost open/budget + 1 commercial
+      const apiChoices =
+        modelTier.paramsB <= 14
+          ? [breakevenApiBenchmarks[0], breakevenApiBenchmarks[1]].filter(Boolean)
+          : modelTier.paramsB <= 70
+            ? [breakevenApiBenchmarks[0], breakevenApiBenchmarks[2], breakevenApiBenchmarks[3]].filter(Boolean)
+            : [breakevenApiBenchmarks[0], breakevenApiBenchmarks[2]].filter(Boolean);
+
+      for (const apiModel of apiChoices) {
+        const slug = `self-host-${modelTier.label.toLowerCase()}-c${concurrency}-${cluster.entry.slug}-vs-${slugifyToken(apiModel.id)}-breakeven`;
+        const clusterLabel =
+          cluster.gpuCount > 1 ? `${cluster.gpuCount}× ${cluster.gpu.gpuModel}` : `单卡 ${cluster.gpu.gpuModel}`;
+        candidates.push(
+          selfHostVsApiOrder({
+            slug,
+            targetTitleHint: `${modelTier.label} 并发 ${concurrency} 自建 ${clusterLabel} vs ${apiModel.name} API 盈亏平衡点测算`,
+            gpu: cluster.gpu,
+            apiModel,
+            gpuKey: cluster.entry.key,
+            apiKey: metricKeyToken(apiModel.id),
+            vramRequirementGb: vramReq,
+            gpuCount: cluster.gpuCount,
+            concurrency,
+            modelSizeLabel: modelTier.label,
+            existingSlugs,
+            priority: 74,
+          }),
+        );
+      }
+    }
+  }
+
+  // Deduplicate strictly by slug while preserving highest priority ordering
   const unique = [];
   const seen = new Set();
   for (const item of candidates) {
+    if (!item || !item.slug) continue;
     if (!seen.has(item.slug)) {
       seen.add(item.slug);
       unique.push(item);
@@ -738,45 +1185,99 @@ export function prepareGrokComparisons(rootDir = ROOT_DIR, options = {}) {
   const gpuSnapshotPath = path.join(rootDir, 'data', 'snapshots', 'gpu-pricing.json');
   const llmSnapshotPath = path.join(rootDir, 'data', 'snapshots', 'llm-pricing.json');
   const curatedDir = path.join(rootDir, 'data', 'curated', 'comparisons');
-  const outPath = path.join(rootDir, 'data', 'inbox', 'pending-comparisons.json');
+  const outPath = options.outPath || path.join(rootDir, 'data', 'inbox', 'pending-comparisons.json');
 
   const gpuSnapshot = readJson(gpuSnapshotPath);
   const llmSnapshot = readJson(llmSnapshotPath);
 
   const existingSlugs = new Set();
+  const curatedDocsBySlug = new Map();
   if (fs.existsSync(curatedDir)) {
-    for (const file of fs.readdirSync(curatedDir)) {
-      if (file.endsWith('.json')) {
-        existingSlugs.add(file.replace(/\.json$/, ''));
-      }
+    for (const file of fs.readdirSync(curatedDir).filter((f) => f.endsWith('.json')).sort()) {
+      const slug = file.replace(/\.json$/, '');
+      existingSlugs.add(slug);
+      const doc = readJsonSafe(path.join(curatedDir, file));
+      if (doc) curatedDocsBySlug.set(slug, doc);
     }
   }
 
   const allCandidates = buildComparisonCandidatePool(gpuSnapshot, llmSnapshot, existingSlugs);
-  const curatedOrders = allCandidates.filter((w) => w.status === 'curated');
-  const allPendingOrders = allCandidates.filter((w) => w.status === 'pending');
 
-  const pendingLimit =
-    typeof options.pendingLimit === 'number' && options.pendingLimit > 0
-      ? options.pendingLimit
-      : null;
+  // Evaluate 14-day + >5% price drift re-review rule on curated entries
+  const driftReports = new Map();
+  for (const [slug, doc] of curatedDocsBySlug.entries()) {
+    const report = detectPriceDriftForComparison(doc, gpuSnapshot, llmSnapshot, {
+      now: options.now,
+      maxAgeDays: options.maxAgeDays,
+      driftThreshold: options.driftThreshold,
+    });
+    if (report.needsRefresh) {
+      driftReports.set(slug, report);
+    }
+  }
+
+  const enrichedCandidates = allCandidates.map((order) => {
+    const drift = driftReports.get(order.slug);
+    if (drift && drift.needsRefresh) {
+      return {
+        ...order,
+        status: 'pending',
+        priority: 200 + Math.min(50, Math.round(drift.maxDriftPercent)),
+        needsRefresh: true,
+        refreshReason: `Curated file is ${drift.staleDays} days old (>14d) with ${drift.maxDriftPercent}% snapshot price drift (>5%).`,
+        staleDays: drift.staleDays,
+        maxDriftPercent: drift.maxDriftPercent,
+        previousUpdatedAt: drift.previousUpdatedAt,
+        driftedMetrics: drift.driftedMetrics,
+      };
+    }
+    return order;
+  });
+
+  const curatedOrders = enrichedCandidates.filter((w) => w.status === 'curated');
+  const allPendingOrders = enrichedCandidates
+    .filter((w) => w.status === 'pending')
+    .sort((a, b) => (b.priority || 0) - (a.priority || 0));
+
+  const staleRefreshCount = allPendingOrders.filter((w) => w.needsRefresh).length;
+
+  let pendingLimit;
+  if (options.pendingLimit === null || options.pendingLimit === Infinity) {
+    pendingLimit = null;
+  } else if (typeof options.pendingLimit === 'number' && options.pendingLimit > 0) {
+    pendingLimit = options.pendingLimit;
+  } else {
+    pendingLimit = DEFAULT_PENDING_LIMIT;
+  }
 
   const selectedPending = pendingLimit ? allPendingOrders.slice(0, pendingLimit) : allPendingOrders;
   const workOrders = [...curatedOrders, ...selectedPending];
+
+  const categoryCounts = enrichedCandidates.reduce(
+    (acc, item) => {
+      acc[item.category] = (acc[item.category] || 0) + 1;
+      return acc;
+    },
+    { 'gpu-vs-gpu': 0, 'llm-vs-llm': 0, 'self-host-vs-api': 0 },
+  );
 
   const output = {
     meta: {
       generatedAt: new Date().toISOString(),
       gpuSnapshotFetchedAt: gpuSnapshot.meta.fetchedAt,
       llmSnapshotFetchedAt: llmSnapshot.meta.fetchedAt,
-      totalCandidatePoolSize: allCandidates.length,
+      totalCandidateCount: enrichedCandidates.length,
+      totalCandidatePoolSize: enrichedCandidates.length,
+      categoryCounts,
       curatedCount: curatedOrders.length,
+      staleRefreshCount,
       totalPendingAvailable: allPendingOrders.length,
       pendingInThisBatch: selectedPending.length,
       pendingLimitApplied: pendingLimit,
-      allowedSlugs: allCandidates.map((w) => w.slug),
+      allowedSlugs: enrichedCandidates.map((w) => w.slug),
       rulesForGrok: [
         'NEVER calculate or invent prices manually. Copy every value in verifiedMetrics verbatim.',
+        'Prioritize items marked needsRefresh=true (stale >14 days with >5% snapshot price drift) before new slugs.',
         'Only create or edit files under data/curated/comparisons/<slug>.json matching allowedSlugs.',
         'After writing, always run: pnpm run validate && pnpm run check:grok-boundary',
       ],
@@ -787,7 +1288,7 @@ export function prepareGrokComparisons(rootDir = ROOT_DIR, options = {}) {
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + '\n', 'utf8');
   console.log(
-    `[grok:prepare-comparisons] Pool=${allCandidates.length} | Curated=${curatedOrders.length} | Pending in inbox=${selectedPending.length}/${allPendingOrders.length} -> ${path.relative(rootDir, outPath)}`,
+    `[grok:prepare-comparisons] Pool=${enrichedCandidates.length} | Curated=${curatedOrders.length} | StaleRefresh=${staleRefreshCount} | Pending in inbox=${selectedPending.length}/${allPendingOrders.length} -> ${path.relative(rootDir, outPath)}`,
   );
   return output;
 }
@@ -795,11 +1296,18 @@ export function prepareGrokComparisons(rootDir = ROOT_DIR, options = {}) {
 function parsePendingLimit(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === '--pending-limit' && argv[i + 1]) {
+      if (argv[i + 1] === 'all') return null;
       const n = Number.parseInt(argv[i + 1], 10);
       if (Number.isFinite(n) && n > 0) return n;
     }
+    if (argv[i].startsWith('--pending-limit=')) {
+      const raw = argv[i].split('=')[1];
+      if (raw === 'all') return null;
+      const n = Number.parseInt(raw, 10);
+      if (Number.isFinite(n) && n > 0) return n;
+    }
   }
-  return null;
+  return DEFAULT_PENDING_LIMIT;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {

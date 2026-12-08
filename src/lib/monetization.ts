@@ -24,6 +24,7 @@ export interface ChannelsConfig {
   openVsxUrl?: string;
   skillPayUrl?: string;
   gumroadUrl?: string;
+  afdianUrl?: string;
   apifyActorUrl?: string;
   liveApiBaseUrl?: string;
   rapidApiUrl?: string;
@@ -86,6 +87,7 @@ export interface DistributionChannels {
   openVsxUrl: string;
   skillPayUrl: string;
   gumroadUrl: string;
+  afdianUrl: string;
   apifyActorUrl: string;
   liveApiBaseUrl: string;
   rapidApiUrl: string;
@@ -99,6 +101,7 @@ export function getDistributionChannels(
     openVsxUrl: (config.channels?.openVsxUrl || '').trim(),
     skillPayUrl: (config.channels?.skillPayUrl || '').trim(),
     gumroadUrl: (config.channels?.gumroadUrl || '').trim(),
+    afdianUrl: (config.channels?.afdianUrl || '').trim(),
     apifyActorUrl: (config.channels?.apifyActorUrl || '').trim(),
     liveApiBaseUrl: (config.channels?.liveApiBaseUrl || '').trim(),
     rapidApiUrl: (config.channels?.rapidApiUrl || '').trim(),

@@ -38,6 +38,11 @@ export function startGatewayServer(options = {}) {
           server,
           close: () =>
             new Promise((resClose) => {
+              try {
+                ctx.stopHotReload?.();
+              } catch {
+                // ignore
+              }
               server.close(() => {
                 try {
                   ledger.close();
@@ -53,6 +58,7 @@ export function startGatewayServer(options = {}) {
 
     server.on('error', (err) => {
       try {
+        ctx.stopHotReload?.();
         ledger.close();
       } catch {
         // ignore

@@ -2,12 +2,12 @@
 /**
  * Deterministic Grok work-order generator for 3:4 Visual Intelligence Card Decks (`pnpm run grok:prepare-cards`).
  *
- * Reads:
- *   - Latest `data/curated/radar/*.json`
+ * Scans:
  *   - All `data/curated/comparisons/*.json`
+ *   - All `data/curated/radar/*.json` (daily briefings + high-value individual hardcore entries)
  *   - `data/snapshots/gpu-pricing.json` & `data/snapshots/llm-pricing.json`
  *   - `config/monetization.json`
- *   - Existing `data/curated/cards/*.json` (for deduplication)
+ *   - Existing `data/curated/cards/*.json` (for strict deduplication)
  *
  * Outputs `data/inbox/pending-cards.json` with locked factual source IDs, exact snapshot
  * comparison numbers, canonical URLs, and allowed provider IDs so Grok NEVER hallucinates
@@ -34,6 +34,14 @@ function readJsonSafe(filePath) {
   }
 }
 
+function slugifyToken(raw) {
+  return String(raw || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60);
+}
+
 export function loadExistingCardDecks(cardsDir) {
   if (!fs.existsSync(cardsDir)) return new Map();
   const map = new Map();
@@ -56,11 +64,22 @@ export function loadExistingCardDecks(cardsDir) {
   return map;
 }
 
-export function buildCardDeckCandidates({ comparisons, latestRadar, gpuSnapshot, llmSnapshot }) {
+export function buildCardDeckCandidates({
+  comparisons = [],
+  latestRadar = null,
+  radarIssues = null,
+  gpuSnapshot = null,
+  llmSnapshot = null,
+}) {
   const candidates = [];
-  const today = latestRadar?.date || new Date().toISOString().slice(0, 10);
+  const allRadarIssues = Array.isArray(radarIssues)
+    ? radarIssues.filter(Boolean)
+    : latestRadar
+      ? [latestRadar]
+      : [];
+  const today = allRadarIssues[0]?.date || new Date().toISOString().slice(0, 10);
 
-  // 1. Comparison-anchored card deck candidates
+  // 1. Comparison-anchored card deck candidates (all curated comparisons)
   comparisons.forEach((cmp, idx) => {
     const deckSlug = `${cmp.slug}-cards`;
     const lockedMetrics = (cmp.verifiedMetrics || []).map((m) => ({
@@ -93,20 +112,34 @@ export function buildCardDeckCandidates({ comparisons, latestRadar, gpuSnapshot,
     });
   });
 
-  // 2. Latest Radar + GPU/LLM Snapshot hybrid briefing deck candidate
-  if (latestRadar && Array.isArray(latestRadar.entries) && latestRadar.entries.length > 0) {
-    const topEntries = latestRadar.entries.slice(0, 4);
-    const cheapest4090 = (gpuSnapshot?.summaryByGpu || []).find((g) => g.gpuModel === 'RTX 4090');
-    const cheapestA100 = (gpuSnapshot?.summaryByGpu || []).find((g) => g.gpuModel === 'A100 80GB');
-    const deepseek = (llmSnapshot?.models || []).find((m) => m.id === 'deepseek-chat');
-    const gpt4o = (llmSnapshot?.models || []).find((m) => m.id === 'gpt-4o');
+  const cheapest4090 = (gpuSnapshot?.summaryByGpu || []).find((g) => g.gpuModel === 'RTX 4090');
+  const cheapestA100 = (gpuSnapshot?.summaryByGpu || []).find((g) => g.gpuModel === 'A100 80GB');
+  const deepseek = (llmSnapshot?.models || []).find((m) => m.id === 'deepseek-chat');
+  const gpt4o = (llmSnapshot?.models || []).find((m) => m.id === 'gpt-4o');
+  const snapshotAnchors = {
+    rtx4090OnDemandUsd: cheapest4090?.cheapestOnDemandUsd ?? null,
+    rtx4090SpotUsd: cheapest4090?.cheapestSpotUsd ?? null,
+    a100OnDemandUsd: cheapestA100?.cheapestOnDemandUsd ?? null,
+    a100SpotUsd: cheapestA100?.cheapestSpotUsd ?? null,
+    deepseekInputPer1M: deepseek?.inputPer1M ?? null,
+    deepseekOutputPer1M: deepseek?.outputPer1M ?? null,
+    gpt4oInputPer1M: gpt4o?.inputPer1M ?? null,
+    gpt4oOutputPer1M: gpt4o?.outputPer1M ?? null,
+  };
 
+  // 2. Daily Radar + GPU/LLM Snapshot hybrid briefing decks (across all curated radar issues)
+  const seenSpotlightRadarIds = new Set();
+  allRadarIssues.forEach((radarIssue, rIdx) => {
+    if (!radarIssue || !Array.isArray(radarIssue.entries) || radarIssue.entries.length === 0) {
+      return;
+    }
+    const topEntries = radarIssue.entries.slice(0, 4);
     candidates.push({
-      deckSlug: `radar-briefing-${latestRadar.date}-cards`,
-      date: latestRadar.date,
+      deckSlug: `radar-briefing-${radarIssue.date}-cards`,
+      date: radarIssue.date,
       kind: 'radar-hybrid-deck',
-      suggestedTheme: 'editorial-slate',
-      suggestedTitle: `${latestRadar.date} 硬核开源黑马与防套壳速览套卡`,
+      suggestedTheme: CARD_THEMES[(rIdx + 2) % CARD_THEMES.length],
+      suggestedTitle: `${radarIssue.date} 硬核开源黑马与防套壳速览套卡`,
       sourceRefs: {
         comparisonSlugs: [],
         radarIds: topEntries.map((e) => e.id),
@@ -121,34 +154,71 @@ export function buildCardDeckCandidates({ comparisons, latestRadar, gpuSnapshot,
           wrapperRiskScore: e.wrapperRiskScore,
           verifiedStatsLabel: e.verifiedStats?.label || '',
         })),
-        snapshotAnchors: {
-          rtx4090OnDemandUsd: cheapest4090?.cheapestOnDemandUsd ?? null,
-          rtx4090SpotUsd: cheapest4090?.cheapestSpotUsd ?? null,
-          a100OnDemandUsd: cheapestA100?.cheapestOnDemandUsd ?? null,
-          a100SpotUsd: cheapestA100?.cheapestSpotUsd ?? null,
-          deepseekInputPer1M: deepseek?.inputPer1M ?? null,
-          deepseekOutputPer1M: deepseek?.outputPer1M ?? null,
-          gpt4oInputPer1M: gpt4o?.inputPer1M ?? null,
-          gpt4oOutputPer1M: gpt4o?.outputPer1M ?? null,
-        },
+        snapshotAnchors,
       },
       suggestedMonetizationProviderId:
         topEntries.find((e) => e.monetizationHook?.providerId)?.monetizationHook?.providerId ||
         'runpod',
     });
-  }
 
-  return candidates;
+    // 3. Individual high-value radar spotlight decks (hardcore-alpha or low wrapper risk <= 3)
+    const highValueEntries = radarIssue.entries.filter(
+      (e) => e && e.id && (e.verdictTag === 'hardcore-alpha' || Number(e.wrapperRiskScore) <= 3),
+    );
+    highValueEntries.forEach((entry, eIdx) => {
+      if (seenSpotlightRadarIds.has(entry.id)) return;
+      seenSpotlightRadarIds.add(entry.id);
+      const token = slugifyToken(entry.id.replace(/^(gh|hn)-/, '') || entry.title);
+      if (!token) return;
+      candidates.push({
+        deckSlug: `radar-${token}-cards`,
+        date: radarIssue.date,
+        kind: 'radar-spotlight-deck',
+        suggestedTheme: CARD_THEMES[(eIdx + 1) % CARD_THEMES.length],
+        suggestedTitle: `${String(entry.title).slice(0, 28)} 防套壳源码拆解套卡`,
+        sourceRefs: {
+          comparisonSlugs: [],
+          radarIds: [entry.id],
+        },
+        lockedFacts: {
+          canonicalSourceUrl: `${SITE_BASE}/radar/`,
+          radarEntries: [
+            {
+              id: entry.id,
+              title: entry.title,
+              sourceUrl: entry.sourceUrl,
+              verdictTag: entry.verdictTag,
+              wrapperRiskScore: entry.wrapperRiskScore,
+              verifiedStatsLabel: entry.verifiedStats?.label || '',
+              oneLinePitch: entry.oneLinePitch || '',
+            },
+          ],
+          snapshotAnchors,
+        },
+        suggestedMonetizationProviderId: entry.monetizationHook?.providerId || 'runpod',
+      });
+    });
+  });
+
+  // Strictly deduplicate by deckSlug
+  const unique = [];
+  const seenSlugs = new Set();
+  for (const cand of candidates) {
+    if (!cand.deckSlug || seenSlugs.has(cand.deckSlug)) continue;
+    seenSlugs.add(cand.deckSlug);
+    unique.push(cand);
+  }
+  return unique;
 }
 
-export function prepareGrokCardsWorkOrder(rootDir = ROOT_DIR) {
+export function prepareGrokCardsWorkOrder(rootDir = ROOT_DIR, options = {}) {
   const comparisonsDir = path.join(rootDir, 'data', 'curated', 'comparisons');
   const radarDir = path.join(rootDir, 'data', 'curated', 'radar');
   const cardsDir = path.join(rootDir, 'data', 'curated', 'cards');
   const gpuPath = path.join(rootDir, 'data', 'snapshots', 'gpu-pricing.json');
   const llmPath = path.join(rootDir, 'data', 'snapshots', 'llm-pricing.json');
   const monetizationPath = path.join(rootDir, 'config', 'monetization.json');
-  const outPath = path.join(rootDir, 'data', 'inbox', 'pending-cards.json');
+  const outPath = options.outPath || path.join(rootDir, 'data', 'inbox', 'pending-cards.json');
 
   const gpuSnapshot = readJsonSafe(gpuPath);
   const llmSnapshot = readJsonSafe(llmPath);
@@ -168,23 +238,35 @@ export function prepareGrokCardsWorkOrder(rootDir = ROOT_DIR) {
         .filter(Boolean)
     : [];
 
-  const radarFiles = fs.existsSync(radarDir)
+  const radarIssues = fs.existsSync(radarDir)
     ? fs
         .readdirSync(radarDir)
         .filter((f) => f.endsWith('.json'))
         .sort()
         .reverse()
+        .map((f) => readJsonSafe(path.join(radarDir, f)))
+        .filter(Boolean)
     : [];
-  const latestRadar = radarFiles.length > 0 ? readJsonSafe(path.join(radarDir, radarFiles[0])) : null;
+  const latestRadar = radarIssues[0] || null;
 
   const existingDecks = loadExistingCardDecks(cardsDir);
   const coveredComparisonSlugs = new Set();
   const coveredRadarDates = new Set();
+  const coveredSpotlightRadarIds = new Set();
+
   for (const deck of existingDecks.values()) {
     for (const cs of deck.sourceRefs?.comparisonSlugs || []) {
       coveredComparisonSlugs.add(cs);
     }
-    if (deck.date && (deck.sourceRefs?.radarIds || []).length > 0) {
+    const rIds = deck.sourceRefs?.radarIds || [];
+    if (deck.date && rIds.length >= 2) {
+      coveredRadarDates.add(deck.date);
+    }
+    if (rIds.length === 1) {
+      coveredSpotlightRadarIds.add(rIds[0]);
+    }
+    // Also mark multi-item radar decks as covering dates
+    if (deck.date && rIds.length > 0 && deck.slug.startsWith('radar-briefing-')) {
       coveredRadarDates.add(deck.date);
     }
   }
@@ -192,6 +274,7 @@ export function prepareGrokCardsWorkOrder(rootDir = ROOT_DIR) {
   const rawCandidates = buildCardDeckCandidates({
     comparisons,
     latestRadar,
+    radarIssues,
     gpuSnapshot,
     llmSnapshot,
   });
@@ -201,10 +284,17 @@ export function prepareGrokCardsWorkOrder(rootDir = ROOT_DIR) {
     const comparisonCovered =
       cand.sourceRefs.comparisonSlugs.length > 0 &&
       cand.sourceRefs.comparisonSlugs.every((s) => coveredComparisonSlugs.has(s));
-    const radarCovered =
+    const radarBriefingCovered =
       cand.kind === 'radar-hybrid-deck' && coveredRadarDates.has(cand.date);
+    const radarSpotlightCovered =
+      cand.kind === 'radar-spotlight-deck' &&
+      cand.sourceRefs.radarIds.length > 0 &&
+      cand.sourceRefs.radarIds.every((id) => coveredSpotlightRadarIds.has(id));
 
-    const status = directlyCovered || comparisonCovered || radarCovered ? 'curated' : 'pending';
+    const status =
+      directlyCovered || comparisonCovered || radarBriefingCovered || radarSpotlightCovered
+        ? 'curated'
+        : 'pending';
 
     return {
       slug: cand.deckSlug,
@@ -221,6 +311,12 @@ export function prepareGrokCardsWorkOrder(rootDir = ROOT_DIR) {
     };
   });
 
+  // Sort pending items first so Grok immediately sees uncovered high-value decks
+  const sortedItems = [
+    ...items.filter((i) => i.status === 'pending'),
+    ...items.filter((i) => i.status === 'curated'),
+  ];
+
   const pendingCount = items.filter((i) => i.status === 'pending').length;
 
   const output = {
@@ -229,8 +325,10 @@ export function prepareGrokCardsWorkOrder(rootDir = ROOT_DIR) {
       gpuSnapshotFetchedAt: gpuSnapshot.meta?.fetchedAt || '',
       llmSnapshotFetchedAt: llmSnapshot.meta?.fetchedAt || '',
       latestRadarDate: latestRadar?.date || '',
+      scannedRadarIssueCount: radarIssues.length,
+      scannedComparisonCount: comparisons.length,
       existingCardDeckCount: existingDecks.size,
-      totalCandidates: items.length,
+      totalCandidates: sortedItems.length,
       pendingCount,
       allowedThemes: CARD_THEMES,
       allowedProviderIds,
@@ -244,14 +342,14 @@ export function prepareGrokCardsWorkOrder(rootDir = ROOT_DIR) {
         'Save output to data/curated/cards/<slug>.json and verify with: pnpm run validate && pnpm run check:grok-boundary',
       ],
     },
-    items,
+    items: sortedItems,
   };
 
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + '\n', 'utf8');
 
   console.log(
-    `[grok:prepare-cards] Generated ${items.length} visual card work order(s) (${pendingCount} pending, ${existingDecks.size} existing) -> ${path.relative(rootDir, outPath)}`,
+    `[grok:prepare-cards] Generated ${sortedItems.length} visual card work order(s) (${pendingCount} pending, ${existingDecks.size} existing) -> ${path.relative(rootDir, outPath)}`,
   );
   return output;
 }

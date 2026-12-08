@@ -68,11 +68,14 @@ const pageJsonLd = {
         </span>
       </div>
       <div class="la-status-actions">
+        <a class="btn btn-primary btn-sm" href={withBase('/pricing/')}>
+          购买 / 兑换 Pro 卡密 →
+        </a>
         <button id="btn-probe-local" type="button" class="btn btn-secondary btn-sm">
           检测本机 127.0.0.1:18787
         </button>
         {rapidApiUrl && (
-          <a class="btn btn-primary btn-sm" href={rapidApiUrl} target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-secondary btn-sm" href={rapidApiUrl} target="_blank" rel="noopener noreferrer">
             RapidAPI 订阅 ↗
           </a>
         )}
@@ -329,6 +332,9 @@ const pageJsonLd = {
           <button id="btn-check-quota" type="button" class="btn btn-primary btn-sm">
             查询当前额度
           </button>
+          <a class="btn btn-secondary btn-sm" href={withBase('/pricing/')}>
+            卡密自助兑换与定价 →
+          </a>
           <a class="btn btn-secondary btn-sm" href={withBase('/tools/vram-calculator/')}>
             打开显存与算力回本计算器 →
           </a>
@@ -635,6 +641,7 @@ const pageJsonLd = {
           html +=
             '<div class="la-unlock-box">' +
             escapeHtml(metaInfo.unlockHint) +
+            ' <a href="/pricing/" style="font-weight:700; margin-left:6px;">前往 /pricing/ 卡密兑换解锁 →</a>' +
             '</div>';
         }
 
@@ -920,6 +927,9 @@ const pageJsonLd = {
             if (redeemOutput) redeemOutput.textContent = JSON.stringify(data, null, 2);
             if (data && data.ok && data.apiKey && gwKeyInput) {
               gwKeyInput.value = data.apiKey;
+              try {
+                localStorage.setItem('arh_live_api_key', data.apiKey);
+              } catch (e) {}
               syncSnippets();
             }
           } catch (err) {
@@ -928,8 +938,25 @@ const pageJsonLd = {
         });
       }
 
+      // Auto-load saved Pro/Max API Key from localStorage (shared with /pricing/)
+      try {
+        var savedLocalKey = String(localStorage.getItem('arh_live_api_key') || '').trim();
+        if (savedLocalKey && gwKeyInput && !gwKeyInput.value) {
+          gwKeyInput.value = savedLocalKey;
+        }
+      } catch (e) {}
+
       if (gwUrlInput) gwUrlInput.addEventListener('input', syncSnippets);
-      if (gwKeyInput) gwKeyInput.addEventListener('input', syncSnippets);
+      if (gwKeyInput) {
+        gwKeyInput.addEventListener('input', function () {
+          try {
+            var v = String(gwKeyInput.value || '').trim();
+            if (v) localStorage.setItem('arh_live_api_key', v);
+            else localStorage.removeItem('arh_live_api_key');
+          } catch (e) {}
+          syncSnippets();
+        });
+      }
       if (btnProbeLocal) {
         btnProbeLocal.addEventListener('click', function () {
           if (gwUrlInput) gwUrlInput.value = 'http://127.0.0.1:18787';

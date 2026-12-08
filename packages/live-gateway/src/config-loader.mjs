@@ -190,6 +190,43 @@ export function loadSnapshots(repoRoot = DEFAULT_REPO_ROOT) {
   };
 }
 
+/**
+ * Lightweight filesystem metadata fingerprint (file count + mtimeMs + byte size)
+ * for hot-reload change detection without reading file contents on idle ticks.
+ */
+export function computeDataFingerprint(repoRoot = DEFAULT_REPO_ROOT) {
+  const dirs = [
+    path.join(repoRoot, 'data', 'curated', 'prewarmed-audits'),
+    path.join(repoRoot, 'data', 'snapshots'),
+    path.join(repoRoot, 'data', 'curated', 'radar'),
+  ];
+  const parts = [];
+  for (const dir of dirs) {
+    if (!fs.existsSync(dir)) {
+      parts.push(`${path.basename(dir)}:missing`);
+      continue;
+    }
+    let files;
+    try {
+      files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
+    } catch {
+      parts.push(`${path.basename(dir)}:err`);
+      continue;
+    }
+    const entries = [];
+    for (const f of files) {
+      try {
+        const st = fs.statSync(path.join(dir, f));
+        entries.push(`${f}:${Math.trunc(st.mtimeMs)}:${st.size}`);
+      } catch {
+        entries.push(`${f}:gone`);
+      }
+    }
+    parts.push(`${path.basename(dir)}[${files.length}]=${entries.join(',')}`);
+  }
+  return parts.join('|');
+}
+
 export function normalizeTargetKey(kind, rawTarget) {
   const trimmed = String(rawTarget || '').trim();
   if (kind === 'github-repo') {
