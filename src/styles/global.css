@@ -224,6 +224,41 @@ svg {
 .icon-btn:hover {
   border-color: var(--border-strong);
   background: var(--bg-card-hover);
+  text-decoration: none;
+}
+
+.lang-switch {
+  gap: 4px;
+  padding: 0 9px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.lang-switch .lang-active {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.lang-switch .lang-muted,
+.lang-switch .lang-sep {
+  color: var(--text-subtle);
+}
+
+@media (max-width: 440px) {
+  .theme-label {
+    display: none;
+  }
+  .header-inner {
+    gap: 8px;
+  }
+  .brand {
+    font-size: 0.92rem;
+    gap: 7px;
+  }
+  .icon-btn {
+    padding: 0 8px;
+    font-size: 0.78rem;
+  }
 }
 
 .menu-toggle {

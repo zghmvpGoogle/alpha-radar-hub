@@ -119,6 +119,16 @@ export const CuratedComparisonSchema = z.object({
     .min(2),
 });
 
+export const CJK_CHAR_REGEX = /[\u4e00-\u9fff]/;
+
+export const CuratedComparisonEnSchema = CuratedComparisonSchema.extend({
+  lang: z.literal('en'),
+  publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'publishedAt must be YYYY-MM-DD'),
+  takeaways: z
+    .array(z.string().min(16, 'Each takeaway must be at least 16 chars'))
+    .min(2, 'At least 2 takeaways required'),
+});
+
 export const RadarVerifiedStatsSchema = z.object({
   primaryValue: z.number().finite().nonnegative(),
   primaryUnit: z.string().min(1),
@@ -469,6 +479,53 @@ export function validateComparisonAgainstSnapshots(
     );
   }
 
+  return errors;
+}
+
+export function findCjkCharacters(obj, pathPrefix = '') {
+  const hits = [];
+  if (typeof obj === 'string') {
+    if (CJK_CHAR_REGEX.test(obj)) {
+      hits.push(`${pathPrefix || '<root>'} contains CJK characters (English-only comparison required)`);
+    }
+    return hits;
+  }
+  if (Array.isArray(obj)) {
+    obj.forEach((item, idx) => {
+      hits.push(...findCjkCharacters(item, `${pathPrefix}[${idx}]`));
+    });
+    return hits;
+  }
+  if (obj && typeof obj === 'object') {
+    for (const [k, v] of Object.entries(obj)) {
+      hits.push(...findCjkCharacters(v, pathPrefix ? `${pathPrefix}.${k}` : k));
+    }
+  }
+  return hits;
+}
+
+export function validateComparisonEnAgainstSnapshots(
+  data,
+  expectedSlug,
+  gpuSnapshot,
+  llmSnapshot,
+  options = {},
+) {
+  const errors = [];
+  const parsed = CuratedComparisonEnSchema.safeParse(data);
+  if (!parsed.success) {
+    for (const issue of parsed.error.issues) {
+      errors.push(`Schema error at ${issue.path.join('.') || '<root>'}: ${issue.message}`);
+    }
+    return errors;
+  }
+
+  const doc = parsed.data;
+  errors.push(...findCjkCharacters(doc));
+  errors.push(...findForbiddenCodeSnippets(doc));
+  errors.push(
+    ...validateComparisonAgainstSnapshots(doc, expectedSlug, gpuSnapshot, llmSnapshot, options),
+  );
   return errors;
 }
 
@@ -890,6 +947,7 @@ export function runValidation(rootDir = ROOT_DIR, options = {}) {
   const monetizationPath = path.join(rootDir, 'config', 'monetization.json');
   const curatedDir = path.join(rootDir, 'data', 'curated');
   const comparisonsDir = path.join(curatedDir, 'comparisons');
+  const comparisonsEnDir = path.join(curatedDir, 'comparisons-en');
   const radarDir = path.join(curatedDir, 'radar');
   const podcastsDir = path.join(curatedDir, 'podcasts');
   const extensionsDir = path.join(curatedDir, 'extensions');
@@ -970,6 +1028,18 @@ export function runValidation(rootDir = ROOT_DIR, options = {}) {
       for (const e of errs) {
         allErrors.push(`${rel}: ${e}`);
       }
+    } else if (file.startsWith(comparisonsEnDir + path.sep)) {
+      const expectedSlug = path.basename(file, '.json');
+      const errs = validateComparisonEnAgainstSnapshots(
+        parsedJson,
+        expectedSlug,
+        gpuSnapshot,
+        llmSnapshot,
+        { pricingArchive },
+      );
+      for (const e of errs) {
+        allErrors.push(`${rel}: ${e}`);
+      }
     } else if (file.startsWith(radarDir + path.sep)) {
       if (!radarSnapshot && knownArchiveCandidates.length === 0) {
         allErrors.push(`${rel}: Missing radar snapshot (data/snapshots/radar-candidates.json). Run "pnpm run fetch:radar" first.`);
@@ -1032,7 +1102,7 @@ export function runValidation(rootDir = ROOT_DIR, options = {}) {
       }
     } else {
       allErrors.push(
-        `${rel}: Unexpected curated JSON outside data/curated/comparisons/, data/curated/radar/, data/curated/podcasts/, data/curated/extensions/, data/curated/cards/, or data/curated/prewarmed-audits/`,
+        `${rel}: Unexpected curated JSON outside data/curated/comparisons/, data/curated/comparisons-en/, data/curated/radar/, data/curated/podcasts/, data/curated/extensions/, data/curated/cards/, or data/curated/prewarmed-audits/`,
       );
     }
   }

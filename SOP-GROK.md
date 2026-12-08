@@ -1,4 +1,4 @@
-# SOP-GROK：Alpha Radar Hub 六模块内容填空与定时自动化流水线手册
+# SOP-GROK：Alpha Radar Hub 七模块内容填空与定时自动化流水线手册
 
 > **给 Grok（如 `Grok 4.7 Fast (xhigh)`）的铁律（严禁违背）：**
 > 1. **写权限严格限定在 `data/curated/`、`data/inbox/` 与 `data/snapshots/` 三个目录内。**
@@ -341,6 +341,38 @@ pnpm run grok:publish
   }
 }
 ```
+
+---
+
+### 流水线 C：英文全球长尾矩阵批处理（Mon–Thu Night English Export — Module 7）
+用于持续扩充 `/en/compare/*` 全球开发者英文深度对比页，并与中文版共享同一套 370+ 候选池与 14 天 + >5% 价格漂移重审规则：
+
+```bash
+# 1. 刷新实时价格快照，并生成至多 12 篇待填英文深度对比（data/inbox/pending-comparisons-en.json）与预热工单
+pnpm run grok:en-batch-init
+```
+
+```text
+# 2. Grok 读取 data/inbox/pending-comparisons-en.json 中 status === "pending" 的工单，
+#    严格用自然工程英文写入 data/curated/comparisons-en/<slug>.json（严禁任何中文 CJK 字符）
+```
+
+```bash
+# 3. 统一校验、边界检查、单测、构建并仅提交 data/ 推送上线（deploy.yml 会自动触发 IndexNow 提交）
+pnpm run grok:publish
+```
+
+---
+
+## 模块七：英文全球长尾对比矩阵（`/en/compare/<slug>/`）
+
+- **工单来源**：`data/inbox/pending-comparisons-en.json`（由 `pnpm run grok:prepare-comparisons-en`、`grok:daily-init`、`grok:batch-init` 或 `grok:en-batch-init` 生成）。
+- **输出路径**：`data/curated/comparisons-en/<slug>.json`（文件名必须与 `slug` 及 `meta.allowedSlugs` 完全一致）。
+- **英文模块硬性红线（Zod + CJK 守卫）**：
+  1. 必须包含 `"lang": "en"`、ISO `"publishedAt": "YYYY-MM-DD"`、ISO `"updatedAt": "YYYY-MM-DD"`，以及至少 **2 条** `"takeaways"`（每条 ≥ 16 字符）；
+  2. 全文（标题、副标题、摘要、结论、表格、建议、FAQ、指标标签）**严禁出现任何中文 CJK 字符（`\u4e00-\u9fff`）**，且严禁占位符（`TODO`、`TBD`、`lorem ipsum`、`[insert...]`）；
+  3. `verifiedMetrics` 必须 100% 原样复制自工单，严格通过 `data/snapshots/gpu-pricing.json` 与 `data/snapshots/llm-pricing.json` 数值核对；
+  4. `comparisonTable.rows` ≥ 3 行、`recommendations` ≥ 2 条、`faqs` ≥ 2 条。
 
 ---
 

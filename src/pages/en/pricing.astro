@@ -1,0 +1,580 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/data';
+import { getDistributionChannels, getLiveApiBaseUrl } from '../../lib/monetization';
+
+const channels = getDistributionChannels();
+const liveApiBaseUrl = getLiveApiBaseUrl() || 'https://alpha-api.19970128.xyz';
+
+const hasCommercialCheckout = Boolean(
+  channels.afdianUrl || channels.gumroadUrl || channels.skillPayUrl || channels.rapidApiUrl,
+);
+
+const sampleCurlSnippet = `curl -sS -X POST "${liveApiBaseUrl}/v1/audit/seo-geo" \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer ak_live_YOUR_KEY" \\
+  -d '{"url":"https://alpha.19970128.xyz/"}' | jq`;
+
+const sampleMcpConfig = JSON.stringify(
+  {
+    mcpServers: {
+      'alpha-radar-live': {
+        type: 'streamable-http',
+        url: `${liveApiBaseUrl}/mcp`,
+        headers: {
+          Authorization: 'Bearer ak_live_YOUR_KEY',
+        },
+      },
+    },
+  },
+  null,
+  2,
+);
+
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  inLanguage: 'en',
+  name: 'Alpha Radar Hub API Pricing, Pro Vouchers & Remote MCP',
+  description:
+    'Compare Free vs Pro/Max API & Remote Streamable HTTP MCP tiers, redeem one-time vouchers for instant ak_live_ API keys, and copy Cursor/Claude/Windsurf/Antigravity configs.',
+  url: 'https://alpha.19970128.xyz/en/pricing/',
+};
+---
+
+<BaseLayout
+  lang="en"
+  title="API Pricing, Pro Vouchers & Remote MCP Access"
+  description="Compare Free and Pro/Max Live Audit API & Remote Streamable HTTP MCP passes. Redeem a one-time voucher for an instant ak_live_ bearer key and copy MCP JSON."
+  currentPath="/en/pricing/"
+  jsonLd={pageJsonLd}
+>
+  <section class="page-hero">
+    <span class="eyebrow">Self-Service Provisioning · SHA-256 Hash-Only Vouchers · Streamable HTTP MCP</span>
+    <h1>API Pricing, Instant Voucher Redemption &amp; Remote MCP</h1>
+    <p class="lead">
+      Start free with 3 live audits per day per IP, or activate a <strong>Pro / Max Pass</strong> to unlock copy-paste AI-SEO remediation templates, sandboxed Grok architecture reviews, and remote Streamable HTTP MCP access for Cursor, Claude, Windsurf, and Antigravity.
+    </p>
+  </section>
+
+  <!-- Pricing Tiers Comparison -->
+  <section class="pr-tiers-grid" aria-label="Pricing tier comparison">
+    <article class="card pr-tier-card">
+      <div>
+        <div class="pr-tier-head">
+          <span class="badge badge-seed">Free Tier</span>
+          <span class="mono pr-price">$0</span>
+        </div>
+        <h2>Developer Trial</h2>
+        <p class="text-muted pr-desc">Zero signup required. Query REST or MCP endpoints immediately with anonymous IP quota.</p>
+        <ul class="pr-feature-list">
+          <li><strong>3 live audits/day per IP</strong> (AI-SEO/GEO or GitHub anti-wrapper)</li>
+          <li>Unlimited access to GPU leaderboard, LLM bill calculator &amp; VRAM payback tool</li>
+          <li>Unlimited read-only compute advisor &amp; radar snapshot queries</li>
+          <li class="pr-muted">Excludes full copy-paste <code>/llms.txt</code> &amp; JSON-LD remediation templates</li>
+          <li class="pr-muted">Excludes sandboxed Grok deep architecture review</li>
+        </ul>
+      </div>
+      <div class="pr-tier-footer">
+        <a class="btn btn-secondary pr-full-btn" href={withBase('/en/live-audit/')}>
+          Open Free Audit Console →
+        </a>
+      </div>
+    </article>
+
+    <article class="card pr-tier-card pr-tier-featured">
+      <div>
+        <div class="pr-tier-head">
+          <span class="badge badge-live">Recommended · Pro Pass</span>
+          <span class="mono pr-price">500 Credits</span>
+        </div>
+        <h2>Pro API &amp; Remote MCP Pass</h2>
+        <p class="text-muted pr-desc">Non-expiring metered credit pass built for indie engineers, SEO leads, and AI coding agents.</p>
+        <ul class="pr-feature-list">
+          <li><strong>500 non-expiring credits</strong> (1 credit/audit · 3 credits/Grok deep review)</li>
+          <li>Unlocks full copy-paste <code>/llms.txt</code>, <code>robots.txt</code> &amp; JSON-LD remediation templates</li>
+          <li>Unlocks sandboxed <strong>Grok deep executive &amp; GEO citation review</strong></li>
+          <li>Ready-to-paste <strong>Cursor / Claude / Windsurf / Antigravity</strong> Streamable HTTP MCP config</li>
+          <li>Atomic one-time voucher redemption — instant <code>ak_live_</code> bearer key</li>
+        </ul>
+      </div>
+      <div class="pr-tier-footer">
+        {channels.gumroadUrl && (
+          <a class="btn btn-primary pr-full-btn" href={channels.gumroadUrl} target="_blank" rel="noopener noreferrer">
+            Buy Pro Voucher on Gumroad ↗
+          </a>
+        )}
+        {channels.skillPayUrl && (
+          <a class="btn btn-secondary pr-full-btn" href={channels.skillPayUrl} target="_blank" rel="noopener noreferrer">
+            Get Credits on SkillPay ↗
+          </a>
+        )}
+        {channels.rapidApiUrl && (
+          <a class="btn btn-secondary pr-full-btn" href={channels.rapidApiUrl} target="_blank" rel="noopener noreferrer">
+            Subscribe via RapidAPI ↗
+          </a>
+        )}
+        {!hasCommercialCheckout && (
+          <a class="btn btn-primary pr-full-btn" href="#voucher-redeem-card">
+            Have a Voucher? Redeem Instantly Below →
+          </a>
+        )}
+      </div>
+    </article>
+
+    <article class="card pr-tier-card">
+      <div>
+        <div class="pr-tier-head">
+          <span class="badge badge-accent">Max Team Pass</span>
+          <span class="mono pr-price">2,000+ Credits</span>
+        </div>
+        <h2>Max CI/CD &amp; Team MCP Pass</h2>
+        <p class="text-muted pr-desc">For multi-domain GEO monitoring, GitHub release pipelines, and shared engineering team MCP access.</p>
+        <ul class="pr-feature-list">
+          <li>Includes every Pro remediation template, Grok deep review &amp; MCP tool</li>
+          <li>Supports high-volume voucher issuance or top-ups onto existing <code>ak_live_</code> keys</li>
+          <li>Ideal for automated multi-page SEO audits &amp; daily open-source wrapper checks</li>
+          <li>Share a single <code>/mcp</code> endpoint across team workstations with live quota checks</li>
+        </ul>
+      </div>
+      <div class="pr-tier-footer">
+        <a class="btn btn-secondary pr-full-btn" href="#voucher-redeem-card">
+          Activate or Top-Up with Max Voucher →
+        </a>
+      </div>
+    </article>
+  </section>
+
+  <!-- Self-Service Voucher Redemption + Quota Inspector -->
+  <section class="pr-interactive-grid" aria-label="Self-service voucher redemption and quota inspector">
+    <div id="voucher-redeem-card" class="card pr-panel">
+      <div>
+        <div class="pr-panel-head">
+          <span class="badge badge-live">Instant Provisioning</span>
+          <span class="mono text-muted" style="font-size: 0.76rem;">POST {liveApiBaseUrl}/v1/billing/redeem</span>
+        </div>
+        <h2 style="margin: 8px 0 6px; font-size: 1.2rem;">Redeem Pro / Max Voucher for Instant API Key</h2>
+        <p class="text-muted" style="margin: 0 0 14px; font-size: 0.86rem;">
+          Vouchers are stored as irreversible SHA-256 hashes and redeemed atomically in SQLite. Your minted <code>ak_live_</code> key is automatically persisted to browser <code>localStorage</code> for both <code>/en/live-audit/</code> and <code>/live-audit/</code>.
+        </p>
+
+        <form id="form-voucher-redeem" class="pr-form">
+          <label class="pr-field">
+            <span class="pr-label">One-Time Voucher Code</span>
+            <input
+              id="voucher-code-input"
+              class="pr-input mono"
+              type="text"
+              required
+              placeholder="ARH-PRO-XXXX-XXXX-XXXX-XXXX-XXXX"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+
+          <label class="pr-field">
+            <span class="pr-label">Key Label (optional)</span>
+            <input
+              id="voucher-label-input"
+              class="pr-input"
+              type="text"
+              maxlength="60"
+              placeholder="e.g. cursor-macbook or ci-seo-bot"
+              autocomplete="off"
+            />
+          </label>
+
+          <label class="pr-field">
+            <span class="pr-label">Top-Up Existing Key (optional — leave blank to mint a new key)</span>
+            <input
+              id="voucher-existing-key-input"
+              class="pr-input mono"
+              type="text"
+              placeholder="ak_live_..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+
+          <button id="btn-redeem-voucher" type="submit" class="btn btn-primary">
+            Redeem Voucher &amp; Issue API Key →
+          </button>
+        </form>
+
+        <div id="voucher-status-box" class="pr-status-box" hidden aria-live="polite"></div>
+
+        <div id="voucher-success-box" class="pr-success-box" hidden aria-live="polite">
+          <div class="pr-success-header">
+            <span class="badge badge-live">Voucher Redeemed ✓</span>
+            <span id="minted-summary-meta" class="mono" style="font-size: 0.8rem; color: var(--success);"></span>
+          </div>
+
+          <div class="pr-result-block">
+            <div class="pr-result-row">
+              <strong style="font-size: 0.84rem;">Your Bearer API Key (shown once, saved locally)</strong>
+              <button id="btn-copy-api-key" type="button" class="btn btn-secondary btn-sm">Copy Key</button>
+            </div>
+            <pre id="minted-api-key-display" class="pr-pre mono"></pre>
+          </div>
+
+          <div class="pr-result-block">
+            <div class="pr-result-row">
+              <strong style="font-size: 0.84rem;">Cursor / Claude / Windsurf / Antigravity <code>mcpServers</code> JSON</strong>
+              <button id="btn-copy-mcp-json" type="button" class="btn btn-secondary btn-sm">Copy MCP JSON</button>
+            </div>
+            <pre id="minted-mcp-display" class="pr-pre mono"></pre>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
+            <a class="btn btn-primary btn-sm" href={withBase('/en/live-audit/')}>
+              Test Your Key in Live Audit Console →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Built-in Quota Checker -->
+    <div class="card pr-panel">
+      <div>
+        <div class="pr-panel-head">
+          <span class="badge badge-accent">Live Ledger</span>
+          <span class="mono text-muted" style="font-size: 0.76rem;">GET /v1/billing/me</span>
+        </div>
+        <h2 style="margin: 8px 0 6px; font-size: 1.2rem;">Bearer Key Balance &amp; Quota Inspector</h2>
+        <p class="text-muted" style="margin: 0 0 14px; font-size: 0.86rem;">
+          Verify remaining credits, total usage, and active plan tier for any <code>ak_live_</code> key. Auto-loads your saved browser token.
+        </p>
+
+        <form id="form-quota-check" class="pr-form">
+          <label class="pr-field">
+            <span class="pr-label">API Key (<code>ak_live_...</code>)</span>
+            <input
+              id="quota-api-key-input"
+              class="pr-input mono"
+              type="text"
+              placeholder="ak_live_..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button id="btn-query-quota" type="submit" class="btn btn-primary btn-sm">
+              Check Credits
+            </button>
+            <button id="btn-save-local-key" type="button" class="btn btn-secondary btn-sm">
+              Save to Browser
+            </button>
+            <button id="btn-clear-local-key" type="button" class="btn btn-secondary btn-sm">
+              Clear Saved Key
+            </button>
+          </div>
+        </form>
+
+        <div id="quota-summary-cards" class="pr-quota-grid" hidden>
+          <div class="pr-quota-stat">
+            <span class="text-muted">Remaining / Total</span>
+            <strong id="qs-credits" class="mono">-</strong>
+          </div>
+          <div class="pr-quota-stat">
+            <span class="text-muted">Credits Used</span>
+            <strong id="qs-used" class="mono">-</strong>
+          </div>
+          <div class="pr-quota-stat">
+            <span class="text-muted">Plan Tier</span>
+            <strong id="qs-tier" class="mono">-</strong>
+          </div>
+        </div>
+
+        <pre id="quota-json-output" class="pr-pre mono" style="margin-top: 12px; min-height: 92px;">Enter an API key and click "Check Credits", or redeem a voucher on the left…</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ready-to-Copy Developer Snippets: curl & Streamable HTTP MCP -->
+  <section style="margin-top: 24px;" aria-label="Ready-to-copy curl and MCP config snippets">
+    <div class="section-header">
+      <div>
+        <h2>Ready-to-Copy REST (curl) &amp; Remote MCP Snippets</h2>
+        <p>Works directly with Cursor, Claude Desktop, Windsurf, Antigravity, and any Streamable HTTP MCP client</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <a class="btn btn-secondary btn-sm" href={withBase('/.well-known/mcp.json')}>/.well-known/mcp.json</a>
+        <a class="btn btn-secondary btn-sm" href={withBase('/openapi.json')}>/openapi.json</a>
+      </div>
+    </div>
+
+    <div class="pr-snippets-grid">
+      <div class="card">
+        <div class="pr-result-row">
+          <strong style="font-size: 0.9rem;">REST API Quickstart (<code>curl</code>)</strong>
+          <button id="btn-copy-sample-curl" type="button" class="btn btn-secondary btn-sm">Copy curl</button>
+        </div>
+        <pre id="pr-sample-curl" class="pr-pre mono"><code>{sampleCurlSnippet}</code></pre>
+      </div>
+
+      <div class="card">
+        <div class="pr-result-row">
+          <strong style="font-size: 0.9rem;">Remote Streamable HTTP <code>mcpServers</code> JSON</strong>
+          <button id="btn-copy-sample-mcp" type="button" class="btn btn-secondary btn-sm">Copy MCP JSON</button>
+        </div>
+        <pre id="pr-sample-mcp" class="pr-pre mono"><code>{sampleMcpConfig}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <script
+    id="pricing-bootstrap-data"
+    type="application/json"
+    set:html={JSON.stringify({ liveApiBaseUrl })}
+  />
+
+  <script is:inline>
+    (function () {
+      var STORAGE_KEY = 'arh_live_api_key';
+      var bootEl = document.getElementById('pricing-bootstrap-data');
+      var boot = { liveApiBaseUrl: 'https://alpha-api.19970128.xyz' };
+      try {
+        boot = JSON.parse(bootEl ? bootEl.textContent || '{}' : '{}');
+      } catch (e) {}
+
+      var apiBase = String(boot.liveApiBaseUrl || 'https://alpha-api.19970128.xyz').replace(/\/+$/, '');
+      var formRedeem = document.getElementById('form-voucher-redeem');
+      var codeInput = document.getElementById('voucher-code-input');
+      var labelInput = document.getElementById('voucher-label-input');
+      var existingKeyInput = document.getElementById('voucher-existing-key-input');
+      var btnRedeem = document.getElementById('btn-redeem-voucher');
+      var statusBox = document.getElementById('voucher-status-box');
+      var successBox = document.getElementById('voucher-success-box');
+      var mintedSummaryMeta = document.getElementById('minted-summary-meta');
+      var mintedApiKeyDisplay = document.getElementById('minted-api-key-display');
+      var mintedMcpDisplay = document.getElementById('minted-mcp-display');
+      var btnCopyApiKey = document.getElementById('btn-copy-api-key');
+      var btnCopyMcpJson = document.getElementById('btn-copy-mcp-json');
+      var btnCopySampleCurl = document.getElementById('btn-copy-sample-curl');
+      var btnCopySampleMcp = document.getElementById('btn-copy-sample-mcp');
+      var sampleCurlEl = document.getElementById('pr-sample-curl');
+      var sampleMcpEl = document.getElementById('pr-sample-mcp');
+
+      var formQuota = document.getElementById('form-quota-check');
+      var quotaKeyInput = document.getElementById('quota-api-key-input');
+      var btnSaveLocalKey = document.getElementById('btn-save-local-key');
+      var btnClearLocalKey = document.getElementById('btn-clear-local-key');
+      var quotaSummaryCards = document.getElementById('quota-summary-cards');
+      var qsCredits = document.getElementById('qs-credits');
+      var qsUsed = document.getElementById('qs-used');
+      var qsTier = document.getElementById('qs-tier');
+      var quotaJsonOutput = document.getElementById('quota-json-output');
+
+      function readSavedKey() {
+        try { return String(localStorage.getItem(STORAGE_KEY) || '').trim(); } catch (e) { return ''; }
+      }
+
+      function saveKeyLocally(key) {
+        var clean = String(key || '').trim();
+        try {
+          if (clean) localStorage.setItem(STORAGE_KEY, clean);
+          else localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+      }
+
+      function showStatus(message, isError) {
+        if (!statusBox) return;
+        statusBox.hidden = false;
+        statusBox.className = 'pr-status-box ' + (isError ? 'pr-status-error' : 'pr-status-info');
+        statusBox.textContent = message;
+      }
+
+      function hideStatus() {
+        if (statusBox) statusBox.hidden = true;
+      }
+
+      function bindCopy(btn, targetEl, defaultLabel) {
+        if (!btn || !targetEl) return;
+        btn.addEventListener('click', async function () {
+          try {
+            await navigator.clipboard.writeText(targetEl.textContent || '');
+            btn.textContent = 'Copied ✓';
+            setTimeout(function () { btn.textContent = defaultLabel; }, 1600);
+          } catch (e) {
+            btn.textContent = 'Copy manually';
+          }
+        });
+      }
+
+      bindCopy(btnCopyApiKey, mintedApiKeyDisplay, 'Copy Key');
+      bindCopy(btnCopyMcpJson, mintedMcpDisplay, 'Copy MCP JSON');
+      bindCopy(btnCopySampleCurl, sampleCurlEl, 'Copy curl');
+      bindCopy(btnCopySampleMcp, sampleMcpEl, 'Copy MCP JSON');
+
+      async function queryQuota(rawKey) {
+        var key = String(rawKey || (quotaKeyInput ? quotaKeyInput.value : '')).trim();
+        if (quotaJsonOutput) quotaJsonOutput.textContent = 'Querying live credit ledger…';
+        try {
+          var headers = {};
+          if (key) headers['Authorization'] = 'Bearer ' + key;
+          var res = await fetch(apiBase + '/v1/billing/me', { headers: headers });
+          var data = await res.json();
+          if (quotaJsonOutput) quotaJsonOutput.textContent = JSON.stringify(data, null, 2);
+          if (res.ok && data && data.ok) {
+            if (quotaSummaryCards) quotaSummaryCards.hidden = false;
+            if (data.mode === 'api-key') {
+              var totalAlloc =
+                typeof data.totalAllocated === 'number'
+                  ? data.totalAllocated
+                  : Number(data.creditsRemaining || 0) + Number(data.totalUsed || 0);
+              if (qsCredits) qsCredits.textContent = data.creditsRemaining + ' / ' + totalAlloc;
+              if (qsUsed) qsUsed.textContent = String(data.totalUsed || 0);
+              if (qsTier) qsTier.textContent = String(data.planTier || data.tier || 'pro').toUpperCase();
+            } else {
+              if (qsCredits) qsCredits.textContent = (data.remaining ?? 0) + ' / ' + (data.limit ?? 3);
+              if (qsUsed) qsUsed.textContent = String(data.used ?? 0);
+              if (qsTier) qsTier.textContent = 'FREE (IP)';
+            }
+          } else {
+            if (quotaSummaryCards) quotaSummaryCards.hidden = true;
+          }
+        } catch (err) {
+          if (quotaSummaryCards) quotaSummaryCards.hidden = true;
+          if (quotaJsonOutput) quotaJsonOutput.textContent = 'Query failed: ' + (err.message || 'Network error');
+        }
+      }
+
+      if (formRedeem) {
+        formRedeem.addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          var code = String(codeInput ? codeInput.value : '').trim();
+          if (!code) return;
+          var payload = { code: code };
+          var label = String(labelInput ? labelInput.value : '').trim();
+          if (label) payload.label = label;
+          var existingKey = String(existingKeyInput ? existingKeyInput.value : '').trim();
+          if (existingKey) payload.existingApiKey = existingKey;
+
+          if (btnRedeem) btnRedeem.disabled = true;
+          if (successBox) successBox.hidden = true;
+          showStatus('Redeeming voucher atomically and issuing bearer key…', false);
+
+          try {
+            var res = await fetch(apiBase + '/v1/billing/redeem', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            var data = await res.json();
+            if (!res.ok || !data.ok) {
+              var msg = (data && data.message) || 'Redemption failed (HTTP ' + res.status + ')';
+              if (res.status === 409) msg = 'This voucher has already been redeemed (HTTP 409).';
+              else if (res.status === 429) msg = 'Too many failed attempts from this IP (HTTP 429). Retry in 1 hour.';
+              else if (res.status === 410) msg = 'This voucher batch has been revoked (HTTP 410).';
+              showStatus(msg, true);
+              return;
+            }
+
+            hideStatus();
+            var activeKey = data.apiKey || existingKey || '';
+            if (activeKey) {
+              saveKeyLocally(activeKey);
+              if (quotaKeyInput) quotaKeyInput.value = activeKey;
+            }
+
+            if (mintedSummaryMeta) {
+              var tierText = String(data.tier || 'pro').toUpperCase();
+              mintedSummaryMeta.textContent =
+                'Tier: ' + tierText + ' · +' + data.creditsGranted + ' credits · Balance: ' + data.credits;
+            }
+            if (mintedApiKeyDisplay) {
+              mintedApiKeyDisplay.textContent = activeKey || (data.keyPrefix + '... (topped up existing key)');
+            }
+            var mcpObj = data.mcpConfig || {
+              mcpServers: data.mcpServers || {
+                'alpha-radar-live': {
+                  type: 'streamable-http',
+                  url: apiBase + '/mcp',
+                  headers: { Authorization: 'Bearer ' + activeKey },
+                },
+              },
+            };
+            if (mintedMcpDisplay) mintedMcpDisplay.textContent = JSON.stringify(mcpObj, null, 2);
+            if (successBox) successBox.hidden = false;
+            if (codeInput) codeInput.value = '';
+            if (activeKey) await queryQuota(activeKey);
+          } catch (err) {
+            showStatus('Network error contacting gateway: ' + (err.message || 'Network error'), true);
+          } finally {
+            if (btnRedeem) btnRedeem.disabled = false;
+          }
+        });
+      }
+
+      if (formQuota) {
+        formQuota.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          queryQuota();
+        });
+      }
+
+      if (btnSaveLocalKey) {
+        btnSaveLocalKey.addEventListener('click', function () {
+          var key = String(quotaKeyInput ? quotaKeyInput.value : '').trim();
+          if (!key) return;
+          saveKeyLocally(key);
+          btnSaveLocalKey.textContent = 'Saved ✓';
+          setTimeout(function () { btnSaveLocalKey.textContent = 'Save to Browser'; }, 1500);
+        });
+      }
+
+      if (btnClearLocalKey) {
+        btnClearLocalKey.addEventListener('click', function () {
+          saveKeyLocally('');
+          if (quotaKeyInput) quotaKeyInput.value = '';
+          if (quotaSummaryCards) quotaSummaryCards.hidden = true;
+          if (quotaJsonOutput) quotaJsonOutput.textContent = 'Cleared saved API key from browser localStorage.';
+        });
+      }
+
+      var saved = readSavedKey();
+      if (saved && quotaKeyInput) {
+        quotaKeyInput.value = saved;
+        queryQuota(saved);
+      }
+    })();
+  </script>
+
+  <style>
+    .pr-tiers-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 20px; }
+    @media (min-width: 900px) { .pr-tiers-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .pr-tier-card { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-width: 0; }
+    .pr-tier-featured { border-color: var(--border-strong); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2), var(--shadow); }
+    .pr-tier-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .pr-price { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+    .pr-tier-card h2 { margin: 0 0 6px; font-size: 1.12rem; }
+    .pr-desc { margin: 0 0 12px; font-size: 0.85rem; }
+    .pr-feature-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 0.84rem; }
+    .pr-feature-list .pr-muted { color: var(--text-subtle); }
+    .pr-tier-footer { display: flex; flex-direction: column; gap: 8px; }
+    .pr-full-btn { width: 100%; justify-content: center; text-align: center; }
+    .pr-interactive-grid, .pr-snippets-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 900px) {
+      .pr-interactive-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+      .pr-snippets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .pr-panel { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .pr-panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .pr-form { display: flex; flex-direction: column; gap: 12px; }
+    .pr-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .pr-label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+    .pr-input { width: 100%; max-width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text); font-size: 0.85rem; }
+    .pr-status-box { margin-top: 12px; padding: 10px 12px; border-radius: 9px; font-size: 0.84rem; overflow-wrap: anywhere; }
+    .pr-status-info { border: 1px solid var(--border-strong); background: rgba(56, 189, 248, 0.08); color: var(--text); }
+    .pr-status-error { border: 1px solid rgba(251, 113, 133, 0.45); background: rgba(251, 113, 133, 0.1); color: var(--danger); }
+    .pr-success-box { margin-top: 14px; padding: 14px; border-radius: 12px; border: 1px solid rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.07); }
+    .pr-success-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .pr-result-block { margin-top: 10px; }
+    .pr-result-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .pr-pre { margin: 0; padding: 10px 12px; border-radius: 9px; background: var(--bg-input); border: 1px solid var(--border); font-size: 0.76rem; line-height: 1.5; overflow-x: auto; max-width: 100%; white-space: pre; }
+    .pr-quota-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .pr-quota-stat { padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-elevated); display: flex; flex-direction: column; gap: 4px; font-size: 0.75rem; min-width: 0; }
+    .pr-quota-stat strong { font-size: 0.92rem; color: var(--text); }
+  </style>
+</BaseLayout>

@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getCuratedComparisonsEn, withBase } from '../../../lib/data';
+
+const comparisons = getCuratedComparisonsEn();
+---
+
+<BaseLayout
+  lang="en"
+  title="Cloud GPU & LLM API Engineering Comparisons"
+  description="Snapshot-verified cloud GPU benchmarks, LLM API monthly bill breakdowns, and self-hosting vs serverless payback studies validated with strict Zod schemas."
+  currentPath="/en/compare/"
+>
+  <section class="page-hero">
+    <span class="eyebrow">Verified Benchmarks · Zero-Drift Snapshot Validation</span>
+    <h1>Cloud GPU &amp; LLM API Engineering Comparisons</h1>
+    <p class="lead">
+      Every price, hourly rate, monthly bill, and payback threshold below is computed deterministically from live dstackai/gpuhunt and BerriAI/litellm snapshots and verified by Zod before publishing. Ordered newest-first.
+    </p>
+  </section>
+
+  <section class="card-grid cols-2">
+    {
+      comparisons.map((item) => (
+        <article class="card card-interactive" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+              <span class="badge badge-live">{item.category}</span>
+              <span class="text-muted mono" style="font-size: 0.76rem;">
+                Published {item.publishedAt || item.updatedAt}
+              </span>
+            </div>
+            <h2 style="font-size: 1.2rem; margin-bottom: 8px;">
+              <a href={withBase(`/en/compare/${item.slug}/`)} style="color: var(--text);">
+                {item.title}
+              </a>
+            </h2>
+            <p class="text-muted" style="font-size: 0.88rem; margin: 0 0 12px;">
+              {item.summary}
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              {item.verifiedMetrics.slice(0, 3).map((m) => (
+                <span class="badge">
+                  {m.label}: <strong class="mono" style="margin-left: 3px;">{m.value} {m.unit}</strong>
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--border);">
+            <span class="text-muted" style="font-size: 0.78rem;">
+              {item.verifiedMetrics.length} verified metrics · {item.faqs.length} FAQs
+            </span>
+            <a class="btn btn-primary btn-sm" href={withBase(`/en/compare/${item.slug}/`)}>
+              Read full study →
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+</BaseLayout>

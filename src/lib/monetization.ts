@@ -184,3 +184,23 @@ export function buildOutboundUrl(
 export function getMonetizationConfig(): MonetizationConfig {
   return DEFAULT_CONFIG;
 }
+
+export function getLocalizedProviderCtaLabel(
+  providerId: string,
+  lang: 'zh-CN' | 'en' = 'zh-CN',
+  fallbackName?: string,
+  config: MonetizationConfig = DEFAULT_CONFIG,
+): string {
+  const provider = getProviderConfig(providerId, config);
+  const displayName = provider?.name || fallbackName || providerId;
+  if (lang === 'en') {
+    if (provider?.category === 'gpu') {
+      return `Deploy on ${displayName}`;
+    }
+    if (provider?.category === 'llm') {
+      return `Open ${displayName} API`;
+    }
+    return `Visit ${displayName}`;
+  }
+  return provider?.ctaLabel || `前往 ${displayName}`;
+}

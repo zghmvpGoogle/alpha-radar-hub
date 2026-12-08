@@ -1,15 +1,55 @@
 ---
 import { withBase } from '../lib/data';
+import type { SiteLang } from '../lib/seo';
+
+interface Props {
+  lang?: SiteLang;
+}
+
+const { lang = 'zh-CN' } = Astro.props;
+const isEn = lang === 'en';
 
 const pagefindScriptUrl = withBase('/pagefind/pagefind.js');
 const pagefindBundlePath = withBase('/pagefind/');
 const basePrefix = withBase('/').replace(/\/+$/, '');
+
+const copy = isEn
+  ? {
+      ariaLabel: 'Instant site search',
+      heading: 'Pagefind Instant Static Search',
+      badge: 'Zero-backend · Search GPUs, LLMs & Guides',
+      placeholder: 'Try: H100, H200, RTX 4090, DeepSeek, Claude, 70B, breakeven...',
+      inputAria: 'Search cloud GPUs, LLM APIs, or comparison guides',
+      idleStatus: 'Instantly search cloud GPU offers, LLM API models, VRAM tools, and engineering comparisons.',
+      searching: 'Searching static index...',
+      noHitsPrefix: 'No pages matched "',
+      noHitsSuffix: '". Try H100, A100, DeepSeek, or GPT-4o.',
+      foundPrefix: 'Found ',
+      foundMid: ' matching page(s) (showing top ',
+      foundSuffix: '):',
+      devFallback: 'Note: Pagefind index is generated after pnpm run build (unavailable in dev mode).',
+    }
+  : {
+      ariaLabel: '全站即时搜索',
+      heading: 'Pagefind 全站静态即时搜索',
+      badge: '零后端 · 毫秒检索 GPU / LLM / 对比指南',
+      placeholder: '输入关键词试试：RTX 4090、A100、DeepSeek、GPT-4o、70B、回本...',
+      inputAria: '搜索 GPU、LLM 或对比文章',
+      idleStatus: '支持检索全站 GPU 报价、LLM API 模型、显存工具与深度对比文章。',
+      searching: '正在检索索引...',
+      noHitsPrefix: '未找到与 "',
+      noHitsSuffix: '" 匹配的页面，建议尝试 RTX 4090 / A100 / DeepSeek。',
+      foundPrefix: '共找到 ',
+      foundMid: ' 条相关结果（展示前 ',
+      foundSuffix: ' 条）：',
+      devFallback: '提示：Pagefind 静态索引在 pnpm run build 后生成（开发模式下暂不可用）。',
+    };
 ---
 
-<section class="search-shell" aria-label="全站即时搜索" data-pagefind-ignore>
+<section class="search-shell" aria-label={copy.ariaLabel} data-pagefind-ignore>
   <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
-    <strong style="font-size: 0.94rem;">Pagefind 全站静态即时搜索</strong>
-    <span class="badge badge-accent">零后端 · 毫秒检索 GPU / LLM / 对比指南</span>
+    <strong style="font-size: 0.94rem;">{copy.heading}</strong>
+    <span class="badge badge-accent">{copy.badge}</span>
   </div>
 
   <div class="search-input-row">
@@ -17,21 +57,21 @@ const basePrefix = withBase('/').replace(/\/+$/, '');
       id="pf-search-input"
       class="search-input"
       type="search"
-      placeholder="输入关键词试试：RTX 4090、A100、DeepSeek、GPT-4o、70B、回本..."
+      placeholder={copy.placeholder}
       autocomplete="off"
-      aria-label="搜索 GPU、LLM 或对比文章"
+      aria-label={copy.inputAria}
     />
   </div>
 
   <div id="pf-search-status" style="margin-top: 8px; font-size: 0.78rem; color: var(--text-subtle);">
-    支持检索全站 GPU 报价、LLM API 模型、显存工具与深度对比文章。
+    {copy.idleStatus}
   </div>
   <div id="pf-search-results" class="search-results" aria-live="polite"></div>
 </section>
 
 <script
   is:inline
-  define:vars={{ pagefindScriptUrl, pagefindBundlePath, basePrefix }}
+  define:vars={{ pagefindScriptUrl, pagefindBundlePath, basePrefix, copy }}
 >
   (function () {
     var input = document.getElementById('pf-search-input');
@@ -77,22 +117,23 @@ const basePrefix = withBase('/').replace(/\/+$/, '');
       var trimmed = query.trim();
       if (!trimmed) {
         resultsEl.innerHTML = '';
-        statusEl.textContent = '支持检索全站 GPU 报价、LLM API 模型、显存工具与深度对比文章。';
+        statusEl.textContent = copy.idleStatus;
         return;
       }
 
-      statusEl.textContent = '正在检索索引...';
+      statusEl.textContent = copy.searching;
       try {
         var pf = await loadPagefind();
         var search = await pf.search(trimmed);
         var hits = search.results.slice(0, 6);
         if (hits.length === 0) {
           resultsEl.innerHTML = '';
-          statusEl.textContent = '未找到与 "' + trimmed + '" 匹配的页面，建议尝试 RTX 4090 / A100 / DeepSeek。';
+          statusEl.textContent = copy.noHitsPrefix + trimmed + copy.noHitsSuffix;
           return;
         }
         var items = await Promise.all(hits.map(function (r) { return r.data(); }));
-        statusEl.textContent = '共找到 ' + search.results.length + ' 条相关结果（展示前 ' + items.length + ' 条）：';
+        statusEl.textContent =
+          copy.foundPrefix + search.results.length + copy.foundMid + items.length + copy.foundSuffix;
         resultsEl.innerHTML = items
           .map(function (item) {
             var href = normalizeResultUrl(item.url || '/');
@@ -107,7 +148,7 @@ const basePrefix = withBase('/').replace(/\/+$/, '');
           })
           .join('');
       } catch (err) {
-        statusEl.textContent = '提示：Pagefind 静态索引在 pnpm run build 后生成（开发模式下暂不可用）。';
+        statusEl.textContent = copy.devFallback;
         resultsEl.innerHTML = '';
       }
     }

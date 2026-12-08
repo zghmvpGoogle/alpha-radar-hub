@@ -1,0 +1,360 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getGpuSnapshot, getLlmSnapshot, withBase } from '../../../lib/data';
+import { getLocalizedProviderCtaLabel } from '../../../lib/monetization';
+import { calculateBreakeven } from '../../../lib/vram';
+
+const gpuSnap = getGpuSnapshot();
+const llmSnap = getLlmSnapshot();
+
+const enOffers = gpuSnap.offers.map((o) => ({
+  ...o,
+  ctaLabel: getLocalizedProviderCtaLabel(o.provider, 'en', o.providerName),
+}));
+const enModels = llmSnap.models.map((m) => ({
+  ...m,
+  ctaLabel: getLocalizedProviderCtaLabel(m.provider, 'en', m.providerName),
+}));
+
+const initialInput = {
+  paramsBillions: 70,
+  quantization: 'INT4' as const,
+  contextLength: 16384,
+  concurrency: 4,
+};
+
+const initialResult = calculateBreakeven(initialInput, enOffers, enModels, {
+  preferredPricing: 'on-demand',
+});
+---
+
+<BaseLayout
+  lang="en"
+  title="LLM VRAM & Self-Hosting Payback Calculator (7B–671B)"
+  description="Estimate LLM weights, KV cache, and CUDA VRAM overhead for 7B to 671B models, then match the cheapest cloud GPU cluster against serverless LLM API payback thresholds."
+  currentPath="/en/tools/vram-calculator/"
+>
+  <section class="page-hero">
+    <span class="eyebrow">Build vs Buy Calculator · Live GPU &amp; LLM Snapshots</span>
+    <h1>LLM VRAM Sizing &amp; Self-Hosting Payback Calculator</h1>
+    <p class="lead">
+      Configure parameter count, weight quantization, context window, and active concurrency to size total GPU memory and compare the lowest-cost cluster from our{' '}
+      <a href={withBase('/en/gpu/')}>Cloud GPU Leaderboard</a> against equivalent serverless rates from our{' '}
+      <a href={withBase('/en/llm/')}>LLM API Calculator</a>.
+    </p>
+  </section>
+
+  <section class="controls-panel" aria-label="VRAM and payback parameters" data-pagefind-ignore>
+    <div class="controls-grid cols-5">
+      <div class="field">
+        <label for="vram-params">Model Parameters</label>
+        <select id="vram-params">
+          <option value="7">7B / 8B (Lightweight)</option>
+          <option value="14">14B (Mid-Size)</option>
+          <option value="32">32B (Code &amp; Reasoning)</option>
+          <option value="70" selected>70B (Flagship Dense)</option>
+          <option value="671">671B (DeepSeek V3/R1 MoE)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="vram-quant">Quantization</label>
+        <select id="vram-quant">
+          <option value="FP16">FP16 / BF16 (Full)</option>
+          <option value="INT8">INT8 / FP8</option>
+          <option value="INT4" selected>INT4 / AWQ / GGUF Q4</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="vram-ctx">Context Length</label>
+        <select id="vram-ctx">
+          <option value="4096">4K Tokens</option>
+          <option value="8192">8K Tokens</option>
+          <option value="16384" selected>16K Tokens</option>
+          <option value="32768">32K Tokens</option>
+          <option value="65536">64K Tokens</option>
+          <option value="131072">128K Tokens</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="vram-conc">
+          <span>Concurrency</span>
+          <span id="vram-conc-label" class="mono">4</span>
+        </label>
+        <input id="vram-conc" type="range" min="1" max="64" step="1" value="4" />
+      </div>
+
+      <div class="field">
+        <label for="vram-pricing">Cloud GPU Billing</label>
+        <select id="vram-pricing">
+          <option value="on-demand" selected>On-Demand (Production)</option>
+          <option value="spot">Spot / Preemptible</option>
+          <option value="all">Lowest Overall</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Primary KPI Outputs -->
+  <section class="kpi-grid" aria-live="polite">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Required VRAM</div>
+      <div class="kpi-value" id="out-total-vram">{initialResult.vram.totalVramGb.toFixed(2)} GB</div>
+      <div class="kpi-sub" id="out-vram-breakdown">
+        Weights {initialResult.vram.weightsGb}GB + KV {initialResult.vram.kvCacheGb}GB + Overhead {initialResult.vram.overheadGb}GB
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">Cheapest Self-Host Cluster</div>
+      <div class="kpi-value text-success" id="out-gpu-setup">
+        {
+          initialResult.gpuRecommendation
+            ? `${initialResult.gpuRecommendation.gpuCount}× ${initialResult.gpuRecommendation.offer.gpuModel}`
+            : '—'
+        }
+      </div>
+      <div class="kpi-sub" id="out-gpu-cost">
+        {
+          initialResult.gpuRecommendation
+            ? `${initialResult.gpuRecommendation.offer.providerName} · $${initialResult.gpuRecommendation.hourlyCostUsd}/hr ($${initialResult.gpuRecommendation.monthlyCostUsd}/mo)`
+            : '—'
+        }
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">Cheapest Comparable API</div>
+      <div class="kpi-value" id="out-api-price">${initialResult.blendedApiPer1M.toFixed(2)}/1M</div>
+      <div class="kpi-sub" id="out-api-name">
+        {initialResult.cheapestApi?.name ?? '—'} (3:1 blended in/out)
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">Daily Payback Threshold</div>
+      <div class="kpi-value" style="color: var(--accent);" id="out-breakeven-daily">
+        {initialResult.breakevenDailyMillionsTokens?.toFixed(2) ?? '—'}M tok/day
+      </div>
+      <div class="kpi-sub" id="out-breakeven-monthly">
+        {initialResult.breakevenMonthlyMillionsTokens?.toFixed(0) ?? '—'}M tok/mo · ~
+        {initialResult.breakevenDailyRequests?.toLocaleString('en-US') ?? '—'} req/day
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual VRAM Composition Bar -->
+  <section class="card" style="margin-bottom: 18px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+      <strong>VRAM Memory Breakdown (Weights / KV Cache / Runtime Overhead)</strong>
+      <span class="mono text-muted" style="font-size: 0.8rem;" id="out-capacity-fit">
+        {
+          initialResult.gpuRecommendation
+            ? `Cluster VRAM: ${initialResult.gpuRecommendation.totalVramGb} GB`
+            : ''
+        }
+      </span>
+    </div>
+    <div class="bar-track" aria-hidden="true">
+      <div id="bar-weights" class="bar-seg-weights" style="width: 70%;"></div>
+      <div id="bar-kv" class="bar-seg-kv" style="width: 20%;"></div>
+      <div id="bar-overhead" class="bar-seg-overhead" style="width: 10%;"></div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; font-size: 0.8rem;">
+      <span><strong style="color: var(--accent);">■</strong> Model Weights: <span id="legend-weights" class="mono">{initialResult.vram.weightsGb} GB</span></span>
+      <span><strong style="color: var(--accent-2);">■</strong> KV Cache: <span id="legend-kv" class="mono">{initialResult.vram.kvCacheGb} GB</span></span>
+      <span><strong style="color: var(--warning);">■</strong> CUDA &amp; Activations: <span id="legend-overhead" class="mono">{initialResult.vram.overheadGb} GB</span></span>
+    </div>
+  </section>
+
+  <!-- Decision & Action Cards -->
+  <section style="margin-top: 24px;">
+    <h2>Self-Hosted Cloud GPU vs Serverless LLM API Decision</h2>
+    <div class="card-grid cols-2">
+      <article class="card">
+        <span class="badge badge-live" style="margin-bottom: 8px;">Option A · Self-Hosted Cloud GPU</span>
+        <h3 id="card-gpu-title">
+          {
+            initialResult.gpuRecommendation
+              ? `${initialResult.gpuRecommendation.gpuCount}× ${initialResult.gpuRecommendation.offer.gpuModel} (${initialResult.gpuRecommendation.offer.providerName})`
+              : 'Exceeds single-node capacity'
+          }
+        </h3>
+        <p class="text-muted" style="font-size: 0.88rem; margin: 0 0 12px;" id="card-gpu-desc">
+          Delivers {initialResult.gpuRecommendation?.totalVramGb ?? 0} GB total VRAM at a fixed 730-hour monthly rental of ~${initialResult.gpuRecommendation?.monthlyCostUsd ?? 0}. Best for sustained high-throughput serving, long context windows, or strict zero-egress compliance.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <a
+            id="card-gpu-cta"
+            class="btn btn-primary btn-sm"
+            href={(initialResult.gpuRecommendation?.offer as { outboundUrl?: string } | undefined)?.outboundUrl ?? withBase('/en/gpu/')}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {(initialResult.gpuRecommendation?.offer as { ctaLabel?: string } | undefined)?.ctaLabel ?? 'Launch GPU'} →
+          </a>
+          <a class="btn btn-secondary btn-sm" href={withBase('/en/gpu/')}>Browse All GPU Offers</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-accent" style="margin-bottom: 8px;">Option B · Serverless LLM API</span>
+        <h3 id="card-api-title">
+          {initialResult.cheapestApi ? `${initialResult.cheapestApi.name} (${initialResult.cheapestApi.providerName})` : '—'}
+        </h3>
+        <p class="text-muted" style="font-size: 0.88rem; margin: 0 0 12px;" id="card-api-desc">
+          Priced at ${initialResult.blendedApiPer1M.toFixed(2)} / 1M blended tokens (3:1 input/output). Below {initialResult.breakevenDailyMillionsTokens?.toFixed(2) ?? '—'}M tokens/day, pay-per-token APIs beat dedicated GPUs with zero ops overhead.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <a
+            id="card-api-cta"
+            class="btn btn-primary btn-sm"
+            href={(initialResult.cheapestApi as { outboundUrl?: string } | null)?.outboundUrl ?? withBase('/en/llm/')}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {(initialResult.cheapestApi as { ctaLabel?: string } | null)?.ctaLabel ?? 'View API Pricing'} →
+          </a>
+          <a class="btn btn-secondary btn-sm" href={withBase('/en/llm/')}>Open Full LLM Bill Calculator</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script
+    id="vram-tool-payload"
+    type="application/json"
+    set:html={JSON.stringify({ offers: enOffers, models: enModels })}
+  />
+
+  <script>
+    import {
+      calculateBreakeven,
+      round2,
+      type GpuOffer,
+      type LlmModelPrice,
+      type QuantizationKey,
+    } from '../../../lib/vram';
+
+    interface EnrichedClientGpu extends GpuOffer {
+      outboundUrl: string;
+      ctaLabel: string;
+    }
+    interface EnrichedClientLlm extends LlmModelPrice {
+      outboundUrl: string;
+      ctaLabel: string;
+    }
+
+    const payloadNode = document.getElementById('vram-tool-payload');
+    if (payloadNode) {
+      const payload = JSON.parse(payloadNode.textContent || '{}') as {
+        offers: EnrichedClientGpu[];
+        models: EnrichedClientLlm[];
+      };
+      const offers = payload.offers || [];
+      const models = payload.models || [];
+
+      const elParams = document.getElementById('vram-params') as HTMLSelectElement;
+      const elQuant = document.getElementById('vram-quant') as HTMLSelectElement;
+      const elCtx = document.getElementById('vram-ctx') as HTMLSelectElement;
+      const elConc = document.getElementById('vram-conc') as HTMLInputElement;
+      const elConcLabel = document.getElementById('vram-conc-label')!;
+      const elPricing = document.getElementById('vram-pricing') as HTMLSelectElement;
+
+      const outTotalVram = document.getElementById('out-total-vram')!;
+      const outVramBreakdown = document.getElementById('out-vram-breakdown')!;
+      const outGpuSetup = document.getElementById('out-gpu-setup')!;
+      const outGpuCost = document.getElementById('out-gpu-cost')!;
+      const outApiPrice = document.getElementById('out-api-price')!;
+      const outApiName = document.getElementById('out-api-name')!;
+      const outBeDaily = document.getElementById('out-breakeven-daily')!;
+      const outBeMonthly = document.getElementById('out-breakeven-monthly')!;
+      const outCapacityFit = document.getElementById('out-capacity-fit')!;
+
+      const barWeights = document.getElementById('bar-weights') as HTMLElement;
+      const barKv = document.getElementById('bar-kv') as HTMLElement;
+      const barOverhead = document.getElementById('bar-overhead') as HTMLElement;
+      const legWeights = document.getElementById('legend-weights')!;
+      const legKv = document.getElementById('legend-kv')!;
+      const legOverhead = document.getElementById('legend-overhead')!;
+
+      const cardGpuTitle = document.getElementById('card-gpu-title')!;
+      const cardGpuDesc = document.getElementById('card-gpu-desc')!;
+      const cardGpuCta = document.getElementById('card-gpu-cta') as HTMLAnchorElement;
+      const cardApiTitle = document.getElementById('card-api-title')!;
+      const cardApiDesc = document.getElementById('card-api-desc')!;
+      const cardApiCta = document.getElementById('card-api-cta') as HTMLAnchorElement;
+
+      function render() {
+        const paramsBillions = Number(elParams.value) || 70;
+        const quantization = (elQuant.value || 'INT4') as QuantizationKey;
+        const contextLength = Number(elCtx.value) || 16384;
+        const concurrency = Number(elConc.value) || 4;
+        const preferredPricing = (elPricing.value || 'on-demand') as 'all' | 'on-demand' | 'spot';
+
+        elConcLabel.textContent = String(concurrency);
+
+        const res = calculateBreakeven(
+          { paramsBillions, quantization, contextLength, concurrency },
+          offers,
+          models,
+          { preferredPricing },
+        );
+        const { vram, gpuRecommendation: gpuRec, cheapestApi } = res;
+
+        outTotalVram.textContent = `${vram.totalVramGb.toFixed(2)} GB`;
+        outVramBreakdown.textContent = `Weights ${vram.weightsGb}GB + KV ${vram.kvCacheGb}GB + Overhead ${vram.overheadGb}GB`;
+
+        const wPct = Math.round((vram.weightsGb / vram.totalVramGb) * 1000) / 10;
+        const kPct = Math.round((vram.kvCacheGb / vram.totalVramGb) * 1000) / 10;
+        const oPct = Math.max(0, Math.round((100 - wPct - kPct) * 10) / 10);
+        barWeights.style.width = `${wPct}%`;
+        barKv.style.width = `${kPct}%`;
+        barOverhead.style.width = `${oPct}%`;
+        legWeights.textContent = `${vram.weightsGb} GB (${wPct}%)`;
+        legKv.textContent = `${vram.kvCacheGb} GB (${kPct}%)`;
+        legOverhead.textContent = `${vram.overheadGb} GB (${oPct}%)`;
+
+        if (gpuRec) {
+          const offer = gpuRec.offer as EnrichedClientGpu;
+          outGpuSetup.textContent = `${gpuRec.gpuCount}× ${offer.gpuModel}`;
+          outGpuCost.textContent = `${offer.providerName} (${offer.pricingType}) · $${gpuRec.hourlyCostUsd.toFixed(2)}/hr ($${gpuRec.monthlyCostUsd.toFixed(0)}/mo)`;
+          outCapacityFit.textContent = `Cluster VRAM: ${gpuRec.totalVramGb} GB (${round2(gpuRec.totalVramGb - vram.totalVramGb)} GB headroom)`;
+          cardGpuTitle.textContent = `${gpuRec.gpuCount}× ${offer.gpuModel} (${offer.providerName})`;
+          cardGpuDesc.textContent = `Provides ${gpuRec.totalVramGb} GB VRAM at ~$${gpuRec.monthlyCostUsd.toFixed(0)}/mo (730 hrs). Above the daily payback line, marginal token cost drops toward zero.`;
+          cardGpuCta.href = offer.outboundUrl;
+          cardGpuCta.textContent = `${offer.ctaLabel} →`;
+        } else {
+          outGpuSetup.textContent = 'Multi-node required';
+          outGpuCost.textContent = 'Lower quantization or use multi-node tensor parallelism';
+          outCapacityFit.textContent = 'Exceeds 16× single-node GPU capacity';
+        }
+
+        if (cheapestApi) {
+          const api = cheapestApi as EnrichedClientLlm;
+          outApiPrice.textContent = `$${res.blendedApiPer1M.toFixed(2)}/1M`;
+          outApiName.textContent = `${api.name} (3:1 blended in/out)`;
+          cardApiTitle.textContent = `${api.name} (${api.providerName})`;
+          cardApiCta.href = api.outboundUrl;
+          cardApiCta.textContent = `${api.ctaLabel} →`;
+        }
+
+        if (res.breakevenDailyMillionsTokens !== null && res.breakevenMonthlyMillionsTokens !== null && res.breakevenDailyRequests !== null) {
+          outBeDaily.textContent = `${res.breakevenDailyMillionsTokens.toFixed(2)}M tok/day`;
+          outBeMonthly.textContent = `${res.breakevenMonthlyMillionsTokens.toFixed(0)}M tok/mo · ~${res.breakevenDailyRequests.toLocaleString('en-US')} req/day (2K tok/req)`;
+          cardApiDesc.textContent = `At $${res.blendedApiPer1M.toFixed(2)} / 1M blended tokens, serverless API stays cheaper whenever daily volume is below ${res.breakevenDailyMillionsTokens.toFixed(2)}M tokens (~${res.breakevenDailyRequests.toLocaleString('en-US')} requests/day).`;
+        } else {
+          outBeDaily.textContent = '—';
+          outBeMonthly.textContent = 'Requires multi-node cluster sizing';
+        }
+      }
+
+      [elParams, elQuant, elCtx, elPricing].forEach((el) => el.addEventListener('change', render));
+      elConc.addEventListener('input', render);
+
+      render();
+    }
+  </script>
+</BaseLayout>

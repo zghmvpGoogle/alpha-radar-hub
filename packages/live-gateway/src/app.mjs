@@ -32,6 +32,12 @@ import {
   loadSnapshots,
 } from './config-loader.mjs';
 import { GatewayLedger, verifyHmacSha256 } from './db/ledger.mjs';
+import {
+  buildMcpDiscoveryDocument,
+  buildOpenApiDocument,
+  DEFAULT_API_BASE_URL,
+  DEFAULT_SITE_BASE_URL,
+} from './discovery.mjs';
 import { runGrokDeepReview } from './grok-sandbox.mjs';
 import { handleMcpHttpRequest, MCP_TOOL_NAMES } from './mcp.mjs';
 import { assertUrlSyntaxSafe, expandIpv6ToWords, SsrfError } from './security/ssrf.mjs';
@@ -612,6 +618,35 @@ export function createGatewayApp(options = {}) {
     }),
   );
 
+  // 0. Global Machine & Agent Discovery (`/.well-known/mcp.json` & `/openapi.json`)
+  const resolvePublicApiBase = () =>
+    String(monetizationConfig?.channels?.liveApiBaseUrl || DEFAULT_API_BASE_URL)
+      .trim()
+      .replace(/\/+$/, '');
+
+  app.get('/.well-known/mcp.json', (c) => {
+    c.header('Access-Control-Allow-Origin', '*');
+    c.header('Cache-Control', 'public, max-age=300');
+    return c.json(
+      buildMcpDiscoveryDocument({
+        siteBaseUrl: DEFAULT_SITE_BASE_URL,
+        apiBaseUrl: resolvePublicApiBase(),
+        freeDailyLimit: ledger.freeDailyLimit,
+      }),
+    );
+  });
+
+  app.get('/openapi.json', (c) => {
+    c.header('Access-Control-Allow-Origin', '*');
+    c.header('Cache-Control', 'public, max-age=300');
+    return c.json(
+      buildOpenApiDocument({
+        siteBaseUrl: DEFAULT_SITE_BASE_URL,
+        apiBaseUrl: resolvePublicApiBase(),
+      }),
+    );
+  });
+
   // 1. Health check
   app.get('/healthz', (c) => {
     const stats = ledger.getStats();
@@ -691,10 +726,17 @@ export function createGatewayApp(options = {}) {
       },
       endpoints: {
         healthz: 'GET /healthz',
+        mcpDiscovery: 'GET /.well-known/mcp.json',
+        openApiSpec: 'GET /openapi.json',
         meta: 'GET /v1/meta',
         quota: 'GET /v1/quota',
+        billingMe: 'GET /v1/billing/me',
+        gpuCheapest: 'GET /v1/gpu/cheapest',
+        llmCheapest: 'GET /v1/llm/cheapest',
+        radarLatest: 'GET /v1/radar/latest',
         prewarmed: 'GET /v1/prewarmed',
         internalReload: 'POST /v1/internal/reload',
+        unifiedAudit: 'POST /v1/audit',
         seoGeoAudit: 'POST /v1/audit/seo-geo',
         githubRepoAudit: 'POST /v1/audit/github-repo',
         computeAdvisor: 'POST /v1/advisor/compute',
@@ -725,8 +767,8 @@ export function createGatewayApp(options = {}) {
     return c.json({ ok: true, ...result }, 200);
   });
 
-  // 2b. Quota inspection for frontend API Key panel
-  app.get('/v1/quota', (c) => {
+  // 2b. Quota inspection for frontend API Key panel (`GET /v1/quota` & `GET /v1/billing/me`)
+  function handleQuotaStatus(c) {
     const ip = extractCallerIp(c, { trustedProxies });
     const auth = resolveAuth((k) => c.req.header(k), ip);
     if (auth.error) {
@@ -767,6 +809,76 @@ export function createGatewayApp(options = {}) {
       used: ipQuota.used,
       remaining: ipQuota.remaining,
     });
+  }
+
+  app.get('/v1/quota', handleQuotaStatus);
+  app.get('/v1/billing/me', handleQuotaStatus);
+
+  // 2d. Snapshot-backed Pricing & Radar REST endpoints (`/v1/gpu/cheapest`, `/v1/llm/cheapest`, `/v1/radar/latest`)
+  app.get('/v1/gpu/cheapest', (c) => {
+    const gpuModel = String(c.req.query('gpuModel') || '').trim().toLowerCase();
+    const pricingType = String(c.req.query('pricingType') || '').trim().toLowerCase();
+    const minVram = Math.max(0, Number(c.req.query('minVram') || 0) || 0);
+    const limit = Math.min(100, Math.max(1, Number.parseInt(c.req.query('limit') || '15', 10) || 15));
+
+    const offers = [...(snapshots.gpuSnapshot?.offers || [])]
+      .filter((o) => {
+        if (gpuModel && !String(o.gpuModel || '').toLowerCase().includes(gpuModel)) return false;
+        if (pricingType && pricingType !== 'all' && o.pricingType !== pricingType) return false;
+        if (Number(o.vramGb || 0) < minVram) return false;
+        return true;
+      })
+      .sort((a, b) => a.hourlyPriceUsd - b.hourlyPriceUsd)
+      .slice(0, limit);
+
+    return c.json({
+      ok: true,
+      fetchedAt: snapshots.gpuSnapshot?.meta?.fetchedAt || '',
+      totalOffers: snapshots.gpuSnapshot?.meta?.totalOffers || 0,
+      count: offers.length,
+      offers,
+      summaryByGpu: snapshots.gpuSnapshot?.summaryByGpu || [],
+    });
+  });
+
+  app.get('/v1/llm/cheapest', (c) => {
+    const tier = String(c.req.query('tier') || '').trim().toLowerCase();
+    const provider = String(c.req.query('provider') || '').trim().toLowerCase();
+    const limit = Math.min(100, Math.max(1, Number.parseInt(c.req.query('limit') || '15', 10) || 15));
+
+    const models = [...(snapshots.llmSnapshot?.models || [])]
+      .filter((m) => {
+        if (tier && tier !== 'all' && String(m.tier || '').toLowerCase() !== tier) return false;
+        if (provider && String(m.provider || '').toLowerCase() !== provider) return false;
+        return true;
+      })
+      .sort(
+        (a, b) =>
+          a.inputPer1M * 0.75 + a.outputPer1M * 0.25 - (b.inputPer1M * 0.75 + b.outputPer1M * 0.25),
+      )
+      .slice(0, limit);
+
+    return c.json({
+      ok: true,
+      fetchedAt: snapshots.llmSnapshot?.meta?.fetchedAt || '',
+      totalModels: snapshots.llmSnapshot?.meta?.selectedCount || models.length,
+      count: models.length,
+      models,
+    });
+  });
+
+  app.get('/v1/radar/latest', (c) => {
+    const limit = Math.min(30, Math.max(1, Number.parseInt(c.req.query('limit') || '10', 10) || 10));
+    const radar = snapshots.latestRadar;
+    const entries = (radar?.entries || []).slice(0, limit);
+    return c.json({
+      ok: true,
+      date: radar?.date || null,
+      dailySummary: radar?.dailySummary || '',
+      totalEntries: radar?.entries?.length || 0,
+      count: entries.length,
+      entries,
+    });
   });
 
   // 2c. Prewarmed showcase list
@@ -779,19 +891,12 @@ export function createGatewayApp(options = {}) {
     });
   });
 
-  // 3. POST /v1/audit/seo-geo
-  app.post('/v1/audit/seo-geo', async (c) => {
+  // 3. POST /v1/audit/seo-geo (also dispatched from POST /v1/audit when body.url is present)
+  async function handleSeoGeoAudit(c, body) {
     const ip = extractCallerIp(c, { trustedProxies });
     const auth = resolveAuth((k) => c.req.header(k), ip);
     if (auth.error) {
       return c.json({ ok: false, error: auth.error.code, message: auth.error.message }, auth.error.status);
-    }
-
-    let body;
-    try {
-      body = await c.req.json();
-    } catch {
-      return c.json({ ok: false, error: 'INVALID_JSON', message: 'Request body must be valid JSON.' }, 400);
     }
 
     const parsed = SeoGeoRequestSchema.safeParse(body);
@@ -909,21 +1014,24 @@ export function createGatewayApp(options = {}) {
       audit: report,
       ...(grokDeepReview ? { grokDeepReview } : {}),
     });
-  });
+  }
 
-  // 4. POST /v1/audit/github-repo
-  app.post('/v1/audit/github-repo', async (c) => {
-    const ip = extractCallerIp(c, { trustedProxies });
-    const auth = resolveAuth((k) => c.req.header(k), ip);
-    if (auth.error) {
-      return c.json({ ok: false, error: auth.error.code, message: auth.error.message }, auth.error.status);
-    }
-
+  app.post('/v1/audit/seo-geo', async (c) => {
     let body;
     try {
       body = await c.req.json();
     } catch {
       return c.json({ ok: false, error: 'INVALID_JSON', message: 'Request body must be valid JSON.' }, 400);
+    }
+    return handleSeoGeoAudit(c, body);
+  });
+
+  // 4. POST /v1/audit/github-repo (also dispatched from POST /v1/audit when body.repo is present)
+  async function handleGitHubRepoAudit(c, body) {
+    const ip = extractCallerIp(c, { trustedProxies });
+    const auth = resolveAuth((k) => c.req.header(k), ip);
+    if (auth.error) {
+      return c.json({ ok: false, error: auth.error.code, message: auth.error.message }, auth.error.status);
     }
 
     const parsed = GitHubRepoRequestSchema.safeParse(body);
@@ -988,6 +1096,40 @@ export function createGatewayApp(options = {}) {
       const status = err.statusCode || 502;
       return c.json({ ok: false, error: err.code || 'GITHUB_AUDIT_FAILED', message: err.message }, status);
     }
+  }
+
+  app.post('/v1/audit/github-repo', async (c) => {
+    let body;
+    try {
+      body = await c.req.json();
+    } catch {
+      return c.json({ ok: false, error: 'INVALID_JSON', message: 'Request body must be valid JSON.' }, 400);
+    }
+    return handleGitHubRepoAudit(c, body);
+  });
+
+  // 4b. POST /v1/audit — Unified dispatcher accepting `{ url }` or `{ repo }`
+  app.post('/v1/audit', async (c) => {
+    let body;
+    try {
+      body = await c.req.json();
+    } catch {
+      return c.json({ ok: false, error: 'INVALID_JSON', message: 'Request body must be valid JSON.' }, 400);
+    }
+    if (body && typeof body.url === 'string' && body.url.trim()) {
+      return handleSeoGeoAudit(c, body);
+    }
+    if (body && typeof body.repo === 'string' && body.repo.trim()) {
+      return handleGitHubRepoAudit(c, body);
+    }
+    return c.json(
+      {
+        ok: false,
+        error: 'VALIDATION_ERROR',
+        message: 'Provide either "url" (for AI-SEO/GEO audit) or "repo" (for GitHub anti-wrapper audit).',
+      },
+      400,
+    );
   });
 
   // 5. POST /v1/advisor/compute

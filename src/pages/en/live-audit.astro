@@ -1,0 +1,828 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPrewarmedAudits, withBase } from '../../lib/data';
+import { getDistributionChannels, getLiveApiBaseUrl, getRapidApiUrl } from '../../lib/monetization';
+
+const liveApiBaseUrl = getLiveApiBaseUrl() || 'https://alpha-api.19970128.xyz';
+const rapidApiUrl = getRapidApiUrl();
+const channels = getDistributionChannels();
+const prewarmedAudits = getPrewarmedAudits();
+
+const initialCurlSnippet = `curl -sS -X POST "${liveApiBaseUrl}/v1/audit/seo-geo" \\
+  -H "Content-Type: application/json" \\
+  -d '{"url":"https://alpha.19970128.xyz/"}' | jq`;
+
+const initialMcpConfig = JSON.stringify(
+  {
+    mcpServers: {
+      'alpha-radar-live': {
+        type: 'streamable-http',
+        url: `${liveApiBaseUrl}/mcp`,
+        headers: {
+          Authorization: 'Bearer ak_live_OPTIONAL_FOR_PRO_TIER',
+        },
+      },
+    },
+  },
+  null,
+  2,
+);
+
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebAPI',
+  inLanguage: 'en',
+  name: 'Alpha Radar Hub Live AI-SEO, Anti-Wrapper & Remote MCP Gateway',
+  description:
+    'Live REST API and remote Streamable HTTP MCP server providing real-time website AI-SEO/GEO audits, GitHub repository anti-wrapper scoring, and cloud GPU vs LLM payback advice.',
+  documentation: 'https://alpha.19970128.xyz/en/live-audit/',
+  provider: {
+    '@type': 'Organization',
+    name: 'Alpha Radar Hub',
+  },
+};
+---
+
+<BaseLayout
+  lang="en"
+  title="Live AI-SEO, GitHub Audit API & Remote MCP Console"
+  description="Audit any public URL for AI-SEO/GEO readiness or any GitHub repo for anti-wrapper authenticity in real time. Copy curl, OpenAPI 3.1, and Streamable HTTP MCP configs."
+  currentPath="/en/live-audit/"
+  jsonLd={pageJsonLd}
+>
+  <section class="page-hero">
+    <span class="eyebrow">Live REST API · Streamable HTTP MCP · DNS SSRF Guard · Metered Credits</span>
+    <h1>Live AI-SEO &amp; GitHub Repo Audit Console</h1>
+    <p class="lead">
+      Inspect any public website for <code>/llms.txt</code>, AI crawler policies, and Schema.org JSON-LD — or score any GitHub <code>owner/repo</code> for code authenticity and cheapest GPU deployment. Shares your saved Pro bearer key seamlessly across English and Chinese consoles.
+    </p>
+  </section>
+
+  <!-- Gateway Connection & Mode Banner -->
+  <section class="card la-gateway-bar" aria-label="Live gateway status and endpoint settings">
+    <div class="la-status-row">
+      <div class="la-status-left">
+        <span id="gw-status-badge" class="badge badge-seed">Probing…</span>
+        <span id="gw-status-text" class="text-muted" style="font-size: 0.85rem;">
+          Checking live gateway health at <code>{liveApiBaseUrl}/healthz</code>
+        </span>
+      </div>
+      <div class="la-status-actions">
+        <a class="btn btn-primary btn-sm" href={withBase('/en/pricing/')}>
+          Redeem Pro Voucher →
+        </a>
+        <a class="btn btn-secondary btn-sm" href={withBase('/openapi.json')}>
+          OpenAPI 3.1
+        </a>
+        <a class="btn btn-secondary btn-sm" href={withBase('/.well-known/mcp.json')}>
+          mcp.json
+        </a>
+      </div>
+    </div>
+
+    <div class="la-config-grid">
+      <label class="la-field">
+        <span class="la-label">Live API Base URL</span>
+        <input
+          id="gw-base-url"
+          class="la-input mono"
+          type="url"
+          value={liveApiBaseUrl}
+          placeholder="https://alpha-api.19970128.xyz"
+          autocomplete="off"
+        />
+      </label>
+      <label class="la-field">
+        <span class="la-label">Bearer API Key (optional — leave blank for 3 free daily audits/IP)</span>
+        <input
+          id="gw-api-key"
+          class="la-input mono"
+          type="password"
+          placeholder="ak_live_..."
+          autocomplete="off"
+        />
+      </label>
+    </div>
+  </section>
+
+  <!-- Interactive Live Audit Console -->
+  <section class="la-console-grid" aria-label="Interactive live audit console">
+    <div class="card la-panel">
+      <div class="la-tabs" role="tablist" aria-label="Audit tool selector">
+        <button
+          id="tab-seo"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-seo"
+          class="la-tab active"
+        >
+          AI-SEO &amp; GEO Website Audit
+        </button>
+        <button
+          id="tab-repo"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-repo"
+          class="la-tab"
+        >
+          GitHub Anti-Wrapper Audit
+        </button>
+      </div>
+
+      <!-- SEO Form -->
+      <form id="form-seo-audit" class="la-form" aria-labelledby="tab-seo">
+        <label class="la-field">
+          <span class="la-label">Public URL (http / https only — DNS SSRF protected)</span>
+          <input
+            id="seo-url-input"
+            class="la-input mono"
+            type="url"
+            required
+            value="https://alpha.19970128.xyz/"
+            placeholder="https://example.com/"
+          />
+        </label>
+
+        <div class="la-checkbox-row">
+          <label class="la-checkbox">
+            <input id="seo-bypass-cache" type="checkbox" />
+            <span>Bypass prewarmed cache and force live fetch</span>
+          </label>
+          <label class="la-checkbox">
+            <input id="seo-deep-ai" type="checkbox" />
+            <span>Enable sandboxed Grok deep architecture review (Pro key, 3 credits)</span>
+          </label>
+        </div>
+
+        <div class="la-quick-chips">
+          <span class="text-muted" style="font-size: 0.78rem;">Samples:</span>
+          <button type="button" class="la-chip" data-seo-sample="https://alpha.19970128.xyz/">
+            alpha.19970128.xyz
+          </button>
+          <button type="button" class="la-chip" data-seo-sample="https://docs.anthropic.com/">
+            docs.anthropic.com
+          </button>
+        </div>
+
+        <button id="btn-run-seo" type="submit" class="btn btn-primary">
+          Run AI-SEO / GEO Audit →
+        </button>
+      </form>
+
+      <!-- GitHub Repo Form -->
+      <form id="form-repo-audit" class="la-form" aria-labelledby="tab-repo" hidden>
+        <label class="la-field">
+          <span class="la-label">GitHub Repository (<code>owner/repo</code> or full GitHub URL)</span>
+          <input
+            id="repo-input"
+            class="la-input mono"
+            type="text"
+            required
+            value="vllm-project/vllm"
+            placeholder="owner/repo"
+          />
+        </label>
+
+        <div class="la-quick-chips">
+          <span class="text-muted" style="font-size: 0.78rem;">Popular repos:</span>
+          <button type="button" class="la-chip" data-repo-sample="vllm-project/vllm">
+            vllm-project/vllm
+          </button>
+          <button type="button" class="la-chip" data-repo-sample="ggml-org/llama.cpp">
+            ggml-org/llama.cpp
+          </button>
+        </div>
+
+        <button id="btn-run-repo" type="submit" class="btn btn-primary">
+          Run GitHub Authenticity Audit →
+        </button>
+      </form>
+    </div>
+
+    <!-- Right: Result Renderer -->
+    <div class="card la-panel la-result-panel" aria-live="polite">
+      <div class="la-result-header">
+        <div>
+          <span id="result-mode-badge" class="badge badge-accent">Prewarmed Sample</span>
+          <h2 id="result-title" style="margin: 8px 0 4px; font-size: 1.15rem;">
+            Run a live audit or select a prewarmed benchmark below
+          </h2>
+          <p id="result-meta" class="text-muted mono" style="margin: 0; font-size: 0.78rem;">
+            Ready · Sub-millisecond SQLite cache hits + live HTTPS inspection
+          </p>
+        </div>
+        <div id="result-score-box" class="la-score-box">
+          <div id="result-score-num" class="la-score-num">100</div>
+          <div id="result-score-grade" class="la-score-grade">A+</div>
+        </div>
+      </div>
+
+      <div id="result-body" class="la-result-body">
+        <p class="text-muted" style="margin: 0; font-size: 0.9rem;">
+          Loaded {prewarmedAudits.length} verified prewarmed audits. Submitting the form sends a live HTTPS POST directly to <code>{liveApiBaseUrl}</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Developer Integration: curl + Remote MCP Config -->
+  <section style="margin-top: 28px;" aria-label="curl and Streamable HTTP MCP snippets">
+    <div class="section-header">
+      <div>
+        <h2>Copy-Paste curl &amp; Streamable HTTP MCP Config</h2>
+        <p>Single endpoint exposing REST (<code>/v1/*</code>), OpenAPI 3.1 (<code>/openapi.json</code>), and MCP (<code>/mcp</code>)</p>
+      </div>
+      <span class="badge badge-accent">4 MCP Tools Live</span>
+    </div>
+
+    <div class="la-code-grid">
+      <div class="card la-code-card">
+        <div class="la-code-header">
+          <strong>REST API Request (curl)</strong>
+          <button id="btn-copy-curl" type="button" class="btn btn-secondary btn-sm">Copy curl</button>
+        </div>
+        <pre id="snippet-curl" class="la-pre mono"><code>{initialCurlSnippet}</code></pre>
+        <div class="la-endpoint-list mono">
+          <span>POST /v1/audit</span>
+          <span>POST /v1/audit/seo-geo</span>
+          <span>POST /v1/audit/github-repo</span>
+          <span>GET /v1/gpu/cheapest · /v1/llm/cheapest · /v1/radar/latest</span>
+        </div>
+      </div>
+
+      <div class="card la-code-card">
+        <div class="la-code-header">
+          <strong>Remote Streamable HTTP <code>mcpServers</code> JSON</strong>
+          <button id="btn-copy-mcp" type="button" class="btn btn-secondary btn-sm">Copy MCP JSON</button>
+        </div>
+        <pre id="snippet-mcp" class="la-pre mono"><code>{initialMcpConfig}</code></pre>
+        <div class="la-endpoint-list mono">
+          <span>audit_website_ai_seo</span>
+          <span>audit_github_repo_authenticity</span>
+          <span>recommend_cheapest_gpu_or_llm</span>
+          <span>list_latest_alpha_radar</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quota & Quick Voucher Panel -->
+  <section style="margin-top: 28px;" aria-label="Quota check and voucher redemption">
+    <div class="section-header">
+      <div>
+        <h2>Quota Status &amp; Instant Pro Key Check</h2>
+        <p>Free tier: 3 audits/day/IP. Pro keys (<code>ak_live_</code>) unlock full remediation templates and Grok reviews.</p>
+      </div>
+    </div>
+
+    <div class="la-code-grid">
+      <div class="card la-panel">
+        <h3 style="margin: 0 0 10px;">Inspect Live Quota &amp; Credit Balance</h3>
+        <p class="text-muted" style="margin: 0 0 12px; font-size: 0.85rem;">
+          Calls <code>GET /v1/billing/me</code> (alias of <code>/v1/quota</code>) using your saved browser key or anonymous IP quota.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+          <button id="btn-check-quota" type="button" class="btn btn-primary btn-sm">
+            Check Quota
+          </button>
+          <a class="btn btn-secondary btn-sm" href={withBase('/en/pricing/')}>
+            Redeem Pro Voucher →
+          </a>
+        </div>
+        <pre id="quota-output" class="la-pre mono" style="min-height: 76px;">Click "Check Quota" to query live ledger status…</pre>
+      </div>
+
+      <div class="card la-panel">
+        <h3 style="margin: 0 0 10px;">Quick Voucher Redemption</h3>
+        <form id="form-redeem" class="la-form" style="gap: 10px;">
+          <label class="la-field">
+            <span class="la-label">One-Time Pro / Max Voucher Code</span>
+            <input
+              id="redeem-code-input"
+              class="la-input mono"
+              type="text"
+              placeholder="ARH-PRO-XXXX-XXXX-XXXX-XXXX"
+              autocomplete="off"
+            />
+          </label>
+          <button id="btn-redeem" type="submit" class="btn btn-secondary btn-sm">
+            Redeem &amp; Save ak_live_ Key
+          </button>
+        </form>
+        <div id="redeem-output" class="text-muted mono" style="margin-top: 10px; font-size: 0.8rem;"></div>
+        {(channels.gumroadUrl || channels.skillPayUrl || rapidApiUrl) && (
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+            {channels.gumroadUrl && (
+              <a class="btn btn-secondary btn-sm" href={channels.gumroadUrl} target="_blank" rel="noopener noreferrer">
+                Gumroad Pass ↗
+              </a>
+            )}
+            {rapidApiUrl && (
+              <a class="btn btn-secondary btn-sm" href={rapidApiUrl} target="_blank" rel="noopener noreferrer">
+                RapidAPI ↗
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <script
+    id="prewarmed-audits-data"
+    type="application/json"
+    set:html={JSON.stringify({
+      configuredLiveApiBaseUrl: liveApiBaseUrl,
+      prewarmedAudits,
+    })}
+  />
+
+  <script is:inline>
+    (function () {
+      var STORAGE_KEY = 'arh_live_api_key';
+      var dataEl = document.getElementById('prewarmed-audits-data');
+      var bootstrap = { configuredLiveApiBaseUrl: 'https://alpha-api.19970128.xyz', prewarmedAudits: [] };
+      try {
+        bootstrap = JSON.parse(dataEl ? dataEl.textContent || '{}' : '{}');
+      } catch (e) {}
+
+      var prewarmedList = Array.isArray(bootstrap.prewarmedAudits) ? bootstrap.prewarmedAudits : [];
+      var gwUrlInput = document.getElementById('gw-base-url');
+      var gwKeyInput = document.getElementById('gw-api-key');
+      var gwStatusBadge = document.getElementById('gw-status-badge');
+      var gwStatusText = document.getElementById('gw-status-text');
+
+      var tabSeo = document.getElementById('tab-seo');
+      var tabRepo = document.getElementById('tab-repo');
+      var formSeo = document.getElementById('form-seo-audit');
+      var formRepo = document.getElementById('form-repo-audit');
+      var seoUrlInput = document.getElementById('seo-url-input');
+      var seoBypassCheck = document.getElementById('seo-bypass-cache');
+      var seoDeepAiCheck = document.getElementById('seo-deep-ai');
+      var repoInput = document.getElementById('repo-input');
+
+      var resultModeBadge = document.getElementById('result-mode-badge');
+      var resultTitle = document.getElementById('result-title');
+      var resultMeta = document.getElementById('result-meta');
+      var resultScoreNum = document.getElementById('result-score-num');
+      var resultScoreGrade = document.getElementById('result-score-grade');
+      var resultBody = document.getElementById('result-body');
+
+      var snippetCurl = document.getElementById('snippet-curl');
+      var snippetMcp = document.getElementById('snippet-mcp');
+      var btnCopyCurl = document.getElementById('btn-copy-curl');
+      var btnCopyMcp = document.getElementById('btn-copy-mcp');
+
+      var btnCheckQuota = document.getElementById('btn-check-quota');
+      var quotaOutput = document.getElementById('quota-output');
+      var formRedeem = document.getElementById('form-redeem');
+      var redeemCodeInput = document.getElementById('redeem-code-input');
+      var redeemOutput = document.getElementById('redeem-output');
+
+      var gatewayOnline = false;
+
+      function cleanBaseUrl(raw) {
+        return String(raw || '').trim().replace(/\/+$/, '');
+      }
+
+      function getActiveBaseUrl() {
+        return cleanBaseUrl(gwUrlInput ? gwUrlInput.value : '') || 'https://alpha-api.19970128.xyz';
+      }
+
+      function getAuthHeaders() {
+        var headers = { 'Content-Type': 'application/json' };
+        var key = String(gwKeyInput ? gwKeyInput.value : '').trim();
+        if (key) headers['Authorization'] = 'Bearer ' + key;
+        return headers;
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function syncSnippets() {
+        var base = getActiveBaseUrl();
+        var key = String(gwKeyInput ? gwKeyInput.value : '').trim();
+        var authLine = key ? ' \\\n  -H "Authorization: Bearer ' + key + '"' : '';
+        if (snippetCurl) {
+          snippetCurl.textContent =
+            'curl -sS -X POST "' +
+            base +
+            '/v1/audit/seo-geo" \\\n  -H "Content-Type: application/json"' +
+            authLine +
+            ' \\\n  -d \'{"url":"https://alpha.19970128.xyz/"}\' | jq';
+        }
+        if (snippetMcp) {
+          var mcpObj = {
+            mcpServers: {
+              'alpha-radar-live': {
+                type: 'streamable-http',
+                url: base + '/mcp',
+                headers: key
+                  ? { Authorization: 'Bearer ' + key }
+                  : { Authorization: 'Bearer ak_live_OPTIONAL_FOR_PRO_TIER' },
+              },
+            },
+          };
+          snippetMcp.textContent = JSON.stringify(mcpObj, null, 2);
+        }
+      }
+
+      async function probeGateway(baseUrl) {
+        var target = cleanBaseUrl(baseUrl);
+        if (!target) return false;
+        try {
+          var controller = new AbortController();
+          var timer = setTimeout(function () { controller.abort(); }, 3500);
+          var res = await fetch(target + '/healthz', { signal: controller.signal });
+          clearTimeout(timer);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          var data = await res.json();
+          gatewayOnline = Boolean(data && data.ok);
+          if (gwStatusBadge) {
+            gwStatusBadge.className = 'badge badge-live';
+            gwStatusBadge.textContent = 'Gateway Online (' + target.replace(/^https?:\/\//, '') + ')';
+          }
+          if (gwStatusText) {
+            gwStatusText.textContent =
+              'Connected · ' +
+              (data.prewarmedAuditsCount || 0) +
+              ' prewarmed audits · ' +
+              ((data.snapshots && data.snapshots.gpuOffers) || 0) +
+              ' GPU offers · Remote /mcp ready';
+          }
+          return true;
+        } catch (err) {
+          gatewayOnline = false;
+          if (gwStatusBadge) {
+            gwStatusBadge.className = 'badge badge-spot';
+            gwStatusBadge.textContent = 'Prewarmed Demo Fallback';
+          }
+          if (gwStatusText) {
+            gwStatusText.textContent =
+              'Gateway unreachable at ' + target + ' — showing verified prewarmed audits until connection recovers.';
+          }
+          return false;
+        }
+      }
+
+      function renderSeoResult(audit, metaInfo) {
+        var score = Number(audit.overallScore || 0);
+        var grade = audit.grade || 'C';
+        if (resultModeBadge) {
+          resultModeBadge.className = metaInfo.live ? 'badge badge-live' : 'badge badge-accent';
+          resultModeBadge.textContent = metaInfo.badgeLabel;
+        }
+        if (resultTitle) resultTitle.textContent = audit.finalUrl || audit.targetUrl || 'AI-SEO Audit Report';
+        if (resultMeta) resultMeta.textContent = metaInfo.metaLine;
+        if (resultScoreNum) resultScoreNum.textContent = String(score);
+        if (resultScoreGrade) resultScoreGrade.textContent = String(grade);
+
+        var cats = audit.categoryScores || {};
+        var catItems = [
+          ['llmsManifest', 'AI Manifest (/llms.txt)'],
+          ['aiCrawlers', 'AI Crawler Policy (robots.txt)'],
+          ['structuredData', 'Structured Data (JSON-LD)'],
+          ['technicalSeo', 'Technical SEO & Citability'],
+        ];
+
+        var html = '';
+        if (audit.summary) {
+          html += '<p style="margin: 0 0 12px; font-size: 0.88rem;">' + escapeHtml(audit.summary) + '</p>';
+        }
+        html += '<div class="la-bars">';
+        catItems.forEach(function (pair) {
+          var c = cats[pair[0]];
+          if (!c) return;
+          var pct = c.max ? Math.round((c.score / c.max) * 100) : 0;
+          html +=
+            '<div class="la-bar-item"><div class="la-bar-label"><span>' +
+            escapeHtml(pair[1]) +
+            '</span><strong class="mono">' +
+            c.score + ' / ' + c.max +
+            '</strong></div><div class="la-bar-track"><div class="la-bar-fill" style="width:' +
+            pct + '%"></div></div></div>';
+        });
+        html += '</div>';
+
+        var signals = audit.signals || {};
+        html += '<div class="la-signal-grid mono">';
+        html += '<div class="la-signal-pill">/llms.txt: ' + (signals.llmsTxt && signals.llmsTxt.present ? '✓ Present' : '✕ Missing') + '</div>';
+        html += '<div class="la-signal-pill">AI Bots Allowed: ' + ((signals.robotsTxt && signals.robotsTxt.allowedCount) || 0) + '/6</div>';
+        html += '<div class="la-signal-pill">JSON-LD Blocks: ' + ((signals.jsonLd && signals.jsonLd.validCount) || 0) + '</div>';
+        html += '<div class="la-signal-pill">HTTPS: ' + (signals.isHttps ? '✓' : '✕') + '</div>';
+        html += '</div>';
+
+        var issues = Array.isArray(audit.issues) ? audit.issues : [];
+        if (issues.length > 0) {
+          html += '<div style="margin-top: 12px;"><strong style="font-size: 0.84rem;">Findings (' + issues.length + ')</strong><ul class="la-list">';
+          issues.forEach(function (iss) {
+            html += '<li><span class="mono">[' + escapeHtml(iss.area || 'seo') + ']</span> ' + escapeHtml(iss.message || '') + '</li>';
+          });
+          html += '</ul></div>';
+        } else {
+          html += '<p style="margin: 12px 0 0; color: var(--success); font-size: 0.86rem;">✓ No critical AI-SEO or GEO gaps detected.</p>';
+        }
+
+        if (audit.remediationTemplates) {
+          html +=
+            '<details style="margin-top: 12px;"><summary style="cursor:pointer; font-size:0.84rem; font-weight:600;">View Unlocked Remediation Templates JSON</summary>' +
+            '<pre class="la-pre mono" style="margin-top:8px;">' +
+            escapeHtml(JSON.stringify(audit.remediationTemplates, null, 2)) +
+            '</pre></details>';
+        } else if (metaInfo.unlockHint) {
+          html +=
+            '<div class="la-unlock-box">Free tier returns score &amp; findings. Redeem a Pro key at <a href="/en/pricing/" style="font-weight:700;">/en/pricing/ →</a> to unlock copy-paste remediation templates &amp; Grok reviews.</div>';
+        }
+
+        if (resultBody) resultBody.innerHTML = html;
+      }
+
+      function renderRepoResult(audit, metaInfo) {
+        var risk = Number(audit.wrapperRiskScore || 5);
+        if (resultModeBadge) {
+          resultModeBadge.className = metaInfo.live ? 'badge badge-live' : 'badge badge-accent';
+          resultModeBadge.textContent = metaInfo.badgeLabel;
+        }
+        if (resultTitle) resultTitle.textContent = audit.repo || 'GitHub Anti-Wrapper Audit';
+        if (resultMeta) resultMeta.textContent = metaInfo.metaLine;
+        if (resultScoreNum) resultScoreNum.textContent = risk + '/10';
+        if (resultScoreGrade) resultScoreGrade.textContent = audit.verdictTag || 'audit';
+
+        var stats = audit.stats || {};
+        var signals = audit.signals || {};
+        var html = '';
+        if (audit.summary) {
+          html += '<p style="margin: 0 0 12px; font-size: 0.88rem;">' + escapeHtml(audit.summary) + '</p>';
+        }
+        html += '<div class="la-signal-grid mono">';
+        html += '<div class="la-signal-pill">Stars: ' + (stats.stars || 0) + '</div>';
+        html += '<div class="la-signal-pill">Forks: ' + (stats.forks || 0) + '</div>';
+        html += '<div class="la-signal-pill">Velocity: ' + (stats.starsPerDay || 0) + '/day</div>';
+        html += '<div class="la-signal-pill">Source Dir: ' + (signals.hasSourceDir ? '✓' : '✕') + '</div>';
+        html += '<div class="la-signal-pill">Tests: ' + (signals.hasTests ? '✓' : '✕') + '</div>';
+        html += '<div class="la-signal-pill">Build Manifest: ' + (signals.hasBuildManifest ? '✓' : '✕') + '</div>';
+        html += '</div>';
+
+        var gpus = Array.isArray(audit.gpuRecommendations) ? audit.gpuRecommendations : [];
+        if (gpus.length > 0) {
+          html += '<div style="margin-top: 12px;"><strong style="font-size: 0.84rem;">Recommended Cloud GPU Hosts</strong><ul class="la-list">';
+          gpus.forEach(function (g) {
+            html +=
+              '<li><span class="mono">' + escapeHtml(g.gpuModel) + ' · ' + escapeHtml(g.providerName || g.provider) +
+              ' (' + escapeHtml(g.pricingType) + ')</span> — <strong>$' + escapeHtml(g.hourlyPriceUsd) +
+              '/hr</strong> · <a href="' + escapeHtml(g.outboundUrl) + '" target="_blank" rel="noopener noreferrer">Launch ↗</a></li>';
+          });
+          html += '</ul></div>';
+        }
+        if (resultBody) resultBody.innerHTML = html;
+      }
+
+      function renderPrewarmedBySlug(slug) {
+        var found = prewarmedList.find(function (item) { return item.slug === slug; });
+        if (!found) return;
+        var payload = Object.assign({}, found.auditPayload || {}, {
+          overallScore: found.overallScore,
+          grade: found.grade,
+          summary: found.summary,
+          remediationTemplates: found.remediationTemplates,
+        });
+        var meta = {
+          live: false,
+          badgeLabel: 'Prewarmed Cache (' + found.updatedAt + ')',
+          metaLine: 'slug: ' + found.slug + ' · target: ' + found.target,
+        };
+        if (found.kind === 'github-repo') renderRepoResult(payload, meta);
+        else renderSeoResult(payload, meta);
+      }
+
+      function switchTab(mode) {
+        var isSeo = mode === 'seo';
+        if (tabSeo) {
+          tabSeo.classList.toggle('active', isSeo);
+          tabSeo.setAttribute('aria-selected', String(isSeo));
+        }
+        if (tabRepo) {
+          tabRepo.classList.toggle('active', !isSeo);
+          tabRepo.setAttribute('aria-selected', String(!isSeo));
+        }
+        if (formSeo) formSeo.hidden = !isSeo;
+        if (formRepo) formRepo.hidden = isSeo;
+      }
+
+      if (tabSeo) tabSeo.addEventListener('click', function () { switchTab('seo'); });
+      if (tabRepo) tabRepo.addEventListener('click', function () { switchTab('repo'); });
+
+      document.querySelectorAll('[data-seo-sample]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (seoUrlInput) seoUrlInput.value = btn.getAttribute('data-seo-sample') || '';
+        });
+      });
+      document.querySelectorAll('[data-repo-sample]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (repoInput) repoInput.value = btn.getAttribute('data-repo-sample') || '';
+        });
+      });
+
+      if (formSeo) {
+        formSeo.addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          var targetUrl = String(seoUrlInput ? seoUrlInput.value : '').trim();
+          if (!targetUrl) return;
+          var base = getActiveBaseUrl();
+          if (resultModeBadge) {
+            resultModeBadge.className = 'badge badge-seed';
+            resultModeBadge.textContent = 'Auditing live…';
+          }
+          try {
+            var res = await fetch(base + '/v1/audit/seo-geo', {
+              method: 'POST',
+              headers: getAuthHeaders(),
+              body: JSON.stringify({
+                url: targetUrl,
+                bypassCache: Boolean(seoBypassCheck && seoBypassCheck.checked),
+                deepAiReview: Boolean(seoDeepAiCheck && seoDeepAiCheck.checked),
+              }),
+            });
+            var data = await res.json();
+            if (!res.ok || !data.ok) throw new Error((data && data.message) || 'HTTP ' + res.status);
+            var qInfo = data.quota
+              ? ' · tier=' + data.tier + (data.quota.remaining != null ? ' · remaining=' + data.quota.remaining : '')
+              : '';
+            renderSeoResult(data.audit || {}, {
+              live: true,
+              badgeLabel: data.cacheHit ? 'Live Gateway · Cache Hit' : 'Live Gateway · Fresh Scan',
+              metaLine: 'endpoint=' + base + ' · latency=' + ((data.audit && data.audit.latencyMs) || 1) + 'ms' + qInfo,
+              unlockHint: data.unlockHint && data.unlockHint.message,
+            });
+          } catch (err) {
+            if (resultModeBadge) {
+              resultModeBadge.className = 'badge badge-danger';
+              resultModeBadge.textContent = 'Audit Error';
+            }
+            if (resultBody) {
+              resultBody.innerHTML = '<p style="color: var(--danger); margin:0; font-size:0.88rem;">' + escapeHtml(err.message || 'Gateway request failed') + '</p>';
+            }
+          }
+        });
+      }
+
+      if (formRepo) {
+        formRepo.addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          var targetRepo = String(repoInput ? repoInput.value : '').trim();
+          if (!targetRepo) return;
+          var base = getActiveBaseUrl();
+          if (resultModeBadge) {
+            resultModeBadge.className = 'badge badge-seed';
+            resultModeBadge.textContent = 'Auditing repo…';
+          }
+          try {
+            var res = await fetch(base + '/v1/audit/github-repo', {
+              method: 'POST',
+              headers: getAuthHeaders(),
+              body: JSON.stringify({ repo: targetRepo }),
+            });
+            var data = await res.json();
+            if (!res.ok || !data.ok) throw new Error((data && data.message) || 'HTTP ' + res.status);
+            renderRepoResult(data.audit || {}, {
+              live: true,
+              badgeLabel: data.cacheHit ? 'Live Gateway · Cache Hit' : 'Live Gateway · Live Repo Audit',
+              metaLine: 'endpoint=' + base + ' · latency=' + ((data.audit && data.audit.latencyMs) || 1) + 'ms',
+            });
+          } catch (err) {
+            if (resultModeBadge) {
+              resultModeBadge.className = 'badge badge-danger';
+              resultModeBadge.textContent = 'Audit Error';
+            }
+            if (resultBody) {
+              resultBody.innerHTML = '<p style="color: var(--danger); margin:0; font-size:0.88rem;">' + escapeHtml(err.message || 'Gateway request failed') + '</p>';
+            }
+          }
+        });
+      }
+
+      function bindCopy(btn, targetEl, defaultText) {
+        if (!btn || !targetEl) return;
+        btn.addEventListener('click', async function () {
+          try {
+            await navigator.clipboard.writeText(targetEl.textContent || '');
+            btn.textContent = 'Copied ✓';
+            setTimeout(function () { btn.textContent = defaultText; }, 1600);
+          } catch (e) {
+            btn.textContent = 'Copy manually';
+          }
+        });
+      }
+      bindCopy(btnCopyCurl, snippetCurl, 'Copy curl');
+      bindCopy(btnCopyMcp, snippetMcp, 'Copy MCP JSON');
+
+      if (btnCheckQuota) {
+        btnCheckQuota.addEventListener('click', async function () {
+          if (quotaOutput) quotaOutput.textContent = 'Querying gateway…';
+          try {
+            var res = await fetch(getActiveBaseUrl() + '/v1/billing/me', { headers: getAuthHeaders() });
+            var data = await res.json();
+            if (quotaOutput) quotaOutput.textContent = JSON.stringify(data, null, 2);
+          } catch (err) {
+            if (quotaOutput) quotaOutput.textContent = 'Gateway unreachable: ' + (err.message || 'Network error');
+          }
+        });
+      }
+
+      if (formRedeem) {
+        formRedeem.addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          var code = String(redeemCodeInput ? redeemCodeInput.value : '').trim();
+          if (!code) return;
+          if (redeemOutput) redeemOutput.textContent = 'Redeeming…';
+          try {
+            var body = { code: code };
+            var existingKey = String(gwKeyInput ? gwKeyInput.value : '').trim();
+            if (existingKey) body.existingApiKey = existingKey;
+            var res = await fetch(getActiveBaseUrl() + '/v1/billing/redeem', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(body),
+            });
+            var data = await res.json();
+            if (redeemOutput) redeemOutput.textContent = JSON.stringify(data, null, 2);
+            if (data && data.ok && data.apiKey && gwKeyInput) {
+              gwKeyInput.value = data.apiKey;
+              try { localStorage.setItem(STORAGE_KEY, data.apiKey); } catch (e) {}
+              syncSnippets();
+            }
+          } catch (err) {
+            if (redeemOutput) redeemOutput.textContent = 'Redeem request failed: ' + (err.message || 'Network error');
+          }
+        });
+      }
+
+      try {
+        var savedLocalKey = String(localStorage.getItem(STORAGE_KEY) || '').trim();
+        if (savedLocalKey && gwKeyInput && !gwKeyInput.value) {
+          gwKeyInput.value = savedLocalKey;
+        }
+      } catch (e) {}
+
+      if (gwUrlInput) gwUrlInput.addEventListener('input', syncSnippets);
+      if (gwKeyInput) {
+        gwKeyInput.addEventListener('input', function () {
+          try {
+            var v = String(gwKeyInput.value || '').trim();
+            if (v) localStorage.setItem(STORAGE_KEY, v);
+            else localStorage.removeItem(STORAGE_KEY);
+          } catch (e) {}
+          syncSnippets();
+        });
+      }
+
+      if (prewarmedList.length > 0) renderPrewarmedBySlug(prewarmedList[0].slug);
+      syncSnippets();
+      probeGateway(bootstrap.configuredLiveApiBaseUrl);
+    })();
+  </script>
+
+  <style>
+    .la-gateway-bar { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+    .la-status-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .la-status-left, .la-status-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; }
+    .la-config-grid, .la-console-grid, .la-code-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 860px) { .la-config-grid, .la-console-grid, .la-code-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .la-panel, .la-code-card { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .la-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .la-tab { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted); border-radius: 8px; padding: 7px 12px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .la-tab.active { background: rgba(56, 189, 248, 0.14); border-color: var(--border-strong); color: var(--text); }
+    .la-form { display: flex; flex-direction: column; gap: 12px; }
+    .la-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .la-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+    .la-input { width: 100%; max-width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text); font-size: 0.85rem; }
+    .la-checkbox-row { display: flex; flex-direction: column; gap: 6px; }
+    .la-checkbox { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--text-muted); cursor: pointer; }
+    .la-quick-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .la-chip { border: 1px solid var(--border); background: var(--bg-elevated); color: var(--accent); border-radius: 999px; padding: 4px 10px; font-size: 0.76rem; cursor: pointer; }
+    .la-result-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .la-result-header > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+    .la-score-box { flex-shrink: 0; min-width: 72px; text-align: center; padding: 8px 10px; border-radius: 12px; background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .la-score-num { font-size: 1.35rem; font-weight: 800; line-height: 1.1; color: var(--success); }
+    .la-score-grade { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+    .la-bars { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .la-bar-label { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 3px; }
+    .la-bar-track { height: 7px; border-radius: 999px; background: var(--bg-input); overflow: hidden; }
+    .la-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--success)); }
+    .la-signal-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .la-signal-pill { font-size: 0.74rem; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text); }
+    .la-list { margin: 6px 0 0; padding-left: 18px; font-size: 0.83rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 5px; }
+    .la-unlock-box { margin-top: 12px; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: rgba(56, 189, 248, 0.08); font-size: 0.82rem; color: var(--text); }
+    .la-code-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .la-pre { margin: 0; padding: 12px; border-radius: 10px; background: var(--bg-input); border: 1px solid var(--border); font-size: 0.76rem; line-height: 1.5; overflow-x: auto; max-width: 100%; white-space: pre; }
+    .la-endpoint-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 0.73rem; color: var(--text-muted); }
+    .la-endpoint-list span { padding: 3px 7px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-elevated); }
+  </style>
+</BaseLayout>
