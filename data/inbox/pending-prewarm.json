@@ -1,16 +1,18 @@
 {
   "meta": {
     "module": "module-6-prewarmed-audits",
-    "generatedAt": "2026-12-08T03:31:58.420Z",
-    "date": "2026-12-08",
+    "generatedAt": "2026-12-09T03:32:06.832Z",
+    "date": "2026-12-09",
     "radarSnapshotFetchedAt": "2026-12-07T13:39:46.031Z",
     "totalCandidates": 31,
-    "pendingCount": 26,
-    "doneCount": 5,
+    "pendingCount": 24,
+    "doneCount": 7,
     "existingSlugs": [
       "alpha-radar-hub-seo-geo",
       "docs-anthropic-com-seo-geo",
+      "ggml-org-llama-cpp-repo",
       "openai-mcpfs-repo",
+      "runpod-io-seo-geo",
       "sgl-project-sglang-repo",
       "vllm-project-vllm-repo"
     ],
@@ -66,22 +68,6 @@
       }
     },
     {
-      "slug": "runpod-io-seo-geo",
-      "kind": "seo-geo",
-      "target": "https://www.runpod.io/",
-      "suggestedTitle": "RunPod 云 GPU 平台官网 AI-SEO 与 GEO 预热体检",
-      "recommendedProviderId": "runpod",
-      "source": "seed",
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/runpod-io-seo-geo.json",
-      "lockedFields": {
-        "slug": "runpod-io-seo-geo",
-        "kind": "seo-geo",
-        "target": "https://www.runpod.io/"
-      }
-    },
-    {
       "slug": "deepseek-com-seo-geo",
       "kind": "seo-geo",
       "target": "https://www.deepseek.com/",
@@ -95,22 +81,6 @@
         "slug": "deepseek-com-seo-geo",
         "kind": "seo-geo",
         "target": "https://www.deepseek.com/"
-      }
-    },
-    {
-      "slug": "ggml-org-llama-cpp-repo",
-      "kind": "github-repo",
-      "target": "ggml-org/llama.cpp",
-      "suggestedTitle": "llama.cpp 端侧与边缘推理引擎防套壳审计预热档案",
-      "recommendedProviderId": "hetzner",
-      "source": "seed",
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/ggml-org-llama-cpp-repo.json",
-      "lockedFields": {
-        "slug": "ggml-org-llama-cpp-repo",
-        "kind": "github-repo",
-        "target": "ggml-org/llama.cpp"
       }
     },
     {

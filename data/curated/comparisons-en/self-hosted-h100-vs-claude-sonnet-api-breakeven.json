@@ -1,0 +1,124 @@
+{
+  "slug": "self-hosted-h100-vs-claude-sonnet-api-breakeven",
+  "lang": "en",
+  "category": "self-host-vs-api",
+  "publishedAt": "2026-12-09",
+  "updatedAt": "2026-12-09",
+  "primaryProviders": [
+    "vastai",
+    "anthropic"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "h100_monthly",
+      "label": "1× H100 80GB On-Demand Monthly (730h)",
+      "value": 1642.5,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-h100-80gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "h100_hourly",
+      "label": "1× H100 80GB On-Demand Hourly",
+      "value": 2.25,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-h100-80gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "claude_sonnet_input_1m",
+      "label": "Claude Sonnet 4.6 Input Rate",
+      "value": 3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_sonnet_output_1m",
+      "label": "Claude Sonnet 4.6 Output Rate",
+      "value": 15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "outputPer1M"
+    }
+  ],
+  "title": "Self-Hosted 70B on One H100 vs Claude Sonnet 4.6 Breakeven",
+  "subtitle": "INT4 70B at concurrency 8 needs 68GB on a $2.25/hr Vast.ai H100 80GB against a $6.00 blended Sonnet rate",
+  "summary": "An INT4 70B workload at concurrency 8 needs 68GB of VRAM, which fits one 80GB H100. The lowest on-demand quote is $2.25/hr ($1,642.50/mo over 730 hours) on Vast.ai, so the one-GPU cluster is $2.25/hr and $1,642.50/mo. Claude Sonnet 4.6 lists $3.00/1M input and $15.00/1M output. The work-order blended API rate is $6.00/1M. Self-hosting breaks even at 273.75 million tokens per month, or 9.13 million tokens per day.",
+  "verdict": "Stay on Claude Sonnet 4.6 while traffic is below 9.13 million tokens per day. The blended rate is $6.00/1M, and the H100 still costs $1,642.50/mo when the queue is empty. Once the INT4 70B service clears 273.75 million tokens per month, the $2.25/hr Vast.ai H100 is the cheaper host for that 68GB working set. The API remains the right buy for bursty agent traffic that would leave an 80GB card idle.",
+  "takeaways": [
+    "INT4 70B at concurrency 8 needs 68GB, so one 80GB H100 covers the working set.",
+    "The Vast.ai on-demand floor is $2.25/hr ($1,642.50/mo). Claude Sonnet 4.6 lists $3.00/1M input and $15.00/1M output.",
+    "At the $6.00/1M blended rate, the payback line is 273.75 million tokens per month (9.13 million per day)."
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "1x H100 80GB",
+      "Claude Sonnet 4.6",
+      "Engineering Impact"
+    ],
+    "rows": [
+      [
+        "Capacity",
+        "80GB card, 68GB required",
+        "No GPU to size",
+        "The INT4 70B concurrency-8 set fits one H100"
+      ],
+      [
+        "On-Demand Compute",
+        "$2.25/hr ($1,642.50/mo)",
+        "Usage priced per token",
+        "The GPU bill is fixed for a 730-hour month"
+      ],
+      [
+        "Token Price",
+        "Marginal GPU power after rental",
+        "$3.00/1M in, $15.00/1M out",
+        "Work-order blend is $6.00 per million tokens"
+      ],
+      [
+        "Breakeven",
+        "273.75M tokens/month",
+        "9.13M tokens/day",
+        "API wins below that line. The card wins above it"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "One on-demand H100 80GB for a 730-hour month serving an INT4 70B model at concurrency 8, compared with Claude Sonnet 4.6 at the work-order 75/25 token blend.",
+    "highlights": [
+      "The cluster is one H100 80GB: $2.25/hr and $1,642.50/mo on Vast.ai, against a 68GB VRAM requirement.",
+      "Claude Sonnet 4.6 lists $3.00/1M input and $15.00/1M output. The blended rate is $6.00/1M.",
+      "Breakeven is 273.75 million tokens per month, which is 9.13 million tokens per day."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Keep Bursty Agent Traffic on Sonnet",
+      "audience": "Low-duty-cycle agent products",
+      "reason": "Below 9.13 million tokens per day, the $6.00/1M blended Claude Sonnet 4.6 rate stays under the $1,642.50 monthly cost of a dedicated H100 80GB.",
+      "providerId": "anthropic"
+    },
+    {
+      "title": "Rent the H100 Past 273.75M Tokens",
+      "audience": "Steady 70B serving teams",
+      "reason": "At $2.25/hr ($1,642.50/mo) on Vast.ai, one 80GB H100 covers the 68GB INT4 70B concurrency-8 footprint once volume clears 273.75 million tokens per month.",
+      "providerId": "vastai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does an INT4 70B model at concurrency 8 fit on one H100 80GB?",
+      "answer": "The work order estimates 68GB for that INT4 70B concurrency-8 set. The Vast.ai H100 quote is an 80GB card at $2.25/hr ($1,642.50/mo), so the working set fits on one GPU."
+    },
+    {
+      "question": "How is the 273.75 million token breakeven calculated?",
+      "answer": "The one-GPU month is $1,642.50. Claude Sonnet 4.6 lists $3.00/1M input and $15.00/1M output, and the work-order blend of those rates is $6.00/1M. Dividing the monthly rental by that blend produces 273.75 million tokens per month, or 9.13 million tokens per day."
+    }
+  ]
+}

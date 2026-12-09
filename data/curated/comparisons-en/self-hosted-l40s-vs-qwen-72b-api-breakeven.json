@@ -1,0 +1,124 @@
+{
+  "slug": "self-hosted-l40s-vs-qwen-72b-api-breakeven",
+  "lang": "en",
+  "category": "self-host-vs-api",
+  "publishedAt": "2026-12-09",
+  "updatedAt": "2026-12-09",
+  "primaryProviders": [
+    "vastai",
+    "together"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "l40s_monthly",
+      "label": "1× L40S On-Demand Monthly (730h)",
+      "value": 562.1,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-l40s-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "l40s_hourly",
+      "label": "1× L40S On-Demand Hourly",
+      "value": 0.77,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-l40s-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "qwen72b_input_1m",
+      "label": "Qwen 2.5 72B (Together) Input Rate",
+      "value": 1.2,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "qwen-2-5-72b-together",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "qwen72b_output_1m",
+      "label": "Qwen 2.5 72B (Together) Output Rate",
+      "value": 1.2,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "qwen-2-5-72b-together",
+      "field": "outputPer1M"
+    }
+  ],
+  "title": "Self-Hosted 32B on One L40S vs Qwen 2.5 72B API Breakeven",
+  "subtitle": "A 42.5GB INT4 32B workload on a $0.77/hr Vast.ai L40S versus Together Qwen 2.5 72B at a $1.20 blended rate",
+  "summary": "The self-host side is an INT4 32B workload at concurrency 8, which needs 42.5GB and fits one 48GB L40S. It is not a 72B weight on that card. The lowest on-demand L40S is $0.77/hr ($562.10/mo over 730 hours) on Vast.ai, so the one-GPU cluster is $0.77/hr and $562.10/mo. Qwen 2.5 72B on Together lists $1.20/1M input and $1.20/1M output. The work-order blended API rate is $1.20/1M. Self-hosting the 32B workload breaks even at 468.42 million tokens per month, or 15.61 million tokens per day, against that 72B API price.",
+  "verdict": "Call Together Qwen 2.5 72B while the 32B-equivalent traffic stays under 15.61 million tokens per day. The API is $1.20/1M on both input and output, and the L40S still costs $562.10/mo when it is idle. Once the INT4 32B service clears 468.42 million tokens per month, the $0.77/hr Vast.ai L40S is the cheaper place to run that 42.5GB workload. Do not read this breakeven as a claim that a 72B model fits in 48GB.",
+  "takeaways": [
+    "INT4 32B at concurrency 8 needs 42.5GB, which fits one 48GB L40S at $0.77/hr ($562.10/mo).",
+    "Qwen 2.5 72B on Together lists $1.20/1M input and $1.20/1M output. The blended rate is $1.20/1M.",
+    "The 32B card breaks even with that 72B API at 468.42 million tokens per month (15.61 million per day)."
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "1x L40S, 32B self-host",
+      "Qwen 2.5 72B API",
+      "Engineering Impact"
+    ],
+    "rows": [
+      [
+        "What Is Being Priced",
+        "INT4 32B, concurrency 8",
+        "Qwen 2.5 72B serverless",
+        "The GPU hosts 32B. The API serves 72B"
+      ],
+      [
+        "Capacity",
+        "48GB card, 42.5GB required",
+        "No GPU to size",
+        "The 32B set fits. A 72B weight is a different build"
+      ],
+      [
+        "Price",
+        "$0.77/hr ($562.10/mo)",
+        "$1.20/1M in and $1.20/1M out",
+        "Work-order blend is $1.20 per million tokens"
+      ],
+      [
+        "Breakeven",
+        "468.42M tokens/month",
+        "15.61M tokens/day",
+        "API wins below that line for this 32B workload"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "One on-demand L40S for a 730-hour month serving an INT4 32B model at concurrency 8, compared with Together Qwen 2.5 72B at the work-order 75/25 token blend.",
+    "highlights": [
+      "The cluster is one L40S: $0.77/hr and $562.10/mo on Vast.ai, against a 42.5GB VRAM requirement.",
+      "Qwen 2.5 72B on Together lists $1.20/1M input and $1.20/1M output. The blended rate is $1.20/1M.",
+      "Breakeven for the 32B workload is 468.42 million tokens per month, or 15.61 million tokens per day."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Buy Qwen 2.5 72B Below 15.61M Tokens/Day",
+      "audience": "Teams that need the 72B API",
+      "reason": "Below 15.61 million tokens per day, Together at $1.20/1M on input and output stays under the $562.10 monthly cost of a dedicated L40S running the 32B workload.",
+      "providerId": "together"
+    },
+    {
+      "title": "Self-Host the 32B Set on One L40S",
+      "audience": "Steady mid-size serving teams",
+      "reason": "At $0.77/hr ($562.10/mo) on Vast.ai, one 48GB L40S covers the 42.5GB INT4 32B concurrency-8 footprint once volume clears 468.42 million tokens per month.",
+      "providerId": "vastai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does this page say a 72B model fits on one L40S?",
+      "answer": "No. The self-host side is an INT4 32B model at concurrency 8, estimated at 42.5GB, on one 48GB L40S at $0.77/hr ($562.10/mo). Qwen 2.5 72B is the API price being compared, listed at $1.20/1M input and $1.20/1M output on Together."
+    },
+    {
+      "question": "Where does the 468.42 million token breakeven come from?",
+      "answer": "The one-GPU month is $562.10. The work-order blend of the $1.20/1M input and $1.20/1M output rates is $1.20/1M. Dividing $562.10 by that blend produces 468.42 million tokens per month, or 15.61 million tokens per day."
+    }
+  ]
+}

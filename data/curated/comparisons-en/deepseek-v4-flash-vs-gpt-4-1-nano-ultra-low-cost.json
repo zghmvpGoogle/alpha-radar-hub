@@ -1,0 +1,124 @@
+{
+  "slug": "deepseek-v4-flash-vs-gpt-4-1-nano-ultra-low-cost",
+  "lang": "en",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-09",
+  "updatedAt": "2026-12-09",
+  "primaryProviders": [
+    "openrouter",
+    "openai"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_v4_flash_input_1m",
+      "label": "DeepSeek V4 Flash (OpenRouter) Input Rate",
+      "value": 0.09,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "openrouter-deepseek-v4-flash",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_v4_flash_output_1m",
+      "label": "DeepSeek V4 Flash (OpenRouter) Output Rate",
+      "value": 0.18,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "openrouter-deepseek-v4-flash",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gpt41_nano_input_1m",
+      "label": "GPT-4.1 nano Input Rate",
+      "value": 0.1,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1-nano",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt41_nano_output_1m",
+      "label": "GPT-4.1 nano Output Rate",
+      "value": 0.4,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1-nano",
+      "field": "outputPer1M"
+    }
+  ],
+  "title": "DeepSeek V4 Flash vs GPT-4.1 nano Ultra-Low API Cost",
+  "subtitle": "200,000 requests a day, 1,000 input and 300 output tokens, 20% cache hit, priced from the live litellm snapshot",
+  "summary": "At the work-order mix of 200,000 req/day, 1000 in / 300 out tokens, 20% cache hit, DeepSeek V4 Flash on OpenRouter costs $777.60/mo and GPT-4.1 nano costs $1,230.00/mo. DeepSeek V4 Flash saves 36.78% ($452.40/mo). List rates are $0.09/1M input and $0.18/1M output for DeepSeek V4 Flash, against $0.10/1M input and $0.40/1M output for GPT-4.1 nano. Cache reads in the same snapshot are $0.018/1M for DeepSeek V4 Flash and $0.025/1M for GPT-4.1 nano.",
+  "verdict": "For this ultra-high-volume short mix, DeepSeek V4 Flash at $777.60/mo is the lower bill. GPT-4.1 nano is $1,230.00/mo because output is $0.40/1M versus $0.18/1M, while input is only $0.01/1M apart ($0.10 versus $0.09). The 20% cache hit applies to both and does not erase the $452.40 gap. Use GPT-4.1 nano when the OpenAI stack is the requirement. Use DeepSeek V4 Flash when the OpenRouter route is acceptable.",
+  "takeaways": [
+    "DeepSeek V4 Flash is $777.60/mo versus GPT-4.1 nano at $1,230.00/mo on 200,000 requests/day, a 36.78% savings.",
+    "Flash lists $0.09/1M input and $0.18/1M output. GPT-4.1 nano lists $0.10/1M input and $0.40/1M output.",
+    "Cache reads are $0.018/1M for DeepSeek V4 Flash and $0.025/1M for GPT-4.1 nano at a 20% cache hit."
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "DeepSeek V4 Flash",
+      "GPT-4.1 nano",
+      "Engineering Impact"
+    ],
+    "rows": [
+      [
+        "Input List Rate",
+        "$0.09/1M",
+        "$0.10/1M",
+        "Prompt list rates are $0.01/1M apart"
+      ],
+      [
+        "Output List Rate",
+        "$0.18/1M",
+        "$0.40/1M",
+        "Nano completions cost more per million tokens"
+      ],
+      [
+        "Cache Read Rate",
+        "$0.018/1M",
+        "$0.025/1M",
+        "Both cache rates sit well below list input"
+      ],
+      [
+        "Work-Order Month",
+        "$777.60",
+        "$1,230.00",
+        "Flash saves 36.78% ($452.40) on this mix"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "200,000 requests/day for 30 days, 1,000 input tokens and 300 output tokens, with a 20% cache hit on input.",
+    "highlights": [
+      "DeepSeek V4 Flash lands at $777.60/mo and GPT-4.1 nano at $1,230.00/mo, a 36.78% gap of $452.40.",
+      "List rates are $0.09/$0.18 per million for DeepSeek V4 Flash and $0.10/$0.40 per million for GPT-4.1 nano.",
+      "Snapshot cache reads are $0.018/1M for DeepSeek V4 Flash and $0.025/1M for GPT-4.1 nano."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Route Bulk Traffic through V4 Flash",
+      "audience": "Ultra-high-volume extraction jobs",
+      "reason": "On 200,000 requests/day with 1,000 input and 300 output tokens at a 20% cache hit, DeepSeek V4 Flash on OpenRouter is $777.60/mo versus $1,230.00/mo for GPT-4.1 nano.",
+      "providerId": "openrouter"
+    },
+    {
+      "title": "Keep GPT-4.1 nano Inside the OpenAI Stack",
+      "audience": "Teams standardized on OpenAI",
+      "reason": "GPT-4.1 nano lists $0.10/1M input and $0.40/1M output, with cache reads at $0.025/1M. The premium versus DeepSeek V4 Flash on this mix is $452.40/mo.",
+      "providerId": "openai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why is the savings 36.78% when the input rates are almost the same?",
+      "answer": "Input is $0.09/1M on DeepSeek V4 Flash and $0.10/1M on GPT-4.1 nano. Output is $0.18/1M versus $0.40/1M. On 300 output tokens per request, that output gap produces $777.60 versus $1,230.00 after the 20% cache hit, which is 36.78% or $452.40/mo."
+    },
+    {
+      "question": "Which cache-read rate does this comparison use?",
+      "answer": "The litellm snapshot lists cache reads at $0.018/1M for DeepSeek V4 Flash on OpenRouter and $0.025/1M for GPT-4.1 nano. Both monthly totals apply those rates to 20% of input tokens and the list output rate to every completion."
+    }
+  ]
+}

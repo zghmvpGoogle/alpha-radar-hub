@@ -1,0 +1,124 @@
+{
+  "slug": "gpt-4-1-mini-vs-gemini-2-5-flash-budget-api",
+  "lang": "en",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-09",
+  "updatedAt": "2026-12-09",
+  "primaryProviders": [
+    "openai",
+    "google"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "gpt41_mini_input_1m",
+      "label": "GPT-4.1 mini Input Rate",
+      "value": 0.4,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1-mini",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt41_mini_output_1m",
+      "label": "GPT-4.1 mini Output Rate",
+      "value": 1.6,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1-mini",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gemini_flash_input_1m",
+      "label": "Gemini 2.5 Flash Input Rate",
+      "value": 0.3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gemini_flash_output_1m",
+      "label": "Gemini 2.5 Flash Output Rate",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "outputPer1M"
+    }
+  ],
+  "title": "GPT-4.1 mini vs Gemini 2.5 Flash Budget API Bill",
+  "subtitle": "80,000 requests a day, 1,200 input and 400 output tokens, 35% cache hit, priced from the live litellm snapshot",
+  "summary": "At the work-order mix of 80,000 req/day, 1200 in / 400 out tokens, 35% cache hit, GPT-4.1 mini costs $2,385.60/mo and Gemini 2.5 Flash costs $2,991.84/mo. GPT-4.1 mini saves 20.26% ($606.24/mo). List rates are $0.40/1M input and $1.60/1M output for GPT-4.1 mini, against $0.30/1M input and $2.50/1M output for Gemini 2.5 Flash. Cache reads in the same snapshot are $0.10/1M for GPT-4.1 mini and $0.03/1M for Gemini 2.5 Flash.",
+  "verdict": "Route this short-answer mix to GPT-4.1 mini at $2,385.60/mo. Gemini 2.5 Flash is $2,991.84/mo here because output is $2.50/1M versus $1.60/1M, and that output gap outweighs Gemini's cheaper $0.30/1M input. Keep Gemini 2.5 Flash for prompts where the $0.30 input and $0.03 cache read dominate a very short completion. On this 1,200-in / 400-out mix, GPT-4.1 mini is lower by $606.24/mo.",
+  "takeaways": [
+    "GPT-4.1 mini is $2,385.60/mo versus Gemini 2.5 Flash at $2,991.84/mo on 80,000 requests/day, a 20.26% savings.",
+    "Gemini input is $0.30/1M versus $0.40/1M, but Gemini output is $2.50/1M versus $1.60/1M.",
+    "Cache reads are $0.10/1M on GPT-4.1 mini and $0.03/1M on Gemini 2.5 Flash, and the month applies a 35% cache hit."
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "GPT-4.1 mini",
+      "Gemini 2.5 Flash",
+      "Engineering Impact"
+    ],
+    "rows": [
+      [
+        "Input List Rate",
+        "$0.40/1M",
+        "$0.30/1M",
+        "Gemini prompt tokens are the cheaper list rate"
+      ],
+      [
+        "Output List Rate",
+        "$1.60/1M",
+        "$2.50/1M",
+        "Gemini completions cost more per million tokens"
+      ],
+      [
+        "Cache Read Rate",
+        "$0.10/1M",
+        "$0.03/1M",
+        "Both cache rates are below list input"
+      ],
+      [
+        "Work-Order Month",
+        "$2,385.60",
+        "$2,991.84",
+        "GPT-4.1 mini saves 20.26% ($606.24) on this mix"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "80,000 requests/day for 30 days, 1,200 input tokens and 400 output tokens, with a 35% cache hit on input.",
+    "highlights": [
+      "GPT-4.1 mini lands at $2,385.60/mo and Gemini 2.5 Flash at $2,991.84/mo, a 20.26% gap of $606.24.",
+      "List rates are $0.40/$1.60 per million for GPT-4.1 mini and $0.30/$2.50 per million for Gemini 2.5 Flash.",
+      "Snapshot cache reads are $0.10/1M for GPT-4.1 mini and $0.03/1M for Gemini 2.5 Flash."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Send This Mix to GPT-4.1 mini",
+      "audience": "High-QPS product backends",
+      "reason": "On 80,000 requests/day with 1,200 input and 400 output tokens at a 35% cache hit, GPT-4.1 mini is $2,385.60/mo versus $2,991.84/mo for Gemini 2.5 Flash.",
+      "providerId": "openai"
+    },
+    {
+      "title": "Keep Gemini Flash for Prompt-Heavy Turns",
+      "audience": "Long-context classification jobs",
+      "reason": "Gemini 2.5 Flash lists input at $0.30/1M and cache reads at $0.03/1M, below GPT-4.1 mini at $0.40 and $0.10. Switch only when output tokens stay small enough to beat the $2.50/1M completion rate.",
+      "providerId": "google"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why is Gemini 2.5 Flash more expensive here if its input rate is lower?",
+      "answer": "Input is $0.30/1M on Gemini versus $0.40/1M on GPT-4.1 mini, but output is $2.50/1M versus $1.60/1M. This mix sends 400 output tokens on every request. After the 35% cache hit, the work-order month is $2,991.84 for Gemini and $2,385.60 for GPT-4.1 mini."
+    },
+    {
+      "question": "Do the monthly totals include the 35% cache hit?",
+      "answer": "Yes. Cache reads are $0.10/1M for GPT-4.1 mini and $0.03/1M for Gemini 2.5 Flash. The $2,385.60 and $2,991.84 figures already apply that 35% hit to input and leave output at the list rate. The savings versus Gemini is 20.26%, or $606.24/mo."
+    }
+  ]
+}

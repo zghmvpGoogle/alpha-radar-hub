@@ -1,0 +1,111 @@
+{
+  "slug": "wrong-nebula-sculta-repo",
+  "kind": "github-repo",
+  "target": "wrong-nebula/sculta",
+  "title": "wrong-nebula/sculta 纯 Rust 3D 引擎防套壳预热审计",
+  "updatedAt": "2026-12-09",
+  "overallScore": 100,
+  "grade": "A+",
+  "summary": "wrong-nebula/sculta 实时审计为 14,138 Stars（日均 2211.86 Stars/天）、1,163 Forks、137 个开放 Issue，仓库年龄 6 天，最近推送 2026-12-08T22:08:35Z。主语言 Rust，协议 GPL-3.0，顶层 29 项。hasSourceDir、hasTests、hasBuildManifest、hasCiWorkflow、hasLicense 均为真，isDocsOnly 为假。防套壳风险 1/10（hardcore-alpha），综合分 100（A+）。仓库自述：A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server。同日快照中 Vast.ai 上 A100 80GB 竞价、RTX 3090 竞价与 RTX 3090 按需均为 $0.21/h（$153.3/月）。",
+  "highlights": [
+    "防套壳风险 1/10（hardcore-alpha）：综合分 100，主语言 Rust，GPL-3.0，顶层 29 项",
+    "实时快照：14,138 Stars，日均 2211.86，Forks 1,163，开放 Issue 137，年龄 6 天",
+    "信号：hasSourceDir、hasTests、hasBuildManifest、hasCiWorkflow、hasLicense 为真，isDocsOnly 为假",
+    "可选 GPU 锚点：Vast.ai A100 80GB 竞价、RTX 3090 竞价、RTX 3090 按需均为 $0.21/h（$153.3/月）"
+  ],
+  "recommendedProviderId": "vastai",
+  "auditPayload": {
+    "repo": "wrong-nebula/sculta",
+    "sourceUrl": "https://github.com/wrong-nebula/sculta",
+    "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+    "overallScore": 100,
+    "wrapperRiskScore": 1,
+    "verdictTag": "hardcore-alpha",
+    "stats": {
+      "stars": 14138,
+      "forks": 1163,
+      "openIssues": 137,
+      "ageDays": 6,
+      "starsPerDay": 2211.86,
+      "pushedAt": "2026-12-08T22:08:35Z"
+    },
+    "signals": {
+      "hasSourceDir": true,
+      "hasTests": true,
+      "hasBuildManifest": true,
+      "hasCiWorkflow": true,
+      "hasLicense": true,
+      "isDocsOnly": false,
+      "primaryLanguage": "Rust",
+      "license": "GPL-3.0",
+      "topLevelFilesCount": 29,
+      "topLevelSample": [
+        ".github",
+        ".gitignore",
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "Cargo.lock",
+        "Cargo.toml",
+        "Dockerfile",
+        "LICENSE",
+        "README.md",
+        "ROADMAP.md",
+        "SKILL.md",
+        "assets",
+        "bench",
+        "bin",
+        "clippy.toml",
+        "contribute",
+        "crates",
+        "docs",
+        "examples",
+        "grammar"
+      ]
+    },
+    "gpuRecommendations": [
+      {
+        "gpuModel": "A100 80GB",
+        "vramGb": 80,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.21,
+        "monthlyPriceUsd": 153.3,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.21,
+        "monthlyPriceUsd": 153.3,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.21,
+        "monthlyPriceUsd": 153.3,
+        "outboundUrl": "https://cloud.vast.ai/"
+      }
+    ]
+  },
+  "remediationTemplates": {
+    "upstreamUrl": "https://github.com/wrong-nebula/sculta",
+    "recommendedGpu": "Optional capacity from the live snapshot: Vast.ai A100 80GB spot, RTX 3090 spot, and RTX 3090 on-demand are each $0.21/h ($153.3/mo).",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "sculta",
+      "codeRepository": "https://github.com/wrong-nebula/sculta",
+      "programmingLanguage": "Rust",
+      "license": "GPL-3.0",
+      "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server"
+    }
+  }
+}

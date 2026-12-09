@@ -1,0 +1,124 @@
+{
+  "slug": "self-hosted-rtx-4090-vs-deepseek-v3-api-breakeven",
+  "lang": "en",
+  "category": "self-host-vs-api",
+  "publishedAt": "2026-12-09",
+  "updatedAt": "2026-12-09",
+  "primaryProviders": [
+    "vastai",
+    "deepseek"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "rtx4090_monthly",
+      "label": "1× RTX 4090 On-Demand Monthly (730h)",
+      "value": 240.9,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-4090-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "rtx4090_hourly",
+      "label": "1× RTX 4090 On-Demand Hourly",
+      "value": 0.33,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-4090-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "deepseek_v3_input_1m",
+      "label": "DeepSeek V3 (Chat) Input Rate",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_v3_output_1m",
+      "label": "DeepSeek V3 (Chat) Output Rate",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "outputPer1M"
+    }
+  ],
+  "title": "Self-Hosted 14B on RTX 4090 vs DeepSeek V3 API Breakeven",
+  "subtitle": "INT4 14B at concurrency 4 needs 19.6GB and fits a $0.33/hr Vast.ai RTX 4090 against a $0.32 blended DeepSeek V3 rate",
+  "summary": "An INT4 14B workload at concurrency 4 needs 19.6GB of VRAM, which fits one 24GB RTX 4090. The lowest on-demand quote is $0.33/hr ($240.90/mo over 730 hours) on Vast.ai, so the one-GPU cluster is $0.33/hr and $240.90/mo. DeepSeek V3 (Chat) lists $0.28/1M input and $0.42/1M output. The work-order blended API rate is $0.32/1M. Self-hosting breaks even at 752.81 million tokens per month, or 25.09 million tokens per day.",
+  "verdict": "Stay on the DeepSeek V3 API while sustained traffic is below 25.09 million tokens per day. The blended rate is $0.32/1M, and the dedicated RTX 4090 still costs $240.90/mo whether the card is busy or idle. Once volume clears 752.81 million tokens per month, the $0.33/hr Vast.ai card is the cheaper way to serve that 19.6GB INT4 14B workload. Below that line, the API avoids paying for an idle 24GB GPU.",
+  "takeaways": [
+    "INT4 14B at concurrency 4 needs 19.6GB, so one 24GB RTX 4090 covers the working set.",
+    "The Vast.ai on-demand floor is $0.33/hr ($240.90/mo). DeepSeek V3 lists $0.28/1M input and $0.42/1M output.",
+    "At the $0.32/1M blended rate, the payback line is 752.81 million tokens per month (25.09 million per day)."
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "1x RTX 4090",
+      "DeepSeek V3 API",
+      "Engineering Impact"
+    ],
+    "rows": [
+      [
+        "Capacity",
+        "24GB card, 19.6GB required",
+        "No GPU to size",
+        "The INT4 14B concurrency-4 set fits one 4090"
+      ],
+      [
+        "On-Demand Compute",
+        "$0.33/hr ($240.90/mo)",
+        "Usage priced per token",
+        "The GPU bill is fixed for a 730-hour month"
+      ],
+      [
+        "Token Price",
+        "Marginal GPU power after rental",
+        "$0.28/1M in, $0.42/1M out",
+        "Work-order blend is $0.32 per million tokens"
+      ],
+      [
+        "Breakeven",
+        "752.81M tokens/month",
+        "25.09M tokens/day",
+        "API wins below that line. The card wins above it"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "One on-demand RTX 4090 for a 730-hour month serving an INT4 14B model at concurrency 4, compared with DeepSeek V3 at the work-order 75/25 token blend.",
+    "highlights": [
+      "The cluster is one card: $0.33/hr and $240.90/mo on Vast.ai, against a 19.6GB VRAM requirement.",
+      "DeepSeek V3 (Chat) lists $0.28/1M input and $0.42/1M output. The blended rate is $0.32/1M.",
+      "Breakeven is 752.81 million tokens per month, which is 25.09 million tokens per day."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Keep Burst Traffic on DeepSeek V3",
+      "audience": "Spiky product workloads",
+      "reason": "Below 25.09 million tokens per day, the $0.32/1M blended DeepSeek V3 rate stays under the $240.90 monthly cost of a dedicated RTX 4090.",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "Rent the RTX 4090 Past 752.81M Tokens",
+      "audience": "Steady 14B serving teams",
+      "reason": "At $0.33/hr ($240.90/mo) on Vast.ai, one 24GB RTX 4090 covers the 19.6GB INT4 14B concurrency-4 footprint once volume clears 752.81 million tokens per month.",
+      "providerId": "vastai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does an INT4 14B model at concurrency 4 fit on one RTX 4090?",
+      "answer": "The work order estimates 19.6GB for that INT4 14B concurrency-4 set. The Vast.ai RTX 4090 quote is a 24GB card at $0.33/hr ($240.90/mo), so the working set fits on one GPU."
+    },
+    {
+      "question": "How is the 752.81 million token breakeven calculated?",
+      "answer": "The one-GPU month is $240.90. DeepSeek V3 lists $0.28/1M input and $0.42/1M output, and the work-order blend of those rates is $0.32/1M. Dividing the monthly rental by that blend produces 752.81 million tokens per month, or 25.09 million tokens per day."
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "slug": "deepseek-com-seo-geo",
+  "kind": "seo-geo",
+  "target": "https://www.deepseek.com/",
+  "title": "DeepSeek 官网 AI-SEO 与 GEO 预热体检",
+  "updatedAt": "2026-12-09",
+  "overallScore": 45,
+  "grade": "D",
+  "summary": "DeepSeek 官网本次预热体检返回 HTTP 200，最终地址 https://www.deepseek.com/，综合得分 45/100（D）。/llms.txt 未提供（0 字节，清单分 0/30），llms-full.txt 未检测到。robots.txt 允许 6 类爬虫、拦截 0、已声明 Sitemap，爬虫分 20/20。落地页有效 JSON-LD 为 0，结构化数据 0/20。技术 SEO 25/30：标题 15 字符、描述 106 字符、H1 数量 1、canonical 已设置，Open Graph 与 Twitter Card 齐备，可见正文约 86 词。",
+  "highlights": [
+    "AI 清单 0/30：/llms.txt 为 0 字节，llms-full.txt 未检测到",
+    "爬虫策略 20/20：robots.txt 允许 6、拦截 0，并声明 Sitemap",
+    "结构化数据 0/20：有效 JSON-LD 0 个；技术 SEO 25/30，标题 15 字符，正文约 86 词"
+  ],
+  "recommendedProviderId": "deepseek",
+  "auditPayload": {
+    "targetUrl": "https://www.deepseek.com/",
+    "finalUrl": "https://www.deepseek.com/",
+    "httpStatus": 200,
+    "overallScore": 45,
+    "grade": "D",
+    "categoryScores": {
+      "llmsManifest": {
+        "score": 0,
+        "max": 30
+      },
+      "aiCrawlers": {
+        "score": 20,
+        "max": 20
+      },
+      "structuredData": {
+        "score": 0,
+        "max": 20
+      },
+      "technicalSeo": {
+        "score": 25,
+        "max": 30
+      }
+    },
+    "signals": {
+      "isHttps": true,
+      "title": "DeepSeek | 深度求索",
+      "titleLength": 15,
+      "description": "深度求索（DeepSeek），探索未至之境。专注于研究世界领先的通用人工智能底层模型与技术，开源 DeepSeek-V4、DeepSeek-R1 等前沿大模型。和 DeepSeek AI 对话，轻松接入 API。",
+      "descriptionLength": 106,
+      "canonical": "https://www.deepseek.com/",
+      "h1Count": 1,
+      "h1Text": "探索未至之境",
+      "hasOpenGraph": true,
+      "hasOgImage": true,
+      "hasTwitterCard": true,
+      "wordCount": 86,
+      "llmsTxt": {
+        "present": false,
+        "bytes": 0,
+        "hasH1": false,
+        "hasBlockquote": false,
+        "h2Count": 0,
+        "describedLinkCount": 0,
+        "url": "https://www.deepseek.com/llms.txt"
+      },
+      "hasLlmsFull": false,
+      "robotsTxt": {
+        "present": true,
+        "hasSitemap": true,
+        "crawlerStatus": {
+          "GPTBot": "allowed",
+          "OAI-SearchBot": "allowed",
+          "ClaudeBot": "allowed",
+          "PerplexityBot": "allowed",
+          "Google-Extended": "allowed",
+          "CCBot": "allowed"
+        },
+        "allowedCount": 6,
+        "blockedCount": 0,
+        "url": "https://www.deepseek.com/robots.txt"
+      },
+      "jsonLd": {
+        "validCount": 0,
+        "invalidCount": 0,
+        "types": []
+      }
+    },
+    "issues": [
+      {
+        "severity": "high",
+        "area": "llms.txt",
+        "message": "Missing /llms.txt manifest — AI search engines lack a curated citation index."
+      },
+      {
+        "severity": "high",
+        "area": "json-ld",
+        "message": "No valid Schema.org JSON-LD structured data found on landing page."
+      }
+    ]
+  },
+  "remediationTemplates": {
+    "llmsTxt": "# DeepSeek\n\n> 深度求索（DeepSeek），探索未至之境。专注于研究世界领先的通用人工智能底层模型与技术，开源 DeepSeek-V4、DeepSeek-R1 等前沿大模型。和 DeepSeek AI 对话，轻松接入 API。\n\n## Core Pages\n- [Homepage](https://www.deepseek.com/): Primary product overview and entry point.\n- [Documentation & Pricing](https://www.deepseek.com/): Key features, API specs, and verified facts.\n\n## Machine-Readable Resources\n- [Sitemap](https://www.deepseek.com/sitemap.xml): Canonical index of all public URLs.\n- [Robots Policy](https://www.deepseek.com/robots.txt): Explicit crawler permissions for AI search engines.",
+    "robotsTxt": "Already AI-crawler friendly.",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "DeepSeek",
+          "url": "https://www.deepseek.com",
+          "description": "深度求索（DeepSeek），探索未至之境。专注于研究世界领先的通用人工智能底层模型与技术，开源 DeepSeek-V4、DeepSeek-R1 等前沿大模型。和 DeepSeek AI 对话，轻松接入 API。"
+        },
+        {
+          "@type": "WebSite",
+          "name": "DeepSeek",
+          "url": "https://www.deepseek.com/",
+          "description": "深度求索（DeepSeek），探索未至之境。专注于研究世界领先的通用人工智能底层模型与技术，开源 DeepSeek-V4、DeepSeek-R1 等前沿大模型。和 DeepSeek AI 对话，轻松接入 API。"
+        }
+      ]
+    },
+    "metaTagsPatch": "title: DeepSeek — Verified AI Reference & Developer Guide\nmeta[name=\"description\"]: 深度求索（DeepSeek），探索未至之境。专注于研究世界领先的通用人工智能底层模型与技术，开源 DeepSeek-V4、DeepSeek-R1 等前沿大模型。和 DeepSeek AI 对话，轻松接入 API。\nlink[rel=\"canonical\"]: https://www.deepseek.com/\nmeta[property=\"og:title\"]: DeepSeek\nmeta[property=\"og:url\"]: https://www.deepseek.com/"
+  }
+}

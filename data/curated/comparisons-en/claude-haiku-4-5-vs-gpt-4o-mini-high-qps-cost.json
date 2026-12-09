@@ -1,0 +1,124 @@
+{
+  "slug": "claude-haiku-4-5-vs-gpt-4o-mini-high-qps-cost",
+  "lang": "en",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-09",
+  "updatedAt": "2026-12-09",
+  "primaryProviders": [
+    "anthropic",
+    "openai"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "claude_haiku_input_1m",
+      "label": "Claude Haiku 4.5 Input Rate",
+      "value": 1,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-haiku-4-5",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_haiku_output_1m",
+      "label": "Claude Haiku 4.5 Output Rate",
+      "value": 5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-haiku-4-5",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gpt4o_mini_input_1m",
+      "label": "GPT-4o mini Input Rate",
+      "value": 0.15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o-mini",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt4o_mini_output_1m",
+      "label": "GPT-4o mini Output Rate",
+      "value": 0.6,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o-mini",
+      "field": "outputPer1M"
+    }
+  ],
+  "title": "Claude Haiku 4.5 vs GPT-4o mini High-QPS API Cost",
+  "subtitle": "100,000 requests a day, 800 input and 250 output tokens, 30% cache hit, priced from the live litellm snapshot",
+  "summary": "At the work-order mix of 100,000 req/day, 800 in / 250 out tokens, 30% cache hit, Claude Haiku 4.5 costs $5,502.00/mo and GPT-4o mini costs $756.00/mo. GPT-4o mini saves 86.26% ($4,746.00/mo). List rates are $1.00/1M input and $5.00/1M output for Claude Haiku 4.5, against $0.15/1M input and $0.60/1M output for GPT-4o mini. Cache reads in the same snapshot are $0.10/1M for Haiku and $0.075/1M for GPT-4o mini.",
+  "verdict": "Put this high-QPS short-turn traffic on GPT-4o mini at $756.00/mo. Claude Haiku 4.5 is $5,502.00/mo on the same 100,000 requests/day because both input ($1.00/1M) and output ($5.00/1M) sit far above GPT-4o mini ($0.15/1M and $0.60/1M). A 30% cache hit does not close a gap that large. Keep Haiku for turns that need its instruction following, and default the commodity path to GPT-4o mini.",
+  "takeaways": [
+    "GPT-4o mini is $756.00/mo versus Claude Haiku 4.5 at $5,502.00/mo on 100,000 requests/day, an 86.26% savings.",
+    "Haiku lists $1.00/1M input and $5.00/1M output. GPT-4o mini lists $0.15/1M input and $0.60/1M output.",
+    "Cache reads are $0.10/1M for Haiku and $0.075/1M for GPT-4o mini. The month already applies a 30% cache hit."
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "Claude Haiku 4.5",
+      "GPT-4o mini",
+      "Engineering Impact"
+    ],
+    "rows": [
+      [
+        "Input List Rate",
+        "$1.00/1M",
+        "$0.15/1M",
+        "GPT-4o mini prompt tokens are far cheaper"
+      ],
+      [
+        "Output List Rate",
+        "$5.00/1M",
+        "$0.60/1M",
+        "Haiku completions are the expensive line"
+      ],
+      [
+        "Cache Read Rate",
+        "$0.10/1M",
+        "$0.075/1M",
+        "Cache narrows input only"
+      ],
+      [
+        "Work-Order Month",
+        "$5,502.00",
+        "$756.00",
+        "GPT-4o mini saves 86.26% ($4,746.00) on this mix"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "100,000 requests/day for 30 days, 800 input tokens and 250 output tokens, with a 30% cache hit on input.",
+    "highlights": [
+      "Claude Haiku 4.5 lands at $5,502.00/mo and GPT-4o mini at $756.00/mo, an 86.26% gap of $4,746.00.",
+      "List rates are $1.00/$5.00 per million for Haiku and $0.15/$0.60 per million for GPT-4o mini.",
+      "Snapshot cache reads are $0.10/1M for Haiku and $0.075/1M for GPT-4o mini."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default High QPS to GPT-4o mini",
+      "audience": "Classification and routing services",
+      "reason": "On 100,000 requests/day with 800 input and 250 output tokens at a 30% cache hit, GPT-4o mini is $756.00/mo versus $5,502.00/mo for Claude Haiku 4.5.",
+      "providerId": "openai"
+    },
+    {
+      "title": "Reserve Haiku for Harder Short Turns",
+      "audience": "Teams that need Claude behavior",
+      "reason": "Claude Haiku 4.5 lists $1.00/1M input and $5.00/1M output, with cache reads at $0.10/1M. Use it when the $4,746.00 monthly premium over GPT-4o mini buys a measurable quality win.",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does a 30% cache hit make Claude Haiku 4.5 competitive at this QPS?",
+      "answer": "No. Cache reads are $0.10/1M on Haiku and $0.075/1M on GPT-4o mini, and the work-order month already applies the 30% hit. Haiku is still $5,502.00 versus $756.00, an 86.26% difference, because output stays at $5.00/1M versus $0.60/1M."
+    },
+    {
+      "question": "Which rate drives the $4,746 monthly gap?",
+      "answer": "Both sides of the Haiku list are higher: $1.00/1M input versus $0.15/1M, and $5.00/1M output versus $0.60/1M. On 100,000 requests/day of 800 input and 250 output tokens, those list rates produce $5,502.00 for Haiku and $756.00 for GPT-4o mini."
+    }
+  ]
+}

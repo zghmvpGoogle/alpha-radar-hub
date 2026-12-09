@@ -1,0 +1,142 @@
+{
+  "slug": "rtx-a6000-vs-l40s-48gb-workstation-cloud",
+  "lang": "en",
+  "category": "gpu-vs-gpu",
+  "publishedAt": "2026-12-09",
+  "updatedAt": "2026-12-09",
+  "primaryProviders": [
+    "vastai",
+    "aws"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "a6000_ondemand_hourly",
+      "label": "RTX A6000 Lowest On-Demand Hourly",
+      "value": 0.75,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-a6000-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a6000_ondemand_monthly",
+      "label": "RTX A6000 On-Demand Monthly (730h)",
+      "value": 547.5,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-a6000-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "l40s_ondemand_hourly",
+      "label": "L40S Lowest On-Demand Hourly",
+      "value": 0.77,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-l40s-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "l40s_ondemand_monthly",
+      "label": "L40S On-Demand Monthly (730h)",
+      "value": 562.1,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-l40s-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "a6000_spot_hourly",
+      "label": "RTX A6000 Lowest Spot Hourly",
+      "value": 0.48,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "verda-rtx-a6000-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "l40s_spot_hourly",
+      "label": "L40S Lowest Spot Hourly",
+      "value": 0.65,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "aws-l40s-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "title": "RTX A6000 vs L40S 48GB Workstation Cloud Pricing",
+  "subtitle": "Same 48GB class on the 2026-12-09 snapshot: Vast.ai on-demand at $0.75/hr versus $0.77/hr, plus Verda and AWS spot floors",
+  "summary": "In the 2026-12-09 gpuhunt snapshot, the lowest on-demand RTX A6000 is $0.75/hr ($547.50/mo over 730 hours) on Vast.ai, and the lowest on-demand L40S is $0.77/hr ($562.10/mo) on Vast.ai. Both cards are 48GB, so this is a same-VRAM comparison. The hourly ratio is 1.03 and the monthly gap is $14.60. The work order rounds both cards to $0.02 per GB-hour. Spot floors are $0.48/hr for the A6000 on Verda (36% under its on-demand rate) and $0.65/hr for the L40S on AWS.",
+  "verdict": "Choose the RTX A6000 at $0.75/hr ($547.50/mo) when a 48GB workstation card is enough and the $14.60 monthly gap matters. Choose the L40S at $0.77/hr ($562.10/mo) when the job wants the Ada datacenter board in the same 48GB class. The on-demand premium is 1.03x. Use the $0.48/hr Verda A6000 spot quote, a 36% discount versus $0.75/hr, for interruptible workstation jobs, and keep the $0.65/hr AWS L40S spot quote for checkpointed batch work.",
+  "takeaways": [
+    "On-demand L40S ($0.77/hr, $562.10/mo) costs 1.03x the RTX A6000 ($0.75/hr, $547.50/mo), a $14.60 monthly gap.",
+    "Both 48GB cards round to $0.02 per GB-hour, so the premium is board class rather than extra VRAM.",
+    "Verda A6000 spot is $0.48/hr, 36% under the $0.75/hr on-demand floor. AWS L40S spot is $0.65/hr."
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "RTX A6000 48GB",
+      "L40S 48GB",
+      "Engineering Impact"
+    ],
+    "rows": [
+      [
+        "Lowest On-Demand Rate",
+        "$0.75/hr (Vast.ai)",
+        "$0.77/hr (Vast.ai)",
+        "L40S carries a 1.03x hourly premium"
+      ],
+      [
+        "730-Hour Monthly Cost",
+        "$547.50/mo",
+        "$562.10/mo",
+        "L40S adds $14.60/mo per card at the same 48GB"
+      ],
+      [
+        "Lowest Spot Rate",
+        "$0.48/hr (Verda)",
+        "$0.65/hr (AWS)",
+        "A6000 spot is 36% under its $0.75/hr on-demand rate"
+      ],
+      [
+        "VRAM Cost Efficiency",
+        "$0.02 / GB-hr (48GB)",
+        "$0.02 / GB-hr (48GB)",
+        "Rounded unit memory cost matches on both 48GB boards"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "Single 48GB GPU, continuous 730-hour month at the lowest live on-demand quote, with spot shown as the interruptible alternative.",
+    "highlights": [
+      "Full-month on-demand rental is $547.50 on an RTX A6000 versus $562.10 on an L40S (hourly ratio 1.03).",
+      "The work order rounds both $0.75/48GB and $0.77/48GB to $0.02 per GB-hour.",
+      "A6000 spot at $0.48/hr on Verda is 36% under the $0.75/hr Vast.ai on-demand floor. L40S spot is $0.65/hr on AWS."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default the 48GB Seat to RTX A6000",
+      "audience": "Workstation and fine-tune teams",
+      "reason": "At $0.75/hr ($547.50/mo) on Vast.ai, the RTX A6000 matches the L40S at 48GB and avoids the extra $14.60/mo. The Verda spot floor is $0.48/hr, 36% under on-demand.",
+      "providerId": "vastai"
+    },
+    {
+      "title": "Pay the 1.03x Premium for L40S Ada",
+      "audience": "Datacenter inference pools",
+      "reason": "The verified L40S on-demand floor is $0.77/hr ($562.10/mo) on Vast.ai. Use that Ada 48GB board when the software stack expects it, and keep the AWS spot quote at $0.65/hr for checkpointed jobs.",
+      "providerId": "aws"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is the L40S worth 1.03x the RTX A6000 when both cards are 48GB?",
+      "answer": "The capacity is the same 48GB class, and both cards round to $0.02 per GB-hour. The L40S costs $14.60 more per month ($562.10 versus $547.50). Pay that premium for the Ada datacenter board. If the workload already runs on an RTX A6000, the $0.75/hr Vast.ai quote is the lower bill."
+    },
+    {
+      "question": "Should a production endpoint use the $0.48/hr A6000 spot quote?",
+      "answer": "That Verda spot price is 36% under the $0.75/hr on-demand A6000. The discount is real and the interruption risk is real. Keep latency-sensitive APIs on the $0.75/hr A6000 or the $0.77/hr L40S, and use the $0.48/hr and $0.65/hr spot quotes for checkpointed scoring and offline generation."
+    }
+  ]
+}

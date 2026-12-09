@@ -1,0 +1,124 @@
+{
+  "slug": "gemini-2-5-pro-vs-claude-opus-4-6-frontier-api",
+  "lang": "en",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-09",
+  "updatedAt": "2026-12-09",
+  "primaryProviders": [
+    "google",
+    "anthropic"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "gemini_pro_input_1m",
+      "label": "Gemini 2.5 Pro Input Rate",
+      "value": 1.25,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-pro",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gemini_pro_output_1m",
+      "label": "Gemini 2.5 Pro Output Rate",
+      "value": 10,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-pro",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "claude_opus_input_1m",
+      "label": "Claude Opus 4.6 Input Rate",
+      "value": 5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-opus-4-6",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_opus_output_1m",
+      "label": "Claude Opus 4.6 Output Rate",
+      "value": 25,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-opus-4-6",
+      "field": "outputPer1M"
+    }
+  ],
+  "title": "Gemini 2.5 Pro vs Claude Opus 4.6 Frontier API Bill",
+  "subtitle": "5,000 requests a day, 5,000 input and 1,200 output tokens, 40% cache hit, priced from the live litellm snapshot",
+  "summary": "At the work-order mix of 5,000 req/day, 5000 in / 1200 out tokens, 40% cache hit, Gemini 2.5 Pro costs $2,400.00/mo and Claude Opus 4.6 costs $6,900.00/mo. Gemini saves 65.22% ($4,500.00/mo). List rates are $1.25/1M input and $10.00/1M output for Gemini 2.5 Pro, against $5.00/1M input and $25.00/1M output for Claude Opus 4.6. Cache reads in the same snapshot are $0.125/1M for Gemini 2.5 Pro and $0.50/1M for Claude Opus 4.6.",
+  "verdict": "Route this long-context frontier mix to Gemini 2.5 Pro at $2,400.00/mo unless a turn specifically needs Claude Opus 4.6. Opus is $6,900.00/mo on the same 5,000 requests/day because input is $5.00/1M versus $1.25/1M and output is $25.00/1M versus $10.00/1M. The 40% cache hit lowers prompt cost on both models and still leaves a $4,500.00 gap. Keep Opus for the minority of tasks where that premium is the product requirement.",
+  "takeaways": [
+    "Gemini 2.5 Pro is $2,400.00/mo versus Claude Opus 4.6 at $6,900.00/mo on 5,000 requests/day, a 65.22% savings.",
+    "Opus lists $5.00/1M input and $25.00/1M output. Gemini 2.5 Pro lists $1.25/1M input and $10.00/1M output.",
+    "Cache reads are $0.125/1M for Gemini 2.5 Pro and $0.50/1M for Opus. The month already applies a 40% cache hit."
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "Gemini 2.5 Pro",
+      "Claude Opus 4.6",
+      "Engineering Impact"
+    ],
+    "rows": [
+      [
+        "Input List Rate",
+        "$1.25/1M",
+        "$5.00/1M",
+        "Opus prompt tokens cost 4x the Gemini list rate"
+      ],
+      [
+        "Output List Rate",
+        "$10.00/1M",
+        "$25.00/1M",
+        "Opus completions are the larger line item"
+      ],
+      [
+        "Cache Read Rate",
+        "$0.125/1M",
+        "$0.50/1M",
+        "Both cache rates are 10% of list input"
+      ],
+      [
+        "Work-Order Month",
+        "$2,400.00",
+        "$6,900.00",
+        "Gemini saves 65.22% ($4,500.00) on this mix"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "5,000 requests/day for 30 days, 5,000 input tokens and 1,200 output tokens, with a 40% cache hit on input.",
+    "highlights": [
+      "Gemini 2.5 Pro lands at $2,400.00/mo and Claude Opus 4.6 at $6,900.00/mo, a 65.22% gap of $4,500.00.",
+      "List rates are $1.25/$10.00 per million for Gemini 2.5 Pro and $5.00/$25.00 per million for Opus.",
+      "Snapshot cache reads are $0.125/1M for Gemini 2.5 Pro and $0.50/1M for Claude Opus 4.6."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default Frontier Volume to Gemini 2.5 Pro",
+      "audience": "Long-context product features",
+      "reason": "On 5,000 requests/day with 5,000 input and 1,200 output tokens at a 40% cache hit, Gemini 2.5 Pro is $2,400.00/mo versus $6,900.00/mo for Claude Opus 4.6.",
+      "providerId": "google"
+    },
+    {
+      "title": "Escalate Only the Hard Turns to Opus",
+      "audience": "Quality-gated agent loops",
+      "reason": "Claude Opus 4.6 lists $5.00/1M input and $25.00/1M output, with cache reads at $0.50/1M. Pay the $4,500.00 monthly premium only when that model is required for the turn.",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why does cache not close the gap between Gemini 2.5 Pro and Claude Opus 4.6?",
+      "answer": "Cache reads are $0.125/1M on Gemini and $0.50/1M on Opus, and the $2,400.00 and $6,900.00 totals already include the 40% hit. Output is uncached at $10.00/1M versus $25.00/1M, and the uncached share of input is still $1.25/1M versus $5.00/1M."
+    },
+    {
+      "question": "Is the 65.22% savings specific to this request shape?",
+      "answer": "Yes. It is the work-order result for 5,000 requests/day, 5,000 input tokens, 1,200 output tokens, and a 40% cache hit. That shape bills $2,400.00 on Gemini 2.5 Pro and $6,900.00 on Claude Opus 4.6, a $4,500.00 difference."
+    }
+  ]
+}
