@@ -1,0 +1,95 @@
+{
+  "slug": "mistral-large-vs-gpt-4-1-enterprise-api-bill",
+  "lang": "en",
+  "title": "Mistral Large vs GPT-4.1 Enterprise API Bill",
+  "subtitle": "Snapshot rates for 25,000 requests a day with 2500 input tokens, 600 output tokens, and 30 percent cache hits",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-09",
+  "updatedAt": "2026-12-09",
+  "summary": "In the current catalog snapshot, Mistral Large is $0.7 per 1M input tokens and $2.1 per 1M output tokens. GPT-4.1 is $2 per 1M input tokens and $8 per 1M output tokens. The derived scenario is 25,000 requests a day, 2500 input tokens and 600 output tokens each, with a 30 percent cache hit. That sheet prices Mistral Large at $1903.12 per month and GPT-4.1 at $6506.25 per month, a savings of 70.75 percent on the Mistral Large side.",
+  "verdict": "For this enterprise mix, Mistral Large is the cheaper default. The monthly gap is $1903.12 versus $6506.25, which the derived sheet calls 70.75 percent. GPT-4.1's output rate of $8 per 1M tokens, against Mistral Large at $2.1, does most of the damage once each call emits 600 tokens. Keep GPT-4.1 only for calls your evals show it must handle, and route the rest of this 25,000-request day to Mistral Large. If cache hits fall below the assumed 30 percent, both bills rise above these derived totals.",
+  "takeaways": [
+    "Mistral Large is $0.7 per 1M input tokens and $2.1 per 1M output tokens; GPT-4.1 is $2 and $8 on the same fields.",
+    "At 25,000 requests a day, 2500 in and 600 out, with 30 percent cache hits, the derived bills are $1903.12 and $6506.25.",
+    "The derived savings for choosing Mistral Large in that scenario is 70.75 percent."
+  ],
+  "primaryProviders": ["mistral", "openai"],
+  "verifiedMetrics": [
+    {
+      "key": "mistral_large_input_1m",
+      "label": "Mistral Large Input Rate",
+      "value": 0.7,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "mistral-large",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "mistral_large_output_1m",
+      "label": "Mistral Large Output Rate",
+      "value": 2.1,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "mistral-large",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gpt41_input_1m",
+      "label": "GPT-4.1 Input Rate",
+      "value": 2,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt41_output_1m",
+      "label": "GPT-4.1 Output Rate",
+      "value": 8,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["Metric", "Mistral Large", "GPT-4.1", "Engineering impact"],
+    "rows": [
+      ["Input rate", "$0.7 per 1M", "$2 per 1M", "GPT-4.1 input is the higher of the two snapshot rates"],
+      ["Output rate", "$2.1 per 1M", "$8 per 1M", "Output rate drives the monthly gap at 600 tokens per call"],
+      ["Derived monthly bill", "$1903.12", "$6506.25", "Mistral Large saves 70.75 percent in this sheet"],
+      ["Scenario", "25,000 req/day", "25,000 req/day", "2500 input tokens, 600 output tokens, 30 percent cache hits"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "25,000 requests a day, 2500 input tokens and 600 output tokens, with 30 percent cache hits.",
+    "highlights": [
+      "The derived monthly bill is $1903.12 for Mistral Large and $6506.25 for GPT-4.1.",
+      "Savings of 70.75 percent sit on top of input rates $0.7 versus $2 and output rates $2.1 versus $8."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default this mix to Mistral Large",
+      "audience": "High-volume enterprise routing",
+      "reason": "At 25,000 requests a day with 2500 input tokens and 600 output tokens, the derived Mistral Large bill is $1903.12, against $6506.25 for GPT-4.1.",
+      "providerId": "mistral"
+    },
+    {
+      "title": "Keep GPT-4.1 for gated calls",
+      "audience": "Evals that still require GPT-4.1",
+      "reason": "GPT-4.1 output is $8 per 1M tokens. Leave it on the calls your evals require, and do not send the whole 25,000-request day through that rate.",
+      "providerId": "openai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why is the monthly gap wider than the input-rate gap?",
+      "answer": "Each request emits 600 output tokens. Mistral Large charges $2.1 per 1M output tokens and GPT-4.1 charges $8. Input is $0.7 versus $2. The derived sheet turns that mix into $1903.12 versus $6506.25."
+    },
+    {
+      "question": "What happens if cache hits miss the 30 percent assumption?",
+      "answer": "Both derived totals, $1903.12 and $6506.25, assume a 30 percent cache hit. A lower hit rate pushes both bills above those figures, and the $8 output rate moves the GPT-4.1 side faster."
+    }
+  ]
+}

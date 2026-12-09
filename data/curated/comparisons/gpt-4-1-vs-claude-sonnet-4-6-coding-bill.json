@@ -1,0 +1,88 @@
+{
+  "slug": "gpt-4-1-vs-claude-sonnet-4-6-coding-bill",
+  "title": "GPT-4.1 与 Claude Sonnet 4.6 编程 Agent 月账单对比",
+  "subtitle": "按每天 20000 次请求、4000 输入与 800 输出、50% 缓存命中，拆开两边的月账单",
+  "category": "llm-vs-llm",
+  "updatedAt": "2026-12-09",
+  "summary": "快照输入单价 GPT-4.1 为 2 USD/1M，输出 8 USD/1M；Claude Sonnet 4.6 输入 3 USD/1M，输出 15 USD/1M。派生场景是每天 20000 次请求，每次 4000 输入 token、800 输出 token，缓存命中 50%。该场景下 GPT-4.1 月账单 6840 美元，Sonnet 4.6 为 11160 美元，选用 GPT-4.1 相对节省 38.71%。输出单价 8 对 15 USD/1M 是账单拉开的主要来源。",
+  "verdict": "编程 Agent 的输出如果接近这条 4000 输入、800 输出的测算，GPT-4.1 月账单是 6840 美元，Sonnet 4.6 是 11160 美元，相差 38.71%。分界线不在模型名气，而在输出 token 是否又长又密。必须使用 Sonnet 4.6 的代码质量时，先把缓存命中维持在测算所用的 50%，否则 15 USD/1M 的输出单价会把月账单推过 11160 美元。质量没有实测差距时，默认走 GPT-4.1 的 2 与 8 USD/1M。",
+  "primaryProviders": ["openai", "anthropic"],
+  "verifiedMetrics": [
+    {
+      "key": "gpt41_input_1m",
+      "label": "GPT-4.1 输入单价",
+      "value": 2,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt41_output_1m",
+      "label": "GPT-4.1 输出单价",
+      "value": 8,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "claude_sonnet_input_1m",
+      "label": "Claude Sonnet 4.6 输入单价",
+      "value": 3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_sonnet_output_1m",
+      "label": "Claude Sonnet 4.6 输出单价",
+      "value": 15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "GPT-4.1", "Claude Sonnet 4.6", "差异与结论"],
+    "rows": [
+      ["输入单价", "2 USD/1M", "3 USD/1M", "Sonnet 4.6 的输入单价高于 GPT-4.1"],
+      ["输出单价", "8 USD/1M", "15 USD/1M", "输出单价是月账单拉开的主要来源"],
+      ["派生月账单", "6840 USD/mo", "11160 USD/mo", "同一场景下 GPT-4.1 节省 38.71%"],
+      ["测算场景", "每天 20000 次", "每天 20000 次", "每次 4000 输入、800 输出、50% 缓存命中"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "每天 20000 次编程 Agent 请求，每次 4000 输入 token、800 输出 token，缓存命中 50%。",
+    "highlights": [
+      "该场景下 GPT-4.1 月账单为 6840 美元，Claude Sonnet 4.6 为 11160 美元。",
+      "派生节省比例为 38.71%，对应输入 2 对 3 USD/1M、输出 8 对 15 USD/1M。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "输出又长又密时先用 GPT-4.1",
+      "audience": "高输出编程 Agent",
+      "reason": "在每天 20000 次、4000 输入、800 输出、50% 缓存的测算里，GPT-4.1 月账单 6840 美元，比 Sonnet 4.6 的 11160 美元低 38.71%。",
+      "providerId": "openai"
+    },
+    {
+      "title": "质量优先再留 Sonnet 4.6",
+      "audience": "必须用 Sonnet 的代码流",
+      "reason": "Sonnet 4.6 输出单价 15 USD/1M，输入 3 USD/1M。只有代码审查或重构必须用这档模型时，才接受 11160 美元的月账单，并维持 50% 缓存命中。",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "为什么输出单价比输入更影响月账单？",
+      "answer": "这条测算每次只有 800 输出，但 Sonnet 4.6 的输出单价是 15 USD/1M，GPT-4.1 是 8 USD/1M。输入则是 3 对 2 USD/1M。派生月账单因此变成 11160 对 6840 美元。"
+    },
+    {
+      "question": "缓存命中达不到 50% 时怎么读这张表？",
+      "answer": "6840 与 11160 美元都建立在 50% 缓存命中上。命中低于这个假设时，两边月账单都会高于派生值，而 15 USD/1M 的输出单价会让 Sonnet 4.6 升得更快。"
+    }
+  ]
+}

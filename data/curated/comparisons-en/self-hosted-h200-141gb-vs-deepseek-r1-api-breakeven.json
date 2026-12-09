@@ -1,0 +1,95 @@
+{
+  "slug": "self-hosted-h200-141gb-vs-deepseek-r1-api-breakeven",
+  "lang": "en",
+  "title": "Self-Hosted H200 141GB vs DeepSeek R1 API Breakeven",
+  "subtitle": "RunPod on-demand H200 bill against DeepSeek R1 token rates and the derived monthly breakeven",
+  "category": "self-host-vs-api",
+  "publishedAt": "2026-12-09",
+  "updatedAt": "2026-12-09",
+  "summary": "The current snapshot prices one on-demand H200 141GB at $3.59/hr, or $2620.7/mo over 730 hours, on RunPod. DeepSeek R1 (Reasoner) is $0.28 per 1M input tokens and $0.42 per 1M output tokens. The derived sheet blends those API rates at $0.32 per 1M tokens, sets gpuCount to 1, concurrency to 16, and a 118 GB working set under a 70B-class label. At that blend, the $2620.7 monthly GPU bill is covered only after 8189.69 million tokens in a month, which is 272.99 million tokens per day.",
+  "verdict": "Stay on the DeepSeek R1 API while daily traffic sits under 272.99 million tokens. One RunPod H200 at $3.59/hr ($2620.7/mo) does not beat a $0.32 per 1M blended rate before 8189.69 million tokens in a month. The 141 GB card can hold the derived 118 GB working set, but capacity alone does not pay the hourly bill. Move a reserved H200 into production only after your own logs clear that daily token line, and keep interruptible experiments from being confused with this on-demand breakeven.",
+  "takeaways": [
+    "One RunPod H200 141GB is $3.59/hr and $2620.7/mo over 730 hours in this snapshot.",
+    "DeepSeek R1 is $0.28 per 1M input tokens and $0.42 per 1M output tokens, blended at $0.32 per 1M in the derived sheet.",
+    "The derived breakeven is 8189.69 million tokens per month, or 272.99 million tokens per day, at concurrency 16 on one GPU."
+  ],
+  "primaryProviders": ["runpod", "deepseek"],
+  "verifiedMetrics": [
+    {
+      "key": "h200_monthly",
+      "label": "1× H200 141GB On-Demand Monthly (730h)",
+      "value": 2620.7,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "runpod-h200-141gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "h200_hourly",
+      "label": "1× H200 141GB On-Demand Hourly",
+      "value": 3.59,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "runpod-h200-141gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "deepseek_r1_input_1m",
+      "label": "DeepSeek R1 (Reasoner) Input Rate",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-reasoner",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_r1_output_1m",
+      "label": "DeepSeek R1 (Reasoner) Output Rate",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-reasoner",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["Metric", "Self-hosted H200 141GB", "DeepSeek R1 API", "Engineering impact"],
+    "rows": [
+      ["On-demand rate", "$3.59/hr on RunPod", "$0.28 input / $0.42 output per 1M", "The GPU bill is flat; the API bill scales with tokens"],
+      ["730-hour monthly", "$2620.7/mo", "Blended $0.32 per 1M", "Derived cluster monthly matches the single-GPU on-demand bill"],
+      ["Derived breakeven", "1 GPU, concurrency 16", "8189.69 million tokens/month", "That is 272.99 million tokens per day at the blended rate"],
+      ["Working set in the sheet", "118 GB on a 141 GB card", "70B-class label", "The sheet's label is an assumption, not a second price"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "One on-demand H200 141GB for 730 hours versus DeepSeek R1 at the derived $0.32 per 1M blend.",
+    "highlights": [
+      "Cluster hourly is $3.59 and cluster monthly is $2620.7, with gpuCount set to 1.",
+      "Breakeven is 8189.69 million tokens per month, or 272.99 million tokens per day, against input $0.28 and output $0.42."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Stay on the R1 API under the line",
+      "audience": "Reasoning traffic below the daily line",
+      "reason": "At $0.28 per 1M input and $0.42 per 1M output, the derived blend is $0.32 per 1M. The H200 bill of $2620.7/mo is not covered before 272.99 million tokens per day.",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "Rent the H200 only past breakeven",
+      "audience": "Teams with measured daily tokens",
+      "reason": "RunPod lists this H200 141GB at $3.59/hr. Move that card into a reserved path only after logs clear 8189.69 million tokens in a month at concurrency 16.",
+      "providerId": "runpod"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does 141 GB of VRAM change the breakeven by itself?",
+      "answer": "No. The derived sheet already assumes a 118 GB working set on one H200. The breakeven stays at 8189.69 million tokens per month because the on-demand bill is $2620.7, not because the card has spare gigabytes."
+    },
+    {
+      "question": "Where do the API rates in this page come from?",
+      "answer": "DeepSeek R1 input is $0.28 per 1M tokens and output is $0.42 per 1M tokens in the pricing snapshot. The $0.32 blend, the 70B-class label, and both breakeven totals are copied from the derived sheet for this pair."
+    }
+  ]
+}

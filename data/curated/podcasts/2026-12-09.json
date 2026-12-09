@@ -1,0 +1,99 @@
+{
+  "slug": "episode-2026-12-09",
+  "date": "2026-12-09",
+  "episodeNumber": 2,
+  "title": "硬核引擎和文档套壳：今天的五条开源雷达",
+  "subtitle": "对照 A100、H100、H200 的最低时租，以及 Sculta 到 MiniMax-M4 的仓库骨架",
+  "summary": "这一期把今天的显卡快照和五条雷达放在一起讲。A100 80GB 最低按需每小时 0.54 美元，H100 80GB 最低按需每小时 2.51 美元，H200 141GB 最低按需每小时 3.59 美元。Sculta 有 14772 颗星、防套壳 1 分；MiniMax-M4 有 1252 颗星，但仓库只有介绍页，防套壳 9 分。中间还有 WSM、zword 和缺少测试目录的 MFlashKV。",
+  "featuredRadarIds": [
+    "gh-wrong-nebula-sculta",
+    "gh-mxhm11cr-wsm",
+    "gh-sai2fast-zword",
+    "gh-minimax-ai-mflashkv",
+    "gh-minimax-ai-minimax-m4"
+  ],
+  "monetizationProviderIds": [
+    "runpod",
+    "openrouter",
+    "vastai",
+    "deepseek"
+  ],
+  "dialogue": [
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "大家好，我是林远。今天先把显卡报价念清楚，再听苏岚拆仓库。A100 80GB 最低按需是每小时 0.54 美元，Vast.ai，最低竞价是每小时 0.49 美元，也在 Vast.ai。H100 80GB 最低按需是每小时 2.51 美元，同样在 Vast.ai，最低竞价掉到每小时 1.09 美元，那条在 Google Cloud。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "我是苏岚。今天重点听五条。Sculta 防套壳 1 分，WSM 和 zword 都是 2 分，MFlashKV 是 4 分的实用工具，MiniMax-M4 是 9 分的套壳预警。星标和日增都按快照原样说，我不会在口头上四舍五入。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "H200 141GB 也放在这张表里。最低按需是每小时 3.59 美元，RunPod；最低竞价是每小时 1.72 美元，AWS。显存从 80GB 跳到 141GB，但竞价和按需不是同一家。能被抢走的作业才看竞价，在线服务还是回到各自的按需价。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "第一条 Sculta。快照是 14772 颗星，每天 2172.4 颗。顶层看得到 Cargo.toml、crates、tests、bench、wasm、grammar，还有 Dockerfile。README 自称原生大约 1.7 MB，WASM 大约 0.8 MB，用来换掉无头 Blender 和 bpy。有测试目录，也有构建清单，所以给到 1 分。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "它如果要批量出预览，不必先上 H100。RTX 4090 最低按需是每小时 0.34 美元，Vast.ai，24GB 显存，快照里有 5 条报价。最低竞价是每小时 0.31 美元，在 RunPod。按小时开节点就够，星标涨得快不代表要租最贵的卡。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "第二条 WSM，6235 颗星，每天 866 颗，防套壳 2 分。它想在 Windows 桌面里跑 macOS 应用，后台放一个虚拟化运行时。顶层有 CMake 构建清单、src、tests，还有持续集成。这是能编译的子系统，不是一张概念图。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "这种兼容层报错，模型只是辅助。DeepSeek V4 Flash 在 OpenRouter 上，输入每百万 0.09 美元，输出每百万 0.18 美元，缓存读取每百万 0.018 美元。拿来对照日志很便宜。真正的窗口和图形问题，还是要回到它自己的源码和测试目录。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "第三条 zword，1649 颗星，每天 749.5 颗，防套壳也是 2 分。README 说它给 AI 代理做反编译，回答要能回到原始字节。顶层有 Cargo.toml、src、tests、fuzz、benchmarks 和持续集成。有模糊测试和基准，不是提示词包装。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "反编译问答如果要多模型对照，OpenRouter 适合做入口。但别把入口的价格听成仓库的质量。GPT-4o 输入每百万 2.5 美元，输出每百万 10 美元。Claude Sonnet 4.6 输入每百万 3 美元，输出每百万 15 美元，缓存读取每百万 0.3 美元。贵的是输出，不是星标。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "第四条 MFlashKV，2544 颗星，每天 591.6 颗，我给 4 分。README 写的是加速器内核按 4 KiB 读写，徽章提到 CUDA 和 Ascend。树里有 Makefile、include 和 src，可是没有测试目录，也没有持续集成。有源码，但还不到满分硬核。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "要在 GPU 上对照这条读写路径，L40S 最低按需是每小时 0.6 美元，48GB，Vast.ai，最低竞价每小时 0.43 美元，也在 Vast.ai，快照里有 12 条报价。A100 80GB 仍是每小时 0.54 美元按需。先确认内核吃哪档显存，再决定要不要离开 4090 的 0.34 美元。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "最后一条必须单独听。MiniMax-M4 有 1252 颗星，每天 201.9 颗，防套壳 9 分。顶层只有 README、docs 和 figures，没有构建清单，没有源码目录，没有测试。星标在涨，仓库本身是介绍页，不能当成可部署的模型镜像。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "所以调用和克隆不是一回事。DeepSeek V3 官方聊天这条，输入每百万 0.28 美元，输出每百万 0.42 美元，缓存读取每百万 0.028 美元。Gemini 2.5 Flash 输入每百万 0.3 美元，输出每百万 2.5 美元。要走托管接口就按这个价算账，不要把文档仓库的星标算进成本。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "收束就一句。先看顶层有没有构建清单和测试目录，再看每天新增多少星。Sculta 的 2172.4 和 M4 的 201.9 可以同时很高，仓库骨架完全不同。明天听价格之前，还是先把这五条的目录记清楚。"
+    }
+  ],
+  "audio": {
+    "url": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/podcast-audio/episode-2026-12-09.mp3",
+    "bytes": 2079801,
+    "durationSeconds": 346,
+    "format": "audio/mpeg"
+  }
+}

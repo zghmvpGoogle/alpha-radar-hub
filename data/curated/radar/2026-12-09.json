@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-09",
+  "dailySummary": "本期从 22 个近端候选里精选 8 条。Sculta、WSM、zword 与 Minimail 都带构建清单和测试或基准目录；larp 有 crates、apps 与 shaders，但顶层没有测试目录；MFlashKV 与 covex-neuron 是有源码的实用工程；MiniMax-M4 只有 README、docs 与 figures，按套壳预警处理。星标与点数全部来自同一份雷达快照，例如 Sculta 为 14772 Star、日增 2172.4。",
+  "entries": [
+    {
+      "id": "gh-wrong-nebula-sculta",
+      "kind": "github-alpha",
+      "title": "wrong-nebula/sculta — 面向 AI Agent 的纯 Rust 无头三维建模引擎",
+      "sourceUrl": "https://github.com/wrong-nebula/sculta",
+      "verifiedStats": {
+        "primaryValue": 14772,
+        "primaryUnit": "stars",
+        "secondaryValue": 2172.4,
+        "secondaryUnit": "stars/day",
+        "label": "★ 14,772 · 2172.4/day"
+      },
+      "wrapperRiskScore": 1,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "README 自称约 1.7 MB 原生、约 0.8 MB WASM 的纯 Rust 无头建模引擎，用声明式管道和 MCP 替代无头 Blender 与 bpy。",
+      "codeAuditNotes": "顶层 29 项，isLikelyDocsOrListOnly 为假。树里同时有 Cargo.toml、Cargo.lock、crates/、lib/、tests/、bench/、wasm/、grammar/、Dockerfile、.github/ 与 clippy.toml。repoSignals 标出 hasTests、hasSrcDir、hasCiWorkflows、hasDockerfile 均为真，并带 Cargo.toml 与 package.json 两份构建清单。这是有测试目录和构建清单的几何引擎，不是文档列表。",
+      "monetizationHook": {
+        "providerId": "runpod",
+        "ctaText": "在 RunPod 部署无头建模节点",
+        "reason": "仓库自述带零 GPU 工作室渲染，批量网格与布尔运算仍适合把预览和导出放到按需 GPU 节点上。"
+      },
+      "tags": ["Rust", "3D", "MCP", "CAD"]
+    },
+    {
+      "id": "gh-mxhm11cr-wsm",
+      "kind": "github-alpha",
+      "title": "mxhm11cr/WSM — 在 Windows 桌面跑 macOS 应用的后台运行时",
+      "sourceUrl": "https://github.com/mxhm11cr/WSM",
+      "verifiedStats": {
+        "primaryValue": 6235,
+        "primaryUnit": "stars",
+        "secondaryValue": 866,
+        "secondaryUnit": "stars/day",
+        "label": "★ 6,235 · 866/day"
+      },
+      "wrapperRiskScore": 2,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "README 把它定义成 Windows 上的 macOS 子系统：后台托管虚拟化运行时，并把应用窗口嵌进 Windows 桌面。",
+      "codeAuditNotes": "顶层 19 项，含 CMakeLists.txt、src/、tests/、packaging/、.github/、LICENSES/ 与 SECURITY.md。repoSignals 标出 hasTests、hasSrcDir、hasCiWorkflows 为真，hasDockerfile 为假，isLikelyDocsOrListOnly 为假。有 CMake 构建清单和测试目录，不是只放说明的空壳。",
+      "monetizationHook": {
+        "providerId": "openrouter",
+        "ctaText": "用 OpenRouter 对照兼容报错",
+        "reason": "虚拟化运行时的窗口和图形报错适合同时交给多款模型对照，OpenRouter 可以做统一路由。"
+      },
+      "tags": ["CMake", "Windows", "macOS", "Virtualization"]
+    },
+    {
+      "id": "gh-sai2fast-zword",
+      "kind": "github-alpha",
+      "title": "sai2fast/zword — 面向 AI Agent 的 Rust 反编译引擎",
+      "sourceUrl": "https://github.com/sai2fast/zword",
+      "verifiedStats": {
+        "primaryValue": 1649,
+        "primaryUnit": "stars",
+        "secondaryValue": 749.5,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,649 · 749.5/day"
+      },
+      "wrapperRiskScore": 2,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "README 称它是给 AI Agent 用的反编译引擎，整份二进制秒级反编译，回答要能回溯到原始字节。",
+      "codeAuditNotes": "顶层 26 项，含 Cargo.toml、Cargo.lock、src/、tests/、fuzz/、benchmarks/、include/、deny.toml、build.rs 与 .github/。repoSignals 标出 hasTests、hasSrcDir、hasCiWorkflows 为真，构建清单为 Cargo.toml。README 徽章写明 Rust、Apache-2.0 与 MCP。有测试、模糊测试和基准目录，工程骨架完整。",
+      "monetizationHook": {
+        "providerId": "openrouter",
+        "ctaText": "用 OpenRouter 接入反编译问答",
+        "reason": "面向 Agent 的字节级反编译问答需要多模型对照，OpenRouter 适合做统一的工具调用入口。"
+      },
+      "tags": ["Rust", "Reverse-Engineering", "MCP"]
+    },
+    {
+      "id": "hn-50807502-minimail-a-gmail-client-for-mu",
+      "kind": "show-hn-tool",
+      "title": "Minimail — 本地多账号 Gmail 客户端，按需连接模型",
+      "sourceUrl": "https://github.com/riseandignite/minimail",
+      "verifiedStats": {
+        "primaryValue": 44,
+        "primaryUnit": "points",
+        "secondaryValue": 26,
+        "secondaryUnit": "comments",
+        "label": "▲ 44 pts · 26 comments"
+      },
+      "wrapperRiskScore": 3,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "Show HN 上的本地邮件客户端：一个键盘流收件箱覆盖多个 Gmail 账号，需要时再连接 Claude 或 Codex。",
+      "codeAuditNotes": "讨论指向的仓库顶层 18 项，含 package.json、bun.lock、src/、tests/、server/、desktop/、shared/ 与 electrobun.config.ts。repoSignals 标出 hasTests 与 hasPackageManifest 为真，hasCiWorkflows 与 hasDockerfile 为假。有源码和测试目录，不是只有落地页的 Show HN 壳。",
+      "monetizationHook": {
+        "providerId": "openrouter",
+        "ctaText": "用 OpenRouter 接邮件代理",
+        "reason": "客户端在本地处理邮件，只在需要时代理调用模型，OpenRouter 可以把多款工具调用模型接到同一入口。"
+      },
+      "tags": ["Show-HN", "TypeScript", "Gmail"]
+    },
+    {
+      "id": "gh-larpcity-larp",
+      "kind": "github-alpha",
+      "title": "larpcity/larp — Xbox Series 到 Windows D3D12 的兼容层源码",
+      "sourceUrl": "https://github.com/larpcity/larp",
+      "verifiedStats": {
+        "primaryValue": 13213,
+        "primaryUnit": "stars",
+        "secondaryValue": 3222.7,
+        "secondaryUnit": "stars/day",
+        "label": "★ 13,213 · 3222.7/day"
+      },
+      "wrapperRiskScore": 3,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "仓库自述是 GPL-3.0-or-later 的 Xbox Series 到 Windows D3D12 兼容层源码，不附带游戏文件或素材。",
+      "codeAuditNotes": "顶层 19 项，含 Cargo.toml、Cargo.lock、crates/、apps/、shaders/、tools/、rust-toolchain.toml 与 .github/。repoSignals 标出 hasSrcDir、hasCiWorkflows 为真，hasTests 与 hasDockerfile 为假，isLikelyDocsOrListOnly 为假。有工作区和着色器目录，但没有顶层测试目录，所以不给满分；仍不是文档套壳。",
+      "monetizationHook": {
+        "providerId": "openrouter",
+        "ctaText": "用 OpenRouter 对照着色器报错",
+        "reason": "兼容层的 HLSL 与 D3D12 报错需要多模型对照时，OpenRouter 可以接到同一套工具调用入口。"
+      },
+      "tags": ["Rust", "D3D12", "HLSL", "Compatibility"]
+    },
+    {
+      "id": "gh-minimax-ai-mflashkv",
+      "kind": "github-alpha",
+      "title": "MiniMax-AI/MFlashKV — 给加速器内核用的 4 KiB NVMe 读写库",
+      "sourceUrl": "https://github.com/MiniMax-AI/MFlashKV",
+      "verifiedStats": {
+        "primaryValue": 2544,
+        "primaryUnit": "stars",
+        "secondaryValue": 591.6,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,544 · 591.6/day"
+      },
+      "wrapperRiskScore": 4,
+      "verdictTag": "practical-tool",
+      "oneLinePitch": "README 写明让加速器内核按 4 KiB 读写，徽章标注 C++17、CUDA SM90+、Ascend 950 与 NVMe 4 KiB。",
+      "codeAuditNotes": "顶层 12 项，含 Makefile、include/、src/、examples/、DESIGN.md、API_IOLINK.md 与 docs/。repoSignals 标出 hasSrcDir 为真，hasTests 与 hasCiWorkflows 为假，构建清单是 Makefile，isLikelyDocsOrListOnly 为假。有头文件和源码目录，但缺少测试目录和 CI，按实用工程而不是满分硬核项目处理。",
+      "monetizationHook": {
+        "providerId": "runpod",
+        "ctaText": "在 RunPod 对照 GPU 读写路径",
+        "reason": "README 标明 CUDA SM90+ 路径。把内核读写对照放到按需 GPU 上时，RunPod 节点比只读文档更直接。"
+      },
+      "tags": ["CUDA", "C++", "NVMe", "KV"]
+    },
+    {
+      "id": "gh-covex-code-covex-neuron",
+      "kind": "github-alpha",
+      "title": "Covex-Code/covex-neuron — vllm-neuron 的吞吐向分叉",
+      "sourceUrl": "https://github.com/Covex-Code/covex-neuron",
+      "verifiedStats": {
+        "primaryValue": 1259,
+        "primaryUnit": "stars",
+        "secondaryValue": 322.8,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,259 · 322.8/day"
+      },
+      "wrapperRiskScore": 4,
+      "verdictTag": "practical-tool",
+      "oneLinePitch": "README 称它是 vllm-neuron 的吞吐优化分叉，面向 AWS Trainium，并声明只收录其标为至少快 5% 的改动。",
+      "codeAuditNotes": "顶层 19 项，含 pyproject.toml、setup.py、test/、benchmarks/、vllm_neuron/、requirements/ 与 .github/。repoSignals 标出 hasTests 与 hasCiWorkflows 为真，hasSrcDir 与 hasDockerfile 为假，isLikelyDocsOrListOnly 为假。源码落在 vllm_neuron/ 而不是 src/，且明确是上游分叉，按实用工程工具而不是从零内核处理。",
+      "monetizationHook": {
+        "providerId": "runpod",
+        "ctaText": "在 RunPod 对照 GPU 推理吞吐",
+        "reason": "这是 Trainium 上的 vllm-neuron 分叉。若要把同类服务放到通用 GPU 上并排，RunPod 按需节点便于对照。"
+      },
+      "tags": ["vLLM", "Trainium", "Python"]
+    },
+    {
+      "id": "gh-minimax-ai-minimax-m4",
+      "kind": "github-alpha",
+      "title": "MiniMax-AI/MiniMax-M4 — 只有介绍页的模型发布仓库",
+      "sourceUrl": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "verifiedStats": {
+        "primaryValue": 1252,
+        "primaryUnit": "stars",
+        "secondaryValue": 201.9,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,252 · 201.9/day"
+      },
+      "wrapperRiskScore": 9,
+      "verdictTag": "wrapper-warning",
+      "oneLinePitch": "高星增速来自模型介绍页，仓库里看不到权重、训练代码或可启动的推理服务。",
+      "codeAuditNotes": "顶层只有 3 项：README.md、docs/、figures/。repoSignals 显示 hasTests、hasSrcDir、hasCiWorkflows、hasDockerfile 均为假，hasPackageManifest 为空，isLikelyDocsOrListOnly 为真。没有构建清单和测试目录，日增 201.9 Star 不能当成可部署项目。",
+      "monetizationHook": {
+        "providerId": "openrouter",
+        "ctaText": "通过 OpenRouter 调用托管模型",
+        "reason": "这个仓库没有权重和推理代码。真正调用应走托管 API，而不是把它当成可部署镜像。"
+      },
+      "tags": ["Model-Card", "Docs-Only", "MiniMax"]
+    }
+  ]
+}

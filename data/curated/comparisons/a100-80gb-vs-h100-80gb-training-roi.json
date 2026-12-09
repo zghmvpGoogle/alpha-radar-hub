@@ -1,0 +1,106 @@
+{
+  "slug": "a100-80gb-vs-h100-80gb-training-roi",
+  "title": "A100 80GB 与 H100 80GB 同显存云训练月账单对比",
+  "subtitle": "对照 Vast.ai 按需月成本、每 GB 时租，以及 Google Cloud 上的 H100 竞价，划出同为 80GB 时的回本分界",
+  "category": "gpu-vs-gpu",
+  "updatedAt": "2026-12-09",
+  "summary": "当前快照里，A100 80GB 最低按需时租是 0.54 USD/hr，按 730 小时计月成本 394.2 USD/mo，报价来自 Vast.ai。H100 80GB 最低按需时租是 2.51 USD/hr，月成本 1832.3 USD/mo，同样来自 Vast.ai。派生月成本比为 4.65，每 GB 时租分别是 0.01 与 0.03。A100 最低竞价 0.49 USD/hr，相对按需节省 9.26%。H100 最低竞价 1.09 USD/hr，来自 Google Cloud。显存同为 80GB 时，应先用自己的步时证明 H100 能把 4.65 倍月账单赚回来。",
+  "verdict": "分界线是步时，不是卡名。A100 80GB 按需月成本 394.2 美元，H100 80GB 为 1832.3 美元，派生倍数 4.65，但两边都是 80GB，每 GB 时租从 0.01 升到 0.03。权重和优化器状态已经放进 80GB 时，默认留在 A100。只有实测步时收益盖过这 4.65 倍账单，才把主卡换成 H100 的 2.51 USD/hr。可中断作业可以看竞价：A100 为 0.49 USD/hr，节省 9.26%；H100 最低竞价是 Google Cloud 的 1.09 USD/hr。",
+  "primaryProviders": ["vastai", "gcp"],
+  "verifiedMetrics": [
+    {
+      "key": "a100_80gb_ondemand_hourly",
+      "label": "A100 80GB 最低按需时租",
+      "value": 0.54,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_ondemand_monthly",
+      "label": "A100 80GB 按需月成本 (730h)",
+      "value": 394.2,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "h100_ondemand_hourly",
+      "label": "H100 80GB 最低按需时租",
+      "value": 2.51,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-h100-80gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "h100_ondemand_monthly",
+      "label": "H100 80GB 按需月成本 (730h)",
+      "value": 1832.3,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-h100-80gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_spot_hourly",
+      "label": "A100 80GB 最低竞价时租",
+      "value": 0.49,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "h100_spot_hourly",
+      "label": "H100 80GB 最低竞价时租",
+      "value": 1.09,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "gcp-h100-80gb-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "A100 80GB", "H100 80GB", "差异与结论"],
+    "rows": [
+      ["最低按需时租", "0.54 USD/hr（Vast.ai）", "2.51 USD/hr（Vast.ai）", "派生月成本比为 4.65，溢价买的是吞吐"],
+      ["按需月成本（730 小时）", "394.2 USD/mo", "1832.3 USD/mo", "两边都是 80GB，容量没有增加"],
+      ["最低竞价时租", "0.49 USD/hr（Vast.ai）", "1.09 USD/hr（Google Cloud）", "A100 竞价相对自身按需节省 9.26%"],
+      ["每 GB 显存时租", "0.01 USD", "0.03 USD", "派生单位租金，两边都按 80GB 计算"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "单卡按需满载 730 小时，对比同为 80GB 的 A100 与 H100 月账单和竞价档。",
+    "highlights": [
+      "A100 80GB 按需月成本 394.2 美元，H100 80GB 为 1832.3 美元，派生倍数为 4.65。",
+      "A100 竞价 0.49 USD/hr，相对按需 0.54 USD/hr 节省 9.26%；H100 最低竞价为 Google Cloud 上的 1.09 USD/hr。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "显存够用就留在 A100",
+      "audience": "80GB 已能放下的训练",
+      "reason": "按需月成本 394.2 美元，竞价 0.49 USD/hr。在没有实测步时盖过 4.65 倍账单之前，同显存任务不应默认跳到 H100。",
+      "providerId": "vastai"
+    },
+    {
+      "title": "用实测步时再上 H100",
+      "audience": "已证明步时收益的团队",
+      "reason": "H100 按需 2.51 USD/hr，月成本 1832.3 美元。只有步时收益抵得过相对 A100 的 4.65 倍月账单时才换主卡。可中断作业可先看 Google Cloud 竞价 1.09 USD/hr。",
+      "providerId": "gcp"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "同为 80GB，为什么月账单差这么多？",
+      "answer": "快照按需价 A100 是 0.54 USD/hr，即 394.2 USD/mo；H100 是 2.51 USD/hr，即 1832.3 USD/mo。派生倍数为 4.65，每 GB 时租从 0.01 升到 0.03。多付的是吞吐溢价，不是更多显存。"
+    },
+    {
+      "question": "竞价档能不能替代按需？",
+      "answer": "A100 竞价 0.49 USD/hr，相对按需节省 9.26%，适合能断点续跑的作业。H100 最低竞价是 Google Cloud 的 1.09 USD/hr。在线服务不能接受抢占时，应留在各自的按需档。"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "updatedAt": "2026-12-07T13:39:46.031Z",
-    "totalIndexed": 24
+    "updatedAt": "2026-12-09T12:33:37.600Z",
+    "totalIndexed": 39
   },
   "candidates": [
     {
@@ -315,6 +315,201 @@
         "label": "★ 12,234 · 2548.8/day"
       },
       "firstCapturedAt": "2026-12-07T13:39:46.031Z"
+    },
+    {
+      "id": "gh-minimax-ai-mflashkv",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/MiniMax-AI/MFlashKV",
+      "verifiedStats": {
+        "primaryValue": 2544,
+        "primaryUnit": "stars",
+        "secondaryValue": 591.6,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,544 · 591.6/day"
+      },
+      "firstCapturedAt": "2026-12-09T12:33:37.600Z"
+    },
+    {
+      "id": "gh-ritonchain-awesome-claude-trading",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/RitOnchain/awesome-claude-trading",
+      "verifiedStats": {
+        "primaryValue": 2472,
+        "primaryUnit": "stars",
+        "secondaryValue": 2247.3,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,472 · 2247.3/day"
+      },
+      "firstCapturedAt": "2026-12-09T12:33:37.600Z"
+    },
+    {
+      "id": "gh-sai2fast-zword",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/sai2fast/zword",
+      "verifiedStats": {
+        "primaryValue": 1649,
+        "primaryUnit": "stars",
+        "secondaryValue": 749.5,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,649 · 749.5/day"
+      },
+      "firstCapturedAt": "2026-12-09T12:33:37.600Z"
+    },
+    {
+      "id": "gh-atomsprout-vphone-windows",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/atomsprout/vphone-windows",
+      "verifiedStats": {
+        "primaryValue": 1447,
+        "primaryUnit": "stars",
+        "secondaryValue": 425.6,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,447 · 425.6/day"
+      },
+      "firstCapturedAt": "2026-12-09T12:33:37.600Z"
+    },
+    {
+      "id": "gh-google-deepmind-formal-papers",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/google-deepmind/formal-papers",
+      "verifiedStats": {
+        "primaryValue": 1433,
+        "primaryUnit": "stars",
+        "secondaryValue": 298.5,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,433 · 298.5/day"
+      },
+      "firstCapturedAt": "2026-12-09T12:33:37.600Z"
+    },
+    {
+      "id": "gh-datawhalechina-how-agentic",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/datawhalechina/how-agentic",
+      "verifiedStats": {
+        "primaryValue": 1300,
+        "primaryUnit": "stars",
+        "secondaryValue": 254.9,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,300 · 254.9/day"
+      },
+      "firstCapturedAt": "2026-12-09T12:33:37.600Z"
+    },
+    {
+      "id": "gh-covex-code-covex-neuron",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/Covex-Code/covex-neuron",
+      "verifiedStats": {
+        "primaryValue": 1259,
+        "primaryUnit": "stars",
+        "secondaryValue": 322.8,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,259 · 322.8/day"
+      },
+      "firstCapturedAt": "2026-12-09T12:33:37.600Z"
+    },
+    {
+      "id": "gh-minimax-ai-minimax-m4",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "verifiedStats": {
+        "primaryValue": 1252,
+        "primaryUnit": "stars",
+        "secondaryValue": 201.9,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,252 · 201.9/day"
+      },
+      "firstCapturedAt": "2026-12-09T12:33:37.600Z"
+    },
+    {
+      "id": "hn-50799160-i-found-a-dead-microsoft-url-on",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://defyallchallenges.com/",
+      "verifiedStats": {
+        "primaryValue": 529,
+        "primaryUnit": "points",
+        "secondaryValue": 105,
+        "secondaryUnit": "comments",
+        "label": "▲ 529 pts · 105 comments"
+      },
+      "firstCapturedAt": "2026-12-09T12:33:37.600Z"
+    },
+    {
+      "id": "hn-50807506-gaussian-splat-of-a-blue-morpho",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://superspl.at/scene/5a0f9818",
+      "verifiedStats": {
+        "primaryValue": 182,
+        "primaryUnit": "points",
+        "secondaryValue": 31,
+        "secondaryUnit": "comments",
+        "label": "▲ 182 pts · 31 comments"
+      },
+      "firstCapturedAt": "2026-12-09T12:33:37.600Z"
+    },
+    {
+      "id": "hn-50792969-low-poly-version-of-helsinki",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://helsinki.catjam.fi/",
+      "verifiedStats": {
+        "primaryValue": 152,
+        "primaryUnit": "points",
+        "secondaryValue": 49,
+        "secondaryUnit": "comments",
+        "label": "▲ 152 pts · 49 comments"
+      },
+      "firstCapturedAt": "2026-12-09T12:33:37.600Z"
+    },
+    {
+      "id": "hn-50798894-a-map-of-where-your-savings-woul",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://wheretoretire.app",
+      "verifiedStats": {
+        "primaryValue": 125,
+        "primaryUnit": "points",
+        "secondaryValue": 97,
+        "secondaryUnit": "comments",
+        "label": "▲ 125 pts · 97 comments"
+      },
+      "firstCapturedAt": "2026-12-09T12:33:37.600Z"
+    },
+    {
+      "id": "hn-50803342-postbird-lightweight-postgres",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://postbirdapp.com/",
+      "verifiedStats": {
+        "primaryValue": 80,
+        "primaryUnit": "points",
+        "secondaryValue": 20,
+        "secondaryUnit": "comments",
+        "label": "▲ 80 pts · 20 comments"
+      },
+      "firstCapturedAt": "2026-12-09T12:33:37.600Z"
+    },
+    {
+      "id": "hn-50802246-frostbyte-a-lightweight-linear",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://getfrostbyte.dev/?via=hn",
+      "verifiedStats": {
+        "primaryValue": 55,
+        "primaryUnit": "points",
+        "secondaryValue": 36,
+        "secondaryUnit": "comments",
+        "label": "▲ 55 pts · 36 comments"
+      },
+      "firstCapturedAt": "2026-12-09T12:33:37.600Z"
+    },
+    {
+      "id": "hn-50807502-minimail-a-gmail-client-for-mu",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://github.com/riseandignite/minimail",
+      "verifiedStats": {
+        "primaryValue": 44,
+        "primaryUnit": "points",
+        "secondaryValue": 26,
+        "secondaryUnit": "comments",
+        "label": "▲ 44 pts · 26 comments"
+      },
+      "firstCapturedAt": "2026-12-09T12:33:37.600Z"
     }
   ]
 }

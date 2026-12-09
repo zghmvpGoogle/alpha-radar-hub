@@ -1,14 +1,14 @@
 {
   "meta": {
-    "generatedAt": "2026-12-08T03:18:44.226Z",
-    "gpuSnapshotFetchedAt": "2026-12-08T03:18:43.876599Z",
-    "llmSnapshotFetchedAt": "2026-12-08T03:18:29.721Z",
+    "generatedAt": "2026-12-09T12:33:47.799Z",
+    "gpuSnapshotFetchedAt": "2026-12-09T12:33:37.484520Z",
+    "llmSnapshotFetchedAt": "2026-12-09T12:33:25.828Z",
     "latestRadarDate": "2026-12-07",
     "scannedRadarIssueCount": 1,
-    "scannedComparisonCount": 8,
+    "scannedComparisonCount": 9,
     "existingCardDeckCount": 4,
-    "totalCandidates": 14,
-    "pendingCount": 9,
+    "totalCandidates": 15,
+    "pendingCount": 10,
     "allowedThemes": [
       "cyber-emerald",
       "midnight-amber",
@@ -53,12 +53,126 @@
   },
   "items": [
     {
+      "slug": "claude-sonnet-vs-gemini-flash-production-bill-cards",
+      "targetFile": "data/curated/cards/claude-sonnet-vs-gemini-flash-production-bill-cards.json",
+      "status": "pending",
+      "date": "2026-12-07",
+      "kind": "comparison-deck",
+      "suggestedTheme": "cyber-emerald",
+      "suggestedTitle": "Claude Sonnet 4.6 与 Gemini 2.5 F｜3:4 视觉速查卡",
+      "sourceRefs": {
+        "comparisonSlugs": [
+          "claude-sonnet-vs-gemini-flash-production-bill"
+        ],
+        "radarIds": []
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/claude-sonnet-vs-gemini-flash-production-bill/",
+        "verifiedMetrics": [
+          {
+            "key": "claude_input_1m",
+            "label": "Claude Sonnet 4.6 输入单价",
+            "value": 3,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "claude-sonnet-4-6",
+            "field": "inputPer1M"
+          },
+          {
+            "key": "claude_output_1m",
+            "label": "Claude Sonnet 4.6 输出单价",
+            "value": 15,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "claude-sonnet-4-6",
+            "field": "outputPer1M"
+          },
+          {
+            "key": "gemini_input_1m",
+            "label": "Gemini 2.5 Flash 输入单价",
+            "value": 0.3,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gemini-2.5-flash",
+            "field": "inputPer1M"
+          },
+          {
+            "key": "gemini_output_1m",
+            "label": "Gemini 2.5 Flash 输出单价",
+            "value": 2.5,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gemini-2.5-flash",
+            "field": "outputPer1M"
+          }
+        ],
+        "comparisonRows": [
+          [
+            "输入单价",
+            "3 USD/1M",
+            "0.3 USD/1M",
+            "快照输入单价 Sonnet 4.6 为 3，Flash 为 0.3"
+          ],
+          [
+            "输出单价",
+            "15 USD/1M",
+            "2.5 USD/1M",
+            "快照输出单价 Sonnet 4.6 为 15，Flash 为 2.5"
+          ],
+          [
+            "缓存读取单价",
+            "0.3 USD/1M",
+            "0.03 USD/1M",
+            "cacheReadPer1M 原样为 0.3 与 0.03"
+          ],
+          [
+            "基准月账单",
+            "19260 USD/mo",
+            "2826 USD/mo",
+            "派生节省比例为 85.33%"
+          ]
+        ],
+        "primaryProviders": [
+          "anthropic",
+          "google"
+        ]
+      },
+      "suggestedMonetizationProviderId": "anthropic",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
       "slug": "deepseek-r1-vs-openai-o4-mini-reasoning-cost-cards",
       "targetFile": "data/curated/cards/deepseek-r1-vs-openai-o4-mini-reasoning-cost-cards.json",
       "status": "pending",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "cyber-emerald",
+      "suggestedTheme": "midnight-amber",
       "suggestedTitle": "DeepSeek R1 vs OpenAI o4-mini 深度｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -172,7 +286,7 @@
       "status": "pending",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "cyber-emerald",
+      "suggestedTheme": "midnight-amber",
       "suggestedTitle": "RTX 3090 24GB vs L40S 48GB 中小模型推｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -304,7 +418,7 @@
       "status": "pending",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "cyber-emerald",
+      "suggestedTheme": "midnight-amber",
       "suggestedTitle": "RTX 4090 24GB vs L40S 48GB 生产推理云｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -436,7 +550,7 @@
       "status": "pending",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "midnight-amber",
+      "suggestedTheme": "editorial-slate",
       "suggestedTitle": "70B 大模型自建 GPU 推理 vs 商用 API 回本阈值测｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -578,10 +692,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.35,
+          "rtx4090OnDemandUsd": 0.34,
           "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.57,
-          "a100SpotUsd": 0.51,
+          "a100OnDemandUsd": 0.54,
+          "a100SpotUsd": 0.49,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -645,10 +759,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.35,
+          "rtx4090OnDemandUsd": 0.34,
           "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.57,
-          "a100SpotUsd": 0.51,
+          "a100OnDemandUsd": 0.54,
+          "a100SpotUsd": 0.49,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -712,10 +826,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.35,
+          "rtx4090OnDemandUsd": 0.34,
           "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.57,
-          "a100SpotUsd": 0.51,
+          "a100OnDemandUsd": 0.54,
+          "a100SpotUsd": 0.49,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -779,10 +893,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.35,
+          "rtx4090OnDemandUsd": 0.34,
           "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.57,
-          "a100SpotUsd": 0.51,
+          "a100OnDemandUsd": 0.54,
+          "a100SpotUsd": 0.49,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -846,10 +960,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.35,
+          "rtx4090OnDemandUsd": 0.34,
           "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.57,
-          "a100SpotUsd": 0.51,
+          "a100OnDemandUsd": 0.54,
+          "a100SpotUsd": 0.49,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -891,7 +1005,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "midnight-amber",
+      "suggestedTheme": "editorial-slate",
       "suggestedTitle": "DeepSeek V3 vs OpenAI GPT-4o API｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -1011,7 +1125,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "editorial-slate",
+      "suggestedTheme": "cyber-emerald",
       "suggestedTitle": "H100 80GB vs H200 141GB 旗舰云算力按需价｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -1143,7 +1257,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "midnight-amber",
+      "suggestedTheme": "editorial-slate",
       "suggestedTitle": "RTX 3090 vs RTX 4090 24GB 云算力时租与｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -1275,7 +1389,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "editorial-slate",
+      "suggestedTheme": "cyber-emerald",
       "suggestedTitle": "RTX 4090 vs A100 80GB 云算力按需与竞价成本｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -1468,10 +1582,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.35,
+          "rtx4090OnDemandUsd": 0.34,
           "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.57,
-          "a100SpotUsd": 0.51,
+          "a100OnDemandUsd": 0.54,
+          "a100SpotUsd": 0.49,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,

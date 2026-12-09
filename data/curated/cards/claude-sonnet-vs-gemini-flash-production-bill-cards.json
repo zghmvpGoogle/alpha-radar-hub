@@ -1,0 +1,115 @@
+{
+  "slug": "claude-sonnet-vs-gemini-flash-production-bill-cards",
+  "date": "2026-12-09",
+  "title": "Claude Sonnet 4.6 与 Gemini 2.5 Flash 生产月账单 3:4 套卡",
+  "subtitle": "对照输入 3 对 0.3、输出 15 对 2.5，以及基准月账单 19260 对 2826 美元。",
+  "theme": "cyber-emerald",
+  "sourceRefs": {
+    "comparisonSlugs": ["claude-sonnet-vs-gemini-flash-production-bill"],
+    "radarIds": []
+  },
+  "slides": [
+    {
+      "slideNumber": 1,
+      "kind": "cover",
+      "kicker": "ALPHA RADAR HUB · API BILL",
+      "headline": "Sonnet 4.6 月账单 19260，Flash 为 2826",
+      "subheadline": "同一基准下 Flash 一侧节省 85.33%",
+      "bullets": [
+        "Claude Sonnet 4.6 输入 3 USD/1M，输出 15 USD/1M",
+        "Gemini 2.5 Flash 输入 0.3 USD/1M，输出 2.5 USD/1M",
+        "基准月账单 19260 对 2826 USD/mo，节省 85.33%"
+      ],
+      "footerNote": "公开快照价"
+    },
+    {
+      "slideNumber": 2,
+      "kind": "metric-battle",
+      "kicker": "SLIDE 02 · 单价对撞",
+      "headline": "输入、输出、缓存和月账单一次看清",
+      "subheadline": "左列 Sonnet 4.6 · 右列 Gemini 2.5 Flash",
+      "metricRows": [
+        {
+          "label": "输入单价",
+          "leftValue": "3 USD/1M",
+          "rightValue": "0.3 USD/1M",
+          "highlight": "快照原值"
+        },
+        {
+          "label": "输出单价",
+          "leftValue": "15 USD/1M",
+          "rightValue": "2.5 USD/1M",
+          "highlight": "快照原值"
+        },
+        {
+          "label": "缓存读取",
+          "leftValue": "0.3 USD/1M",
+          "rightValue": "0.03 USD/1M",
+          "highlight": "原样对照"
+        },
+        {
+          "label": "基准月账单",
+          "leftValue": "19260 USD/mo",
+          "rightValue": "2826 USD/mo",
+          "highlight": "省 85.33%"
+        }
+      ],
+      "footerNote": "3 对 0.3 USD/1M"
+    },
+    {
+      "slideNumber": 3,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 03 · 月账单拆解",
+      "headline": "多付的钱主要来自 15 美元的输出单价",
+      "subheadline": "缓存读取是 0.3 对 0.03 USD/1M",
+      "bullets": [
+        "基准月账单：Sonnet 4.6 为 19260 USD/mo，Flash 为 2826 USD/mo",
+        "派生节省比例为 85.33%，对应同一条生产流量测算",
+        "输出单价 15 对 2.5 USD/1M，输入单价 3 对 0.3 USD/1M",
+        "缓存读取单价 0.3 对 0.03 USD/1M，长上下文命中也会拉开差距"
+      ],
+      "footerNote": "月差 85.33%"
+    },
+    {
+      "slideNumber": 4,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 04 · 选型分界",
+      "headline": "质量闸门留 Sonnet，其余流量走 Flash",
+      "subheadline": "先分清哪些调用必须用 15 USD/1M 的输出",
+      "bullets": [
+        "必须使用 Sonnet 4.6 质量的调用，才接受 19260 USD/mo 这一档",
+        "其余生产流量按 Flash 的 0.3 与 2.5 USD/1M 计，月账单 2826 美元",
+        "缓存读取若能命中，Flash 一侧是 0.03 USD/1M，Sonnet 一侧是 0.3",
+        "节省比例 85.33% 来自这条锁定价，不另做口头估算"
+      ],
+      "footerNote": "缓存 0.3 对 0.03"
+    },
+    {
+      "slideNumber": 5,
+      "kind": "verdict-cta",
+      "kicker": "SLIDE 05 · 一句话结论",
+      "headline": "先问质量，再决定是否支付 19260",
+      "subheadline": "打开对比页核对同一组锁定价",
+      "bullets": [
+        "Sonnet 4.6：输入 3、输出 15、缓存读取 0.3，月账单 19260",
+        "Gemini 2.5 Flash：输入 0.3、输出 2.5、缓存读取 0.03，月账单 2826",
+        "同一基准下 Flash 节省 85.33%",
+        "对比页：alpha.19970128.xyz/compare/claude-sonnet-vs-gemini-flash-production-bill/"
+      ],
+      "footerNote": "alpha.19970128.xyz"
+    }
+  ],
+  "monetizationProviderId": "anthropic",
+  "socialCopy": {
+    "xiaohongshuTitle": "Sonnet月账单贵出85%",
+    "xiaohongshuBody": "同一份对比页快照里，Claude Sonnet 4.6 输入 3 USD/1M、输出 15 USD/1M，Gemini 2.5 Flash 输入 0.3、输出 2.5。缓存读取 0.3 对 0.03。基准月账单 19260 对 2826 美元，Flash 一侧节省 85.33%。生产流量先把必须用 Sonnet 的质量闸门圈出来，其余按 Flash 计价。",
+    "wechatMarkdown": "## Sonnet 4.6 与 Gemini 2.5 Flash 的生产月账单\n\n锁定价很直接。Claude Sonnet 4.6 的输入是 3 USD/1M，输出是 15 USD/1M，缓存读取是 0.3 USD/1M。Gemini 2.5 Flash 的输入是 0.3 USD/1M，输出是 2.5 USD/1M，缓存读取是 0.03 USD/1M。\n\n同一条基准测算下，月账单是 19260 美元对 2826 美元，Flash 一侧节省 85.33%。多付的部分主要来自 15 美元的输出单价，以及 0.3 对 0.03 的缓存读取。\n\n做法是把必须使用 Sonnet 4.6 质量的调用留在 19260 这一档，其余生产流量按 Flash 的 2826 美元计。完整对照见对比页：https://alpha.19970128.xyz/compare/claude-sonnet-vs-gemini-flash-production-bill/",
+    "xThread": [
+      "Claude Sonnet 4.6 对 Gemini 2.5 Flash：输入 3 对 0.3 USD/1M，输出 15 对 2.5 USD/1M。数字来自同一份公开快照。",
+      "缓存读取单价是 0.3 对 0.03 USD/1M。长上下文一旦命中缓存，两边的差距不会比输出单价更小。",
+      "基准月账单：Sonnet 4.6 为 19260 USD/mo，Flash 为 2826 USD/mo。同一测算下 Flash 节省 85.33%。",
+      "质量闸门留 Sonnet，其余流量走 Flash。对照页：alpha.19970128.xyz/compare/claude-sonnet-vs-gemini-flash-production-bill/"
+    ],
+    "devtoMarkdown": "## Sonnet 4.6 vs Gemini 2.5 Flash: the production bill\n\nLocked snapshot rates, not a fresh estimate. Claude Sonnet 4.6 is 3 USD per 1M input tokens, 15 USD per 1M output tokens, and 0.3 USD per 1M cache-read tokens. Gemini 2.5 Flash is 0.3, 2.5, and 0.03 on those same fields.\n\nThe comparison's baseline monthly bill is 19260 USD for Sonnet 4.6 and 2826 USD for Flash. The sheet's savings figure on the Flash side is 85.33 percent.\n\nKeep Sonnet 4.6 on the calls that fail a quality gate. Price the rest of the production mix at the Flash rates. Full table: https://alpha.19970128.xyz/compare/claude-sonnet-vs-gemini-flash-production-bill/"
+  }
+}

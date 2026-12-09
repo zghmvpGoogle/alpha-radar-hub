@@ -1,0 +1,109 @@
+{
+  "slug": "larpcity-larp-repo",
+  "kind": "github-repo",
+  "target": "larpcity/larp",
+  "title": "larpcity/larp D3D12 兼容层仓库防套壳预热审计",
+  "updatedAt": "2026-12-09",
+  "overallScore": 100,
+  "grade": "A+",
+  "summary": "larpcity/larp 实时审计为 13,219 Stars（日均 3255.19 Stars/天）、2,129 Forks、1,324 个开放 Issue，仓库年龄 4 天，最近推送 2026-12-09T12:28:08Z。主语言 HLSL，协议 GPL-3.0，顶层 19 项。hasSourceDir、hasBuildManifest、hasCiWorkflow、hasLicense 为真，hasTests 为假，isDocsOnly 为假。网关公式给出的防套壳风险为 1/10（hardcore-alpha），综合分 100（A+）。仓库自述是 Xbox Series 到 Windows 的 D3D12 兼容层源码，不附带游戏文件或素材。同日 GPU 快照中 Vast.ai RTX 3090 按需与竞价均为 0.21 USD/h（153.3 USD/月），TensorDock RTX 3090 按需为 0.22 USD/h（160.6 USD/月）。",
+  "highlights": [
+    "网关公式防套壳风险 1/10（hardcore-alpha）：综合分 100，主语言 HLSL，GPL-3.0，顶层 19 项",
+    "实时快照：13,219 Stars，日均 3255.19，Forks 2,129，开放 Issue 1,324，年龄 4 天",
+    "信号：hasSourceDir、hasBuildManifest、hasCiWorkflow、hasLicense 为真，hasTests 为假，isDocsOnly 为假",
+    "GPU 锚点：Vast.ai RTX 3090 按需与竞价均为 0.21 USD/h（153.3 USD/月），TensorDock 按需 0.22 USD/h（160.6 USD/月）"
+  ],
+  "recommendedProviderId": "runpod",
+  "auditPayload": {
+    "repo": "larpcity/larp",
+    "sourceUrl": "https://github.com/larpcity/larp",
+    "description": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
+    "overallScore": 100,
+    "wrapperRiskScore": 1,
+    "verdictTag": "hardcore-alpha",
+    "stats": {
+      "stars": 13219,
+      "forks": 2129,
+      "openIssues": 1324,
+      "ageDays": 4,
+      "starsPerDay": 3255.19,
+      "pushedAt": "2026-12-09T12:28:08Z"
+    },
+    "signals": {
+      "hasSourceDir": true,
+      "hasTests": false,
+      "hasBuildManifest": true,
+      "hasCiWorkflow": true,
+      "hasLicense": true,
+      "isDocsOnly": false,
+      "primaryLanguage": "HLSL",
+      "license": "GPL-3.0",
+      "topLevelFilesCount": 19,
+      "topLevelSample": [
+        ".cargo",
+        ".gitattributes",
+        ".github",
+        ".gitignore",
+        ".larp-root",
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "Cargo.lock",
+        "Cargo.toml",
+        "LICENSE",
+        "README.md",
+        "apps",
+        "crates",
+        "docs",
+        "locales",
+        "rust-toolchain.toml",
+        "rustfmt.toml",
+        "shaders",
+        "tools"
+      ]
+    },
+    "gpuRecommendations": [
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.21,
+        "monthlyPriceUsd": 153.3,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.21,
+        "monthlyPriceUsd": 153.3,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "tensordock",
+        "providerName": "TensorDock",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.22,
+        "monthlyPriceUsd": 160.6,
+        "outboundUrl": "https://marketplace.tensordock.com/"
+      }
+    ]
+  },
+  "remediationTemplates": {
+    "sourceUrl": "https://github.com/larpcity/larp",
+    "licenseNote": "SPDX GPL-3.0. The repository description states that no game files, code, or assets are included.",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "larp",
+      "codeRepository": "https://github.com/larpcity/larp",
+      "programmingLanguage": "HLSL",
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html"
+    }
+  }
+}

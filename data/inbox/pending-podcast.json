@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generatedAt": "2026-12-07T13:39:57.174Z",
+    "generatedAt": "2026-12-09T12:38:36.228Z",
     "radarSourceType": "curated-radar",
-    "gpuSnapshotFetchedAt": "2026-12-07T13:39:45.925091Z",
-    "llmSnapshotFetchedAt": "2026-12-07T13:39:34.086Z",
+    "gpuSnapshotFetchedAt": "2026-12-09T12:33:37.484520Z",
+    "llmSnapshotFetchedAt": "2026-12-09T12:33:25.828Z",
     "existingEpisodeCount": 1,
     "existingEpisodes": [
       {
@@ -51,24 +51,23 @@
     ]
   },
   "workOrder": {
-    "status": "curated",
-    "targetFile": "data/curated/podcasts/2026-12-07.json",
+    "status": "pending",
+    "targetFile": "data/curated/podcasts/2026-12-09.json",
     "lockedFields": {
-      "slug": "episode-2026-12-07",
-      "date": "2026-12-07",
-      "episodeNumber": 1,
+      "slug": "episode-2026-12-09",
+      "date": "2026-12-09",
+      "episodeNumber": 2,
       "featuredRadarIds": [
-        "gh-wrong-nebula-forma",
-        "gh-openai-mcpfs",
-        "hn-50762625-weavon-99-93-pandoc-in-9-3-mb",
-        "gh-seearms-keystone",
-        "gh-okimesem1983-blender-ai-mcp-addon"
+        "gh-wrong-nebula-sculta",
+        "gh-mxhm11cr-wsm",
+        "gh-sai2fast-zword",
+        "gh-minimax-ai-mflashkv",
+        "gh-minimax-ai-minimax-m4"
       ]
     },
     "suggestedMonetizationProviderIds": [
       "runpod",
       "openrouter",
-      "digitalocean",
       "vastai",
       "deepseek"
     ],
@@ -93,100 +92,100 @@
       "maxTotalChars": 2800
     },
     "factualHighlights": {
-      "radarDate": "2026-12-07",
-      "radarDailySummary": "本期雷达共扫描 22 个近 7 日 GitHub 高增速开源项目与近 72 小时 Show HN 热门发布，精选 8 个具备代表性的工程样本：Rust 底层重构浪潮显著（Forma 无头 3D 引擎、OpenAI mcpfs、Weavon 文档引擎均呈现完整多 Crate 工程骨架），同时拦截到一个日增 585 Star 但仓库零源码的高危空壳项目。",
+      "radarDate": "2026-12-09",
+      "radarDailySummary": "本期从 22 个近端候选里精选 8 条。Sculta、WSM、zword 与 Minimail 都带构建清单和测试或基准目录；larp 有 crates、apps 与 shaders，但顶层没有测试目录；MFlashKV 与 covex-neuron 是有源码的实用工程；MiniMax-M4 只有 README、docs 与 figures，按套壳预警处理。星标与点数全部来自同一份雷达快照，例如 Sculta 为 14772 Star、日增 2172.4。",
       "radarItems": [
         {
-          "id": "gh-wrong-nebula-forma",
+          "id": "gh-wrong-nebula-sculta",
           "kind": "github-alpha",
-          "title": "wrong-nebula/forma — 面向 AI Agent 的纯 Rust 无头 3D 建模引擎与 MCP 服务",
-          "sourceUrl": "https://github.com/wrong-nebula/forma",
+          "title": "wrong-nebula/sculta — 面向 AI Agent 的纯 Rust 无头三维建模引擎",
+          "sourceUrl": "https://github.com/wrong-nebula/sculta",
           "verdictTag": "hardcore-alpha",
           "wrapperRiskScore": 1,
           "verifiedStats": {
-            "primaryValue": 11818,
+            "primaryValue": 14772,
             "primaryUnit": "stars",
-            "secondaryValue": 2569.1,
+            "secondaryValue": 2172.4,
             "secondaryUnit": "stars/day",
-            "label": "★ 11,818 · 2569.1/day"
+            "label": "★ 14,772 · 2172.4/day"
           },
-          "oneLinePitch": "用约 1.7 MB 纯 Rust 二进制与 WASM 替代 953 MB 无头 Blender，原生提供声明式管道语言、流形布尔运算与 MCP 协议。",
-          "codeAuditNotes": "顶层包含 29 个规范工程项：Cargo.toml、Cargo.lock、crates/、lib/、wasm/、grammar/、bench/、tests/、Dockerfile 与 .github/ CI，同时配套 clippy.toml 与沙箱目录 sandbox/。属于高壁垒纯 Rust 几何引擎自研项目，绝非调用 bpy 脚本的薄壳封装。"
+          "oneLinePitch": "README 自称约 1.7 MB 原生、约 0.8 MB WASM 的纯 Rust 无头建模引擎，用声明式管道和 MCP 替代无头 Blender 与 bpy。",
+          "codeAuditNotes": "顶层 29 项，isLikelyDocsOrListOnly 为假。树里同时有 Cargo.toml、Cargo.lock、crates/、lib/、tests/、bench/、wasm/、grammar/、Dockerfile、.github/ 与 clippy.toml。repoSignals 标出 hasTests、hasSrcDir、hasCiWorkflows、hasDockerfile 均为真，并带 Cargo.toml 与 package.json 两份构建清单。这是有测试目录和构建清单的几何引擎，不是文档列表。"
         },
         {
-          "id": "gh-openai-mcpfs",
+          "id": "gh-mxhm11cr-wsm",
           "kind": "github-alpha",
-          "title": "openai/mcpfs — 将 MCP Server 挂载为本地只读文件系统（FUSE / virtio-fs）",
-          "sourceUrl": "https://github.com/openai/mcpfs",
+          "title": "mxhm11cr/WSM — 在 Windows 桌面跑 macOS 应用的后台运行时",
+          "sourceUrl": "https://github.com/mxhm11cr/WSM",
           "verdictTag": "hardcore-alpha",
-          "wrapperRiskScore": 1,
+          "wrapperRiskScore": 2,
           "verifiedStats": {
-            "primaryValue": 2729,
+            "primaryValue": 6235,
             "primaryUnit": "stars",
-            "secondaryValue": 505.4,
+            "secondaryValue": 866,
             "secondaryUnit": "stars/day",
-            "label": "★ 2,729 · 505.4/day"
+            "label": "★ 6,235 · 866/day"
           },
-          "oneLinePitch": "OpenAI 官方开源的 Rust 工具链，可将多个 MCP 服务挂载为 Linux FUSE 或 virtio-fs 文件系统并像 Unix 命令般直接调用。",
-          "codeAuditNotes": "仓库采用标准 Rust 工作区结构（Cargo.toml、Cargo.lock），顶层清晰划分为 fusefs/、virtiofs/、vfs/、ioctl/、src/、tests/ 与 examples/ 共 14 个目录与文件。直接涉及内核态 FUSE 与 vhost-user 虚拟化文件协议，原创系统工程含量极高。"
+          "oneLinePitch": "README 把它定义成 Windows 上的 macOS 子系统：后台托管虚拟化运行时，并把应用窗口嵌进 Windows 桌面。",
+          "codeAuditNotes": "顶层 19 项，含 CMakeLists.txt、src/、tests/、packaging/、.github/、LICENSES/ 与 SECURITY.md。repoSignals 标出 hasTests、hasSrcDir、hasCiWorkflows 为真，hasDockerfile 为假，isLikelyDocsOrListOnly 为假。有 CMake 构建清单和测试目录，不是只放说明的空壳。"
         },
         {
-          "id": "hn-50762625-weavon-99-93-pandoc-in-9-3-mb",
-          "kind": "show-hn-tool",
-          "title": "Weavon — 9.3 MB 单文件 Rust 版 Pandoc 平替，自带免 TeX PDF 引擎",
-          "sourceUrl": "https://github.com/weavon/weavon",
-          "verdictTag": "hardcore-alpha",
-          "wrapperRiskScore": 1,
-          "verifiedStats": {
-            "primaryValue": 348,
-            "primaryUnit": "points",
-            "secondaryValue": 168,
-            "secondaryUnit": "comments",
-            "label": "▲ 348 pts · 168 comments"
-          },
-          "oneLinePitch": "Show HN 高赞工具：用 9.3 MB 安全 Rust 二进制替代 195 MB Pandoc 与数 GB TeX Live，宣称转换提速 15–50 倍。",
-          "codeAuditNotes": "顶层多达 40 个工程文件与目录，含 Cargo.toml、crates/、conformance/ 一致性测试集、benchmarks/、plugins/、bindings/、Dockerfile、deny.toml 及 .github/ CI。具备严格的兼容性校验与基准测试体系，是扎实的底层文档编译器工程。"
-        },
-        {
-          "id": "gh-seearms-keystone",
+          "id": "gh-sai2fast-zword",
           "kind": "github-alpha",
-          "title": "seeARMS/keystone — UniFi Protect 开源本地视觉 AI Key / AI Port 替代方案",
-          "sourceUrl": "https://github.com/seeARMS/keystone",
+          "title": "sai2fast/zword — 面向 AI Agent 的 Rust 反编译引擎",
+          "sourceUrl": "https://github.com/sai2fast/zword",
+          "verdictTag": "hardcore-alpha",
+          "wrapperRiskScore": 2,
+          "verifiedStats": {
+            "primaryValue": 1649,
+            "primaryUnit": "stars",
+            "secondaryValue": 749.5,
+            "secondaryUnit": "stars/day",
+            "label": "★ 1,649 · 749.5/day"
+          },
+          "oneLinePitch": "README 称它是给 AI Agent 用的反编译引擎，整份二进制秒级反编译，回答要能回溯到原始字节。",
+          "codeAuditNotes": "顶层 26 项，含 Cargo.toml、Cargo.lock、src/、tests/、fuzz/、benchmarks/、include/、deny.toml、build.rs 与 .github/。repoSignals 标出 hasTests、hasSrcDir、hasCiWorkflows 为真，构建清单为 Cargo.toml。README 徽章写明 Rust、Apache-2.0 与 MCP。有测试、模糊测试和基准目录，工程骨架完整。"
+        },
+        {
+          "id": "gh-minimax-ai-mflashkv",
+          "kind": "github-alpha",
+          "title": "MiniMax-AI/MFlashKV — 给加速器内核用的 4 KiB NVMe 读写库",
+          "sourceUrl": "https://github.com/MiniMax-AI/MFlashKV",
           "verdictTag": "practical-tool",
-          "wrapperRiskScore": 3,
+          "wrapperRiskScore": 4,
           "verifiedStats": {
-            "primaryValue": 1232,
+            "primaryValue": 2544,
             "primaryUnit": "stars",
-            "secondaryValue": 224,
+            "secondaryValue": 591.6,
             "secondaryUnit": "stars/day",
-            "label": "★ 1,232 · 224/day"
+            "label": "★ 2,544 · 591.6/day"
           },
-          "oneLinePitch": "免费开源替代官方昂贵硬件，使用本地模型为 UniFi 监控提供自然语言检索、事件描述与第三方摄像头识别。",
-          "codeAuditNotes": "顶层包含 34 个生产级文件：pyproject.toml、src/、tests/、web/ 前端面板、home-assistant/ 集成、unraid/ 模板、.github/ CI 以及覆盖 CUDA/Intel/OpenVINO CPU 的多套 docker-compose.*.yml。部署文档与工程测试齐全，实用性极强。"
+          "oneLinePitch": "README 写明让加速器内核按 4 KiB 读写，徽章标注 C++17、CUDA SM90+、Ascend 950 与 NVMe 4 KiB。",
+          "codeAuditNotes": "顶层 12 项，含 Makefile、include/、src/、examples/、DESIGN.md、API_IOLINK.md 与 docs/。repoSignals 标出 hasSrcDir 为真，hasTests 与 hasCiWorkflows 为假，构建清单是 Makefile，isLikelyDocsOrListOnly 为假。有头文件和源码目录，但缺少测试目录和 CI，按实用工程而不是满分硬核项目处理。"
         },
         {
-          "id": "gh-okimesem1983-blender-ai-mcp-addon",
+          "id": "gh-minimax-ai-minimax-m4",
           "kind": "github-alpha",
-          "title": "okimesem1983/blender-ai-mcp-addon — 高 Star 异动但仓库零源码的 Blender AI 插件预警",
-          "sourceUrl": "https://github.com/okimesem1983/blender-ai-mcp-addon",
+          "title": "MiniMax-AI/MiniMax-M4 — 只有介绍页的模型发布仓库",
+          "sourceUrl": "https://github.com/MiniMax-AI/MiniMax-M4",
           "verdictTag": "wrapper-warning",
           "wrapperRiskScore": 9,
           "verifiedStats": {
-            "primaryValue": 1580,
+            "primaryValue": 1252,
             "primaryUnit": "stars",
-            "secondaryValue": 585.2,
+            "secondaryValue": 201.9,
             "secondaryUnit": "stars/day",
-            "label": "★ 1,580 · 585.2/day"
+            "label": "★ 1,252 · 201.9/day"
           },
-          "oneLinePitch": "宣称支持多模型与 MCP 的 Blender AI 视觉聊天插件，日增 585 Star，但仓库内未公开任何可执行源代码，存在显著安全与套壳风险。",
-          "codeAuditNotes": "防套壳审计命中高危特征（isLikelyDocsOrListOnly=true）：顶层仅有 LICENSE、README.md、docs/ 三项，无 src/、无 pyproject.toml 或 Python 插件源码、无 tests/、无 CI 工作流，README 直接引导下载闭源 Windows x64 安装包。强烈建议开发者切勿盲目下载运行，优先关注同类开源可审计的 Forma。"
+          "oneLinePitch": "高星增速来自模型介绍页，仓库里看不到权重、训练代码或可启动的推理服务。",
+          "codeAuditNotes": "顶层只有 3 项：README.md、docs/、figures/。repoSignals 显示 hasTests、hasSrcDir、hasCiWorkflows、hasDockerfile 均为假，hasPackageManifest 为空，isLikelyDocsOrListOnly 为真。没有构建清单和测试目录，日增 201.9 Star 不能当成可部署项目。"
         }
       ],
       "gpuPricingHighlights": [
         {
           "gpuModel": "RTX 4090",
           "vramGb": 24,
-          "cheapestOnDemandUsd": 0.32,
+          "cheapestOnDemandUsd": 0.34,
           "cheapestOnDemandProvider": "Vast.ai",
           "cheapestSpotUsd": 0.31,
           "cheapestSpotProvider": "RunPod",
@@ -195,28 +194,28 @@
         {
           "gpuModel": "L40S",
           "vramGb": 48,
-          "cheapestOnDemandUsd": 0.48,
+          "cheapestOnDemandUsd": 0.6,
           "cheapestOnDemandProvider": "Vast.ai",
-          "cheapestSpotUsd": 0.44,
+          "cheapestSpotUsd": 0.43,
           "cheapestSpotProvider": "Vast.ai",
           "offerCount": 12
         },
         {
           "gpuModel": "A100 80GB",
           "vramGb": 80,
-          "cheapestOnDemandUsd": 0.57,
+          "cheapestOnDemandUsd": 0.54,
           "cheapestOnDemandProvider": "Vast.ai",
-          "cheapestSpotUsd": 0.5,
+          "cheapestSpotUsd": 0.49,
           "cheapestSpotProvider": "Vast.ai",
-          "offerCount": 15
+          "offerCount": 14
         },
         {
           "gpuModel": "H100 80GB",
           "vramGb": 80,
-          "cheapestOnDemandUsd": 2.09,
+          "cheapestOnDemandUsd": 2.51,
           "cheapestOnDemandProvider": "Vast.ai",
-          "cheapestSpotUsd": 0.9,
-          "cheapestSpotProvider": "Nebius",
+          "cheapestSpotUsd": 1.09,
+          "cheapestSpotProvider": "Google Cloud",
           "offerCount": 14
         },
         {
@@ -224,8 +223,8 @@
           "vramGb": 141,
           "cheapestOnDemandUsd": 3.59,
           "cheapestOnDemandProvider": "RunPod",
-          "cheapestSpotUsd": 0.99,
-          "cheapestSpotProvider": "Nebius",
+          "cheapestSpotUsd": 1.72,
+          "cheapestSpotProvider": "AWS",
           "offerCount": 12
         }
       ],
