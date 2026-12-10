@@ -1,0 +1,96 @@
+{
+  "slug": "deepseek-reasoner-vs-o4-mini-1k-daily-req-bill",
+  "lang": "en",
+  "title": "DeepSeek R1 vs OpenAI o4-mini at 1,000 Requests a Day",
+  "subtitle": "1,000 requests a day, 1500 input tokens, 500 output tokens, and a 20 percent cache hit",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
+  "summary": "DeepSeek R1 (Reasoner) is $0.28 per 1M input tokens and $0.42 per 1M output tokens. The same snapshot lists its cache-read rate at $0.028 per 1M. OpenAI o4-mini is $1.1 per 1M input tokens and $4.4 per 1M output tokens, with a cache-read rate of $0.275 per 1M. The derived sheet runs 1,000 requests a day at 1500 input tokens and 500 output tokens with a 20 percent cache hit, and prices the month at $16.63 for DeepSeek R1 and $108.08 for o4-mini, an 84.61 percent gap. This page is only that 1,000-request tier.",
+  "verdict": "At 1,000 requests a day, DeepSeek R1 is the default on price. The derived month is $16.63 against $108.08 for o4-mini, which the sheet calls 84.61 percent. o4-mini output at $4.4 per 1M tokens is the expensive side once each call emits 500 tokens. Keep o4-mini for the calls your evals still require. Do not reuse these two monthly totals for a 10,000-request day. That volume is a different scenario with a different cache-hit assumption.",
+  "takeaways": [
+    "DeepSeek R1 is $0.28 per 1M input tokens and $0.42 per 1M output tokens.",
+    "OpenAI o4-mini is $1.1 per 1M input tokens and $4.4 per 1M output tokens.",
+    "At 1,000 requests a day with a 20 percent cache hit, the derived bills are $16.63 and $108.08."
+  ],
+  "primaryProviders": ["deepseek", "openai"],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_reasoner_input_1m",
+      "label": "DeepSeek R1 (Reasoner) Input Rate",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-reasoner",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_reasoner_output_1m",
+      "label": "DeepSeek R1 (Reasoner) Output Rate",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-reasoner",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "o4_mini_input_1m",
+      "label": "OpenAI o4-mini Input Rate",
+      "value": 1.1,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "o4-mini",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "o4_mini_output_1m",
+      "label": "OpenAI o4-mini Output Rate",
+      "value": 4.4,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "o4-mini",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["Metric", "DeepSeek R1", "OpenAI o4-mini", "Engineering impact"],
+    "rows": [
+      ["Input rate", "$0.28 per 1M", "$1.1 per 1M", "o4-mini input sits above the DeepSeek list rate"],
+      ["Output rate", "$0.42 per 1M", "$4.4 per 1M", "500 output tokens hit the $4.4 rate on every o4-mini call"],
+      ["Cache-read rate", "$0.028 per 1M", "$0.275 per 1M", "A 20 percent cache hit does not close the output gap"],
+      ["Derived monthly bill", "$16.63", "$108.08", "DeepSeek R1 saves 84.61 percent at this tier"],
+      ["Scenario", "1,000 req/day", "1,000 req/day", "1500 input tokens, 500 output tokens, 20 percent cache hit"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "1,000 requests a day, 1500 input tokens and 500 output tokens, with a 20 percent cache hit.",
+    "highlights": [
+      "The derived monthly bill is $16.63 for DeepSeek R1 and $108.08 for o4-mini, an 84.61 percent gap.",
+      "Those totals are only for 1,000 requests a day. They are not a 10,000-request reasoning scenario."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default this tier to DeepSeek R1",
+      "audience": "Low-volume reasoning calls",
+      "reason": "At 1,000 requests a day with 1500 input tokens and 500 output tokens, the derived DeepSeek R1 bill is $16.63 against $108.08 for o4-mini.",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "Keep o4-mini for gated calls",
+      "audience": "Evals that still require o4-mini",
+      "reason": "o4-mini output is $4.4 per 1M tokens. Leave it on the calls your evals require, and do not send the whole 1,000-request day through that rate.",
+      "providerId": "openai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why is a 1,000-request o4-mini month $108.08?",
+      "answer": "Each request uses 1500 input tokens at $1.1 per 1M and 500 output tokens at $4.4 per 1M, with a 20 percent cache hit. The derived sheet turns that into $108.08, against $16.63 on DeepSeek R1."
+    },
+    {
+      "question": "Can I multiply $16.63 by ten for a 10,000-request day?",
+      "answer": "No. This file is only the 1,000-request tier with a 20 percent cache hit. A larger tier uses its own token mix and cache-hit assumption, so it needs its own sheet."
+    }
+  ]
+}

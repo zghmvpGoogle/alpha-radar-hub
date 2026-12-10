@@ -1,0 +1,115 @@
+{
+  "slug": "rtx-4090-vs-l40s-48gb-inference-cost-cards",
+  "date": "2026-12-10",
+  "title": "RTX 4090 24GB 与 L40S 48GB 推理月租 3:4 套卡",
+  "subtitle": "锁死在已发布对比页上的按需、竞价、显存与每 GB 时租，不改写任何快照数字。",
+  "theme": "cyber-emerald",
+  "sourceRefs": {
+    "comparisonSlugs": ["rtx-4090-vs-l40s-48gb-inference-cost"],
+    "radarIds": []
+  },
+  "slides": [
+    {
+      "slideNumber": 1,
+      "kind": "cover",
+      "kicker": "ALPHA RADAR HUB · GPU BILL",
+      "headline": "4090 月租 233.6 美元，L40S 是 350.4 美元",
+      "subheadline": "按需时租 0.32 对 0.48，派生月成本比 1.5",
+      "bullets": [
+        "Vast.ai RTX 4090 按需 0.32 美元/时，730 小时月成本 233.6 美元",
+        "Vast.ai L40S 按需 0.48 美元/时，730 小时月成本 350.4 美元",
+        "竞价分别是 0.31 与 0.44 美元/时，4090 竞价较按需节省 3.13%"
+      ],
+      "footerNote": "锁死对比页 · 公开快照"
+    },
+    {
+      "slideNumber": 2,
+      "kind": "metric-battle",
+      "kicker": "SLIDE 02 · 时租对撞",
+      "headline": "按需、竞价、月租与显存四行对照",
+      "subheadline": "左列 4090 24GB，右列 L40S 48GB",
+      "metricRows": [
+        {
+          "label": "按需时租",
+          "leftValue": "4090 $0.32/h",
+          "rightValue": "L40S $0.48/h",
+          "highlight": "月成本比 1.5"
+        },
+        {
+          "label": "按需月租",
+          "leftValue": "$233.6",
+          "rightValue": "$350.4",
+          "highlight": "730 小时满载"
+        },
+        {
+          "label": "竞价时租",
+          "leftValue": "$0.31/h",
+          "rightValue": "$0.44/h",
+          "highlight": "4090 省 3.13%"
+        },
+        {
+          "label": "显存",
+          "leftValue": "24GB",
+          "rightValue": "48GB",
+          "highlight": "每 GB 都是 $0.01"
+        }
+      ],
+      "footerNote": "alpha.19970128.xyz/gpu/"
+    },
+    {
+      "slideNumber": 3,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 03 · 月租差在哪",
+      "headline": "同样每 GB 0.01 美元，溢价来自 48GB",
+      "subheadline": "四行数字都抄自对比页锁死事实",
+      "bullets": [
+        "4090 按需月租 233.6 美元，L40S 按需月租 350.4 美元，派生月成本比为 1.5",
+        "4090 竞价 0.31 美元/时，相对自己的 0.32 美元按需节省 3.13%",
+        "L40S 竞价是 0.44 美元/时，仍高于 4090 的按需时租",
+        "两边每 GB 时租同为 0.01 美元，多出来的钱买的是 48GB 容量"
+      ],
+      "footerNote": "见站内推理成本对比"
+    },
+    {
+      "slideNumber": 4,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 04 · 选型分界",
+      "headline": "24GB 够用就留在 4090，要 48GB 再上 L40S",
+      "subheadline": "供应商锁的是 Vast.ai 与 RunPod",
+      "bullets": [
+        "权重和 KV 放得进 24GB 时，按需月租锚点是 233.6 美元",
+        "必须占满 48GB 时，接受 L40S 的 350.4 美元月租，不要用 4090 硬拆",
+        "竞价只适合可以被抢走的作业，在线服务回到各自的按需价",
+        "这套卡不改写对比页，0.32、0.48、233.6、350.4 都是原样数字"
+      ],
+      "footerNote": "供应商：Vast.ai / RunPod"
+    },
+    {
+      "slideNumber": 5,
+      "kind": "verdict-cta",
+      "kicker": "SLIDE 05 · 打开原页复算",
+      "headline": "先看显存，再决定要不要付 1.5 倍月租",
+      "subheadline": "完整表在已发布的推理成本对比页",
+      "bullets": [
+        "24GB 生产推理：4090 按需 0.32 美元/时，月租 233.6 美元",
+        "48GB 生产推理：L40S 按需 0.48 美元/时，月租 350.4 美元",
+        "每 GB 时租都是 0.01 美元，容量才是溢价来源",
+        "原页：/compare/rtx-4090-vs-l40s-48gb-inference-cost/"
+      ],
+      "footerNote": "Alpha Radar Hub"
+    }
+  ],
+  "monetizationProviderId": "vastai",
+  "socialCopy": {
+    "xiaohongshuTitle": "4090对L40S推理账单",
+    "xiaohongshuBody": "锁死对比页上的数字：RTX 4090 按需 0.32 美元/时，730 小时月租 233.6 美元；L40S 按需 0.48 美元/时，月租 350.4 美元，派生月成本比 1.5。竞价是 0.31 对 0.44，4090 竞价较按需节省 3.13%。24GB 对 48GB，每 GB 时租都是 0.01 美元。显存放得下就别为容量付溢价。",
+    "wechatMarkdown": "## 4090 与 L40S 的推理月租\n\n这套卡只复述已经发布的对比页，不另算价格。\n\n- RTX 4090 按需时租 0.32 美元，月成本 233.6 美元\n- L40S 按需时租 0.48 美元，月成本 350.4 美元\n- 派生月成本比是 1.5\n- 竞价时租 0.31 对 0.44，4090 相对按需节省 3.13%\n- 显存 24GB 对 48GB，每 GB 时租同为 0.01 美元\n\n24GB 装得下的推理留在 4090。必须使用 48GB 时再接受 L40S 的月租。在线服务看按需价，竞价只留给可以被中断的作业。",
+    "xThread": [
+      "RTX 4090 按需 0.32 美元/时，月租 233.6 美元。L40S 按需 0.48 美元/时，月租 350.4 美元。派生月成本比是 1.5。",
+      "竞价：4090 是 0.31 美元/时，比自己的按需价节省 3.13%。L40S 竞价是 0.44 美元/时，仍高于 4090 按需。",
+      "显存 24GB 对 48GB，每 GB 时租都是 0.01 美元。溢价买的是容量，不是更低的单位显存价格。",
+      "装得进 24GB 就留在 4090。必须 48GB 再上 L40S。原页：/compare/rtx-4090-vs-l40s-48gb-inference-cost/"
+    ],
+    "devtoMarkdown": "## RTX 4090 24GB vs L40S 48GB inference rent\n\nLocked facts from the published comparison, not a fresh price pull.\n\n- 4090 on-demand: $0.32/h and $233.6 per 730-hour month\n- L40S on-demand: $0.48/h and $350.4 per 730-hour month\n- Derived monthly cost ratio: 1.5\n- Spot: $0.31/h vs $0.44/h. The 4090 spot rate saves 3.13% versus its own on-demand rate\n- Memory: 24GB vs 48GB. Both sides are $0.01 per GB-hour\n\nStay on the 4090 when the working set fits in 24GB. Pay the L40S month only when you actually need 48GB. Use on-demand for online inference and leave spot for interruptible jobs.\n"
+  }
+}

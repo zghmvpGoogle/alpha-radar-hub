@@ -1,0 +1,99 @@
+{
+  "slug": "episode-2026-12-10",
+  "date": "2026-12-10",
+  "episodeNumber": 3,
+  "title": "五条仓库骨架和今天的显卡时租",
+  "subtitle": "iDroid 到 Meshmuse，对照 4090、A100、H100 和 H200 的最低价",
+  "summary": "这一期把今天的显卡快照和五条雷达放在一起讲。RTX 4090 最低按需每小时 0.33 美元，A100 80GB 最低按需每小时 1.02 美元，H100 80GB 最低按需每小时 2.55 美元，H200 141GB 最低按需每小时 3.59 美元。iDroid 有 3468 颗星、防套壳 1 分；Meshmuse 有 1424 颗星，但顶层只有文档，防套壳 8 分。中间还有量化数学库、Formal Papers 和缺少测试目录的 fastsh。",
+  "featuredRadarIds": [
+    "gh-tiann-idroid",
+    "gh-51bodila-quant-trading-math",
+    "gh-google-deepmind-formal-papers",
+    "gh-qwinkletee-fastsh",
+    "gh-liebridunin1973-meshmuse"
+  ],
+  "monetizationProviderIds": [
+    "runpod",
+    "openrouter",
+    "vastai",
+    "deepseek"
+  ],
+  "dialogue": [
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "大家好，我是林远。今天先念显卡，再听苏岚拆五条仓库。RTX 4090 24GB 最低按需每小时 0.33 美元，Vast.ai，这条报价一共 5 条；最低竞价每小时 0.31 美元，在 RunPod。L40S 48GB 最低按需每小时 0.62 美元，Vast.ai，报价 12 条，最低竞价每小时 0.28 美元，也在 Vast.ai。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "我是苏岚。今天雷达留下 8 条，口播只拆工单点名的五条。iDroid 防套壳 1 分，量化数学库 2 分，Formal Papers 3 分，fastsh 4 分，Meshmuse 8 分。星标和日增都按快照原样说，口头上不四舍五入。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "大卡也放在同一张快照里。A100 80GB 最低按需每小时 1.02 美元，Vast.ai，报价 15 条；最低竞价每小时 0.68 美元，在 Azure。H100 80GB 最低按需每小时 2.55 美元，Vast.ai，报价 14 条；最低竞价每小时 1.09 美元，在 Google Cloud。H200 141GB 最低按需每小时 3.59 美元，RunPod，报价 12 条；最低竞价每小时 1.48 美元，Vast.ai。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "第一条 iDroid。快照是 3468 颗星，每天 3468 颗。顶层 21 项，看得到 CMakeLists.txt、app、kernel、guest、gpu、fw、tests、tools 和 spikes。README 写的是在普通 Android 应用里原生跑未修改的 iOS，不刷机、不 root、不做 CPU 模拟。测试目录和构建清单都在，所以给 1 分。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "模型价也念一组。DeepSeek V3 输入每百万 Token 0.28 美元，输出 0.42 美元，缓存读取 0.028 美元。GPT-4o mini 输入 0.15 美元，输出 0.6 美元，缓存读取 0.075 美元。每天 10 万次、800 入 250 出、30% 缓存命中这档，派生月账单 mini 是 756 美元，Haiku 是 5502 美元。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "第二条量化数学库，1916 颗星，每天 1916 颗。顶层 11 项，有 pyproject.toml、qtmath、tests、levels 和 data。仓库自述是 10 个层级、50 个公式，函数在 qtmath，测试在 tests。hasTests 为真，所以是 2 分，不是一份只有说明的清单。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "单卡 4090 自建 14B 的回本线另算。时租 0.33 美元，月租 240.9 美元，卡上显存 24GB，工单写下的需求是 19.6GB，并发 4，卡数 1。DeepSeek 的派生混合单价是 0.32 美元每百万 Token。打平要每月 752.81 百万 Token，也就是每天 25.09 百万 Token。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "第三条 Formal Papers，1499 颗星，每天 258.4 颗。顶层 17 项，有 lakefile.toml、lake-manifest.json、lean-toolchain、PaperLib.lean 和 PaperLib 目录。没有独立的 tests 目录，所以不是 1 分。可检查的是 Lean 源码和 Lake 构建清单，给 3 分。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "再补两条快照原价，不要和月账单乘在一起。OpenRouter 上的 DeepSeek V4 Flash 输入 0.09 美元，输出 0.18 美元，缓存读取 0.018 美元。Gemini 2.5 Flash 输入 0.3 美元，输出 2.5 美元，缓存读取 0.03 美元。换上下文长度就要另开一张表。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "第四条 fastsh，1783 颗星，每天 434.9 颗。顶层 19 项，有 Cargo.toml、Cargo.lock、build.rs、src、BENCHMARKS.md 和 llms.txt。源码目录在，测试目录不在。有构建清单，但没有测试，所以停在 4 分的实用工具，不进前三档。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "GPT-4o 的快照价是输入 2.5 美元、输出 10 美元，缓存读取 1.25 美元。Claude Sonnet 4.6 是输入 3 美元、输出 15 美元，缓存读取 0.3 美元。每天 1 万次那档的派生月账单是 DeepSeek 154.98 美元对 Sonnet 3235.5 美元。那是另一页，不要拿去乘 4090 的月租。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "第五条 Meshmuse，1424 颗星，每天 406.9 颗。顶层只有 3 项：LICENSE、README.md 和 docs。文档列表信号为真，没有测试，没有源码目录，没有构建清单。README 声称它住在 Blender 里，但快照里看不到插件源码，所以是 8 分套壳预警。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "所以星标高不等于能上生产。Meshmuse 一天 406.9 颗星，树却是文档壳。iDroid 一天 3468 颗星，树里有测试和 CMake。选仓库先看顶层，再看星标。显卡也一样，H200 按需 3.59 美元并不自动比 4090 的 0.33 美元更适合 14B。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "今天就记这五条：1 分 iDroid，2 分量化数学库，3 分 Formal Papers，4 分 fastsh，8 分 Meshmuse。下载前先看有没有构建清单和测试目录。文档壳先别接模型密钥。"
+    }
+  ],
+  "audio": {
+    "url": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/podcast-audio/episode-2026-12-10.mp3",
+    "bytes": 2225576,
+    "durationSeconds": 370,
+    "format": "audio/mpeg"
+  }
+}

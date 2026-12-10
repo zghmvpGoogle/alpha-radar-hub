@@ -1,0 +1,103 @@
+{
+  "slug": "tiann-idroid-repo",
+  "kind": "github-repo",
+  "target": "tiann/iDroid",
+  "title": "tiann/iDroid 仓库防套壳预热审计",
+  "updatedAt": "2026-12-10",
+  "overallScore": 100,
+  "grade": "A+",
+  "summary": "tiann/iDroid 的 GitHub API 审计时间是 2026-12-10T12:35:32.632Z：3474 Stars（日均 3474 Stars/天）、470 Forks、47 个开放 Issue，仓库年龄 1 天，最近推送 2026-12-10T12:31:40Z。主语言 C++，协议 GPL-3.0，顶层 21 项。hasSourceDir、hasTests、hasBuildManifest、hasCiWorkflow、hasLicense 均为真，isDocsOnly 为假。防套壳风险 1/10（hardcore-alpha），综合分 100（A+）。仓库自述：Open an app. You're in iOS. 工单推荐供应商为 RunPod。同一次 GPU 快照挂上的最低锚点是 Vast.ai RTX 3090 按需与竞价均为 0.21 美元/时（153.3 美元/月），以及 TensorDock RTX 3090 按需 0.22 美元/时（160.6 美元/月）。这些显卡价格不是 iDroid 的运行要求。",
+  "highlights": [
+    "防套壳风险 1/10（hardcore-alpha）：综合分 100，主语言 C++，GPL-3.0，顶层 21 项",
+    "GitHub API 实时快照：3474 Stars，日均 3474，Forks 470，开放 Issue 47，年龄 1 天",
+    "信号：hasSourceDir、hasTests、hasBuildManifest、hasCiWorkflow、hasLicense 为真，isDocsOnly 为假",
+    "可选 GPU 锚点：Vast.ai RTX 3090 按需与竞价均为 0.21 美元/时（153.3 美元/月）；TensorDock 按需 0.22 美元/时（160.6 美元/月）"
+  ],
+  "recommendedProviderId": "runpod",
+  "auditPayload": {
+    "repo": "tiann/iDroid",
+    "sourceUrl": "https://github.com/tiann/iDroid",
+    "description": "Open an app. You're in iOS.",
+    "auditedAt": "2026-12-10T12:35:32.632Z",
+    "overallScore": 100,
+    "wrapperRiskScore": 1,
+    "verdictTag": "hardcore-alpha",
+    "stats": {
+      "stars": 3474,
+      "forks": 470,
+      "openIssues": 47,
+      "ageDays": 1,
+      "starsPerDay": 3474,
+      "pushedAt": "2026-12-10T12:31:40Z"
+    },
+    "signals": {
+      "hasSourceDir": true,
+      "hasTests": true,
+      "hasBuildManifest": true,
+      "hasCiWorkflow": true,
+      "hasLicense": true,
+      "isDocsOnly": false,
+      "primaryLanguage": "C++",
+      "license": "GPL-3.0",
+      "topLevelFilesCount": 21,
+      "topLevelSample": [
+        ".github",
+        ".gitignore",
+        "AGENTS.md",
+        "CMakeLists.txt",
+        "CONTRIBUTING.md",
+        "KNOWN-ISSUES.md",
+        "LICENSE",
+        "README.md",
+        "TRADEMARKS.md",
+        "app",
+        "assets",
+        "docs",
+        "fw",
+        "gpu",
+        "guest",
+        "kernel",
+        "scripts",
+        "site",
+        "spikes",
+        "tests"
+      ]
+    },
+    "gpuRecommendations": [
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.21,
+        "monthlyPriceUsd": 153.3,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.21,
+        "monthlyPriceUsd": 153.3,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "tensordock",
+        "providerName": "TensorDock",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.22,
+        "monthlyPriceUsd": 160.6,
+        "outboundUrl": "https://marketplace.tensordock.com/"
+      }
+    ]
+  },
+  "remediationTemplates": {
+    "sourceNotes": "顶层含 CMakeLists.txt、app、kernel、guest、gpu、tests 与 .github，协议 GPL-3.0。该仓库是 Android 上的 iOS 运行路径，不是推理服务。",
+    "gpuAnchorNote": "工单推荐供应商为 RunPod。同一次快照中的最低 GPU 锚点是 Vast.ai RTX 3090 按需与竞价均为 0.21 美元/时（153.3 美元/月），TensorDock RTX 3090 按需为 0.22 美元/时（160.6 美元/月）。不要把这些价格写成 iDroid 的硬件要求。"
+  }
+}

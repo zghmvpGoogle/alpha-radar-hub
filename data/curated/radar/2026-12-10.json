@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-10",
+  "dailySummary": "本期从 17 条待审里留下 8 条。iDroid 与量化数学库同时有构建清单和测试目录；Formal Papers 有 lakefile.toml 与 PaperLib；fastsh 与 vphone-windows 有源码和 CI，但没有测试目录；Game-Anything 有 package.json、harness 与 eval；pixelcore 顶层只有 skills；Meshmuse 只有 LICENSE、README.md 与 docs，按套壳预警处理。星标全部来自同一份雷达快照，例如 iDroid 为 3468 Star、日增 3468。",
+  "entries": [
+    {
+      "id": "gh-tiann-idroid",
+      "kind": "github-alpha",
+      "title": "tiann/iDroid — 在普通 Android 应用里原生运行未修改的 iOS",
+      "sourceUrl": "https://github.com/tiann/iDroid",
+      "verifiedStats": {
+        "primaryValue": 3468,
+        "primaryUnit": "stars",
+        "secondaryValue": 3468,
+        "secondaryUnit": "stars/day",
+        "label": "★ 3,468 · 3468/day"
+      },
+      "wrapperRiskScore": 1,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "README 写的是在普通 Android 应用里原生跑未修改的 iOS，不刷机、不 root、不做 CPU 模拟。",
+      "codeAuditNotes": "顶层 21 项，isLikelyDocsOrListOnly 为假。树里同时有 CMakeLists.txt、app/、kernel/、guest/、gpu/、fw/、tests/、tools/、spikes/ 与 .github/。repoSignals 标出 hasTests、hasSrcDir、hasCiWorkflows 均为真，hasDockerfile 为假，构建清单是 CMakeLists.txt，语言 C++，协议 GPL-3.0。有测试目录和构建清单，不是文档列表。",
+      "monetizationHook": {
+        "providerId": "runpod",
+        "ctaText": "用 RunPod 看 GPU 路径",
+        "reason": "仓库顶层单独有 gpu/ 与 guest/。图形路径的对照测试可以放到按需 GPU 节点上，而不是只在笔记本上跑。"
+      },
+      "tags": ["C++", "Android", "iOS", "CMake"]
+    },
+    {
+      "id": "gh-51bodila-quant-trading-math",
+      "kind": "github-alpha",
+      "title": "51bodila/quant-trading-math — 带测试的量化交易数学函数库",
+      "sourceUrl": "https://github.com/51bodila/quant-trading-math",
+      "verifiedStats": {
+        "primaryValue": 1916,
+        "primaryUnit": "stars",
+        "secondaryValue": 1916,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,916 · 1916/day"
+      },
+      "wrapperRiskScore": 2,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "仓库自述是量化交易机器人背后的数学：10 个层级、50 个公式，以及放进 tests 的 Python 函数。",
+      "codeAuditNotes": "顶层 11 项，含 pyproject.toml、qtmath/、tests/、levels/、data/、skills/ 与 .github/。repoSignals 标出 hasTests 与 hasCiWorkflows 为真，hasSrcDir 为假，hasDockerfile 为假，isLikelyDocsOrListOnly 为假。构建清单是 pyproject.toml，语言 Python，协议 MIT。函数实现在 qtmath/，测试在 tests/，不是只有 README 的清单仓库。",
+      "monetizationHook": {
+        "providerId": "openrouter",
+        "ctaText": "用 OpenRouter 对照公式解释",
+        "reason": "公式和面试题需要多模型对照解释，OpenRouter 可以做统一路由，而不必把密钥散落在各个脚本里。"
+      },
+      "tags": ["Python", "Quant", "Tests"]
+    },
+    {
+      "id": "gh-google-deepmind-formal-papers",
+      "kind": "github-alpha",
+      "title": "google-deepmind/formal-papers — Lean 4 机器检验的论文形式化集",
+      "sourceUrl": "https://github.com/google-deepmind/formal-papers",
+      "verifiedStats": {
+        "primaryValue": 1499,
+        "primaryUnit": "stars",
+        "secondaryValue": 258.4,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,499 · 258.4/day"
+      },
+      "wrapperRiskScore": 3,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "README 把它定义成 Lean 4 上的数学与计算机科学形式化文集，共享库叫 PaperLib。",
+      "codeAuditNotes": "顶层 17 项，含 lakefile.toml、lake-manifest.json、lean-toolchain、PaperLib.lean、PaperLib/、formalization.yaml、annotations/、scripts/ 与 .github/。repoSignals 标出 hasCiWorkflows 为真，hasTests 与 hasSrcDir 为假，hasDockerfile 为假，isLikelyDocsOrListOnly 为假。没有独立 tests 目录，所以不是 1 分；可检查的内容是 Lean 源码和 Lake 构建清单，语言 Lean，协议 Apache-2.0。",
+      "monetizationHook": {
+        "providerId": "openrouter",
+        "ctaText": "用 OpenRouter 起草证明草稿",
+        "reason": "形式化之前的自然语言草稿可以交给多模型对照，再送进 Lean 检查。OpenRouter 适合做这一层路由。"
+      },
+      "tags": ["Lean", "Formalization", "DeepMind"]
+    },
+    {
+      "id": "gh-qwinkletee-fastsh",
+      "kind": "github-alpha",
+      "title": "QwinkleTee/fastsh — Windows 上的 Rust 命令运行器与 MCP 服务",
+      "sourceUrl": "https://github.com/QwinkleTee/fastsh",
+      "verifiedStats": {
+        "primaryValue": 1783,
+        "primaryUnit": "stars",
+        "secondaryValue": 434.9,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,783 · 434.9/day"
+      },
+      "wrapperRiskScore": 4,
+      "verdictTag": "practical-tool",
+      "oneLinePitch": "仓库自述是单个 Rust 可执行文件：加快 Windows 上的命令启动，并带一个 MCP 服务。",
+      "codeAuditNotes": "顶层 19 项，含 Cargo.toml、Cargo.lock、build.rs、rust-toolchain.toml、src/、scripts/、BENCHMARKS.md、llms.txt 与 .github/。repoSignals 标出 hasSrcDir 与 hasCiWorkflows 为真，hasTests 为假，hasDockerfile 为假，isLikelyDocsOrListOnly 为假。有 Rust 构建清单和源码目录，但没有测试目录，所以停在实用工具而不是 1 到 3 分。语言 Rust，协议 MIT。",
+      "monetizationHook": {
+        "providerId": "openrouter",
+        "ctaText": "用 OpenRouter 接 MCP 工具",
+        "reason": "它自带 MCP 服务。模型路由放在 OpenRouter，命令执行仍留在本地这个可执行文件里。"
+      },
+      "tags": ["Rust", "Windows", "MCP"]
+    },
+    {
+      "id": "gh-atomsprout-vphone-windows",
+      "kind": "github-alpha",
+      "title": "atomsprout/vphone-windows — 用 QEMU 与 Vulkan 在 Windows 上开一扇 iOS 窗口",
+      "sourceUrl": "https://github.com/atomsprout/vphone-windows",
+      "verifiedStats": {
+        "primaryValue": 1701,
+        "primaryUnit": "stars",
+        "secondaryValue": 386.6,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,701 · 386.6/day"
+      },
+      "wrapperRiskScore": 4,
+      "verdictTag": "practical-tool",
+      "oneLinePitch": "仓库自述是在 x86-64 Windows 上用 QEMU 模拟整台 iPhone，画面经 Vulkan 画进窗口。",
+      "codeAuditNotes": "顶层 18 项，含 app/、build/、tools/、external/、vphone-linux/、installer/、experiments/、.gitmodules 与 .github/。repoSignals 标出 hasSrcDir 与 hasCiWorkflows 为真，hasTests 为假，构建清单数组为空，hasDockerfile 为假，isLikelyDocsOrListOnly 为假。看得到模拟器工程目录，但没有测试目录，也没有被识别的构建清单，因此记为实用工具。语言 Swift，协议未标注。",
+      "monetizationHook": {
+        "providerId": "runpod",
+        "ctaText": "在 RunPod 对照 Vulkan 路径",
+        "reason": "自述渲染走 Vulkan。需要对照 GPU 驱动时，可以把同一套客户机放到按需 GPU 上，而不是只在办公机上试。"
+      },
+      "tags": ["QEMU", "Vulkan", "Windows", "Swift"]
+    },
+    {
+      "id": "gh-hkuds-game-anything",
+      "kind": "github-alpha",
+      "title": "HKUDS/Game-Anything — 把学习内容收成可玩的游戏工程",
+      "sourceUrl": "https://github.com/HKUDS/Game-Anything",
+      "verifiedStats": {
+        "primaryValue": 5572,
+        "primaryUnit": "stars",
+        "secondaryValue": 1295.8,
+        "secondaryUnit": "stars/day",
+        "label": "★ 5,572 · 1295.8/day"
+      },
+      "wrapperRiskScore": 5,
+      "verdictTag": "practical-tool",
+      "oneLinePitch": "README 的口号是把想学的内容变成可交互的游戏，仓库里同时放了游戏、评测和 harness。",
+      "codeAuditNotes": "顶层 22 项，含 package.json、npm-shrinkwrap.json、gamehub/、games/、harness/、eval/、integrations/、scripts/ 与 .github/。repoSignals 标出 hasCiWorkflows 为真，hasTests 与 hasSrcDir 为假，hasDockerfile 为假，isLikelyDocsOrListOnly 为假。有 JavaScript 构建清单和 harness，但没有测试目录，也没有 src/，所以是实用封装而不是硬核 1 分。语言 JavaScript，协议 MIT。",
+      "monetizationHook": {
+        "providerId": "openrouter",
+        "ctaText": "用 OpenRouter 生成关卡草稿",
+        "reason": "关卡文案和题目草稿可以先走多模型路由，再落到仓库里的 games 与 eval 目录做检查。"
+      },
+      "tags": ["JavaScript", "EdTech", "Games"]
+    },
+    {
+      "id": "gh-xikhar-pixelcore",
+      "kind": "github-alpha",
+      "title": "xikhar/pixelcore — 只带 skills 目录的像素画 Agent Skill",
+      "sourceUrl": "https://github.com/xikhar/pixelcore",
+      "verifiedStats": {
+        "primaryValue": 2343,
+        "primaryUnit": "stars",
+        "secondaryValue": 360.5,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,343 · 360.5/day"
+      },
+      "wrapperRiskScore": 6,
+      "verdictTag": "watch-only",
+      "oneLinePitch": "仓库自述是做像素游戏和动画的 Agent Skill，顶层几乎只有说明和 skills 目录。",
+      "codeAuditNotes": "顶层只有 5 项：.gitignore、CHANGELOG.md、LICENSE、README.md、skills/。repoSignals 标出 hasTests、hasSrcDir、hasCiWorkflows、hasDockerfile 全为假，构建清单为空，isLikelyDocsOrListOnly 仍为假。语言被标成 JavaScript，协议 MIT。没有测试、没有 CI、没有源码目录，星标长得快，先观察，不把它当成可独立构建的引擎。",
+      "monetizationHook": {
+        "providerId": "openrouter",
+        "ctaText": "先用 OpenRouter 试技能",
+        "reason": "它本身是 Agent Skill。在仓库补上测试和构建清单之前，只适合接到统一路由里试跑，不适合当生产依赖。"
+      },
+      "tags": ["Agent-Skill", "Pixel-Art"]
+    },
+    {
+      "id": "gh-liebridunin1973-meshmuse",
+      "kind": "github-alpha",
+      "title": "liebridunin1973/meshmuse — 顶层只有文档的 Blender MCP 介绍页",
+      "sourceUrl": "https://github.com/liebridunin1973/meshmuse",
+      "verifiedStats": {
+        "primaryValue": 1424,
+        "primaryUnit": "stars",
+        "secondaryValue": 406.9,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,424 · 406.9/day"
+      },
+      "wrapperRiskScore": 8,
+      "verdictTag": "wrapper-warning",
+      "oneLinePitch": "README 声称它是住在 Blender 里的 AI 助手和 MCP 桥，但快照里看不到插件源码。",
+      "codeAuditNotes": "顶层只有 3 项：LICENSE、README.md、docs/。repoSignals 标出 isLikelyDocsOrListOnly 为真，hasTests、hasSrcDir、hasCiWorkflows、hasDockerfile 全为假，构建清单为空，主语言 Unknown，协议 MIT。日增 406.9 颗星，但快照树里没有插件源码、没有测试、没有构建清单。按文档壳处理，下载前要先看到真实代码。",
+      "monetizationHook": {
+        "providerId": "openrouter",
+        "ctaText": "先别把密钥交给空壳",
+        "reason": "文档壳不适合接生产模型密钥。要做 Blender 场景助手，先换有源码和测试的仓库，再走 OpenRouter。"
+      },
+      "tags": ["Blender", "MCP", "Docs-Only"]
+    }
+  ]
+}

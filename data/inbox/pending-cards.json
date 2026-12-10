@@ -1,14 +1,14 @@
 {
   "meta": {
-    "generatedAt": "2026-12-09T12:33:47.799Z",
-    "gpuSnapshotFetchedAt": "2026-12-09T12:33:37.484520Z",
-    "llmSnapshotFetchedAt": "2026-12-09T12:33:25.828Z",
-    "latestRadarDate": "2026-12-07",
-    "scannedRadarIssueCount": 1,
-    "scannedComparisonCount": 9,
-    "existingCardDeckCount": 4,
-    "totalCandidates": 15,
-    "pendingCount": 10,
+    "generatedAt": "2026-12-10T12:34:11.142Z",
+    "gpuSnapshotFetchedAt": "2026-12-10T12:33:58.428271Z",
+    "llmSnapshotFetchedAt": "2026-12-10T12:33:47.218Z",
+    "latestRadarDate": "2026-12-09",
+    "scannedRadarIssueCount": 2,
+    "scannedComparisonCount": 11,
+    "existingCardDeckCount": 5,
+    "totalCandidates": 23,
+    "pendingCount": 17,
     "allowedThemes": [
       "cyber-emerald",
       "midnight-amber",
@@ -53,91 +53,109 @@
   },
   "items": [
     {
-      "slug": "claude-sonnet-vs-gemini-flash-production-bill-cards",
-      "targetFile": "data/curated/cards/claude-sonnet-vs-gemini-flash-production-bill-cards.json",
+      "slug": "a100-80gb-vs-h100-80gb-training-roi-cards",
+      "targetFile": "data/curated/cards/a100-80gb-vs-h100-80gb-training-roi-cards.json",
       "status": "pending",
-      "date": "2026-12-07",
+      "date": "2026-12-09",
       "kind": "comparison-deck",
       "suggestedTheme": "cyber-emerald",
-      "suggestedTitle": "Claude Sonnet 4.6 与 Gemini 2.5 F｜3:4 视觉速查卡",
+      "suggestedTitle": "A100 80GB 与 H100 80GB 同显存云训练月账单对｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
-          "claude-sonnet-vs-gemini-flash-production-bill"
+          "a100-80gb-vs-h100-80gb-training-roi"
         ],
         "radarIds": []
       },
       "lockedFacts": {
-        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/claude-sonnet-vs-gemini-flash-production-bill/",
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/a100-80gb-vs-h100-80gb-training-roi/",
         "verifiedMetrics": [
           {
-            "key": "claude_input_1m",
-            "label": "Claude Sonnet 4.6 输入单价",
-            "value": 3,
-            "unit": "USD/1M",
-            "snapshotSource": "llm",
-            "snapshotRefId": "claude-sonnet-4-6",
-            "field": "inputPer1M"
+            "key": "a100_80gb_ondemand_hourly",
+            "label": "A100 80GB 最低按需时租",
+            "value": 0.54,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-80gb-on-demand",
+            "field": "hourlyPriceUsd"
           },
           {
-            "key": "claude_output_1m",
-            "label": "Claude Sonnet 4.6 输出单价",
-            "value": 15,
-            "unit": "USD/1M",
-            "snapshotSource": "llm",
-            "snapshotRefId": "claude-sonnet-4-6",
-            "field": "outputPer1M"
+            "key": "a100_80gb_ondemand_monthly",
+            "label": "A100 80GB 按需月成本 (730h)",
+            "value": 394.2,
+            "unit": "USD/mo",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-80gb-on-demand",
+            "field": "monthlyPriceUsd"
           },
           {
-            "key": "gemini_input_1m",
-            "label": "Gemini 2.5 Flash 输入单价",
-            "value": 0.3,
-            "unit": "USD/1M",
-            "snapshotSource": "llm",
-            "snapshotRefId": "gemini-2.5-flash",
-            "field": "inputPer1M"
+            "key": "h100_ondemand_hourly",
+            "label": "H100 80GB 最低按需时租",
+            "value": 2.51,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-h100-80gb-on-demand",
+            "field": "hourlyPriceUsd"
           },
           {
-            "key": "gemini_output_1m",
-            "label": "Gemini 2.5 Flash 输出单价",
-            "value": 2.5,
-            "unit": "USD/1M",
-            "snapshotSource": "llm",
-            "snapshotRefId": "gemini-2.5-flash",
-            "field": "outputPer1M"
+            "key": "h100_ondemand_monthly",
+            "label": "H100 80GB 按需月成本 (730h)",
+            "value": 1832.3,
+            "unit": "USD/mo",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-h100-80gb-on-demand",
+            "field": "monthlyPriceUsd"
+          },
+          {
+            "key": "a100_80gb_spot_hourly",
+            "label": "A100 80GB 最低竞价时租",
+            "value": 0.49,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-80gb-spot",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "h100_spot_hourly",
+            "label": "H100 80GB 最低竞价时租",
+            "value": 1.09,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "gcp-h100-80gb-spot",
+            "field": "hourlyPriceUsd"
           }
         ],
         "comparisonRows": [
           [
-            "输入单价",
-            "3 USD/1M",
-            "0.3 USD/1M",
-            "快照输入单价 Sonnet 4.6 为 3，Flash 为 0.3"
+            "最低按需时租",
+            "0.54 USD/hr（Vast.ai）",
+            "2.51 USD/hr（Vast.ai）",
+            "派生月成本比为 4.65，溢价买的是吞吐"
           ],
           [
-            "输出单价",
-            "15 USD/1M",
-            "2.5 USD/1M",
-            "快照输出单价 Sonnet 4.6 为 15，Flash 为 2.5"
+            "按需月成本（730 小时）",
+            "394.2 USD/mo",
+            "1832.3 USD/mo",
+            "两边都是 80GB，容量没有增加"
           ],
           [
-            "缓存读取单价",
-            "0.3 USD/1M",
-            "0.03 USD/1M",
-            "cacheReadPer1M 原样为 0.3 与 0.03"
+            "最低竞价时租",
+            "0.49 USD/hr（Vast.ai）",
+            "1.09 USD/hr（Google Cloud）",
+            "A100 竞价相对自身按需节省 9.26%"
           ],
           [
-            "基准月账单",
-            "19260 USD/mo",
-            "2826 USD/mo",
-            "派生节省比例为 85.33%"
+            "每 GB 显存时租",
+            "0.01 USD",
+            "0.03 USD",
+            "派生单位租金，两边都按 80GB 计算"
           ]
         ],
         "primaryProviders": [
-          "anthropic",
-          "google"
+          "vastai",
+          "gcp"
         ]
       },
-      "suggestedMonetizationProviderId": "anthropic",
+      "suggestedMonetizationProviderId": "vastai",
       "allowedProviderIds": [
         "anthropic",
         "appsumo",
@@ -172,7 +190,7 @@
       "status": "pending",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "midnight-amber",
+      "suggestedTheme": "editorial-slate",
       "suggestedTitle": "DeepSeek R1 vs OpenAI o4-mini 深度｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -281,12 +299,126 @@
       ]
     },
     {
+      "slug": "gpt-4-1-vs-claude-sonnet-4-6-coding-bill-cards",
+      "targetFile": "data/curated/cards/gpt-4-1-vs-claude-sonnet-4-6-coding-bill-cards.json",
+      "status": "pending",
+      "date": "2026-12-09",
+      "kind": "comparison-deck",
+      "suggestedTheme": "midnight-amber",
+      "suggestedTitle": "GPT-4.1 与 Claude Sonnet 4.6 编程 A｜3:4 视觉速查卡",
+      "sourceRefs": {
+        "comparisonSlugs": [
+          "gpt-4-1-vs-claude-sonnet-4-6-coding-bill"
+        ],
+        "radarIds": []
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/gpt-4-1-vs-claude-sonnet-4-6-coding-bill/",
+        "verifiedMetrics": [
+          {
+            "key": "gpt41_input_1m",
+            "label": "GPT-4.1 输入单价",
+            "value": 2,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gpt-4.1",
+            "field": "inputPer1M"
+          },
+          {
+            "key": "gpt41_output_1m",
+            "label": "GPT-4.1 输出单价",
+            "value": 8,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gpt-4.1",
+            "field": "outputPer1M"
+          },
+          {
+            "key": "claude_sonnet_input_1m",
+            "label": "Claude Sonnet 4.6 输入单价",
+            "value": 3,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "claude-sonnet-4-6",
+            "field": "inputPer1M"
+          },
+          {
+            "key": "claude_sonnet_output_1m",
+            "label": "Claude Sonnet 4.6 输出单价",
+            "value": 15,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "claude-sonnet-4-6",
+            "field": "outputPer1M"
+          }
+        ],
+        "comparisonRows": [
+          [
+            "输入单价",
+            "2 USD/1M",
+            "3 USD/1M",
+            "Sonnet 4.6 的输入单价高于 GPT-4.1"
+          ],
+          [
+            "输出单价",
+            "8 USD/1M",
+            "15 USD/1M",
+            "输出单价是月账单拉开的主要来源"
+          ],
+          [
+            "派生月账单",
+            "6840 USD/mo",
+            "11160 USD/mo",
+            "同一场景下 GPT-4.1 节省 38.71%"
+          ],
+          [
+            "测算场景",
+            "每天 20000 次",
+            "每天 20000 次",
+            "每次 4000 输入、800 输出、50% 缓存命中"
+          ]
+        ],
+        "primaryProviders": [
+          "openai",
+          "anthropic"
+        ]
+      },
+      "suggestedMonetizationProviderId": "openai",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
       "slug": "rtx-3090-vs-l40s-inference-budget-guide-cards",
       "targetFile": "data/curated/cards/rtx-3090-vs-l40s-inference-budget-guide-cards.json",
       "status": "pending",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "midnight-amber",
+      "suggestedTheme": "cyber-emerald",
       "suggestedTitle": "RTX 3090 24GB vs L40S 48GB 中小模型推｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -418,7 +550,7 @@
       "status": "pending",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "midnight-amber",
+      "suggestedTheme": "cyber-emerald",
       "suggestedTitle": "RTX 4090 24GB vs L40S 48GB 生产推理云｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -550,7 +682,7 @@
       "status": "pending",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "editorial-slate",
+      "suggestedTheme": "midnight-amber",
       "suggestedTitle": "70B 大模型自建 GPU 推理 vs 商用 API 回本阈值测｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -665,6 +797,434 @@
       ]
     },
     {
+      "slug": "radar-briefing-2026-12-09-cards",
+      "targetFile": "data/curated/cards/radar-briefing-2026-12-09-cards.json",
+      "status": "pending",
+      "date": "2026-12-09",
+      "kind": "radar-hybrid-deck",
+      "suggestedTheme": "editorial-slate",
+      "suggestedTitle": "2026-12-09 硬核开源黑马与防套壳速览套卡",
+      "sourceRefs": {
+        "comparisonSlugs": [],
+        "radarIds": [
+          "gh-wrong-nebula-sculta",
+          "gh-mxhm11cr-wsm",
+          "gh-sai2fast-zword",
+          "hn-50807502-minimail-a-gmail-client-for-mu"
+        ]
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/radar/",
+        "radarEntries": [
+          {
+            "id": "gh-wrong-nebula-sculta",
+            "title": "wrong-nebula/sculta — 面向 AI Agent 的纯 Rust 无头三维建模引擎",
+            "sourceUrl": "https://github.com/wrong-nebula/sculta",
+            "verdictTag": "hardcore-alpha",
+            "wrapperRiskScore": 1,
+            "verifiedStatsLabel": "★ 14,772 · 2172.4/day"
+          },
+          {
+            "id": "gh-mxhm11cr-wsm",
+            "title": "mxhm11cr/WSM — 在 Windows 桌面跑 macOS 应用的后台运行时",
+            "sourceUrl": "https://github.com/mxhm11cr/WSM",
+            "verdictTag": "hardcore-alpha",
+            "wrapperRiskScore": 2,
+            "verifiedStatsLabel": "★ 6,235 · 866/day"
+          },
+          {
+            "id": "gh-sai2fast-zword",
+            "title": "sai2fast/zword — 面向 AI Agent 的 Rust 反编译引擎",
+            "sourceUrl": "https://github.com/sai2fast/zword",
+            "verdictTag": "hardcore-alpha",
+            "wrapperRiskScore": 2,
+            "verifiedStatsLabel": "★ 1,649 · 749.5/day"
+          },
+          {
+            "id": "hn-50807502-minimail-a-gmail-client-for-mu",
+            "title": "Minimail — 本地多账号 Gmail 客户端，按需连接模型",
+            "sourceUrl": "https://github.com/riseandignite/minimail",
+            "verdictTag": "hardcore-alpha",
+            "wrapperRiskScore": 3,
+            "verifiedStatsLabel": "▲ 44 pts · 26 comments"
+          }
+        ],
+        "snapshotAnchors": {
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 1.02,
+          "a100SpotUsd": 0.68,
+          "deepseekInputPer1M": 0.28,
+          "deepseekOutputPer1M": 0.42,
+          "gpt4oInputPer1M": 2.5,
+          "gpt4oOutputPer1M": 10
+        }
+      },
+      "suggestedMonetizationProviderId": "runpod",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
+      "slug": "radar-wrong-nebula-sculta-cards",
+      "targetFile": "data/curated/cards/radar-wrong-nebula-sculta-cards.json",
+      "status": "pending",
+      "date": "2026-12-09",
+      "kind": "radar-spotlight-deck",
+      "suggestedTheme": "midnight-amber",
+      "suggestedTitle": "wrong-nebula/sculta — 面向 AI  防套壳源码拆解套卡",
+      "sourceRefs": {
+        "comparisonSlugs": [],
+        "radarIds": [
+          "gh-wrong-nebula-sculta"
+        ]
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/radar/",
+        "radarEntries": [
+          {
+            "id": "gh-wrong-nebula-sculta",
+            "title": "wrong-nebula/sculta — 面向 AI Agent 的纯 Rust 无头三维建模引擎",
+            "sourceUrl": "https://github.com/wrong-nebula/sculta",
+            "verdictTag": "hardcore-alpha",
+            "wrapperRiskScore": 1,
+            "verifiedStatsLabel": "★ 14,772 · 2172.4/day",
+            "oneLinePitch": "README 自称约 1.7 MB 原生、约 0.8 MB WASM 的纯 Rust 无头建模引擎，用声明式管道和 MCP 替代无头 Blender 与 bpy。"
+          }
+        ],
+        "snapshotAnchors": {
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 1.02,
+          "a100SpotUsd": 0.68,
+          "deepseekInputPer1M": 0.28,
+          "deepseekOutputPer1M": 0.42,
+          "gpt4oInputPer1M": 2.5,
+          "gpt4oOutputPer1M": 10
+        }
+      },
+      "suggestedMonetizationProviderId": "runpod",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
+      "slug": "radar-mxhm11cr-wsm-cards",
+      "targetFile": "data/curated/cards/radar-mxhm11cr-wsm-cards.json",
+      "status": "pending",
+      "date": "2026-12-09",
+      "kind": "radar-spotlight-deck",
+      "suggestedTheme": "editorial-slate",
+      "suggestedTitle": "mxhm11cr/WSM — 在 Windows 桌面跑 防套壳源码拆解套卡",
+      "sourceRefs": {
+        "comparisonSlugs": [],
+        "radarIds": [
+          "gh-mxhm11cr-wsm"
+        ]
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/radar/",
+        "radarEntries": [
+          {
+            "id": "gh-mxhm11cr-wsm",
+            "title": "mxhm11cr/WSM — 在 Windows 桌面跑 macOS 应用的后台运行时",
+            "sourceUrl": "https://github.com/mxhm11cr/WSM",
+            "verdictTag": "hardcore-alpha",
+            "wrapperRiskScore": 2,
+            "verifiedStatsLabel": "★ 6,235 · 866/day",
+            "oneLinePitch": "README 把它定义成 Windows 上的 macOS 子系统：后台托管虚拟化运行时，并把应用窗口嵌进 Windows 桌面。"
+          }
+        ],
+        "snapshotAnchors": {
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 1.02,
+          "a100SpotUsd": 0.68,
+          "deepseekInputPer1M": 0.28,
+          "deepseekOutputPer1M": 0.42,
+          "gpt4oInputPer1M": 2.5,
+          "gpt4oOutputPer1M": 10
+        }
+      },
+      "suggestedMonetizationProviderId": "openrouter",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
+      "slug": "radar-sai2fast-zword-cards",
+      "targetFile": "data/curated/cards/radar-sai2fast-zword-cards.json",
+      "status": "pending",
+      "date": "2026-12-09",
+      "kind": "radar-spotlight-deck",
+      "suggestedTheme": "cyber-emerald",
+      "suggestedTitle": "sai2fast/zword — 面向 AI Agent 防套壳源码拆解套卡",
+      "sourceRefs": {
+        "comparisonSlugs": [],
+        "radarIds": [
+          "gh-sai2fast-zword"
+        ]
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/radar/",
+        "radarEntries": [
+          {
+            "id": "gh-sai2fast-zword",
+            "title": "sai2fast/zword — 面向 AI Agent 的 Rust 反编译引擎",
+            "sourceUrl": "https://github.com/sai2fast/zword",
+            "verdictTag": "hardcore-alpha",
+            "wrapperRiskScore": 2,
+            "verifiedStatsLabel": "★ 1,649 · 749.5/day",
+            "oneLinePitch": "README 称它是给 AI Agent 用的反编译引擎，整份二进制秒级反编译，回答要能回溯到原始字节。"
+          }
+        ],
+        "snapshotAnchors": {
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 1.02,
+          "a100SpotUsd": 0.68,
+          "deepseekInputPer1M": 0.28,
+          "deepseekOutputPer1M": 0.42,
+          "gpt4oInputPer1M": 2.5,
+          "gpt4oOutputPer1M": 10
+        }
+      },
+      "suggestedMonetizationProviderId": "openrouter",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
+      "slug": "radar-50807502-minimail-a-gmail-client-for-mu-cards",
+      "targetFile": "data/curated/cards/radar-50807502-minimail-a-gmail-client-for-mu-cards.json",
+      "status": "pending",
+      "date": "2026-12-09",
+      "kind": "radar-spotlight-deck",
+      "suggestedTheme": "midnight-amber",
+      "suggestedTitle": "Minimail — 本地多账号 Gmail 客户端，按 防套壳源码拆解套卡",
+      "sourceRefs": {
+        "comparisonSlugs": [],
+        "radarIds": [
+          "hn-50807502-minimail-a-gmail-client-for-mu"
+        ]
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/radar/",
+        "radarEntries": [
+          {
+            "id": "hn-50807502-minimail-a-gmail-client-for-mu",
+            "title": "Minimail — 本地多账号 Gmail 客户端，按需连接模型",
+            "sourceUrl": "https://github.com/riseandignite/minimail",
+            "verdictTag": "hardcore-alpha",
+            "wrapperRiskScore": 3,
+            "verifiedStatsLabel": "▲ 44 pts · 26 comments",
+            "oneLinePitch": "Show HN 上的本地邮件客户端：一个键盘流收件箱覆盖多个 Gmail 账号，需要时再连接 Claude 或 Codex。"
+          }
+        ],
+        "snapshotAnchors": {
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 1.02,
+          "a100SpotUsd": 0.68,
+          "deepseekInputPer1M": 0.28,
+          "deepseekOutputPer1M": 0.42,
+          "gpt4oInputPer1M": 2.5,
+          "gpt4oOutputPer1M": 10
+        }
+      },
+      "suggestedMonetizationProviderId": "openrouter",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
+      "slug": "radar-larpcity-larp-cards",
+      "targetFile": "data/curated/cards/radar-larpcity-larp-cards.json",
+      "status": "pending",
+      "date": "2026-12-09",
+      "kind": "radar-spotlight-deck",
+      "suggestedTheme": "editorial-slate",
+      "suggestedTitle": "larpcity/larp — Xbox Series  防套壳源码拆解套卡",
+      "sourceRefs": {
+        "comparisonSlugs": [],
+        "radarIds": [
+          "gh-larpcity-larp"
+        ]
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/radar/",
+        "radarEntries": [
+          {
+            "id": "gh-larpcity-larp",
+            "title": "larpcity/larp — Xbox Series 到 Windows D3D12 的兼容层源码",
+            "sourceUrl": "https://github.com/larpcity/larp",
+            "verdictTag": "hardcore-alpha",
+            "wrapperRiskScore": 3,
+            "verifiedStatsLabel": "★ 13,213 · 3222.7/day",
+            "oneLinePitch": "仓库自述是 GPL-3.0-or-later 的 Xbox Series 到 Windows D3D12 兼容层源码，不附带游戏文件或素材。"
+          }
+        ],
+        "snapshotAnchors": {
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 1.02,
+          "a100SpotUsd": 0.68,
+          "deepseekInputPer1M": 0.28,
+          "deepseekOutputPer1M": 0.42,
+          "gpt4oInputPer1M": 2.5,
+          "gpt4oOutputPer1M": 10
+        }
+      },
+      "suggestedMonetizationProviderId": "openrouter",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
       "slug": "radar-wrong-nebula-forma-cards",
       "targetFile": "data/curated/cards/radar-wrong-nebula-forma-cards.json",
       "status": "pending",
@@ -692,10 +1252,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
+          "rtx4090OnDemandUsd": 0.33,
           "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.54,
-          "a100SpotUsd": 0.49,
+          "a100OnDemandUsd": 1.02,
+          "a100SpotUsd": 0.68,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -759,10 +1319,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
+          "rtx4090OnDemandUsd": 0.33,
           "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.54,
-          "a100SpotUsd": 0.49,
+          "a100OnDemandUsd": 1.02,
+          "a100SpotUsd": 0.68,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -826,10 +1386,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
+          "rtx4090OnDemandUsd": 0.33,
           "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.54,
-          "a100SpotUsd": 0.49,
+          "a100OnDemandUsd": 1.02,
+          "a100SpotUsd": 0.68,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -893,10 +1453,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
+          "rtx4090OnDemandUsd": 0.33,
           "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.54,
-          "a100SpotUsd": 0.49,
+          "a100OnDemandUsd": 1.02,
+          "a100SpotUsd": 0.68,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -960,10 +1520,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
+          "rtx4090OnDemandUsd": 0.33,
           "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.54,
-          "a100SpotUsd": 0.49,
+          "a100OnDemandUsd": 1.02,
+          "a100SpotUsd": 0.68,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1000,12 +1560,126 @@
       ]
     },
     {
+      "slug": "claude-sonnet-vs-gemini-flash-production-bill-cards",
+      "targetFile": "data/curated/cards/claude-sonnet-vs-gemini-flash-production-bill-cards.json",
+      "status": "curated",
+      "date": "2026-12-07",
+      "kind": "comparison-deck",
+      "suggestedTheme": "midnight-amber",
+      "suggestedTitle": "Claude Sonnet 4.6 与 Gemini 2.5 F｜3:4 视觉速查卡",
+      "sourceRefs": {
+        "comparisonSlugs": [
+          "claude-sonnet-vs-gemini-flash-production-bill"
+        ],
+        "radarIds": []
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/claude-sonnet-vs-gemini-flash-production-bill/",
+        "verifiedMetrics": [
+          {
+            "key": "claude_input_1m",
+            "label": "Claude Sonnet 4.6 输入单价",
+            "value": 3,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "claude-sonnet-4-6",
+            "field": "inputPer1M"
+          },
+          {
+            "key": "claude_output_1m",
+            "label": "Claude Sonnet 4.6 输出单价",
+            "value": 15,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "claude-sonnet-4-6",
+            "field": "outputPer1M"
+          },
+          {
+            "key": "gemini_input_1m",
+            "label": "Gemini 2.5 Flash 输入单价",
+            "value": 0.3,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gemini-2.5-flash",
+            "field": "inputPer1M"
+          },
+          {
+            "key": "gemini_output_1m",
+            "label": "Gemini 2.5 Flash 输出单价",
+            "value": 2.5,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gemini-2.5-flash",
+            "field": "outputPer1M"
+          }
+        ],
+        "comparisonRows": [
+          [
+            "输入单价",
+            "3 USD/1M",
+            "0.3 USD/1M",
+            "快照输入单价 Sonnet 4.6 为 3，Flash 为 0.3"
+          ],
+          [
+            "输出单价",
+            "15 USD/1M",
+            "2.5 USD/1M",
+            "快照输出单价 Sonnet 4.6 为 15，Flash 为 2.5"
+          ],
+          [
+            "缓存读取单价",
+            "0.3 USD/1M",
+            "0.03 USD/1M",
+            "cacheReadPer1M 原样为 0.3 与 0.03"
+          ],
+          [
+            "基准月账单",
+            "19260 USD/mo",
+            "2826 USD/mo",
+            "派生节省比例为 85.33%"
+          ]
+        ],
+        "primaryProviders": [
+          "anthropic",
+          "google"
+        ]
+      },
+      "suggestedMonetizationProviderId": "anthropic",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
       "slug": "deepseek-vs-openai-gpt4o-api-cost-cards",
       "targetFile": "data/curated/cards/deepseek-vs-openai-gpt4o-api-cost-cards.json",
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "editorial-slate",
+      "suggestedTheme": "cyber-emerald",
       "suggestedTitle": "DeepSeek V3 vs OpenAI GPT-4o API｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -1125,7 +1799,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "cyber-emerald",
+      "suggestedTheme": "editorial-slate",
       "suggestedTitle": "H100 80GB vs H200 141GB 旗舰云算力按需价｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -1257,7 +1931,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "editorial-slate",
+      "suggestedTheme": "midnight-amber",
       "suggestedTitle": "RTX 3090 vs RTX 4090 24GB 云算力时租与｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -1389,7 +2063,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "cyber-emerald",
+      "suggestedTheme": "editorial-slate",
       "suggestedTitle": "RTX 4090 vs A100 80GB 云算力按需与竞价成本｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -1534,7 +2208,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "radar-hybrid-deck",
-      "suggestedTheme": "editorial-slate",
+      "suggestedTheme": "cyber-emerald",
       "suggestedTitle": "2026-12-07 硬核开源黑马与防套壳速览套卡",
       "sourceRefs": {
         "comparisonSlugs": [],
@@ -1582,10 +2256,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
+          "rtx4090OnDemandUsd": 0.33,
           "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.54,
-          "a100SpotUsd": 0.49,
+          "a100OnDemandUsd": 1.02,
+          "a100SpotUsd": 0.68,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,

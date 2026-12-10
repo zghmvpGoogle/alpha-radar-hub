@@ -1,0 +1,88 @@
+{
+  "slug": "self-hosted-rtx-4090-vs-deepseek-v3-api-breakeven",
+  "title": "单卡 RTX 4090 自建 14B 与 DeepSeek V3 的回本线",
+  "subtitle": "Vast.ai 按需月租 240.9 美元，对照 DeepSeek 混合单价 0.32 美元每百万 Token",
+  "category": "self-host-vs-api",
+  "updatedAt": "2026-12-10",
+  "summary": "今日 GPU 快照里，Vast.ai RTX 4090 按需时租 0.33 美元，按需月成本 240.9 美元，显存 24GB。工单把可承载模型标成 14B，并发 4，显存需求 19.6GB，卡数是 1。DeepSeek V3 输入 0.28 美元、输出 0.42 美元每百万 Token，派生混合单价 0.32 美元。月吞吐要到 752.81 个百万 Token，也就是每天 25.09 个百万 Token，这张月租才与 API 打平。",
+  "verdict": "分界线是每天 25.09 个百万 Token。低于这条线，DeepSeek V3 的 0.32 美元混合单价更省，因为 240.9 美元月租摊不薄。高于这条线，单卡 4090 的月租开始封顶。工单假设的是 14B、并发 4、显存需求 19.6GB、一张卡。这张回本线不能套到 70B，也不能套到多卡集群。",
+  "primaryProviders": ["vastai", "deepseek"],
+  "verifiedMetrics": [
+    {
+      "key": "rtx4090_monthly",
+      "label": "1× RTX 4090 按需月成本",
+      "value": 240.9,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-4090-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "rtx4090_hourly",
+      "label": "1× RTX 4090 按需时租",
+      "value": 0.33,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-4090-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "deepseek_v3_input_1m",
+      "label": "DeepSeek V3 (Chat) 输入单价",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_v3_output_1m",
+      "label": "DeepSeek V3 (Chat) 输出单价",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "单卡 RTX 4090", "DeepSeek V3 API", "差异与结论"],
+    "rows": [
+      ["计费形态", "按需月租 $240.9", "输入 $0.28 / 输出 $0.42", "自建封顶，API 按量"],
+      ["时租与显存", "$0.33/h，24GB", "不占这张 24GB", "工单需求是 19.6GB，卡数是 1"],
+      ["混合单价", "月租不随 Token 上涨", "$0.32 / 1M", "0.32 是工单派生价，不是新的标价"],
+      ["回本吞吐", "每月 752.81 百万 Token", "同一打平点", "折合每天 25.09 百万 Token"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "一张 RTX 4090 按需跑 14B，并发 4，用 DeepSeek V3 入出单价折成 0.32 美元混合价后计算回本吞吐。",
+    "highlights": [
+      "集群月成本就是 240.9 美元，时租 0.33 美元，工单的 gpuCount 是 1，没有第二张卡。",
+      "打平点是每月 752.81 百万 Token、每天 25.09 百万 Token。低于该吞吐继续走 API。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "低于回本线继续走 API",
+      "audience": "日吞吐低于 25.09 百万 Token 的团队",
+      "reason": "DeepSeek V3 的派生混合单价是 0.32 美元每百万 Token。在每天 25.09 百万 Token 之下，240.9 美元的月租更贵。",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "过线后再包一张 4090",
+      "audience": "14B 并发 4 的稳定流量",
+      "reason": "只有月吞吐超过 752.81 百万 Token，Vast.ai 这张 0.33 美元时租、24GB 的 4090 才开始比 API 封顶。不要把 70B 套进这张表。",
+      "providerId": "vastai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "19.6GB 是 4090 的显存吗？",
+      "answer": "不是。快照里这张 Vast.ai RTX 4090 的显存是 24GB。19.6GB 是工单给 14B 写下的显存需求，并发是 4，卡数是 1。"
+    },
+    {
+      "question": "0.32 美元是输入价还是输出价？",
+      "answer": "都不是。输入价是 0.28 美元，输出价是 0.42 美元。0.32 美元是工单按这个入出结构派生的混合单价，回本吞吐 752.81 与 25.09 都挂在这个混合价上。"
+    }
+  ]
+}

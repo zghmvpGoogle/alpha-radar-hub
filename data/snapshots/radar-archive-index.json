@@ -1,7 +1,7 @@
 {
   "meta": {
-    "updatedAt": "2026-12-09T12:33:37.600Z",
-    "totalIndexed": 39
+    "updatedAt": "2026-12-10T12:33:58.596Z",
+    "totalIndexed": 45
   },
   "candidates": [
     {
@@ -22,11 +22,11 @@
       "kind": "github-alpha",
       "sourceUrl": "https://github.com/larpcity/larp",
       "verifiedStats": {
-        "primaryValue": 7034,
+        "primaryValue": 13213,
         "primaryUnit": "stars",
-        "secondaryValue": 3702.1,
+        "secondaryValue": 3222.7,
         "secondaryUnit": "stars/day",
-        "label": "★ 7,034 · 3702.1/day"
+        "label": "★ 13,213 · 3222.7/day"
       },
       "firstCapturedAt": "2026-12-07T08:39:02.767Z"
     },
@@ -35,11 +35,11 @@
       "kind": "github-alpha",
       "sourceUrl": "https://github.com/mxhm11cr/WSM",
       "verifiedStats": {
-        "primaryValue": 4674,
+        "primaryValue": 6235,
         "primaryUnit": "stars",
-        "secondaryValue": 934.8,
+        "secondaryValue": 866,
         "secondaryUnit": "stars/day",
-        "label": "★ 4,674 · 934.8/day"
+        "label": "★ 6,235 · 866/day"
       },
       "firstCapturedAt": "2026-12-07T08:39:02.767Z"
     },
@@ -308,11 +308,11 @@
       "kind": "github-alpha",
       "sourceUrl": "https://github.com/wrong-nebula/sculta",
       "verifiedStats": {
-        "primaryValue": 12234,
+        "primaryValue": 14772,
         "primaryUnit": "stars",
-        "secondaryValue": 2548.8,
+        "secondaryValue": 2172.4,
         "secondaryUnit": "stars/day",
-        "label": "★ 12,234 · 2548.8/day"
+        "label": "★ 14,772 · 2172.4/day"
       },
       "firstCapturedAt": "2026-12-07T13:39:46.031Z"
     },
@@ -510,6 +510,84 @@
         "label": "▲ 44 pts · 26 comments"
       },
       "firstCapturedAt": "2026-12-09T12:33:37.600Z"
+    },
+    {
+      "id": "gh-tiann-idroid",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/tiann/iDroid",
+      "verifiedStats": {
+        "primaryValue": 3468,
+        "primaryUnit": "stars",
+        "secondaryValue": 3468,
+        "secondaryUnit": "stars/day",
+        "label": "★ 3,468 · 3468/day"
+      },
+      "firstCapturedAt": "2026-12-10T12:33:58.596Z"
+    },
+    {
+      "id": "gh-51bodila-quant-trading-math",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/51bodila/quant-trading-math",
+      "verifiedStats": {
+        "primaryValue": 1916,
+        "primaryUnit": "stars",
+        "secondaryValue": 1916,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,916 · 1916/day"
+      },
+      "firstCapturedAt": "2026-12-10T12:33:58.596Z"
+    },
+    {
+      "id": "gh-qwinkletee-fastsh",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/QwinkleTee/fastsh",
+      "verifiedStats": {
+        "primaryValue": 1783,
+        "primaryUnit": "stars",
+        "secondaryValue": 434.9,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,783 · 434.9/day"
+      },
+      "firstCapturedAt": "2026-12-10T12:33:58.596Z"
+    },
+    {
+      "id": "gh-liebridunin1973-meshmuse",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/liebridunin1973/meshmuse",
+      "verifiedStats": {
+        "primaryValue": 1424,
+        "primaryUnit": "stars",
+        "secondaryValue": 406.9,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,424 · 406.9/day"
+      },
+      "firstCapturedAt": "2026-12-10T12:33:58.596Z"
+    },
+    {
+      "id": "hn-50833907-ultra-wideband-pt-1-how-it-wo",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://awill.co/uwb-pt1",
+      "verifiedStats": {
+        "primaryValue": 42,
+        "primaryUnit": "points",
+        "secondaryValue": 16,
+        "secondaryUnit": "comments",
+        "label": "▲ 42 pts · 16 comments"
+      },
+      "firstCapturedAt": "2026-12-10T12:33:58.596Z"
+    },
+    {
+      "id": "hn-50829555-nearauth-your-phone-being-next",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://nearauth.ai/continuous-authentication",
+      "verifiedStats": {
+        "primaryValue": 37,
+        "primaryUnit": "points",
+        "secondaryValue": 44,
+        "secondaryUnit": "comments",
+        "label": "▲ 37 pts · 44 comments"
+      },
+      "firstCapturedAt": "2026-12-10T12:33:58.596Z"
     }
   ]
 }

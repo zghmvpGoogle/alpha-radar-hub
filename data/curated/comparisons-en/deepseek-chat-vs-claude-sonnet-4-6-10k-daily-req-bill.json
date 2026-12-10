@@ -1,0 +1,96 @@
+{
+  "slug": "deepseek-chat-vs-claude-sonnet-4-6-10k-daily-req-bill",
+  "lang": "en",
+  "title": "DeepSeek V3 vs Claude Sonnet 4.6 at 10,000 Requests a Day",
+  "subtitle": "10,000 requests a day, 1500 input tokens, 500 output tokens, and a 30 percent cache hit",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
+  "summary": "DeepSeek V3 (Chat) is $0.28 per 1M input tokens and $0.42 per 1M output tokens. The same snapshot lists its cache-read rate at $0.028 per 1M. Claude Sonnet 4.6 is $3 per 1M input tokens and $15 per 1M output tokens, with a cache-read rate of $0.3 per 1M. The derived sheet runs 10,000 requests a day at 1500 input tokens and 500 output tokens with a 30 percent cache hit, and prices the month at $154.98 for DeepSeek and $3235.5 for Sonnet, a 95.21 percent gap. This page is only that 10,000-request tier.",
+  "verdict": "At 10,000 requests a day, DeepSeek V3 is the default on price. The derived month is $154.98 against $3235.5 for Claude Sonnet 4.6, which the sheet calls 95.21 percent. Sonnet output at $15 per 1M tokens is the expensive side once each call emits 500 tokens. Keep Sonnet for the calls that still need that model. Do not reuse these two monthly totals for a 1,000-request day or a 50,000-request day. Those tiers use their own token mix and cache-hit assumption.",
+  "takeaways": [
+    "DeepSeek V3 chat is $0.28 per 1M input tokens and $0.42 per 1M output tokens.",
+    "Claude Sonnet 4.6 is $3 per 1M input tokens and $15 per 1M output tokens.",
+    "At 10,000 requests a day with a 30 percent cache hit, the derived bills are $154.98 and $3235.5."
+  ],
+  "primaryProviders": ["deepseek", "anthropic"],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_chat_input_1m",
+      "label": "DeepSeek V3 (Chat) Input Rate",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_chat_output_1m",
+      "label": "DeepSeek V3 (Chat) Output Rate",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_input_1m",
+      "label": "Claude Sonnet 4.6 Input Rate",
+      "value": 3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_output_1m",
+      "label": "Claude Sonnet 4.6 Output Rate",
+      "value": 15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["Metric", "DeepSeek V3", "Claude Sonnet 4.6", "Engineering impact"],
+    "rows": [
+      ["Input rate", "$0.28 per 1M", "$3 per 1M", "Sonnet input is far above the DeepSeek list rate"],
+      ["Output rate", "$0.42 per 1M", "$15 per 1M", "500 output tokens hit the $15 rate on every Sonnet call"],
+      ["Cache-read rate", "$0.028 per 1M", "$0.3 per 1M", "A 30 percent cache hit does not close the output gap"],
+      ["Derived monthly bill", "$154.98", "$3235.5", "DeepSeek saves 95.21 percent at this tier"],
+      ["Scenario", "10,000 req/day", "10,000 req/day", "1500 input tokens, 500 output tokens, 30 percent cache hit"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "10,000 requests a day, 1500 input tokens and 500 output tokens, with a 30 percent cache hit.",
+    "highlights": [
+      "The derived monthly bill is $154.98 for DeepSeek V3 and $3235.5 for Claude Sonnet 4.6, a 95.21 percent gap.",
+      "Those totals are only for 10,000 requests a day. They are not the 1,000-request or 50,000-request scenario."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default this tier to DeepSeek",
+      "audience": "Ten-thousand-request chat jobs",
+      "reason": "At 10,000 requests a day with 1500 input tokens and 500 output tokens, the derived DeepSeek bill is $154.98 against $3235.5 for Claude Sonnet 4.6.",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "Keep Sonnet for gated calls",
+      "audience": "Evals that still require Sonnet",
+      "reason": "Claude Sonnet 4.6 output is $15 per 1M tokens. Leave it on the calls your evals require, and do not send the whole 10,000-request day through that rate.",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why is a 10,000-request Sonnet month $3235.5?",
+      "answer": "Each request uses 1500 input tokens at $3 per 1M and 500 output tokens at $15 per 1M, with a 30 percent cache hit. The derived sheet turns that into $3235.5, against $154.98 on DeepSeek."
+    },
+    {
+      "question": "Can I divide $154.98 by ten for a 1,000-request day?",
+      "answer": "No. This file is only the 10,000-request tier with a 30 percent cache hit. A smaller tier uses its own token mix and cache-hit assumption, so it needs its own sheet."
+    }
+  ]
+}

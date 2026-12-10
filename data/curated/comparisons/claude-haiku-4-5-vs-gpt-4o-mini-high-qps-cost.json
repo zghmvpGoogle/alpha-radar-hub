@@ -1,0 +1,88 @@
+{
+  "slug": "claude-haiku-4-5-vs-gpt-4o-mini-high-qps-cost",
+  "title": "Claude Haiku 4.5 与 GPT-4o mini 的高 QPS 分类账单",
+  "subtitle": "每天 10 万次、800 入与 250 出、30% 缓存命中时，轻量分类该留在哪边",
+  "category": "llm-vs-llm",
+  "updatedAt": "2026-12-10",
+  "summary": "今日 LLM 快照里，Claude Haiku 4.5 输入 1 美元、输出 5 美元每百万 Token，缓存读取 0.1 美元；GPT-4o mini 输入 0.15 美元、输出 0.6 美元，缓存读取 0.075 美元。工单场景是每天 100,000 次请求、800 个输入 Token、250 个输出 Token、30% 缓存命中。派生月账单 Haiku 为 5502 美元，mini 为 756 美元，节省比例 86.26%。这页只覆盖这一档高 QPS 分类和短摘要。",
+  "verdict": "分界线放在输出单价。同样 10 万次、250 个输出 Token，Haiku 的 5 美元输出价把月账单推到 5502 美元，mini 的 0.6 美元输出价对应 756 美元。分类、打标、路由前置和短摘要默认走 GPT-4o mini。只有评测明确要求 Claude 风格时，才把少量流量留在 Haiku，不要把整条 10 万 QPS 都打在 5 美元的输出价上。",
+  "primaryProviders": ["anthropic", "openai"],
+  "verifiedMetrics": [
+    {
+      "key": "claude_haiku_input_1m",
+      "label": "Claude Haiku 4.5 输入单价",
+      "value": 1,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-haiku-4-5",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_haiku_output_1m",
+      "label": "Claude Haiku 4.5 输出单价",
+      "value": 5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-haiku-4-5",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gpt4o_mini_input_1m",
+      "label": "GPT-4o mini 输入单价",
+      "value": 0.15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o-mini",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt4o_mini_output_1m",
+      "label": "GPT-4o mini 输出单价",
+      "value": 0.6,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o-mini",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "Claude Haiku 4.5", "GPT-4o mini", "差异与结论"],
+    "rows": [
+      ["输入单价", "$1 / 1M", "$0.15 / 1M", "mini 的列表输入价是 Haiku 的 15%"],
+      ["输出单价", "$5 / 1M", "$0.6 / 1M", "每次 250 个输出 Token 都打在这组单价上"],
+      ["缓存读取", "$0.1 / 1M", "$0.075 / 1M", "30% 命中缩小不了 5 美元对 0.6 美元的输出差"],
+      ["派生月账单", "$5502", "$756", "工单给出的节省比例是 86.26%"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "每天 100,000 次请求，单次 800 个输入 Token 与 250 个输出 Token，缓存命中率 30%。",
+    "highlights": [
+      "派生月账单是 Haiku 5502 美元、GPT-4o mini 756 美元，工单标注的节省比例为 86.26%。",
+      "快照里的缓存读取价是 0.1 与 0.075 美元每百万 Token，这一档的主要差距仍在输出单价。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "高 QPS 分类默认走 mini",
+      "audience": "分类打标与短摘要",
+      "reason": "在每天 10 万次、800 入 250 出、30% 缓存命中的工单里，GPT-4o mini 月账单是 756 美元，Haiku 是 5502 美元。",
+      "providerId": "openai"
+    },
+    {
+      "title": "只把对齐流量留在 Haiku",
+      "audience": "指定 Claude 风格的评测",
+      "reason": "Haiku 输出单价是 5 美元每百万 Token。评测如果点名要这条模型，只送那一小段流量，不要把 10 万 QPS 整批送过去。",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "为什么 30% 缓存命中后 Haiku 仍是 5502 美元？",
+      "answer": "工单把缓存命中已经算进 5502 与 756 这两个月账单。缓存读取价只是 0.1 对 0.075 美元，而每次请求仍有 250 个输出 Token 走 5 美元对 0.6 美元。"
+    },
+    {
+      "question": "可以把 756 美元按请求数线性放大吗？",
+      "answer": "不要。756 与 5502 只属于每天 10 万次、800 入 250 出、30% 缓存命中这一档。换上下文长度或命中率，要另开一张派生表。"
+    }
+  ]
+}

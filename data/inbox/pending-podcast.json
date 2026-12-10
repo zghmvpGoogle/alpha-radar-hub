@@ -1,16 +1,23 @@
 {
   "meta": {
-    "generatedAt": "2026-12-09T12:38:36.228Z",
+    "generatedAt": "2026-12-10T12:38:07.239Z",
     "radarSourceType": "curated-radar",
-    "gpuSnapshotFetchedAt": "2026-12-09T12:33:37.484520Z",
-    "llmSnapshotFetchedAt": "2026-12-09T12:33:25.828Z",
-    "existingEpisodeCount": 1,
+    "gpuSnapshotFetchedAt": "2026-12-10T12:33:58.428271Z",
+    "llmSnapshotFetchedAt": "2026-12-10T12:33:47.218Z",
+    "existingEpisodeCount": 2,
     "existingEpisodes": [
       {
         "file": "2026-12-07.json",
         "date": "2026-12-07",
         "slug": "episode-2026-12-07",
         "episodeNumber": 1,
+        "synthesized": true
+      },
+      {
+        "file": "2026-12-09.json",
+        "date": "2026-12-09",
+        "slug": "episode-2026-12-09",
+        "episodeNumber": 2,
         "synthesized": true
       }
     ],
@@ -52,17 +59,17 @@
   },
   "workOrder": {
     "status": "pending",
-    "targetFile": "data/curated/podcasts/2026-12-09.json",
+    "targetFile": "data/curated/podcasts/2026-12-10.json",
     "lockedFields": {
-      "slug": "episode-2026-12-09",
-      "date": "2026-12-09",
-      "episodeNumber": 2,
+      "slug": "episode-2026-12-10",
+      "date": "2026-12-10",
+      "episodeNumber": 3,
       "featuredRadarIds": [
-        "gh-wrong-nebula-sculta",
-        "gh-mxhm11cr-wsm",
-        "gh-sai2fast-zword",
-        "gh-minimax-ai-mflashkv",
-        "gh-minimax-ai-minimax-m4"
+        "gh-tiann-idroid",
+        "gh-51bodila-quant-trading-math",
+        "gh-google-deepmind-formal-papers",
+        "gh-qwinkletee-fastsh",
+        "gh-liebridunin1973-meshmuse"
       ]
     },
     "suggestedMonetizationProviderIds": [
@@ -92,100 +99,100 @@
       "maxTotalChars": 2800
     },
     "factualHighlights": {
-      "radarDate": "2026-12-09",
-      "radarDailySummary": "本期从 22 个近端候选里精选 8 条。Sculta、WSM、zword 与 Minimail 都带构建清单和测试或基准目录；larp 有 crates、apps 与 shaders，但顶层没有测试目录；MFlashKV 与 covex-neuron 是有源码的实用工程；MiniMax-M4 只有 README、docs 与 figures，按套壳预警处理。星标与点数全部来自同一份雷达快照，例如 Sculta 为 14772 Star、日增 2172.4。",
+      "radarDate": "2026-12-10",
+      "radarDailySummary": "本期从 17 条待审里留下 8 条。iDroid 与量化数学库同时有构建清单和测试目录；Formal Papers 有 lakefile.toml 与 PaperLib；fastsh 与 vphone-windows 有源码和 CI，但没有测试目录；Game-Anything 有 package.json、harness 与 eval；pixelcore 顶层只有 skills；Meshmuse 只有 LICENSE、README.md 与 docs，按套壳预警处理。星标全部来自同一份雷达快照，例如 iDroid 为 3468 Star、日增 3468。",
       "radarItems": [
         {
-          "id": "gh-wrong-nebula-sculta",
+          "id": "gh-tiann-idroid",
           "kind": "github-alpha",
-          "title": "wrong-nebula/sculta — 面向 AI Agent 的纯 Rust 无头三维建模引擎",
-          "sourceUrl": "https://github.com/wrong-nebula/sculta",
+          "title": "tiann/iDroid — 在普通 Android 应用里原生运行未修改的 iOS",
+          "sourceUrl": "https://github.com/tiann/iDroid",
           "verdictTag": "hardcore-alpha",
           "wrapperRiskScore": 1,
           "verifiedStats": {
-            "primaryValue": 14772,
+            "primaryValue": 3468,
             "primaryUnit": "stars",
-            "secondaryValue": 2172.4,
+            "secondaryValue": 3468,
             "secondaryUnit": "stars/day",
-            "label": "★ 14,772 · 2172.4/day"
+            "label": "★ 3,468 · 3468/day"
           },
-          "oneLinePitch": "README 自称约 1.7 MB 原生、约 0.8 MB WASM 的纯 Rust 无头建模引擎，用声明式管道和 MCP 替代无头 Blender 与 bpy。",
-          "codeAuditNotes": "顶层 29 项，isLikelyDocsOrListOnly 为假。树里同时有 Cargo.toml、Cargo.lock、crates/、lib/、tests/、bench/、wasm/、grammar/、Dockerfile、.github/ 与 clippy.toml。repoSignals 标出 hasTests、hasSrcDir、hasCiWorkflows、hasDockerfile 均为真，并带 Cargo.toml 与 package.json 两份构建清单。这是有测试目录和构建清单的几何引擎，不是文档列表。"
+          "oneLinePitch": "README 写的是在普通 Android 应用里原生跑未修改的 iOS，不刷机、不 root、不做 CPU 模拟。",
+          "codeAuditNotes": "顶层 21 项，isLikelyDocsOrListOnly 为假。树里同时有 CMakeLists.txt、app/、kernel/、guest/、gpu/、fw/、tests/、tools/、spikes/ 与 .github/。repoSignals 标出 hasTests、hasSrcDir、hasCiWorkflows 均为真，hasDockerfile 为假，构建清单是 CMakeLists.txt，语言 C++，协议 GPL-3.0。有测试目录和构建清单，不是文档列表。"
         },
         {
-          "id": "gh-mxhm11cr-wsm",
+          "id": "gh-51bodila-quant-trading-math",
           "kind": "github-alpha",
-          "title": "mxhm11cr/WSM — 在 Windows 桌面跑 macOS 应用的后台运行时",
-          "sourceUrl": "https://github.com/mxhm11cr/WSM",
+          "title": "51bodila/quant-trading-math — 带测试的量化交易数学函数库",
+          "sourceUrl": "https://github.com/51bodila/quant-trading-math",
           "verdictTag": "hardcore-alpha",
           "wrapperRiskScore": 2,
           "verifiedStats": {
-            "primaryValue": 6235,
+            "primaryValue": 1916,
             "primaryUnit": "stars",
-            "secondaryValue": 866,
+            "secondaryValue": 1916,
             "secondaryUnit": "stars/day",
-            "label": "★ 6,235 · 866/day"
+            "label": "★ 1,916 · 1916/day"
           },
-          "oneLinePitch": "README 把它定义成 Windows 上的 macOS 子系统：后台托管虚拟化运行时，并把应用窗口嵌进 Windows 桌面。",
-          "codeAuditNotes": "顶层 19 项，含 CMakeLists.txt、src/、tests/、packaging/、.github/、LICENSES/ 与 SECURITY.md。repoSignals 标出 hasTests、hasSrcDir、hasCiWorkflows 为真，hasDockerfile 为假，isLikelyDocsOrListOnly 为假。有 CMake 构建清单和测试目录，不是只放说明的空壳。"
+          "oneLinePitch": "仓库自述是量化交易机器人背后的数学：10 个层级、50 个公式，以及放进 tests 的 Python 函数。",
+          "codeAuditNotes": "顶层 11 项，含 pyproject.toml、qtmath/、tests/、levels/、data/、skills/ 与 .github/。repoSignals 标出 hasTests 与 hasCiWorkflows 为真，hasSrcDir 为假，hasDockerfile 为假，isLikelyDocsOrListOnly 为假。构建清单是 pyproject.toml，语言 Python，协议 MIT。函数实现在 qtmath/，测试在 tests/，不是只有 README 的清单仓库。"
         },
         {
-          "id": "gh-sai2fast-zword",
+          "id": "gh-google-deepmind-formal-papers",
           "kind": "github-alpha",
-          "title": "sai2fast/zword — 面向 AI Agent 的 Rust 反编译引擎",
-          "sourceUrl": "https://github.com/sai2fast/zword",
+          "title": "google-deepmind/formal-papers — Lean 4 机器检验的论文形式化集",
+          "sourceUrl": "https://github.com/google-deepmind/formal-papers",
           "verdictTag": "hardcore-alpha",
-          "wrapperRiskScore": 2,
+          "wrapperRiskScore": 3,
           "verifiedStats": {
-            "primaryValue": 1649,
+            "primaryValue": 1499,
             "primaryUnit": "stars",
-            "secondaryValue": 749.5,
+            "secondaryValue": 258.4,
             "secondaryUnit": "stars/day",
-            "label": "★ 1,649 · 749.5/day"
+            "label": "★ 1,499 · 258.4/day"
           },
-          "oneLinePitch": "README 称它是给 AI Agent 用的反编译引擎，整份二进制秒级反编译，回答要能回溯到原始字节。",
-          "codeAuditNotes": "顶层 26 项，含 Cargo.toml、Cargo.lock、src/、tests/、fuzz/、benchmarks/、include/、deny.toml、build.rs 与 .github/。repoSignals 标出 hasTests、hasSrcDir、hasCiWorkflows 为真，构建清单为 Cargo.toml。README 徽章写明 Rust、Apache-2.0 与 MCP。有测试、模糊测试和基准目录，工程骨架完整。"
+          "oneLinePitch": "README 把它定义成 Lean 4 上的数学与计算机科学形式化文集，共享库叫 PaperLib。",
+          "codeAuditNotes": "顶层 17 项，含 lakefile.toml、lake-manifest.json、lean-toolchain、PaperLib.lean、PaperLib/、formalization.yaml、annotations/、scripts/ 与 .github/。repoSignals 标出 hasCiWorkflows 为真，hasTests 与 hasSrcDir 为假，hasDockerfile 为假，isLikelyDocsOrListOnly 为假。没有独立 tests 目录，所以不是 1 分；可检查的内容是 Lean 源码和 Lake 构建清单，语言 Lean，协议 Apache-2.0。"
         },
         {
-          "id": "gh-minimax-ai-mflashkv",
+          "id": "gh-qwinkletee-fastsh",
           "kind": "github-alpha",
-          "title": "MiniMax-AI/MFlashKV — 给加速器内核用的 4 KiB NVMe 读写库",
-          "sourceUrl": "https://github.com/MiniMax-AI/MFlashKV",
+          "title": "QwinkleTee/fastsh — Windows 上的 Rust 命令运行器与 MCP 服务",
+          "sourceUrl": "https://github.com/QwinkleTee/fastsh",
           "verdictTag": "practical-tool",
           "wrapperRiskScore": 4,
           "verifiedStats": {
-            "primaryValue": 2544,
+            "primaryValue": 1783,
             "primaryUnit": "stars",
-            "secondaryValue": 591.6,
+            "secondaryValue": 434.9,
             "secondaryUnit": "stars/day",
-            "label": "★ 2,544 · 591.6/day"
+            "label": "★ 1,783 · 434.9/day"
           },
-          "oneLinePitch": "README 写明让加速器内核按 4 KiB 读写，徽章标注 C++17、CUDA SM90+、Ascend 950 与 NVMe 4 KiB。",
-          "codeAuditNotes": "顶层 12 项，含 Makefile、include/、src/、examples/、DESIGN.md、API_IOLINK.md 与 docs/。repoSignals 标出 hasSrcDir 为真，hasTests 与 hasCiWorkflows 为假，构建清单是 Makefile，isLikelyDocsOrListOnly 为假。有头文件和源码目录，但缺少测试目录和 CI，按实用工程而不是满分硬核项目处理。"
+          "oneLinePitch": "仓库自述是单个 Rust 可执行文件：加快 Windows 上的命令启动，并带一个 MCP 服务。",
+          "codeAuditNotes": "顶层 19 项，含 Cargo.toml、Cargo.lock、build.rs、rust-toolchain.toml、src/、scripts/、BENCHMARKS.md、llms.txt 与 .github/。repoSignals 标出 hasSrcDir 与 hasCiWorkflows 为真，hasTests 为假，hasDockerfile 为假，isLikelyDocsOrListOnly 为假。有 Rust 构建清单和源码目录，但没有测试目录，所以停在实用工具而不是 1 到 3 分。语言 Rust，协议 MIT。"
         },
         {
-          "id": "gh-minimax-ai-minimax-m4",
+          "id": "gh-liebridunin1973-meshmuse",
           "kind": "github-alpha",
-          "title": "MiniMax-AI/MiniMax-M4 — 只有介绍页的模型发布仓库",
-          "sourceUrl": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "title": "liebridunin1973/meshmuse — 顶层只有文档的 Blender MCP 介绍页",
+          "sourceUrl": "https://github.com/liebridunin1973/meshmuse",
           "verdictTag": "wrapper-warning",
-          "wrapperRiskScore": 9,
+          "wrapperRiskScore": 8,
           "verifiedStats": {
-            "primaryValue": 1252,
+            "primaryValue": 1424,
             "primaryUnit": "stars",
-            "secondaryValue": 201.9,
+            "secondaryValue": 406.9,
             "secondaryUnit": "stars/day",
-            "label": "★ 1,252 · 201.9/day"
+            "label": "★ 1,424 · 406.9/day"
           },
-          "oneLinePitch": "高星增速来自模型介绍页，仓库里看不到权重、训练代码或可启动的推理服务。",
-          "codeAuditNotes": "顶层只有 3 项：README.md、docs/、figures/。repoSignals 显示 hasTests、hasSrcDir、hasCiWorkflows、hasDockerfile 均为假，hasPackageManifest 为空，isLikelyDocsOrListOnly 为真。没有构建清单和测试目录，日增 201.9 Star 不能当成可部署项目。"
+          "oneLinePitch": "README 声称它是住在 Blender 里的 AI 助手和 MCP 桥，但快照里看不到插件源码。",
+          "codeAuditNotes": "顶层只有 3 项：LICENSE、README.md、docs/。repoSignals 标出 isLikelyDocsOrListOnly 为真，hasTests、hasSrcDir、hasCiWorkflows、hasDockerfile 全为假，构建清单为空，主语言 Unknown，协议 MIT。日增 406.9 颗星，但快照树里没有插件源码、没有测试、没有构建清单。按文档壳处理，下载前要先看到真实代码。"
         }
       ],
       "gpuPricingHighlights": [
         {
           "gpuModel": "RTX 4090",
           "vramGb": 24,
-          "cheapestOnDemandUsd": 0.34,
+          "cheapestOnDemandUsd": 0.33,
           "cheapestOnDemandProvider": "Vast.ai",
           "cheapestSpotUsd": 0.31,
           "cheapestSpotProvider": "RunPod",
@@ -194,25 +201,25 @@
         {
           "gpuModel": "L40S",
           "vramGb": 48,
-          "cheapestOnDemandUsd": 0.6,
+          "cheapestOnDemandUsd": 0.62,
           "cheapestOnDemandProvider": "Vast.ai",
-          "cheapestSpotUsd": 0.43,
+          "cheapestSpotUsd": 0.28,
           "cheapestSpotProvider": "Vast.ai",
           "offerCount": 12
         },
         {
           "gpuModel": "A100 80GB",
           "vramGb": 80,
-          "cheapestOnDemandUsd": 0.54,
+          "cheapestOnDemandUsd": 1.02,
           "cheapestOnDemandProvider": "Vast.ai",
-          "cheapestSpotUsd": 0.49,
-          "cheapestSpotProvider": "Vast.ai",
-          "offerCount": 14
+          "cheapestSpotUsd": 0.68,
+          "cheapestSpotProvider": "Azure",
+          "offerCount": 15
         },
         {
           "gpuModel": "H100 80GB",
           "vramGb": 80,
-          "cheapestOnDemandUsd": 2.51,
+          "cheapestOnDemandUsd": 2.55,
           "cheapestOnDemandProvider": "Vast.ai",
           "cheapestSpotUsd": 1.09,
           "cheapestSpotProvider": "Google Cloud",
@@ -223,8 +230,8 @@
           "vramGb": 141,
           "cheapestOnDemandUsd": 3.59,
           "cheapestOnDemandProvider": "RunPod",
-          "cheapestSpotUsd": 1.72,
-          "cheapestSpotProvider": "AWS",
+          "cheapestSpotUsd": 1.48,
+          "cheapestSpotProvider": "Vast.ai",
           "offerCount": 12
         }
       ],
