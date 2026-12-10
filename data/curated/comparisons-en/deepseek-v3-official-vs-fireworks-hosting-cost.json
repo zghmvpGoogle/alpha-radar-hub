@@ -1,0 +1,129 @@
+{
+  "slug": "deepseek-v3-official-vs-fireworks-hosting-cost",
+  "lang": "en",
+  "title": "DeepSeek V3 Official API vs Fireworks Hosting",
+  "subtitle": "30,000 requests a day, 2000 input tokens, 600 output tokens, and a 40 percent cache hit",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
+  "summary": "Official DeepSeek V3 (Chat) is $0.28 per 1M input tokens and $0.42 per 1M output tokens, with a cache-read rate of $0.028 per 1M. DeepSeek V3 on Fireworks is $0.9 per 1M input tokens and $0.9 per 1M output tokens, and that row does not publish a separate cache-read rate. The derived sheet runs 30,000 requests a day at 2000 input tokens and 600 output tokens with a 40 percent cache hit, and prices the month at $549.36 on the official API and $2106 on Fireworks, a 73.91 percent gap.",
+  "verdict": "Host this mix on the official DeepSeek API unless Fireworks is required for a private deployment path. The list rates already favor official DeepSeek at $0.28 and $0.42 against $0.9 and $0.9, and the 40 percent cache hit can use the official $0.028 cache-read rate. Fireworks has no separate cache-read price in this snapshot, so that hit does not discount its $0.9 rate. The derived month is $549.36 versus $2106.",
+  "takeaways": [
+    "Official DeepSeek V3 is $0.28 per 1M input tokens and $0.42 per 1M output tokens, with cache reads at $0.028.",
+    "Fireworks DeepSeek V3 is $0.9 per 1M input tokens and $0.9 per 1M output tokens, with no separate cache-read rate.",
+    "At 30,000 requests a day and a 40 percent cache hit, the derived bills are $549.36 and $2106."
+  ],
+  "primaryProviders": [
+    "deepseek",
+    "fireworks"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_official_input_1m",
+      "label": "DeepSeek V3 (Chat) Input Rate",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_official_output_1m",
+      "label": "DeepSeek V3 (Chat) Output Rate",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "deepseek_fireworks_input_1m",
+      "label": "DeepSeek V3 (Fireworks) Input Rate",
+      "value": 0.9,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-v3-fireworks",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_fireworks_output_1m",
+      "label": "DeepSeek V3 (Fireworks) Output Rate",
+      "value": 0.9,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-v3-fireworks",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "DeepSeek official",
+      "Fireworks",
+      "Engineering impact"
+    ],
+    "rows": [
+      [
+        "Input rate",
+        "$0.28 per 1M",
+        "$0.9 per 1M",
+        "Official input is less than a third of Fireworks"
+      ],
+      [
+        "Output rate",
+        "$0.42 per 1M",
+        "$0.9 per 1M",
+        "Official output stays under the Fireworks flat rate"
+      ],
+      [
+        "Cache-read rate",
+        "$0.028 per 1M",
+        "Not published",
+        "Only the official side discounts a cache hit"
+      ],
+      [
+        "Derived monthly bill",
+        "$549.36",
+        "$2106",
+        "Official API saves 73.91 percent on this sheet"
+      ],
+      [
+        "Scenario",
+        "30,000 req/day",
+        "30,000 req/day",
+        "2000 input tokens, 600 output tokens, 40 percent cache hit"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "30,000 requests a day, 2000 input tokens and 600 output tokens, with a 40 percent cache hit.",
+    "highlights": [
+      "The derived monthly bill is $549.36 on official DeepSeek V3 and $2106 on Fireworks, a 73.91 percent gap.",
+      "The official cache-read rate is $0.028 per 1M. The Fireworks row has no separate cache-read price, so its $0.9 rate still applies to cached input in this formula."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default this mix to DeepSeek",
+      "audience": "Teams that can call the official API",
+      "reason": "At 30,000 requests a day with a 40 percent cache hit, the derived official bill is $549.36 against $2106 on Fireworks.",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "Keep Fireworks for private hosting",
+      "audience": "Deployments that must stay on Fireworks",
+      "reason": "Fireworks is $0.9 per 1M tokens on both sides and does not publish a cache-read discount here. Use it only when that host is a hard requirement.",
+      "providerId": "fireworks"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why does the 40 percent cache hit widen the gap?",
+      "answer": "Official DeepSeek cache reads are $0.028 per 1M tokens. Fireworks does not publish a separate cache-read rate, so the sheet still prices that input at $0.9. The month is $549.36 versus $2106."
+    },
+    {
+      "question": "Are the two DeepSeek V3 rows the same list price?",
+      "answer": "No. Official chat is $0.28 input and $0.42 output per 1M tokens. Fireworks is $0.9 for both. The 73.91 percent savings is the derived result for this 30,000-request scenario."
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "slug": "llama-3-3-70b-fireworks-vs-together-api-cost",
+  "lang": "en",
+  "title": "Llama 3.3 70B on Fireworks vs Together",
+  "subtitle": "40,000 requests a day, 1600 input tokens, 500 output tokens, and no cache hit",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
+  "summary": "Llama 3.3 70B on Fireworks is $0.9 per 1M input tokens and $0.9 per 1M output tokens. The same model on Together is $1.04 per 1M input tokens and $1.04 per 1M output tokens. Neither snapshot row publishes a separate cache-read rate, and both list a 131,072-token context window. The derived sheet runs 40,000 requests a day at 1600 input tokens and 500 output tokens with a 0 percent cache hit, and prices the month at $2268 on Fireworks and $2620.8 on Together, a 13.46 percent gap.",
+  "verdict": "With a 0 percent cache hit and identical input and output rates on each host, the bill tracks the list rate. Fireworks at $0.9 per 1M tokens costs $2268 in this sheet. Together at $1.04 per 1M tokens costs $2620.8. Route the default 40,000-request day to Fireworks. Keep Together only where its deployment, region, or tool-calling path is the one your evals already pass. A later cache-hit assumption would not change this pair unless a future snapshot adds a real cache-read rate.",
+  "takeaways": [
+    "Fireworks Llama 3.3 70B is $0.9 per 1M tokens on both input and output.",
+    "Together Llama 3.3 70B is $1.04 per 1M tokens on both input and output.",
+    "At 40,000 requests a day with a 0 percent cache hit, the derived bills are $2268 and $2620.8."
+  ],
+  "primaryProviders": [
+    "fireworks",
+    "together"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "fireworks_70b_input_1m",
+      "label": "Llama 3.3 70B (Fireworks) Input Rate",
+      "value": 0.9,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "llama-3-3-70b-fireworks",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "fireworks_70b_output_1m",
+      "label": "Llama 3.3 70B (Fireworks) Output Rate",
+      "value": 0.9,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "llama-3-3-70b-fireworks",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "together_70b_input_1m",
+      "label": "Llama 3.3 70B (Together) Input Rate",
+      "value": 1.04,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "llama-3-3-70b-together",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "together_70b_output_1m",
+      "label": "Llama 3.3 70B (Together) Output Rate",
+      "value": 1.04,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "llama-3-3-70b-together",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "Fireworks",
+      "Together",
+      "Engineering impact"
+    ],
+    "rows": [
+      [
+        "Input rate",
+        "$0.9 per 1M",
+        "$1.04 per 1M",
+        "Together list input is higher"
+      ],
+      [
+        "Output rate",
+        "$0.9 per 1M",
+        "$1.04 per 1M",
+        "Each host charges the same rate for output as input"
+      ],
+      [
+        "Cache-read rate",
+        "Not published",
+        "Not published",
+        "This sheet uses a 0 percent cache hit"
+      ],
+      [
+        "Context window",
+        "131,072 tokens",
+        "131,072 tokens",
+        "Window size does not separate the pair"
+      ],
+      [
+        "Derived monthly bill",
+        "$2268",
+        "$2620.8",
+        "Fireworks saves 13.46 percent"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "40,000 requests a day, 1600 input tokens and 500 output tokens, with a 0 percent cache hit.",
+    "highlights": [
+      "The derived monthly bill is $2268 on Fireworks and $2620.8 on Together, a 13.46 percent gap.",
+      "Both hosts charge a flat token rate, $0.9 versus $1.04 per 1M, and this scenario does not apply a cache discount."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default this mix to Fireworks",
+      "audience": "High-volume Llama 3.3 70B traffic",
+      "reason": "At 40,000 requests a day with 1600 input tokens and 500 output tokens, the derived Fireworks bill is $2268 against $2620.8 on Together.",
+      "providerId": "fireworks"
+    },
+    {
+      "title": "Keep Together for passed evals",
+      "audience": "Routes already qualified on Together",
+      "reason": "Together is $1.04 per 1M tokens on both sides. Leave it on calls your evals require, and do not send the whole day through that rate.",
+      "providerId": "together"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why does the savings match the list-rate gap?",
+      "answer": "Each host uses one rate for input and output, and the scenario cache hit is 0 percent. Fireworks is $0.9 per 1M tokens and Together is $1.04, so the month is $2268 versus $2620.8."
+    },
+    {
+      "question": "Does either host publish a cheaper cache-read rate?",
+      "answer": "Not in this snapshot. Both cache-read fields are empty, and both context windows are 131,072 tokens. This comparison does not assume a cache discount."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "slug": "getfrostbyte-dev-seo-geo",
+  "kind": "seo-geo",
+  "target": "https://getfrostbyte.dev/",
+  "title": "Frostbyte 编码代理项目追踪站 AI-SEO 与 GEO 预热体检",
+  "updatedAt": "2026-12-10",
+  "overallScore": 97,
+  "grade": "A+",
+  "summary": "Frostbyte 官网本次预热体检返回 HTTP 200，最终地址 https://getfrostbyte.dev/，综合得分 97/100（A+）。/llms.txt 为 18754 字节，含 H1、blockquote、9 个 H2 与 39 条带描述链接，清单分 27/30（未检测到 llms-full.txt）。robots.txt 允许 4 类爬虫、拦截 0、已声明 Sitemap，爬虫分 20/20。落地页含 4 个有效 JSON-LD，类型覆盖 SoftwareApplication、Organization、WebSite、FAQPage，结构化数据 20/20。技术 SEO 30/30：标题 45 字符、描述 150 字符、单一 H1、canonical、Open Graph 与 Twitter Card 齐备，可见正文约 5111 词。",
+  "highlights": [
+    "AI 清单 27/30：/llms.txt 为 18754 字节，具备 H1、引用块、9 个二级标题和 39 条带描述链接",
+    "爬虫策略 20/20：robots.txt 允许 4、拦截 0，并声明 Sitemap；技术 SEO 30/30",
+    "结构化数据 20/20：4 个有效 JSON-LD，类型包括 SoftwareApplication、Organization、WebSite、FAQPage",
+    "页面信号：标题 “Frostbyte – Project tracker for coding agents”，描述 150 字符，H1 为 1，可见正文约 5111 词"
+  ],
+  "recommendedProviderId": "openrouter",
+  "auditPayload": {
+    "targetUrl": "https://getfrostbyte.dev/",
+    "finalUrl": "https://getfrostbyte.dev/",
+    "httpStatus": 200,
+    "auditedAt": "2026-12-10T03:33:22.274Z",
+    "overallScore": 97,
+    "grade": "A+",
+    "categoryScores": {
+      "llmsManifest": {
+        "score": 27,
+        "max": 30
+      },
+      "aiCrawlers": {
+        "score": 20,
+        "max": 20
+      },
+      "structuredData": {
+        "score": 20,
+        "max": 20
+      },
+      "technicalSeo": {
+        "score": 30,
+        "max": 30
+      }
+    },
+    "signals": {
+      "isHttps": true,
+      "title": "Frostbyte – Project tracker for coding agents",
+      "titleLength": 45,
+      "description": "The project tracker for software built with agents. Turn ideas, bugs and user requests into planned releases for you and Claude Code, Codex or Cursor.",
+      "descriptionLength": 150,
+      "canonical": "https://getfrostbyte.dev/",
+      "h1Count": 1,
+      "h1Text": "The project tracker for software built with agents",
+      "hasOpenGraph": true,
+      "hasOgImage": true,
+      "hasTwitterCard": true,
+      "wordCount": 5111,
+      "llmsTxt": {
+        "present": true,
+        "bytes": 18754,
+        "hasH1": true,
+        "hasBlockquote": true,
+        "h2Count": 9,
+        "describedLinkCount": 39,
+        "url": "https://getfrostbyte.dev/llms.txt"
+      },
+      "hasLlmsFull": false,
+      "robotsTxt": {
+        "present": true,
+        "hasSitemap": true,
+        "crawlerStatus": {
+          "GPTBot": "allowed",
+          "OAI-SearchBot": "unspecified",
+          "ClaudeBot": "allowed",
+          "PerplexityBot": "allowed",
+          "Google-Extended": "allowed",
+          "CCBot": "unspecified"
+        },
+        "allowedCount": 4,
+        "blockedCount": 0,
+        "url": "https://getfrostbyte.dev/robots.txt"
+      },
+      "jsonLd": {
+        "validCount": 4,
+        "invalidCount": 0,
+        "types": [
+          "SoftwareApplication",
+          "Organization",
+          "WebSite",
+          "FAQPage"
+        ]
+      }
+    },
+    "issues": []
+  },
+  "remediationTemplates": {
+    "llmsTxt": "Already compliant — keep links synchronized with new releases.",
+    "robotsTxt": "Already AI-crawler friendly.",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Frostbyte – Project tracker for coding agents",
+          "url": "https://getfrostbyte.dev",
+          "description": "The project tracker for software built with agents. Turn ideas, bugs and user requests into planned releases for you and Claude Code, Codex or Cursor."
+        },
+        {
+          "@type": "WebSite",
+          "name": "Frostbyte – Project tracker for coding agents",
+          "url": "https://getfrostbyte.dev/",
+          "description": "The project tracker for software built with agents. Turn ideas, bugs and user requests into planned releases for you and Claude Code, Codex or Cursor."
+        }
+      ]
+    },
+    "metaTagsPatch": "title: Frostbyte – Project tracker for coding agents — Verified AI Reference & Developer Guide\nmeta[name=\"description\"]: The project tracker for software built with agents. Turn ideas, bugs and user requests into planned releases for you and Claude Code, Codex or Cursor.\nlink[rel=\"canonical\"]: https://getfrostbyte.dev/\nmeta[property=\"og:title\"]: Frostbyte – Project tracker for coding agents\nmeta[property=\"og:url\"]: https://getfrostbyte.dev/"
+  }
+}

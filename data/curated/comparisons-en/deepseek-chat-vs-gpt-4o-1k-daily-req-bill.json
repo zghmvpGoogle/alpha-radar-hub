@@ -1,0 +1,129 @@
+{
+  "slug": "deepseek-chat-vs-gpt-4o-1k-daily-req-bill",
+  "lang": "en",
+  "title": "DeepSeek V3 vs GPT-4o at 1,000 Requests a Day",
+  "subtitle": "1,000 requests a day, 1500 input tokens, 500 output tokens, and a 20 percent cache hit",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
+  "summary": "DeepSeek V3 (Chat) is $0.28 per 1M input tokens and $0.42 per 1M output tokens, with a cache-read rate of $0.028 per 1M. GPT-4o is $2.5 per 1M input tokens and $10 per 1M output tokens, with a cache-read rate of $1.25 per 1M. The derived sheet runs 1,000 requests a day at 1500 input tokens and 500 output tokens with a 20 percent cache hit, and prices the month at $16.63 for DeepSeek and $251.25 for GPT-4o, a 93.38 percent gap. This page is only that 1,000-request tier.",
+  "verdict": "At 1,000 requests a day, DeepSeek V3 is the default on price. The derived month is $16.63 against $251.25 for GPT-4o, which the sheet calls 93.38 percent. GPT-4o output at $10 per 1M tokens is the expensive side once each call emits 500 tokens. Keep GPT-4o for the small set of calls your evals still require. Do not reuse these two monthly totals for a 10,000-request day. That volume is a different scenario with a different cache-hit assumption.",
+  "takeaways": [
+    "DeepSeek V3 chat is $0.28 per 1M input tokens and $0.42 per 1M output tokens.",
+    "GPT-4o is $2.5 per 1M input tokens and $10 per 1M output tokens.",
+    "At 1,000 requests a day with a 20 percent cache hit, the derived bills are $16.63 and $251.25."
+  ],
+  "primaryProviders": [
+    "deepseek",
+    "openai"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_chat_input_1m",
+      "label": "DeepSeek V3 (Chat) Input Rate",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_chat_output_1m",
+      "label": "DeepSeek V3 (Chat) Output Rate",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gpt_4o_input_1m",
+      "label": "GPT-4o Input Rate",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt_4o_output_1m",
+      "label": "GPT-4o Output Rate",
+      "value": 10,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "DeepSeek V3",
+      "GPT-4o",
+      "Engineering impact"
+    ],
+    "rows": [
+      [
+        "Input rate",
+        "$0.28 per 1M",
+        "$2.5 per 1M",
+        "GPT-4o input is far above the DeepSeek list rate"
+      ],
+      [
+        "Output rate",
+        "$0.42 per 1M",
+        "$10 per 1M",
+        "500 output tokens hit the $10 rate on every GPT-4o call"
+      ],
+      [
+        "Cache-read rate",
+        "$0.028 per 1M",
+        "$1.25 per 1M",
+        "The 20 percent cache hit does not close the gap"
+      ],
+      [
+        "Derived monthly bill",
+        "$16.63",
+        "$251.25",
+        "DeepSeek saves 93.38 percent at this tier"
+      ],
+      [
+        "Scenario",
+        "1,000 req/day",
+        "1,000 req/day",
+        "1500 input tokens, 500 output tokens, 20 percent cache hit"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "1,000 requests a day, 1500 input tokens and 500 output tokens, with a 20 percent cache hit.",
+    "highlights": [
+      "The derived monthly bill is $16.63 for DeepSeek V3 and $251.25 for GPT-4o, a 93.38 percent gap.",
+      "Those totals are only for 1,000 requests a day. They are not the 10,000-request scenario."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default this tier to DeepSeek",
+      "audience": "Low-volume production chat",
+      "reason": "At 1,000 requests a day with 1500 input tokens and 500 output tokens, the derived DeepSeek bill is $16.63 against $251.25 for GPT-4o.",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "Keep GPT-4o for gated calls",
+      "audience": "Evals that still require GPT-4o",
+      "reason": "GPT-4o output is $10 per 1M tokens. Leave it on the calls your evals require, and do not send the whole 1,000-request day through that rate.",
+      "providerId": "openai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why is a 1,000-request GPT-4o month still $251.25?",
+      "answer": "Each request uses 1500 input tokens at $2.5 per 1M and 500 output tokens at $10 per 1M, with a 20 percent cache hit. The derived sheet turns that into $251.25, against $16.63 on DeepSeek."
+    },
+    {
+      "question": "Can I multiply $16.63 by ten for a 10,000-request day?",
+      "answer": "No. This file is only the 1,000-request tier with a 20 percent cache hit. A larger tier uses its own token mix and cache-hit assumption, so it needs its own sheet."
+    }
+  ]
+}

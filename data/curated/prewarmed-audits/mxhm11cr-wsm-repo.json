@@ -1,0 +1,102 @@
+{
+  "slug": "mxhm11cr-wsm-repo",
+  "kind": "github-repo",
+  "target": "mxhm11cr/WSM",
+  "title": "mxhm11cr/WSM macOS 兼容层仓库防套壳预热审计",
+  "updatedAt": "2026-12-10",
+  "overallScore": 100,
+  "grade": "A+",
+  "summary": "mxhm11cr/WSM 的 GitHub API 审计时间是 2026-12-10T03:33:01.857Z：6605 Stars（日均 847.99 Stars/天）、429 Forks、67 个开放 Issue，仓库年龄 8 天，最近推送 2026-12-06T18:15:46Z。主语言 C++，协议 Apache-2.0，顶层 19 项。hasSourceDir、hasTests、hasBuildManifest、hasCiWorkflow、hasLicense 均为真，isDocsOnly 为假。防套壳风险 1/10（hardcore-alpha），综合分 100（A+）。仓库自述：Run macOS applications on your Windows desktop, with a background runtime and integrated app windows. 工单推荐供应商为 RunPod。同一次 GPU 快照挂上的最低锚点是 Vast.ai RTX 3090 按需与竞价均为 $0.21/h（$153.3/月），以及 Vast.ai A100 80GB 竞价 $0.22/h（$160.6/月）。这些显卡价格不是 WSM 的运行要求。",
+  "highlights": [
+    "防套壳风险 1/10（hardcore-alpha）：综合分 100，主语言 C++，Apache-2.0，顶层 19 项",
+    "GitHub API 实时快照：6605 Stars，日均 847.99，Forks 429，开放 Issue 67，年龄 8 天",
+    "信号：hasSourceDir、hasTests、hasBuildManifest、hasCiWorkflow、hasLicense 为真，isDocsOnly 为假",
+    "可选 GPU 锚点：Vast.ai RTX 3090 按需与竞价均为 $0.21/h（$153.3/月）；A100 80GB 竞价 $0.22/h（$160.6/月）"
+  ],
+  "recommendedProviderId": "runpod",
+  "auditPayload": {
+    "repo": "mxhm11cr/WSM",
+    "sourceUrl": "https://github.com/mxhm11cr/WSM",
+    "description": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
+    "auditedAt": "2026-12-10T03:33:01.857Z",
+    "overallScore": 100,
+    "wrapperRiskScore": 1,
+    "verdictTag": "hardcore-alpha",
+    "stats": {
+      "stars": 6605,
+      "forks": 429,
+      "openIssues": 67,
+      "ageDays": 8,
+      "starsPerDay": 847.99,
+      "pushedAt": "2026-12-06T18:15:46Z"
+    },
+    "signals": {
+      "hasSourceDir": true,
+      "hasTests": true,
+      "hasBuildManifest": true,
+      "hasCiWorkflow": true,
+      "hasLicense": true,
+      "isDocsOnly": false,
+      "primaryLanguage": "C++",
+      "license": "Apache-2.0",
+      "topLevelFilesCount": 19,
+      "topLevelSample": [
+        ".gitattributes",
+        ".github",
+        ".gitignore",
+        "CMakeLists.txt",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "LICENSE",
+        "LICENSES",
+        "NOTICE",
+        "README.md",
+        "SECURITY.md",
+        "SUPPORT.md",
+        "THIRD_PARTY_NOTICES.md",
+        "assets",
+        "docs",
+        "packaging",
+        "scripts",
+        "src",
+        "tests"
+      ]
+    },
+    "gpuRecommendations": [
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.21,
+        "monthlyPriceUsd": 153.3,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.21,
+        "monthlyPriceUsd": 153.3,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "A100 80GB",
+        "vramGb": 80,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.22,
+        "monthlyPriceUsd": 160.6,
+        "outboundUrl": "https://cloud.vast.ai/"
+      }
+    ]
+  },
+  "remediationTemplates": {
+    "sourceNotes": "顶层含 CMakeLists.txt、src/、tests/、.github 与 Apache-2.0 LICENSE。该仓库是 Windows 上的 macOS 应用兼容层，不是推理服务。",
+    "gpuAnchorNote": "工单推荐供应商为 RunPod。同一次快照中的最低 GPU 锚点来自 Vast.ai：RTX 3090 按需与竞价均为 $0.21/h（$153.3/月），A100 80GB 竞价为 $0.22/h（$160.6/月）。不要把这些价格写成 WSM 的硬件要求。"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "slug": "rtx-4000-ada-vs-rtx-3090-entry-gpu-cloud",
+  "lang": "en",
+  "title": "RTX 4000 Ada vs RTX 3090 Entry Cloud GPU Cost",
+  "subtitle": "Hetzner 20GB Ada seed row against the live Vast.ai 24GB RTX 3090 offer",
+  "category": "gpu-vs-gpu",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
+  "summary": "This snapshot prices the Hetzner RTX 4000 Ada on-demand row at $0.29/hr, or $211.7/mo over 730 hours, with 20GB VRAM, 12 vCPUs, and 64GB system RAM. That row is marked fallback_seed. The live Vast.ai RTX 3090 on-demand row is $0.21/hr, or $153.3/mo, with 24GB VRAM, 24 vCPUs, and 10GB system RAM. The lowest RTX 3090 spot row is also $0.21/hr. The derived sheet puts the 3090 monthly bill at 0.72 of the Ada bill and rounds both cards to $0.01 per GB-hour, while sameVramComparison is false.",
+  "verdict": "On hourly and monthly price, the live Vast.ai RTX 3090 wins: $0.21/hr and $153.3/mo against $0.29/hr and $211.7/mo for the Hetzner Ada seed row, and it also has 24GB of VRAM against 20GB. There is no spot discount on that 3090 pull, because spot and on-demand are both $0.21/hr. Choose the Ada row only when you need the 64GB system RAM on that Hetzner seed offer and can accept 20GB of VRAM. Do not treat the two $0.01 per GB-hour derived figures as equal cards.",
+  "takeaways": [
+    "Hetzner RTX 4000 Ada on-demand is $0.29/hr and $211.7/mo with 20GB VRAM in this snapshot.",
+    "Vast.ai RTX 3090 on-demand and spot are both $0.21/hr and $153.3/mo with 24GB VRAM.",
+    "The derived monthly ratio of 3090 to Ada is 0.72, and sameVramComparison is false."
+  ],
+  "primaryProviders": [
+    "hetzner",
+    "vastai"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "rtx4000ada_ondemand_hourly",
+      "label": "RTX 4000 Ada Lowest On-Demand Hourly",
+      "value": 0.29,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "hetzner-rtx-4000-ada-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "rtx4000ada_ondemand_monthly",
+      "label": "RTX 4000 Ada On-Demand Monthly (730h)",
+      "value": 211.7,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "hetzner-rtx-4000-ada-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "rtx3090_ondemand_hourly",
+      "label": "RTX 3090 Lowest On-Demand Hourly",
+      "value": 0.21,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-3090-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "rtx3090_ondemand_monthly",
+      "label": "RTX 3090 On-Demand Monthly (730h)",
+      "value": 153.3,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-3090-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "rtx3090_spot_hourly",
+      "label": "RTX 3090 Lowest Spot Hourly",
+      "value": 0.21,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-3090-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "RTX 4000 Ada",
+      "RTX 3090",
+      "Engineering impact"
+    ],
+    "rows": [
+      [
+        "On-demand hourly",
+        "$0.29",
+        "$0.21",
+        "3090 is the cheaper live hourly row"
+      ],
+      [
+        "On-demand monthly",
+        "$211.7",
+        "$153.3",
+        "Derived cost ratio of 3090 to Ada is 0.72"
+      ],
+      [
+        "VRAM",
+        "20GB",
+        "24GB",
+        "sameVramComparison is false on this sheet"
+      ],
+      [
+        "Host memory",
+        "64GB system RAM",
+        "10GB system RAM",
+        "Ada seed row has more host RAM, less VRAM"
+      ],
+      [
+        "Lowest spot hourly",
+        "Not in this pair",
+        "$0.21",
+        "3090 spot matches its on-demand row"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "One GPU, 730 hours, entry-card on-demand bill using the Hetzner Ada seed row and the live Vast.ai 3090 row.",
+    "highlights": [
+      "The derived monthly bills are $211.7 for the RTX 4000 Ada and $153.3 for the RTX 3090.",
+      "Both derived per-GB-hour figures round to $0.01, but VRAM is 20GB versus 24GB."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Start on the Vast.ai 3090",
+      "audience": "Entry 24GB inference jobs",
+      "reason": "The live on-demand row is $0.21/hr ($153.3/mo) with 24GB VRAM, against $0.29/hr ($211.7/mo) and 20GB on the Ada seed row.",
+      "providerId": "vastai"
+    },
+    {
+      "title": "Use Hetzner when host RAM matters",
+      "audience": "CPU-heavy 20GB workloads",
+      "reason": "The Hetzner RTX 4000 Ada seed row pairs 20GB VRAM with 64GB system RAM at $211.7/mo. Use it when that host RAM is the constraint.",
+      "providerId": "hetzner"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the RTX 3090 have a cheaper spot tier here?",
+      "answer": "Not in this snapshot. The lowest Vast.ai RTX 3090 spot row and the on-demand row are both $0.21/hr and $153.3/mo."
+    },
+    {
+      "question": "Why are the per-GB-hour figures both $0.01?",
+      "answer": "The derived sheet rounds both cards to $0.01 per GB-hour. VRAM is still 20GB on the Ada row and 24GB on the 3090 row, so sameVramComparison is false."
+    }
+  ]
+}

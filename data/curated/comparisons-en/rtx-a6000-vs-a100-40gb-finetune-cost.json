@@ -1,0 +1,147 @@
+{
+  "slug": "rtx-a6000-vs-a100-40gb-finetune-cost",
+  "lang": "en",
+  "title": "RTX A6000 vs A100 40GB Fine-Tune Cloud Cost",
+  "subtitle": "48GB A6000 on-demand and Verda spot against the 40GB A100 Vast.ai rows",
+  "category": "gpu-vs-gpu",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
+  "summary": "Vast.ai RTX A6000 on-demand is $0.62/hr, or $452.6/mo over 730 hours, with 48GB VRAM. Vast.ai A100 40GB on-demand is $0.63/hr, or $459.9/mo, with 40GB VRAM. The derived monthly ratio of A100 to A6000 is 1.02. Verda RTX A6000 spot is $0.48/hr ($350.4/mo), which the sheet marks as 22.58 percent under the $0.62 on-demand hourly rate. Vast.ai A100 40GB spot is $0.43/hr ($313.9/mo). Derived per-GB-hour figures are $0.01 for the A6000 and $0.02 for the A100, and sameVramComparison is false.",
+  "verdict": "For a fine-tune that fits in 40GB, the Vast.ai A100 40GB spot row at $0.43/hr is the cheapest interruptible option in this pair, and its on-demand row is only $0.63/hr against $0.62/hr for the 48GB A6000. Pay the A6000 when the job needs 48GB: on-demand is $452.6/mo versus $459.9/mo for the smaller A100, and Verda spot is $0.48/hr. Do not treat the 22.58 percent A6000 spot savings as an A100 discount. The A100 spot discount is the separate $0.43/hr row.",
+  "takeaways": [
+    "RTX A6000 on-demand is $0.62/hr ($452.6/mo) with 48GB; A100 40GB on-demand is $0.63/hr ($459.9/mo).",
+    "Verda A6000 spot is $0.48/hr, 22.58 percent under the $0.62 on-demand hourly rate.",
+    "Vast.ai A100 40GB spot is $0.43/hr ($313.9/mo), and sameVramComparison is false."
+  ],
+  "primaryProviders": [
+    "vastai",
+    "runpod"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "a6000_ondemand_hourly",
+      "label": "RTX A6000 Lowest On-Demand Hourly",
+      "value": 0.62,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-a6000-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a6000_ondemand_monthly",
+      "label": "RTX A6000 On-Demand Monthly (730h)",
+      "value": 452.6,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-a6000-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "a100_40gb_ondemand_hourly",
+      "label": "A100 40GB Lowest On-Demand Hourly",
+      "value": 0.63,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-40gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_40gb_ondemand_monthly",
+      "label": "A100 40GB On-Demand Monthly (730h)",
+      "value": 459.9,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-40gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "a6000_spot_hourly",
+      "label": "RTX A6000 Lowest Spot Hourly",
+      "value": 0.48,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "verda-rtx-a6000-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_40gb_spot_hourly",
+      "label": "A100 40GB Lowest Spot Hourly",
+      "value": 0.43,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-40gb-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "RTX A6000",
+      "A100 40GB",
+      "Engineering impact"
+    ],
+    "rows": [
+      [
+        "On-demand hourly",
+        "$0.62",
+        "$0.63",
+        "A6000 is one cent cheaper and has 48GB"
+      ],
+      [
+        "On-demand monthly",
+        "$452.6",
+        "$459.9",
+        "Derived ratio of A100 to A6000 is 1.02"
+      ],
+      [
+        "VRAM",
+        "48GB",
+        "40GB",
+        "sameVramComparison is false"
+      ],
+      [
+        "Lowest spot hourly",
+        "$0.48 on Verda",
+        "$0.43 on Vast.ai",
+        "A100 spot is cheaper; A6000 spot keeps 48GB"
+      ],
+      [
+        "Derived USD per GB-hour",
+        "$0.01",
+        "$0.02",
+        "A6000 wins the sheet per-GB figure"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "One GPU, 730 hours, fine-tune cost using Vast.ai on-demand rows plus the Verda A6000 spot row.",
+    "highlights": [
+      "On-demand monthly bills are $452.6 for the 48GB A6000 and $459.9 for the 40GB A100.",
+      "A6000 spot savings versus its own $0.62/hr on-demand rate are 22.58 percent, at $0.48/hr on Verda."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Use the A6000 for 48GB jobs",
+      "audience": "Fine-tunes above 40GB",
+      "reason": "Vast.ai A6000 on-demand is $0.62/hr ($452.6/mo) with 48GB, against $0.63/hr ($459.9/mo) and 40GB on the A100 row.",
+      "providerId": "vastai"
+    },
+    {
+      "title": "Take Verda spot under 48GB",
+      "audience": "Interruptible 48GB fine-tunes",
+      "reason": "The Verda RTX A6000 spot row is $0.48/hr ($350.4/mo), 22.58 percent under the $0.62 Vast.ai on-demand hourly rate.",
+      "providerId": "verda"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Which spot row is cheaper per hour?",
+      "answer": "Vast.ai A100 40GB spot is $0.43/hr ($313.9/mo). Verda RTX A6000 spot is $0.48/hr ($350.4/mo) and keeps 48GB of VRAM."
+    },
+    {
+      "question": "Does the 22.58 percent figure apply to the A100?",
+      "answer": "No. That derived savings compares the A6000 Verda spot rate of $0.48/hr with the A6000 on-demand rate of $0.62/hr. The A100 spot row is a separate $0.43/hr."
+    }
+  ]
+}

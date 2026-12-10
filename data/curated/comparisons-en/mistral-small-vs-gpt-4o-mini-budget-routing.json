@@ -1,0 +1,129 @@
+{
+  "slug": "mistral-small-vs-gpt-4o-mini-budget-routing",
+  "lang": "en",
+  "title": "Mistral Small vs GPT-4o mini Budget Routing",
+  "subtitle": "60,000 requests a day where list rates match and cache-read rates do not",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
+  "summary": "Mistral Small and GPT-4o mini both list $0.15 per 1M input tokens and $0.6 per 1M output tokens. The snapshot cache-read rates differ: $0.015 per 1M for Mistral Small and $0.075 per 1M for GPT-4o mini. Context windows are 262,144 tokens and 128,000 tokens. The derived sheet runs 60,000 requests a day at 1400 input tokens and 350 output tokens with a 30 percent cache hit, and prices the month at $653.94 for Mistral Small and $699.3 for GPT-4o mini, a 6.49 percent gap.",
+  "verdict": "Do not treat these two budget models as the same bill just because the list rates match. At a 30 percent cache hit, Mistral Small cache reads at $0.015 produce a derived month of $653.94, against $699.3 for GPT-4o mini cache reads at $0.075. The savings are 6.49 percent, not a list-price victory. Route the default 60,000-request day to Mistral Small when your evals pass, and keep GPT-4o mini for calls that still need it. If the cache hit drops to zero, this particular gap closes because the uncached rates are identical.",
+  "takeaways": [
+    "Both models list $0.15 per 1M input tokens and $0.6 per 1M output tokens.",
+    "Cache reads are $0.015 per 1M on Mistral Small and $0.075 per 1M on GPT-4o mini.",
+    "At 60,000 requests a day and a 30 percent cache hit, the derived bills are $653.94 and $699.3."
+  ],
+  "primaryProviders": [
+    "mistral",
+    "openai"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "mistral_small_input_1m",
+      "label": "Mistral Small Input Rate",
+      "value": 0.15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "mistral-small",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "mistral_small_output_1m",
+      "label": "Mistral Small Output Rate",
+      "value": 0.6,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "mistral-small",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gpt4o_mini_input_1m",
+      "label": "GPT-4o mini Input Rate",
+      "value": 0.15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o-mini",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt4o_mini_output_1m",
+      "label": "GPT-4o mini Output Rate",
+      "value": 0.6,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o-mini",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "Mistral Small",
+      "GPT-4o mini",
+      "Engineering impact"
+    ],
+    "rows": [
+      [
+        "Input rate",
+        "$0.15 per 1M",
+        "$0.15 per 1M",
+        "Uncached input does not separate the pair"
+      ],
+      [
+        "Output rate",
+        "$0.6 per 1M",
+        "$0.6 per 1M",
+        "Uncached output does not separate the pair"
+      ],
+      [
+        "Cache-read rate",
+        "$0.015 per 1M",
+        "$0.075 per 1M",
+        "This is the only price gap in the snapshot"
+      ],
+      [
+        "Context window",
+        "262,144 tokens",
+        "128,000 tokens",
+        "Mistral Small accepts the longer prompt"
+      ],
+      [
+        "Derived monthly bill",
+        "$653.94",
+        "$699.3",
+        "Mistral Small saves 6.49 percent at a 30 percent cache hit"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "60,000 requests a day, 1400 input tokens and 350 output tokens, with a 30 percent cache hit.",
+    "highlights": [
+      "The derived monthly bill is $653.94 for Mistral Small and $699.3 for GPT-4o mini, a 6.49 percent gap.",
+      "List rates match at $0.15 and $0.6. The gap comes from cache reads at $0.015 versus $0.075 per 1M tokens."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default cached traffic to Mistral",
+      "audience": "Budget routers with cache hits",
+      "reason": "At 60,000 requests a day and a 30 percent cache hit, the derived Mistral Small bill is $653.94 against $699.3 for GPT-4o mini.",
+      "providerId": "mistral"
+    },
+    {
+      "title": "Keep GPT-4o mini for gated calls",
+      "audience": "Evals that still require GPT-4o mini",
+      "reason": "Its list rates match Mistral Small, but cache reads are $0.075 per 1M tokens. Leave it on the calls your evals require.",
+      "providerId": "openai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why do equal list rates still produce different bills?",
+      "answer": "The scenario assumes a 30 percent cache hit. Mistral Small cache reads are $0.015 per 1M tokens and GPT-4o mini cache reads are $0.075. The derived month is $653.94 versus $699.3."
+    },
+    {
+      "question": "What happens if the cache hit is zero?",
+      "answer": "The uncached input and output rates are identical at $0.15 and $0.6 per 1M tokens, so this 6.49 percent gap would not remain. The $653.94 and $699.3 totals assume the 30 percent hit."
+    }
+  ]
+}

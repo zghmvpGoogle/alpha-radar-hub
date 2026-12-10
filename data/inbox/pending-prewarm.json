@@ -1,17 +1,18 @@
 {
   "meta": {
     "module": "module-6-prewarmed-audits",
-    "generatedAt": "2026-12-09T12:33:47.879Z",
-    "date": "2026-12-09",
+    "generatedAt": "2026-12-10T03:31:48.822Z",
+    "date": "2026-12-10",
     "radarSnapshotFetchedAt": "2026-12-09T12:33:37.600Z",
     "totalCandidates": 37,
-    "pendingCount": 28,
-    "doneCount": 9,
+    "pendingCount": 27,
+    "doneCount": 10,
     "existingSlugs": [
       "alpha-radar-hub-seo-geo",
       "deepseek-com-seo-geo",
       "docs-anthropic-com-seo-geo",
       "ggml-org-llama-cpp-repo",
+      "larpcity-larp-repo",
       "openai-mcpfs-repo",
       "runpod-io-seo-geo",
       "sgl-project-sglang-repo",
@@ -67,24 +68,6 @@
         "slug": "openrouter-ai-seo-geo",
         "kind": "seo-geo",
         "target": "https://openrouter.ai/"
-      }
-    },
-    {
-      "slug": "larpcity-larp-repo",
-      "kind": "github-repo",
-      "target": "larpcity/larp",
-      "suggestedTitle": "larpcity/larp 高星开源项目防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "radar-candidates",
-      "radarCandidateId": "gh-larpcity-larp",
-      "stars": 13213,
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/larpcity-larp-repo.json",
-      "lockedFields": {
-        "slug": "larpcity-larp-repo",
-        "kind": "github-repo",
-        "target": "larpcity/larp"
       }
     },
     {

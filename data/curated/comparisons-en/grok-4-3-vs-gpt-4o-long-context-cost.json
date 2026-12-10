@@ -1,0 +1,129 @@
+{
+  "slug": "grok-4-3-vs-gpt-4o-long-context-cost",
+  "lang": "en",
+  "title": "Grok 4.3 vs GPT-4o Long-Context API Cost",
+  "subtitle": "15,000 requests a day, 3000 input tokens, 700 output tokens, and a 35 percent cache hit",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
+  "summary": "In this snapshot Grok 4.3 is $1.25 per 1M input tokens and $2.5 per 1M output tokens, with a cache-read rate of $0.2 per 1M and a 1,000,000-token context window. GPT-4o is $2.5 per 1M input tokens and $10 per 1M output tokens, with a cache-read rate of $1.25 per 1M and a 128,000-token context window. The derived sheet runs 15,000 requests a day at 3000 input tokens and 700 output tokens with a 35 percent cache hit, and prices that month at $1978.88 for Grok 4.3 and $5934.38 for GPT-4o, a 66.65 percent gap.",
+  "verdict": "For this long-context mix, Grok 4.3 is the cheaper default and the only one of the two whose snapshot context window is 1,000,000 tokens. GPT-4o stays on a 128,000-token window at $10 per 1M output tokens. The derived monthly bills are $1978.88 versus $5934.38. Keep GPT-4o for calls your evals still require inside its 128,000-token window, and do not send the whole 15,000-request day through the $10 output rate. If the cache hit falls below 35 percent, both bills rise above these derived totals.",
+  "takeaways": [
+    "Grok 4.3 is $1.25 per 1M input tokens and $2.5 per 1M output tokens; GPT-4o is $2.5 and $10 on the same fields.",
+    "Snapshot context windows are 1,000,000 tokens for Grok 4.3 and 128,000 tokens for GPT-4o.",
+    "At 15,000 requests a day, 3000 in and 700 out, with a 35 percent cache hit, the derived bills are $1978.88 and $5934.38."
+  ],
+  "primaryProviders": [
+    "xai",
+    "openai"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "grok43_input_1m",
+      "label": "Grok 4.3 Input Rate",
+      "value": 1.25,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "grok-4-3",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "grok43_output_1m",
+      "label": "Grok 4.3 Output Rate",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "grok-4-3",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gpt4o_input_1m",
+      "label": "GPT-4o Input Rate",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt4o_output_1m",
+      "label": "GPT-4o Output Rate",
+      "value": 10,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "Grok 4.3",
+      "GPT-4o",
+      "Engineering impact"
+    ],
+    "rows": [
+      [
+        "Input rate",
+        "$1.25 per 1M",
+        "$2.5 per 1M",
+        "GPT-4o input is double the Grok 4.3 snapshot rate"
+      ],
+      [
+        "Output rate",
+        "$2.5 per 1M",
+        "$10 per 1M",
+        "Output rate drives most of the monthly gap at 700 tokens"
+      ],
+      [
+        "Cache-read rate",
+        "$0.2 per 1M",
+        "$1.25 per 1M",
+        "The 35 percent cache hit discounts Grok 4.3 further"
+      ],
+      [
+        "Context window",
+        "1,000,000 tokens",
+        "128,000 tokens",
+        "Only Grok 4.3 covers a 1M-token prompt in this snapshot"
+      ],
+      [
+        "Derived monthly bill",
+        "$1978.88",
+        "$5934.38",
+        "Grok 4.3 saves 66.65 percent on this sheet"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "15,000 requests a day, 3000 input tokens and 700 output tokens, with a 35 percent cache hit.",
+    "highlights": [
+      "The derived monthly bill is $1978.88 for Grok 4.3 and $5934.38 for GPT-4o, a 66.65 percent gap.",
+      "Cache-read rates in the snapshot are $0.2 per 1M for Grok 4.3 and $1.25 per 1M for GPT-4o."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default long context to Grok 4.3",
+      "audience": "Teams with 1M-token prompts",
+      "reason": "The snapshot context window is 1,000,000 tokens, and this 15,000-request sheet prices the month at $1978.88 against $5934.38 for GPT-4o.",
+      "providerId": "xai"
+    },
+    {
+      "title": "Keep GPT-4o inside 128k",
+      "audience": "Evals that still require GPT-4o",
+      "reason": "GPT-4o output is $10 per 1M tokens and the snapshot window is 128,000 tokens. Leave it on the calls your evals require.",
+      "providerId": "openai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why is the monthly gap wider than the input-rate gap?",
+      "answer": "Each request emits 700 output tokens. Grok 4.3 charges $2.5 per 1M output tokens and GPT-4o charges $10. The derived sheet turns the full mix into $1978.88 versus $5934.38."
+    },
+    {
+      "question": "Does GPT-4o cover a 1,000,000-token prompt here?",
+      "answer": "No. This snapshot lists GPT-4o at a 128,000-token context window and Grok 4.3 at 1,000,000 tokens. A prompt above 128,000 tokens does not fit the GPT-4o row."
+    }
+  ]
+}
