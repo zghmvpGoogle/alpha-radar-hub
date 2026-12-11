@@ -1,0 +1,124 @@
+{
+  "slug": "deepseek-chat-vs-gemini-2-5-flash-200k-daily-req-bill",
+  "lang": "en",
+  "title": "DeepSeek V3 vs Gemini 2.5 Flash Bill at 200,000 Requests per Day",
+  "subtitle": "High-QPS text routing at 1,500 input and 450 output tokens with a 40% cache hit, a $5,731.20 monthly gap",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-11",
+  "updatedAt": "2026-12-11",
+  "summary": "At 200,000 requests per day (1,500 input tokens, 450 output tokens, 40% prompt cache hit), DeepSeek V3 (Chat) costs $2,746.80/mo and Gemini 2.5 Flash costs $8,478.00/mo. The saving is 67.6%, or $5,731.20 per month, on 9.0 billion input tokens and 2.7 billion output tokens. List rates are $0.28/1M input and $0.42/1M output for DeepSeek V3 versus $0.30/1M input and $2.50/1M output for Gemini 2.5 Flash.",
+  "verdict": "At 200,000 requests per day the Flash premium is $5,731.20 per month, not an order-of-magnitude blowup, because input rates are $0.30 versus $0.28. Output still decides it: 2.7 billion output tokens cost $6,750.00 on Flash and $1,134.00 on DeepSeek V3. Run text completions on DeepSeek V3. Buy Gemini 2.5 Flash for audio, vision, and prompts that need the 1,048,576-token window, and keep that share metered so it cannot absorb the whole 200,000-request stream.",
+  "takeaways": [
+    "200,000 requests/day produce 9.0 billion input tokens and 2.7 billion output tokens per month (11.7 billion tokens).",
+    "DeepSeek V3 is $1,612.80 input plus $1,134.00 output ($2,746.80/mo). Gemini 2.5 Flash is $1,728.00 input plus $6,750.00 output ($8,478.00/mo).",
+    "Effective input at a 40% cache hit is $0.1792/1M on DeepSeek V3 and $0.192/1M on Flash. The 67.6% bill gap is the output rate, $0.42 versus $2.50 per million."
+  ],
+  "primaryProviders": [
+    "deepseek",
+    "google"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_chat_input_1m",
+      "label": "DeepSeek V3 (Chat) Input Rate",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_chat_output_1m",
+      "label": "DeepSeek V3 (Chat) Output Rate",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gemini_2_5_flash_input_1m",
+      "label": "Gemini 2.5 Flash Input Rate",
+      "value": 0.3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gemini_2_5_flash_output_1m",
+      "label": "Gemini 2.5 Flash Output Rate",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "DeepSeek V3 (Chat)",
+      "Gemini 2.5 Flash",
+      "Cost Delta"
+    ],
+    "rows": [
+      [
+        "Input Token Price",
+        "$0.28 / 1M",
+        "$0.30 / 1M",
+        "Flash list input is 1.07x DeepSeek V3"
+      ],
+      [
+        "Output Token Price",
+        "$0.42 / 1M",
+        "$2.50 / 1M",
+        "Flash output is 5.95x DeepSeek V3"
+      ],
+      [
+        "Effective Input at 40% Cache",
+        "$0.1792 / 1M",
+        "$0.192 / 1M",
+        "Cache reads: $0.028/1M vs $0.03/1M"
+      ],
+      [
+        "Monthly Bill at 200K req/day",
+        "$2,746.80 / mo",
+        "$8,478.00 / mo",
+        "Save $5,731.20/mo (67.6%)"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "200,000 requests/day, 1,500 input tokens and 450 output tokens, 40% prompt cache hit, over 30 days (9.0 billion input tokens and 2.7 billion output tokens).",
+    "highlights": [
+      "DeepSeek V3 effective input at 40% cache is $0.1792/1M, so 9.0 billion input tokens cost $1,612.80 and 2.7 billion output tokens cost $1,134.00, totaling $2,746.80/mo.",
+      "Gemini 2.5 Flash effective input is $0.192/1M, so the same input costs $1,728.00 and the same output costs $6,750.00, totaling $8,478.00/mo.",
+      "Input differs by only $115.20/mo ($1,728.00 minus $1,612.80). Output differs by $5,616.00/mo ($6,750.00 minus $1,134.00), which is the operating decision."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default the 200K text stream to DeepSeek V3",
+      "audience": "High-QPS chat and extraction platforms",
+      "reason": "At $0.28/1M input and $0.42/1M output, 200,000 daily requests of this shape cost $2,746.80/mo. Flash matches the input neighborhood at $0.30/1M and then charges $2.50/1M on 2.7 billion output tokens.",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "Keep Gemini 2.5 Flash on audio and long context",
+      "audience": "Multimodal product teams",
+      "reason": "Gemini 2.5 Flash at $0.30/1M input and $2.50/1M output is $8,478/mo if it carries the full lane. Use it where the 1,048,576-token window, audio, or vision is a product requirement, and measure that share separately.",
+      "providerId": "google"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "If input prices are almost equal, why is Flash still $5,731.20 more expensive?",
+      "answer": "Because 450 output tokens per request become 2.7 billion output tokens a month. At $2.50/1M that line is $6,750.00. At $0.42/1M it is $1,134.00. Input is only $1,728.00 versus $1,612.80 after the 40% cache blend."
+    },
+    {
+      "question": "Should a 200K product ever default to Gemini 2.5 Flash on price alone?",
+      "answer": "Not for this text shape. Flash wins the purchase when the request needs audio, vision, or a context near 1,048,576 tokens. DeepSeek V3 (Chat) on this snapshot is text and tools with a 131,072-token window, at $2,746.80/mo for the full lane."
+    }
+  ]
+}

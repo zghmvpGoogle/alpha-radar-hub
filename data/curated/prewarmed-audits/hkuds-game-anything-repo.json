@@ -1,0 +1,102 @@
+{
+  "slug": "hkuds-game-anything-repo",
+  "kind": "github-repo",
+  "target": "HKUDS/Game-Anything",
+  "title": "HKUDS/Game-Anything 开源游戏智能体仓库防套壳预热审计",
+  "updatedAt": "2026-12-11",
+  "overallScore": 90,
+  "grade": "A",
+  "summary": "HKUDS/Game-Anything 本次预热审计读取 GitHub 公开元数据：5,884 Stars、543 Forks、15 个开放 issue，仓库年龄约 5 天，日均增速 1193.3 Stars/天，最近推送 2026-12-10T12:08:04Z。综合得分 90/100（A），防套壳风险 2/10（hardcore-alpha）。顶层 22 个条目含 package.json、npm-shrinkwrap.json、eval 评测目录、.github CI 与 MIT 协议，以及 gamehub、games、harness、integrations 工程目录，主语言为 JavaScript。没有名为 src 的源码目录，因此风险分没有拿到源码目录减分，但构建清单、评测与 CI 信号齐全。当前快照里匹配的 24GB 低价卡为 Vast.ai RTX 3090，按需与竞价均为 $0.21/小时（约 $153.30/月）。",
+  "highlights": [
+    "防套壳风险 2/10（hardcore-alpha）：有 package.json、eval 评测目录、.github CI 与 MIT 协议",
+    "社区很新且增速极高：5,884 Stars、543 Forks，年龄约 5 天，日均 1193.3 Stars，不宜把日增速外推成长期斜率",
+    "云 GPU 锚点：Vast.ai RTX 3090 24GB 按需与竞价均为 $0.21/小时，约 $153.30/月"
+  ],
+  "recommendedProviderId": "vastai",
+  "auditPayload": {
+    "repo": "HKUDS/Game-Anything",
+    "sourceUrl": "https://github.com/HKUDS/Game-Anything",
+    "description": "Game-Anything: Play Games. Learn Anything",
+    "overallScore": 90,
+    "grade": "A",
+    "wrapperRiskScore": 2,
+    "verdictTag": "hardcore-alpha",
+    "stats": {
+      "stars": 5884,
+      "forks": 543,
+      "openIssues": 15,
+      "ageDays": 5,
+      "starsPerDay": 1193.3,
+      "pushedAt": "2026-12-10T12:08:04Z"
+    },
+    "signals": {
+      "hasSourceDir": false,
+      "hasTests": true,
+      "hasBuildManifest": true,
+      "hasCiWorkflow": true,
+      "hasLicense": true,
+      "isDocsOnly": false,
+      "primaryLanguage": "JavaScript",
+      "license": "MIT",
+      "topLevelFilesCount": 22,
+      "topLevelSample": [
+        ".gitattributes",
+        ".github",
+        ".gitignore",
+        "CHANGELOG.md",
+        "CITATION.cff",
+        "CONTRIBUTING.md",
+        "LICENSE",
+        "README.md",
+        "README_zh.md",
+        "SECURITY.md",
+        "THIRD_PARTY_NOTICES.md",
+        "assets",
+        "eval",
+        "gamehub",
+        "games",
+        "harness",
+        "integrations",
+        "mod-releases",
+        "npm-shrinkwrap.json",
+        "package.json"
+      ]
+    },
+    "gpuRecommendations": [
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.21,
+        "monthlyPriceUsd": 153.3,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.21,
+        "monthlyPriceUsd": 153.3,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "tensordock",
+        "providerName": "TensorDock",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.22,
+        "monthlyPriceUsd": 160.6,
+        "outboundUrl": "https://marketplace.tensordock.com/"
+      }
+    ]
+  },
+  "remediationTemplates": {
+    "installCommand": "npm ci",
+    "recommendedGpu": "1x RTX 3090 24GB on Vast.ai at $0.21/h on-demand or spot ($153.30/mo) when local game-agent evaluation needs a 24GB GPU"
+  }
+}

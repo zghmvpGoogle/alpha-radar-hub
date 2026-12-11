@@ -1,0 +1,110 @@
+{
+  "slug": "openrouter-ai-seo-geo",
+  "kind": "seo-geo",
+  "target": "https://openrouter.ai/",
+  "title": "OpenRouter 模型聚合网关 AI-SEO 与 GEO 预热体检",
+  "updatedAt": "2026-12-11",
+  "overallScore": 92,
+  "grade": "A",
+  "summary": "OpenRouter 官网本次预热体检返回 HTTP 200，最终地址 https://openrouter.ai/，综合得分 92/100（A）。/llms.txt 为 14240 字节，含 H1、引用块、9 个 H2 与 54 条带描述链接，清单分 27/30（未检测到 llms-full.txt）。robots.txt 允许 GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot、Google-Extended、CCBot 共 6 类爬虫，拦截 0，并声明 Sitemap，爬虫分 20/20。落地页含 2 个有效 JSON-LD，类型为 Organization 与 WebSite，结构化数据 18/20。技术 SEO 27/30：标题 OpenRouter 仅 10 字符，描述 85 字符，单一 H1 为 The future is multi-model，canonical、Open Graph 与 Twitter Card 齐备，可见正文约 588 词。",
+  "highlights": [
+    "AI 清单 27/30：/llms.txt 为 14240 字节，具备 H1、引用块、9 个二级标题和 54 条带描述链接",
+    "爬虫策略 20/20：robots.txt 允许 6 类 AI 爬虫、拦截 0，并声明 Sitemap",
+    "结构化数据 18/20，技术 SEO 27/30：标题仅 10 字符，描述 85 字符，正文约 588 词"
+  ],
+  "recommendedProviderId": "openrouter",
+  "auditPayload": {
+    "targetUrl": "https://openrouter.ai/",
+    "finalUrl": "https://openrouter.ai/",
+    "httpStatus": 200,
+    "overallScore": 92,
+    "grade": "A",
+    "categoryScores": {
+      "llmsManifest": {
+        "score": 27,
+        "max": 30
+      },
+      "aiCrawlers": {
+        "score": 20,
+        "max": 20
+      },
+      "structuredData": {
+        "score": 18,
+        "max": 20
+      },
+      "technicalSeo": {
+        "score": 27,
+        "max": 30
+      }
+    },
+    "signals": {
+      "isHttps": true,
+      "hasOpenGraph": true,
+      "hasTwitterCard": true,
+      "hasLlmsFull": false,
+      "title": "OpenRouter",
+      "titleLength": 10,
+      "description": "The unified interface for every model. Find the best models & prices for your prompts",
+      "descriptionLength": 85,
+      "canonical": "https://openrouter.ai",
+      "h1Count": 1,
+      "h1Text": "The future is multi-model",
+      "wordCount": 588,
+      "llmsTxt": {
+        "present": true,
+        "bytes": 14240,
+        "hasH1": true,
+        "hasBlockquote": true,
+        "h2Count": 9,
+        "describedLinkCount": 54,
+        "url": "https://openrouter.ai/llms.txt"
+      },
+      "robotsTxt": {
+        "present": true,
+        "hasSitemap": true,
+        "allowedCount": 6,
+        "blockedCount": 0,
+        "url": "https://openrouter.ai/robots.txt",
+        "crawlerStatus": {
+          "GPTBot": "allowed",
+          "OAI-SearchBot": "allowed",
+          "ClaudeBot": "allowed",
+          "PerplexityBot": "allowed",
+          "Google-Extended": "allowed",
+          "CCBot": "allowed"
+        }
+      },
+      "jsonLd": {
+        "validCount": 2,
+        "invalidCount": 0,
+        "types": [
+          "Organization",
+          "WebSite"
+        ]
+      }
+    },
+    "issues": []
+  },
+  "remediationTemplates": {
+    "llmsTxt": "Already compliant — keep links synchronized with new releases.",
+    "robotsTxt": "Already AI-crawler friendly.",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "OpenRouter",
+          "url": "https://openrouter.ai",
+          "description": "The unified interface for every model. Find the best models & prices for your prompts"
+        },
+        {
+          "@type": "WebSite",
+          "name": "OpenRouter",
+          "url": "https://openrouter.ai/",
+          "description": "The unified interface for every model. Find the best models & prices for your prompts"
+        }
+      ]
+    },
+    "metaTagsPatch": "title: OpenRouter — Verified AI Reference & Developer Guide\nmeta[name=\"description\"]: The unified interface for every model. Find the best models & prices for your prompts\nlink[rel=\"canonical\"]: https://openrouter.ai/\nmeta[property=\"og:title\"]: OpenRouter\nmeta[property=\"og:url\"]: https://openrouter.ai/"
+  }
+}

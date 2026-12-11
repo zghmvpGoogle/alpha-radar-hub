@@ -1,12 +1,12 @@
 {
   "meta": {
     "module": "module-6-prewarmed-audits",
-    "generatedAt": "2026-12-10T12:34:11.283Z",
-    "date": "2026-12-10",
+    "generatedAt": "2026-12-11T03:32:00.243Z",
+    "date": "2026-12-11",
     "radarSnapshotFetchedAt": "2026-12-10T12:33:58.596Z",
     "totalCandidates": 41,
-    "pendingCount": 29,
-    "doneCount": 12,
+    "pendingCount": 28,
+    "doneCount": 13,
     "existingSlugs": [
       "alpha-radar-hub-seo-geo",
       "deepseek-com-seo-geo",
@@ -18,6 +18,7 @@
       "openai-mcpfs-repo",
       "runpod-io-seo-geo",
       "sgl-project-sglang-repo",
+      "tiann-idroid-repo",
       "vllm-project-vllm-repo",
       "wrong-nebula-sculta-repo"
     ],
@@ -106,24 +107,6 @@
         "slug": "ritonchain-awesome-claude-trading-repo",
         "kind": "github-repo",
         "target": "RitOnchain/awesome-claude-trading"
-      }
-    },
-    {
-      "slug": "tiann-idroid-repo",
-      "kind": "github-repo",
-      "target": "tiann/iDroid",
-      "suggestedTitle": "tiann/iDroid 高星开源项目防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "radar-candidates",
-      "radarCandidateId": "gh-tiann-idroid",
-      "stars": 3468,
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/tiann-idroid-repo.json",
-      "lockedFields": {
-        "slug": "tiann-idroid-repo",
-        "kind": "github-repo",
-        "target": "tiann/iDroid"
       }
     },
     {

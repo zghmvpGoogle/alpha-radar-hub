@@ -1,0 +1,124 @@
+{
+  "slug": "deepseek-chat-vs-claude-sonnet-4-6-50k-daily-req-bill",
+  "lang": "en",
+  "title": "DeepSeek V3 vs Claude Sonnet 4.6 Bill at 50,000 Requests per Day",
+  "subtitle": "Agent-scale invoice for 2,000 input and 600 output tokens at a 35% cache hit, a $18,711.60 monthly gap",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-11",
+  "updatedAt": "2026-12-11",
+  "summary": "At 50,000 requests per day (2,000 input tokens, 600 output tokens, 35% prompt cache hit), DeepSeek V3 (Chat) costs $953.40/mo and Claude Sonnet 4.6 costs $19,665.00/mo. That is a 95.15% reduction, or $18,711.60 saved, across 3.0 billion input tokens and 900 million output tokens. List rates are $0.28/1M input and $0.42/1M output for DeepSeek V3 versus $3.00/1M input and $15.00/1M output for Claude Sonnet 4.6.",
+  "verdict": "At 50,000 requests per day, Sonnet 4.6 is a $19,665 monthly default and DeepSeek V3 is a $953.40 default. Put repetitive agent turns, extraction, and support replies on DeepSeek V3. Keep Sonnet 4.6 for the share of calls that actually need a 1,000,000-token window, vision-plus-reasoning, or completions above 8,192 tokens. Output price drives the result: $15.00/1M versus $0.42/1M is 35.71x, so 900 million output tokens are $13,500.00 versus $378.00.",
+  "takeaways": [
+    "The lane is 3.0 billion input tokens and 900 million output tokens per month, 3.9 billion tokens in total.",
+    "DeepSeek V3 is $575.40 input plus $378.00 output ($953.40/mo). Sonnet 4.6 is $6,165.00 input plus $13,500.00 output ($19,665.00/mo).",
+    "Effective input at a 35% cache hit is $0.1918/1M on DeepSeek V3 and $2.055/1M on Sonnet 4.6. Cache list rates are $0.028/1M and $0.30/1M."
+  ],
+  "primaryProviders": [
+    "deepseek",
+    "anthropic"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_chat_input_1m",
+      "label": "DeepSeek V3 (Chat) Input Rate",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_chat_output_1m",
+      "label": "DeepSeek V3 (Chat) Output Rate",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_input_1m",
+      "label": "Claude Sonnet 4.6 Input Rate",
+      "value": 3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_output_1m",
+      "label": "Claude Sonnet 4.6 Output Rate",
+      "value": 15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "DeepSeek V3 (Chat)",
+      "Claude Sonnet 4.6",
+      "Cost Delta"
+    ],
+    "rows": [
+      [
+        "Input Token Price",
+        "$0.28 / 1M",
+        "$3.00 / 1M",
+        "Sonnet list input is 10.71x DeepSeek V3"
+      ],
+      [
+        "Output Token Price",
+        "$0.42 / 1M",
+        "$15.00 / 1M",
+        "Sonnet output is 35.71x DeepSeek V3"
+      ],
+      [
+        "Effective Input at 35% Cache",
+        "$0.1918 / 1M",
+        "$2.055 / 1M",
+        "Cache reads: $0.028/1M vs $0.30/1M"
+      ],
+      [
+        "Monthly Bill at 50K req/day",
+        "$953.40 / mo",
+        "$19,665.00 / mo",
+        "Save $18,711.60/mo (95.15%)"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "50,000 requests/day, 2,000 input tokens and 600 output tokens, 35% prompt cache hit, over 30 days (3.0 billion input tokens and 900 million output tokens).",
+    "highlights": [
+      "DeepSeek V3 effective input at 35% cache is $0.1918/1M, so 3.0 billion input tokens cost $575.40 and 900 million output tokens cost $378.00, totaling $953.40/mo.",
+      "Claude Sonnet 4.6 effective input is $2.055/1M, so the same input costs $6,165.00 and the same output costs $13,500.00, totaling $19,665.00/mo.",
+      "Output is 68.6% of the Sonnet invoice ($13,500.00 of $19,665.00). Shortening answers helps, but it cannot close a 35.71x output rate gap."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default the 50K agent loop to DeepSeek V3",
+      "audience": "Agent platform and support teams",
+      "reason": "At $0.28/1M input and $0.42/1M output, 50,000 daily turns with 600-token answers cost $953.40/mo. That is the sustainable rate for tool-calling loops that stay inside a 128K window.",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "Meter Sonnet 4.6 for long-context exceptions",
+      "audience": "Coding agents and research workflows",
+      "reason": "Sonnet 4.6 at $3.00/1M input and $15.00/1M output is $19,665/mo if it serves the whole lane. Keep it for 1,000,000-token packs and for answers that exceed the 8,192-token DeepSeek output cap.",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much of the $19,665 Sonnet bill is output tokens?",
+      "answer": "Output is $13,500.00 of the $19,665.00, from 900 million tokens at $15.00/1M. DeepSeek V3 charges $0.42/1M for those same tokens, which is $378.00. Input is the remaining $6,165.00 versus $575.40."
+    },
+    {
+      "question": "Does a 35% cache hit erase the input gap with Sonnet 4.6?",
+      "answer": "No. Effective input is still $2.055/1M on Sonnet versus $0.1918/1M on DeepSeek V3. Both vendors discount cache reads by about 90% ($0.30/1M and $0.028/1M), so the ratio of the list rates largely survives the cache blend."
+    }
+  ]
+}

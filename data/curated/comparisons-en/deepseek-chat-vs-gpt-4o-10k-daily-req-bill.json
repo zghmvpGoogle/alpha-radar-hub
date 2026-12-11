@@ -1,0 +1,124 @@
+{
+  "slug": "deepseek-chat-vs-gpt-4o-10k-daily-req-bill",
+  "lang": "en",
+  "title": "DeepSeek V3 vs GPT-4o Monthly Bill at 10,000 Requests per Day",
+  "subtitle": "Line-item invoice for 1,500 input and 500 output tokens with a 30% prompt-cache hit, using live LiteLLM snapshot rates",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-11",
+  "updatedAt": "2026-12-11",
+  "summary": "At 10,000 requests per day (1,500 input tokens, 500 output tokens, 30% prompt cache hit), DeepSeek V3 (Chat) bills $154.98/mo and OpenAI GPT-4o bills $2,456.25/mo. That is a 93.69% reduction, or $2,301.27 saved each month on 600 million tokens. Verified list rates are $0.28/1M input and $0.42/1M output for DeepSeek V3 versus $2.50/1M input and $10.00/1M output for GPT-4o.",
+  "verdict": "For a steady 10,000-request production lane, route ordinary text and tool-calling traffic to DeepSeek V3 and keep GPT-4o for vision inputs. Output price, not input price, creates the invoice: GPT-4o output is 23.81x DeepSeek V3 ($10.00 vs $0.42 per 1M), so 150 million output tokens cost $1,500.00 on GPT-4o and $63.00 on DeepSeek V3. Both models sit near a 128K context window, so context length is not the reason to pay the premium.",
+  "takeaways": [
+    "10,000 requests/day at this shape produce 450 million input tokens and 150 million output tokens per month, totaling 600 million tokens.",
+    "DeepSeek V3 lands at $154.98/mo ($91.98 input at an effective $0.2044/1M plus $63.00 output) against GPT-4o at $2,456.25/mo ($956.25 input plus $1,500.00 output).",
+    "Cache reads are $0.028/1M on DeepSeek V3 (90% off the $0.28 list rate) and $1.25/1M on GPT-4o (50% off the $2.50 list rate)."
+  ],
+  "primaryProviders": [
+    "deepseek",
+    "openai"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_chat_input_1m",
+      "label": "DeepSeek V3 (Chat) Input Rate",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_chat_output_1m",
+      "label": "DeepSeek V3 (Chat) Output Rate",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gpt_4o_input_1m",
+      "label": "GPT-4o Input Rate",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt_4o_output_1m",
+      "label": "GPT-4o Output Rate",
+      "value": 10,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "DeepSeek V3 (Chat)",
+      "OpenAI GPT-4o",
+      "Cost Delta"
+    ],
+    "rows": [
+      [
+        "Input Token Price",
+        "$0.28 / 1M",
+        "$2.50 / 1M",
+        "GPT-4o list input is 8.93x DeepSeek V3"
+      ],
+      [
+        "Output Token Price",
+        "$0.42 / 1M",
+        "$10.00 / 1M",
+        "GPT-4o output is 23.81x DeepSeek V3"
+      ],
+      [
+        "Effective Input at 30% Cache",
+        "$0.2044 / 1M",
+        "$2.125 / 1M",
+        "Cache reads: $0.028/1M vs $1.25/1M"
+      ],
+      [
+        "Monthly Bill at 10K req/day",
+        "$154.98 / mo",
+        "$2,456.25 / mo",
+        "Save $2,301.27/mo (93.69%)"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "10,000 requests/day, 1,500 input tokens and 500 output tokens, 30% prompt cache hit, billed over a 30-day month (450M input tokens and 150M output tokens).",
+    "highlights": [
+      "DeepSeek V3 input uses an effective $0.2044/1M at a 30% hit rate, so 450 million input tokens cost $91.98 and 150 million output tokens cost $63.00, totaling $154.98/mo.",
+      "GPT-4o input uses an effective $2.125/1M, so the same 450 million input tokens cost $956.25 and the 150 million output tokens cost $1,500.00, totaling $2,456.25/mo.",
+      "Moving 80% of text-only calls to DeepSeek V3 and leaving 20% on GPT-4o for vision drops the blended bill from $2,456.25 to about $615.23/mo."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Send the 10K text lane to DeepSeek V3",
+      "audience": "SaaS and agent backend teams",
+      "reason": "At $0.28/1M input and $0.42/1M output, a 10,000-request day with 500 output tokens costs $154.98/mo on DeepSeek V3. That is the right default for classification, RAG answers, and tool calling that do not need image inputs.",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "Keep GPT-4o on vision and contracted traffic",
+      "audience": "Product teams with image inputs",
+      "reason": "GPT-4o list rates are $2.50/1M input and $10.00/1M output, which price this lane at $2,456.25/mo. Pay that only when the request includes vision or an enterprise contract already commits the traffic to OpenAI.",
+      "providerId": "openai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why does a 93.69% bill gap exceed the 8.93x input gap?",
+      "answer": "Output tokens set the invoice. GPT-4o charges $10.00/1M output against $0.42/1M on DeepSeek V3, so the 150 million monthly output tokens alone are $1,500.00 versus $63.00. Input, even at $2.50 versus $0.28, is the smaller line."
+    },
+    {
+      "question": "What happens to this 10K bill if the cache hit rate is near zero?",
+      "answer": "Recompute input at the list rates instead of the 30% effective rates. DeepSeek V3 input becomes $0.28/1M ($126.00 for 450M tokens) and GPT-4o input becomes $2.50/1M ($1,125.00). Output stays $63.00 versus $1,500.00, so the ranking does not flip."
+    }
+  ]
+}
