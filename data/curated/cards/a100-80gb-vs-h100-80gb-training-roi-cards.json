@@ -1,0 +1,117 @@
+{
+  "slug": "a100-80gb-vs-h100-80gb-training-roi-cards",
+  "date": "2026-12-11",
+  "title": "A100 80GB 与 H100 80GB 同显存云训练月账单 3:4 视觉套卡",
+  "subtitle": "对照已发布对比页锁死的按需月账单、竞价时租和每 GB 显存单价，判断 4.65 倍溢价是否买得到吞吐。",
+  "theme": "cyber-emerald",
+  "sourceRefs": {
+    "comparisonSlugs": [
+      "a100-80gb-vs-h100-80gb-training-roi"
+    ],
+    "radarIds": []
+  },
+  "slides": [
+    {
+      "slideNumber": 1,
+      "kind": "cover",
+      "kicker": "ALPHA RADAR HUB · GPU BILL",
+      "headline": "同为 80GB，H100 按需月账单约为 A100 的 4.65 倍",
+      "subheadline": "按需 0.54 对 2.51 USD/hr，容量没有增加",
+      "bullets": [
+        "A100 80GB 最低按需 0.54 USD/hr，730 小时月成本 394.2 USD/mo",
+        "H100 80GB 最低按需 2.51 USD/hr，730 小时月成本 1832.3 USD/mo",
+        "派生月成本比为 4.65，两边都是 80GB，溢价买的是吞吐"
+      ],
+      "footerNote": "公开快照 · 对比页锁定价"
+    },
+    {
+      "slideNumber": 2,
+      "kind": "metric-battle",
+      "kicker": "SLIDE 02 · 按需与竞价",
+      "headline": "时租、月账单、竞价和每 GB 单价一次看清",
+      "subheadline": "左列 A100 80GB，右列 H100 80GB",
+      "metricRows": [
+        {
+          "label": "最低按需时租",
+          "leftValue": "A100 0.54 USD/hr",
+          "rightValue": "H100 2.51 USD/hr",
+          "highlight": "月成本比 4.65"
+        },
+        {
+          "label": "按需月成本",
+          "leftValue": "394.2 USD/mo",
+          "rightValue": "1832.3 USD/mo",
+          "highlight": "同为 80GB"
+        },
+        {
+          "label": "最低竞价时租",
+          "leftValue": "A100 0.49 USD/hr",
+          "rightValue": "H100 1.09 USD/hr",
+          "highlight": "A100 省 9.26%"
+        },
+        {
+          "label": "每 GB 时租",
+          "leftValue": "A100 0.01 USD",
+          "rightValue": "H100 0.03 USD",
+          "highlight": "单价不同"
+        }
+      ],
+      "footerNote": "Vast.ai 按需 · GCP 竞价"
+    },
+    {
+      "slideNumber": 3,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 03 · 月账单拆解",
+      "headline": "多付的月账单没有换成更多显存",
+      "subheadline": "每 GB 时租从 0.01 美元变成 0.03 美元",
+      "bullets": [
+        "按需全月：A100 80GB 为 394.2 USD/mo，H100 80GB 为 1832.3 USD/mo",
+        "派生月成本比为 4.65，对应按需时租 0.54 USD/hr 与 2.51 USD/hr",
+        "A100 每 GB 时租 0.01 USD，H100 每 GB 时租 0.03 USD",
+        "权重已经放进 80GB 时，4.65 倍账单要靠实测吞吐收回"
+      ],
+      "footerNote": "容量相同 · 单价不同"
+    },
+    {
+      "slideNumber": 4,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 04 · 竞价分界",
+      "headline": "能断点续跑再看竞价，在线服务留在按需",
+      "subheadline": "A100 竞价相对按需节省 9.26%",
+      "bullets": [
+        "A100 最低竞价 0.49 USD/hr，相对按需 0.54 USD/hr 节省 9.26%",
+        "H100 最低竞价 1.09 USD/hr，锚点是 Google Cloud",
+        "可恢复的训练可以用竞价档，在线服务不要假设机器一直在",
+        "按需档分别是 A100 0.54 USD/hr 与 H100 2.51 USD/hr"
+      ],
+      "footerNote": "A100 竞价节省 9.26%"
+    },
+    {
+      "slideNumber": 5,
+      "kind": "verdict-cta",
+      "kicker": "SLIDE 05 · 选型红线",
+      "headline": "先问吞吐能不能收回 4.65 倍月账单",
+      "subheadline": "数字与已发布对比页同一套锁定价",
+      "bullets": [
+        "80GB 够用且没有实测加速：留在 A100，按需月成本 394.2 USD/mo",
+        "只有步进时间覆盖溢价时再上 H100，按需月成本 1832.3 USD/mo",
+        "分界线是吞吐回本，不是卡的名气；月成本比锁死为 4.65",
+        "直达对比页：alpha.19970128.xyz/compare/a100-80gb-vs-h100-80gb-training-roi/"
+      ],
+      "footerNote": "Alpha Radar Hub"
+    }
+  ],
+  "monetizationProviderId": "vastai",
+  "socialCopy": {
+    "xiaohongshuTitle": "H100月账单约为A100的4.65倍",
+    "xiaohongshuBody": "同显存不要按卡的名气下单。已发布对比页锁死：A100 80GB 最低按需 0.54 USD/hr，按 730 小时计月成本 394.2 USD/mo；H100 80GB 最低按需 2.51 USD/hr，月成本 1832.3 USD/mo，派生月成本比为 4.65。两边都是 80GB。A100 每 GB 时租 0.01 USD，H100 是 0.03 USD。可中断的训练看竞价：A100 0.49 USD/hr，相对按需节省 9.26%；H100 竞价 1.09 USD/hr，锚点在 Google Cloud。没有实测吞吐把 4.65 倍账单赚回来，就留在 A100。\n\n#云算力 #A100 #H100 #GPU租赁 #大模型训练",
+    "wechatMarkdown": "## A100 80GB vs H100 80GB：同显存按需月账单\n\n这两张卡的分界线不是谁的名字更响，而是实测吞吐能不能收回 4.65 倍月账单。本文只使用已发布对比页里锁死的数字：A100 80GB 最低按需 0.54 USD/hr，按 730 小时计月成本 394.2 USD/mo；H100 80GB 最低按需 2.51 USD/hr，月成本 1832.3 USD/mo。\n\n### 1. 锁定价对照\n\n| 对比维度 | A100 80GB | H100 80GB | 差异 |\n| --- | --- | --- | --- |\n| 最低按需时租 | 0.54 USD/hr | 2.51 USD/hr | 派生月成本比为 4.65 |\n| 按需月成本（730 小时） | 394.2 USD/mo | 1832.3 USD/mo | 两边都是 80GB |\n| 最低竞价时租 | 0.49 USD/hr | 1.09 USD/hr | A100 竞价相对按需节省 9.26% |\n| 每 GB 显存时租 | 0.01 USD | 0.03 USD | 容量没有增加 |\n\n### 2. 怎么选\n\n1. 权重已经放进 80GB、又没有实测加速时，留在 A100。按需月成本 394.2 美元，竞价 0.49 USD/hr。\n2. 只有步进时间覆盖溢价时再支付 H100 的 1832.3 美元月账单。每 GB 时租是 0.03 USD，不是 0.01 USD。\n3. 可恢复的训练可以走竞价。H100 竞价锚点是 1.09 USD/hr。不能接受抢占的在线任务留在按需档。\n\n> 完整对照页：https://alpha.19970128.xyz/compare/a100-80gb-vs-h100-80gb-training-roi/",
+    "xThread": [
+      "1/ A100 80GB vs H100 80GB, same 80GB, locked comparison page: on-demand 0.54 USD/hr vs 2.51 USD/hr. At 730 hours the monthly bills are 394.2 vs 1832.3 USD. The derived ratio is 4.65x.",
+      "2/ Per-GB hourly rent is 0.01 USD on A100 and 0.03 USD on H100. The premium does not buy extra VRAM. Pay 1832.3 USD/mo only after measured step time covers the 4.65x bill.",
+      "3/ Spot: A100 is 0.49 USD/hr, 9.26% under its 0.54 USD/hr on-demand rate. H100 spot is 1.09 USD/hr on Google Cloud. Use spot for resumable jobs; keep online serving on-demand.",
+      "4/ Same locked numbers as the comparison page: https://alpha.19970128.xyz/compare/a100-80gb-vs-h100-80gb-training-roi/"
+    ],
+    "devtoMarkdown": "## A100 80GB vs H100 80GB: Same VRAM, a 4.65x On-Demand Month\n\nThese two cards have the same 80GB class in the published comparison. The decision is whether measured throughput pays back a 4.65x monthly bill. This note uses only the locked figures from that page.\n\n### Verified snapshot\n\n| Metric | A100 80GB | H100 80GB | Locked reading |\n| --- | --- | --- | --- |\n| Lowest on-demand hourly | 0.54 USD/hr | 2.51 USD/hr | Derived monthly ratio is 4.65 |\n| On-demand month (730 hours) | 394.2 USD/mo | 1832.3 USD/mo | Both cards are 80GB |\n| Lowest spot hourly | 0.49 USD/hr | 1.09 USD/hr | A100 spot saves 9.26% versus its on-demand rate |\n| Rent per GB-hour | 0.01 USD | 0.03 USD | The premium does not add VRAM |\n\nSnapshot ids on the comparison page: `vastai-a100-80gb-on-demand`, `vastai-h100-80gb-on-demand`, `vastai-a100-80gb-spot`, `gcp-h100-80gb-spot`.\n\n### How to choose\n\n1. If the working set already fits in 80GB and you have not measured a step-time gain, stay on A100 at 0.54 USD/hr and 394.2 USD/mo.\n2. Move to H100 at 2.51 USD/hr and 1832.3 USD/mo only after your own run covers the 4.65x bill. Per-GB rent moves from 0.01 USD to 0.03 USD.\n3. Spot is for resumable training. A100 spot is 0.49 USD/hr (9.26% under on-demand). H100 spot is 1.09 USD/hr. Online serving that cannot be preempted stays on-demand.\n\nFull comparison: https://alpha.19970128.xyz/compare/a100-80gb-vs-h100-80gb-training-roi/"
+  }
+}

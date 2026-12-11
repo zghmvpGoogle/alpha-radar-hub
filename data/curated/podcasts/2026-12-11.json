@@ -1,0 +1,99 @@
+{
+  "slug": "episode-2026-12-11",
+  "date": "2026-12-11",
+  "episodeNumber": 4,
+  "title": "第四期：Live2D 工作室、Xbox 兼容层，以及只有 PDF 的仓库",
+  "subtitle": "八条雷达里谁有测试目录，再加上今天快照里的显卡时租和模型单价",
+  "summary": "第四期从 12 条待审里留下 8 条。LangCore Live2D Studio 2355 星，顶层有 package.json、src 和 tests，防套壳 2 分。VODKA 2389 星，有 Cargo.toml 但没有测试目录，3 分。Qwen-SVG 2251 星，顶层只有 PDF 和两份 README，8 分预警。同一份快照里 RTX 4090 按需最低 0.34 美元每小时，A100 80GB 按需 0.89，DeepSeek V3 输出 0.42 美元每百万 token。",
+  "featuredRadarIds": [
+    "gh-misakago-langcore-live2d-studio",
+    "gh-skuza-oss-vodka",
+    "gh-51bodila-all-uncensored-ai",
+    "gh-qwenlm-qwen-svg",
+    "gh-ritonchain-awesome-claude-trading"
+  ],
+  "monetizationProviderIds": [
+    "openrouter",
+    "runpod",
+    "deepseek",
+    "vastai"
+  ],
+  "dialogue": [
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "欢迎收听第四期。今天从 12 条待审里留下 8 条，星标都来自同一份雷达快照。LangCore Live2D Studio 是 2355 星，日增 1177.5。VODKA 是 2389 星，日增 519.3。all-uncensored-ai 是 3282 星，日增也是 3282。后面两个高星仓库我放到后半段，先把文件树说清楚。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "LangCore 我给 2 分，硬核档。顶层 18 项，package.json、src 目录、tests 目录和 GitHub 工作流都在，协议是 AGPL-3.0，语言是 TypeScript。isLikelyDocsOrListOnly 为假。README 写的是零 SDK 的 WebGL2 Live2D 工作室，这不是一份只有说明文字的清单。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "VODKA 我放在 3 分，还算硬核，但没有测试目录，所以不是 1 分。顶层 17 项，Cargo.toml、crates、shaders、launcher 和 GitHub 工作流都在，语言 HLSL，协议 GPL-3.0。README 写明这是 Windows 上的 D3D12 Xbox Series 兼容层，而且只支持 NVIDIA 的 RTX 卡。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "all-uncensored-ai 我放在 4 分，实用工具。树里有 uai.py、uai 目录、tests、安装脚本和持续集成，但 hasSrcDir 为假，构建清单是空的。README 说一条命令读取本机显存，再安装并调好 Ollama。有测试目录，只说明脚本能被检查，不说明它是底层推理引擎。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "套壳预警是 Qwen-SVG，8 分。2251 星，日增 776.2。顶层只有三样东西：技术报告 PDF、英文 README、中文 README。没有源码目录，没有构建清单，没有测试，也没有持续集成，语言和协议在工单里都是未知。README 谈用代码表示图像和声音，仓库里却没有可运行实现。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "观察名单是 awesome-claude-trading，6 分。4288 星，日增 1383.2，是这八条里星数最高的。顶层 25 项，有 code、backtesting 和持续集成，但没有测试目录，也没有构建清单。雷达笔记写了同一时间的审计综合分 50。它更像一门带目录的课，不是带测试的交易引擎。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "价格只念今天这份显卡快照。RTX 4090 是 24GB，按需最低 0.34 美元每小时，竞价最低 0.28，两边都在 Vast.ai，一共五条报价。L40S 是 48GB，按需最低 0.66，竞价最低 0.28，也在 Vast.ai，一共十二条报价。这两个竞价数字碰巧一样，按需并不一样。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "A100 80GB 按需最低 0.89 美元每小时，竞价最低 0.23，都在 Vast.ai，十五条报价。H100 80GB 按需最低 2.21，在 Vast.ai，竞价最低 1.09，在 Google Cloud，十四条报价。H200 141GB 按需最低 3.59，在 RunPod，竞价最低 1.43，在 Vast.ai，十二条报价。80GB 和 141GB 不是同一档时租。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "模型单价也来自同一份目录，不要和显卡时租混着心算。DeepSeek V3 Chat 输入 0.28 美元每百万 token，输出 0.42，缓存读取 0.028。Gemini 2.5 Flash 输入 0.3，输出 2.5，缓存读取 0.03。OpenRouter 上的 DeepSeek V4 Flash 输入 0.09，输出 0.18，缓存读取 0.018。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "再补三档，方便听出量级。GPT-4o mini 输入 0.15，输出 0.6，缓存读取 0.075。GPT-4o 输入 2.5，输出 10，缓存读取 1.25。Claude Sonnet 4.6 输入 3，输出 15，缓存读取 0.3。输出单价从 DeepSeek V3 的 0.42 到 Sonnet 的 15，差的是标价，不是四舍五入能抹掉的零头。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "本地仓库和云价格要分开念。all-uncensored-ai 自己查本机显存，显存不够时，今天快照里 RTX 4090 按需 0.34 美元每小时只是租卡锚点，不是那个仓库的标价。VODKA 的 README 要求 NVIDIA RTX，同样不要把 0.34 写成它自己的硬件售价。RunPod 和 Vast.ai 是渠道，不是仓库作者开的价。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "Qwen-SVG 那种只有 PDF 和两份 README 的仓库，不要当成推理服务。星标 2251 说明讨论热，8 分说明文件树是空的。要做生成对照，看目录里的可计费单价，比如 DeepSeek V3 输出 0.42 美元每百万 token，或者 OpenRouter 上 V4 Flash 的输出 0.18。不要去空树里找权重。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "交易资源库同理。4288 星说明有人在看，6 分说明文件树停在课程和回测目录，综合分 50 也写在雷达笔记里。提示词要调用模型，就按 OpenRouter 或 DeepSeek 的标价走。DeepSeek V3 输入 0.28、输出 0.42，这是目录价，不是仓库附赠的免费额度。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "今天收成三条线。有 package.json、src 和 tests 的，像 LangCore，按 2 分硬核看。有 Cargo.toml 和 crates、但没有测试目录的，像 VODKA，硬核但停在 3 分。只有 PDF 和 README 的，像 Qwen-SVG，直接 8 分预警。星标、日增和时租都只认今天这一份快照，不要把昨天的账单混进来。"
+    }
+  ],
+  "audio": {
+    "url": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/podcast-audio/episode-2026-12-11.mp3",
+    "bytes": 2390132,
+    "durationSeconds": 398,
+    "format": "audio/mpeg"
+  }
+}

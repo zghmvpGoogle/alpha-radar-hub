@@ -1,13 +1,26 @@
 {
   "meta": {
     "schemaVersion": "1.0",
-    "generatedAt": "2026-12-10T12:41:42.813Z",
+    "generatedAt": "2026-12-11T12:42:35.100Z",
     "repo": "zghmvpGoogle/alpha-radar-hub",
     "releaseTag": "social-card-decks",
     "releaseUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/tag/social-card-decks",
-    "deckCount": 6
+    "deckCount": 7
   },
   "decks": [
+    {
+      "slug": "a100-80gb-vs-h100-80gb-training-roi-cards",
+      "date": "2026-12-11",
+      "title": "A100 80GB 与 H100 80GB 同显存云训练月账单 3:4 视觉套卡",
+      "theme": "cyber-emerald",
+      "slideCount": 5,
+      "width": 1800,
+      "height": 2400,
+      "zipFilename": "a100-80gb-vs-h100-80gb-training-roi-cards-cards.zip",
+      "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/a100-80gb-vs-h100-80gb-training-roi-cards-cards.zip",
+      "bytes": 3435678,
+      "sha256": "11cc69a8152b2c3d1f73b3e3c749607a246a7b74120ed94ceea699405553f9a9"
+    },
     {
       "slug": "claude-sonnet-vs-gemini-flash-production-bill-cards",
       "date": "2026-12-09",
@@ -19,7 +32,7 @@
       "zipFilename": "claude-sonnet-vs-gemini-flash-production-bill-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/claude-sonnet-vs-gemini-flash-production-bill-cards-cards.zip",
       "bytes": 3402941,
-      "sha256": "8c0a26fbaed47eb8673fc759463adcc6d7b8f6bf93c0469aad2142a1d23d9651"
+      "sha256": "2b0c5c989080240fc1d86b1b0abf27f946625ccb566c5eedca9f610f7f1341cb"
     },
     {
       "slug": "deepseek-v3-vs-gpt4o-api-bill-cards",
@@ -32,7 +45,7 @@
       "zipFilename": "deepseek-v3-vs-gpt4o-api-bill-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/deepseek-v3-vs-gpt4o-api-bill-cards-cards.zip",
       "bytes": 3542245,
-      "sha256": "9faa8dc916f199ef9f2edc5058f436dad144ae61c7fc18264fffbfb7ee3a1899"
+      "sha256": "4cae339d5a98f8ff2489db2b589db4e9701b5c6d985c93e6454ae10465b9b8fb"
     },
     {
       "slug": "h100-80gb-vs-h200-141gb-cloud-training-cost-cards",
@@ -44,8 +57,8 @@
       "height": 2400,
       "zipFilename": "h100-80gb-vs-h200-141gb-cloud-training-cost-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/h100-80gb-vs-h200-141gb-cloud-training-cost-cards-cards.zip",
-      "bytes": 3524903,
-      "sha256": "599fad4897b3248251fe0946b59ed34dfcdd0166c8a4db70988ea8ad03e9a454"
+      "bytes": 3525379,
+      "sha256": "614f1615a33832ab682bcef12deaf4f53943525a0e4137284b3e019da60d53b9"
     },
     {
       "slug": "rtx-3090-vs-rtx-4090-cloud-gpu-value-cards",
@@ -57,8 +70,8 @@
       "height": 2400,
       "zipFilename": "rtx-3090-vs-rtx-4090-cloud-gpu-value-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/rtx-3090-vs-rtx-4090-cloud-gpu-value-cards-cards.zip",
-      "bytes": 3446180,
-      "sha256": "22eb9be8d6f6db88db858c5d037785ef7895fed77d223eb0b522aa137b20616d"
+      "bytes": 3446660,
+      "sha256": "a59c578f325f9fdcf5a128702bfe8970da023510c506e2e4350ff579d074ce87"
     },
     {
       "slug": "rtx-4090-vs-l40s-48gb-inference-cost-cards",
@@ -71,7 +84,7 @@
       "zipFilename": "rtx-4090-vs-l40s-48gb-inference-cost-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/rtx-4090-vs-l40s-48gb-inference-cost-cards-cards.zip",
       "bytes": 3422368,
-      "sha256": "d9fb7b2bf17ed47dd617007aaab074f4130b58f88c52dfc89750fe284dfe7dbc"
+      "sha256": "c49e58b15aab3931e4e72c207a4f617bd26a8dce953cd70ba488d36c847e5b10"
     },
     {
       "slug": "rtx4090-vs-a100-and-rust-alpha-cards",
@@ -84,7 +97,7 @@
       "zipFilename": "rtx4090-vs-a100-and-rust-alpha-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/rtx4090-vs-a100-and-rust-alpha-cards-cards.zip",
       "bytes": 3579220,
-      "sha256": "36586ff61ee0fab84372f9bdb0ebb0243e165fd1c9697d645ae2d0f1a9cd8eef"
+      "sha256": "7be67c4304739f64343e8742e0b20ba7171aa75b18e16c0f75f40b480988a56f"
     }
   ]
 }

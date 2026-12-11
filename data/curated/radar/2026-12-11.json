@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-11",
+  "dailySummary": "本期从 12 条待审里留下 8 条。LangCore Live2D Studio 同时有 package.json、src/ 与 tests/；VODKA 有 Cargo.toml、crates/ 与 shaders/，但没有测试目录；all-uncensored-ai 有 tests/ 与 uai.py，但没有构建清单；awesome-claude-trading 有 code/ 与 backtesting/，防套壳评为 6 分观察；Qwen-SVG 顶层只有技术报告 PDF 和两份 README，按套壳预警处理。星标来自同一份雷达快照，例如 awesome-claude-trading 为 4288 Star、日增 1383.2。",
+  "entries": [
+    {
+      "id": "gh-misakago-langcore-live2d-studio",
+      "kind": "github-alpha",
+      "title": "Misakago/langcore-live2d-studio — 带测试的零 SDK WebGL2 Live2D 工作室",
+      "sourceUrl": "https://github.com/Misakago/langcore-live2d-studio",
+      "verifiedStats": {
+        "primaryValue": 2355,
+        "primaryUnit": "stars",
+        "secondaryValue": 1177.5,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,355 · 1177.5/day"
+      },
+      "wrapperRiskScore": 2,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "零 SDK 的 WebGL2 Live2D 工作室，顶层同时有 package.json、src/ 和 tests/。",
+      "codeAuditNotes": "顶层 18 项，isLikelyDocsOrListOnly 为假。树里同时有 package.json、package-lock.json、src/、tests/、electron/、server/、scripts/ 与 .github/。repoSignals 标出 hasTests、hasSrcDir、hasCiWorkflows 均为真，hasDockerfile 为假，构建清单是 package.json，语言 TypeScript，协议 AGPL-3.0。有源码目录、测试目录和构建清单，不是文档列表。",
+      "monetizationHook": {
+        "providerId": "openrouter",
+        "ctaText": "用 OpenRouter 接 Agent",
+        "reason": "仓库含 Agent Skill 与本地面部跟踪。多模型路由可以走 OpenRouter，不必把密钥写进 electron 配置。"
+      },
+      "tags": [
+        "TypeScript",
+        "Live2D",
+        "WebGL",
+        "Tests"
+      ]
+    },
+    {
+      "id": "gh-skuza-oss-vodka",
+      "kind": "github-alpha",
+      "title": "skuza-oss/vodka — Windows 上的 D3D12 Xbox Series 兼容层",
+      "sourceUrl": "https://github.com/skuza-oss/vodka",
+      "verifiedStats": {
+        "primaryValue": 2389,
+        "primaryUnit": "stars",
+        "secondaryValue": 519.3,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,389 · 519.3/day"
+      },
+      "wrapperRiskScore": 3,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "Windows 上的 D3D12 Xbox Series 兼容层，Cargo workspace、着色器和启动器都在树里。",
+      "codeAuditNotes": "顶层 17 项，isLikelyDocsOrListOnly 为假。树里有 Cargo.toml、Cargo.lock、crates/、apps/、launcher/、shaders/、scripts/ 与 .github/。repoSignals 标出 hasSrcDir 与 hasCiWorkflows 为真，hasTests 为假，hasDockerfile 为假，构建清单是 Cargo.toml，语言 HLSL，协议 GPL-3.0。没有测试目录，所以不是 1 分；可检查的是 Rust workspace、着色器和启动器，不是只有 README。",
+      "monetizationHook": {
+        "providerId": "runpod",
+        "ctaText": "去 RunPod 租 RTX",
+        "reason": "README 写明只支持 NVIDIA GeForce RTX。没有本地卡时，按需 RTX 节点比在不支持的显卡上硬跑更接近作者的测试环境。"
+      },
+      "tags": [
+        "Rust",
+        "D3D12",
+        "Xbox",
+        "HLSL"
+      ]
+    },
+    {
+      "id": "gh-51bodila-all-uncensored-ai",
+      "kind": "github-alpha",
+      "title": "51bodila/all-uncensored-ai — 按本机显存安装 Ollama 模型的 Python 工具",
+      "sourceUrl": "https://github.com/51bodila/all-uncensored-ai",
+      "verifiedStats": {
+        "primaryValue": 3282,
+        "primaryUnit": "stars",
+        "secondaryValue": 3282,
+        "secondaryUnit": "stars/day",
+        "label": "★ 3,282 · 3282/day"
+      },
+      "wrapperRiskScore": 4,
+      "verdictTag": "practical-tool",
+      "oneLinePitch": "一条命令按本机显存挑选并安装 Ollama 模型，仓库里有 uai.py 和 tests/。",
+      "codeAuditNotes": "顶层 18 项，isLikelyDocsOrListOnly 为假。树里有 uai.py、uai/、tests/、scripts/、install.sh、install.ps1、data/ 与 .github/。repoSignals 标出 hasTests 与 hasCiWorkflows 为真，hasSrcDir 为假，hasPackageManifest 为空，hasDockerfile 为假，语言 Python，协议 MIT。有测试目录和入口脚本，但没有构建清单，所以放在实用工具而不是 1 分硬核档。README 写的是一条命令安装并调好 Ollama 本地模型。",
+      "monetizationHook": {
+        "providerId": "runpod",
+        "ctaText": "去 RunPod 补显存",
+        "reason": "工具按本机 GPU、内存和磁盘选模型。本机显存不够时，可以用按需 GPU 跑同一套 Ollama，而不是改仓库。"
+      },
+      "tags": [
+        "Python",
+        "Ollama",
+        "Local-LLM"
+      ]
+    },
+    {
+      "id": "gh-ritonchain-awesome-claude-trading",
+      "kind": "github-alpha",
+      "title": "RitOnchain/awesome-claude-trading — 带回测目录的 Claude 交易资源库",
+      "sourceUrl": "https://github.com/RitOnchain/awesome-claude-trading",
+      "verifiedStats": {
+        "primaryValue": 4288,
+        "primaryUnit": "stars",
+        "secondaryValue": 1383.2,
+        "secondaryUnit": "stars/day",
+        "label": "★ 4,288 · 1383.2/day"
+      },
+      "wrapperRiskScore": 6,
+      "verdictTag": "watch-only",
+      "oneLinePitch": "带 code/ 与 backtesting/ 的 Claude 交易课，但没有测试目录和构建清单。",
+      "codeAuditNotes": "顶层 25 项，isLikelyDocsOrListOnly 为假。树里有 code/、backtesting/、strategies/、claude/、.github/，也有大量 README 与学习目录。repoSignals 标出 hasCiWorkflows 为真，hasTests 与 hasSrcDir 为假，hasPackageManifest 为空，hasDockerfile 为假，语言 Python，协议工单记为 Unspecified。2026-12-11T12:36:04.047Z 的 GitHub 审计给出防套壳 6/10、watch-only、综合分 50。它不是空壳，但也不是带测试的底层库。",
+      "monetizationHook": {
+        "providerId": "openrouter",
+        "ctaText": "用 OpenRouter 调 Claude",
+        "reason": "仓库主体是 Claude 交易提示词和课程。统一从 OpenRouter 路由，避免把密钥散落在回测脚本里。"
+      },
+      "tags": [
+        "Claude",
+        "Trading",
+        "Python"
+      ]
+    },
+    {
+      "id": "gh-qwenlm-qwen-svg",
+      "kind": "github-alpha",
+      "title": "QwenLM/Qwen-SVG — 只有技术报告和 README 的多模态代码表示仓库",
+      "sourceUrl": "https://github.com/QwenLM/Qwen-SVG",
+      "verifiedStats": {
+        "primaryValue": 2251,
+        "primaryUnit": "stars",
+        "secondaryValue": 776.2,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,251 · 776.2/day"
+      },
+      "wrapperRiskScore": 8,
+      "verdictTag": "wrapper-warning",
+      "oneLinePitch": "Qwen-SVG 的公开仓库目前只有技术报告 PDF 和中英 README，没有可运行源码。",
+      "codeAuditNotes": "顶层只有 3 项：Qwen-SVG-tech-report.pdf、README.md、README.zh-CN.md。repoSignals 标出 isLikelyDocsOrListOnly 为真，hasTests、hasSrcDir、hasCiWorkflows、hasDockerfile 均为假，hasPackageManifest 为空，语言 Unknown，协议 Unspecified。没有源码目录、构建清单和测试目录，按套壳预警处理。README 讨论用代码表示视觉、文字和音频，但仓库里看不到可运行实现。",
+      "monetizationHook": {
+        "providerId": "deepseek",
+        "ctaText": "去 DeepSeek 做对照",
+        "reason": "仓库没有可运行代码。若要试代码生成视觉，应走可计费的 API，而不是把这份 PDF 仓库当成推理服务。"
+      },
+      "tags": [
+        "Qwen",
+        "SVG",
+        "Docs-Only"
+      ]
+    },
+    {
+      "id": "hn-50807506-gaussian-splat-of-a-blue-morpho",
+      "kind": "show-hn-tool",
+      "title": "Blue Morpho 高斯溅射 — Show HN 上的 superspl.at 场景",
+      "sourceUrl": "https://superspl.at/scene/5a0f9818",
+      "verifiedStats": {
+        "primaryValue": 196,
+        "primaryUnit": "points",
+        "secondaryValue": 33,
+        "secondaryUnit": "comments",
+        "label": "▲ 196 pts · 33 comments"
+      },
+      "wrapperRiskScore": 6,
+      "verdictTag": "watch-only",
+      "oneLinePitch": "Hacker News 上的蓝闪蝶高斯溅射场景，196 分，快照里没有源码树。",
+      "codeAuditNotes": "Show HN 快照没有仓库文件树。repoSignals.entryCount 为 0，topLevelEntries 为空，hasTests、hasSrcDir、hasCiWorkflows 均为假，hasPackageManifest 为空，isLikelyDocsOrListOnly 为假。讨论页 196 分、33 条评论，来源是 superspl.at 上的一只蓝闪蝶高斯溅射场景，不能把它记成可审计的开源工程。",
+      "tags": [
+        "Show-HN",
+        "Gaussian-Splat",
+        "3D"
+      ]
+    },
+    {
+      "id": "hn-50848651-underlay-arch-linux-full-screen",
+      "kind": "show-hn-tool",
+      "title": "Underlay — 在 Mac 上全屏运行 Arch Linux 且不用双启动",
+      "sourceUrl": "https://seg6.space/underlay/",
+      "verifiedStats": {
+        "primaryValue": 75,
+        "primaryUnit": "points",
+        "secondaryValue": 38,
+        "secondaryUnit": "comments",
+        "label": "▲ 75 pts · 38 comments"
+      },
+      "wrapperRiskScore": 6,
+      "verdictTag": "watch-only",
+      "oneLinePitch": "声称能在 Mac 上全屏跑 Arch 且不用双启动，快照里没有仓库文件树。",
+      "codeAuditNotes": "Show HN 快照没有仓库文件树。repoSignals.entryCount 为 0，topLevelEntries 为空，hasTests、hasSrcDir、hasCiWorkflows 均为假，hasPackageManifest 为空。标题是在 Mac 上全屏跑 Arch Linux 且不用双启动，链接指向 seg6.space/underlay/。75 分、38 条评论。没有构建清单和测试目录，只能观察，不能记成硬核原创。",
+      "tags": [
+        "Show-HN",
+        "Arch-Linux",
+        "macOS"
+      ]
+    },
+    {
+      "id": "hn-50831784-canaryfile-post-quantum-e2ee-fi",
+      "kind": "show-hn-tool",
+      "title": "Canaryfile — 声称后量子端到端加密的文件发送页",
+      "sourceUrl": "https://canaryfile.com",
+      "verifiedStats": {
+        "primaryValue": 34,
+        "primaryUnit": "points",
+        "secondaryValue": 13,
+        "secondaryUnit": "comments",
+        "label": "▲ 34 pts · 13 comments"
+      },
+      "wrapperRiskScore": 6,
+      "verdictTag": "watch-only",
+      "oneLinePitch": "声称设备端后量子端到端加密传文件，快照里没有可审计源码。",
+      "codeAuditNotes": "Show HN 快照没有仓库文件树。repoSignals.entryCount 为 0，topLevelEntries 为空，hasTests、hasSrcDir、hasCiWorkflows 均为假，hasPackageManifest 为空。文案写设备端 AES-256-GCM，以及 ML-KEM 加 X25519 保护文件密钥。34 分、13 条评论，链接是 canaryfile.com。没有可核对的源码树，按观察名单处理。",
+      "tags": [
+        "Show-HN",
+        "E2EE",
+        "Post-Quantum"
+      ]
+    }
+  ]
+}

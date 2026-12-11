@@ -1,0 +1,124 @@
+{
+  "slug": "deepseek-chat-vs-gemini-2-5-flash-1k-daily-req-bill",
+  "lang": "en",
+  "title": "DeepSeek V3 Chat vs Gemini 2.5 Flash at 1,000 Requests a Day",
+  "subtitle": "Locked token rates and the derived monthly bill for 1,000 daily requests with a 20% cache hit",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-11",
+  "updatedAt": "2026-12-11",
+  "summary": "The locked snapshot prices DeepSeek V3 Chat at $0.28 per 1M input tokens and $0.42 per 1M output tokens. Gemini 2.5 Flash is $0.30 per 1M input tokens and $2.50 per 1M output tokens. For the work-order mix of 1,000 requests a day, 1500 input and 500 output tokens, with a 20% cache hit, the derived monthly bills are $16.63 on DeepSeek Chat and $48.57 on Gemini 2.5 Flash. That is a 65.76% gap driven by the output rate, not by the nearly identical input rate.",
+  "verdict": "Use DeepSeek V3 Chat at the derived $16.63 monthly bill when this 1,000-request mix is the real traffic and the product does not require Gemini. Stay on Gemini 2.5 Flash at $48.57 only when the integration is pinned to that model. The locked input rates are $0.28 and $0.30 per 1M tokens. The locked output rates are $0.42 and $2.50 per 1M tokens. Do not treat the 65.76% figure as a universal discount; it belongs to 1500 in / 500 out tokens and a 20% cache hit.",
+  "takeaways": [
+    "DeepSeek V3 Chat is $0.28/1M input and $0.42/1M output; Gemini 2.5 Flash is $0.30/1M input and $2.50/1M output.",
+    "At 1,000 requests a day (1500 in / 500 out, 20% cache hit) the derived bills are $16.63 versus $48.57, a 65.76% gap.",
+    "The input rates are close. The output rate is the line that moves the monthly bill in this work order."
+  ],
+  "primaryProviders": [
+    "deepseek",
+    "google"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_chat_input_1m",
+      "label": "DeepSeek V3 (Chat) Input Rate",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_chat_output_1m",
+      "label": "DeepSeek V3 (Chat) Output Rate",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gemini_2_5_flash_input_1m",
+      "label": "Gemini 2.5 Flash Input Rate",
+      "value": 0.3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gemini_2_5_flash_output_1m",
+      "label": "Gemini 2.5 Flash Output Rate",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "DeepSeek V3 Chat",
+      "Gemini 2.5 Flash",
+      "Engineering Impact"
+    ],
+    "rows": [
+      [
+        "Input rate",
+        "$0.28 / 1M tokens",
+        "$0.30 / 1M tokens",
+        "Input rates are close in this snapshot"
+      ],
+      [
+        "Output rate",
+        "$0.42 / 1M tokens",
+        "$2.50 / 1M tokens",
+        "Gemini output is the expensive leg"
+      ],
+      [
+        "Derived monthly bill",
+        "$16.63",
+        "$48.57",
+        "65.76% lower on DeepSeek for this mix"
+      ],
+      [
+        "Traffic mix",
+        "1,000 req/day",
+        "same mix",
+        "1500 in / 500 out, 20% cache hit"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "1,000 requests a day, 1500 input and 500 output tokens, 20% cache hit, priced from the locked DeepSeek Chat and Gemini 2.5 Flash rates.",
+    "highlights": [
+      "Derived monthly spend is $16.63 on DeepSeek V3 Chat and $48.57 on Gemini 2.5 Flash, a 65.76% gap for this mix.",
+      "Locked output rates are $0.42 per 1M tokens on DeepSeek Chat and $2.50 per 1M tokens on Gemini 2.5 Flash.",
+      "Locked input rates are $0.28 and $0.30 per 1M tokens, so switching models does not buy a meaningful input discount."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default this chat mix to DeepSeek",
+      "audience": "Teams near 1,000 requests a day",
+      "reason": "The work order prices this exact mix at $16.63 per month on DeepSeek V3 Chat versus $48.57 on Gemini 2.5 Flash. The 65.76% gap follows the locked $0.42 versus $2.50 output rates.",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "Keep Gemini only when the product requires it",
+      "audience": "Apps already pinned to Gemini",
+      "reason": "Gemini 2.5 Flash input is $0.30 per 1M tokens, close to DeepSeek at $0.28. The bill rises because output is $2.50 per 1M tokens. Pay $48.57 only when that model is a product constraint.",
+      "providerId": "google"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Which rate actually creates the 65.76% gap?",
+      "answer": "Input is $0.28 versus $0.30 per 1M tokens. Output is $0.42 versus $2.50 per 1M tokens. The derived bills of $16.63 and $48.57 use 1500 input tokens, 500 output tokens, and a 20% cache hit at 1,000 requests a day."
+    },
+    {
+      "question": "Can I reuse the 65.76% figure on a different prompt length?",
+      "answer": "No. That percent is the work-order result for 1,000 requests a day, 1500 in / 500 out, and a 20% cache hit. A longer output share would move the bill because Gemini output is $2.50 per 1M tokens."
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 {
   "meta": {
-    "generatedAt": "2026-12-10T12:38:07.239Z",
+    "generatedAt": "2026-12-11T12:38:38.646Z",
     "radarSourceType": "curated-radar",
-    "gpuSnapshotFetchedAt": "2026-12-10T12:33:58.428271Z",
-    "llmSnapshotFetchedAt": "2026-12-10T12:33:47.218Z",
-    "existingEpisodeCount": 2,
+    "gpuSnapshotFetchedAt": "2026-12-11T12:33:51.693501Z",
+    "llmSnapshotFetchedAt": "2026-12-11T12:33:44.332Z",
+    "existingEpisodeCount": 3,
     "existingEpisodes": [
       {
         "file": "2026-12-07.json",
@@ -18,6 +18,13 @@
         "date": "2026-12-09",
         "slug": "episode-2026-12-09",
         "episodeNumber": 2,
+        "synthesized": true
+      },
+      {
+        "file": "2026-12-10.json",
+        "date": "2026-12-10",
+        "slug": "episode-2026-12-10",
+        "episodeNumber": 3,
         "synthesized": true
       }
     ],
@@ -59,24 +66,24 @@
   },
   "workOrder": {
     "status": "pending",
-    "targetFile": "data/curated/podcasts/2026-12-10.json",
+    "targetFile": "data/curated/podcasts/2026-12-11.json",
     "lockedFields": {
-      "slug": "episode-2026-12-10",
-      "date": "2026-12-10",
-      "episodeNumber": 3,
+      "slug": "episode-2026-12-11",
+      "date": "2026-12-11",
+      "episodeNumber": 4,
       "featuredRadarIds": [
-        "gh-tiann-idroid",
-        "gh-51bodila-quant-trading-math",
-        "gh-google-deepmind-formal-papers",
-        "gh-qwinkletee-fastsh",
-        "gh-liebridunin1973-meshmuse"
+        "gh-misakago-langcore-live2d-studio",
+        "gh-skuza-oss-vodka",
+        "gh-51bodila-all-uncensored-ai",
+        "gh-qwenlm-qwen-svg",
+        "gh-ritonchain-awesome-claude-trading"
       ]
     },
     "suggestedMonetizationProviderIds": [
-      "runpod",
       "openrouter",
-      "vastai",
-      "deepseek"
+      "runpod",
+      "deepseek",
+      "vastai"
     ],
     "dialogueSpec": {
       "hosts": [
@@ -99,109 +106,109 @@
       "maxTotalChars": 2800
     },
     "factualHighlights": {
-      "radarDate": "2026-12-10",
-      "radarDailySummary": "本期从 17 条待审里留下 8 条。iDroid 与量化数学库同时有构建清单和测试目录；Formal Papers 有 lakefile.toml 与 PaperLib；fastsh 与 vphone-windows 有源码和 CI，但没有测试目录；Game-Anything 有 package.json、harness 与 eval；pixelcore 顶层只有 skills；Meshmuse 只有 LICENSE、README.md 与 docs，按套壳预警处理。星标全部来自同一份雷达快照，例如 iDroid 为 3468 Star、日增 3468。",
+      "radarDate": "2026-12-11",
+      "radarDailySummary": "本期从 12 条待审里留下 8 条。LangCore Live2D Studio 同时有 package.json、src/ 与 tests/；VODKA 有 Cargo.toml、crates/ 与 shaders/，但没有测试目录；all-uncensored-ai 有 tests/ 与 uai.py，但没有构建清单；awesome-claude-trading 有 code/ 与 backtesting/，防套壳评为 6 分观察；Qwen-SVG 顶层只有技术报告 PDF 和两份 README，按套壳预警处理。星标来自同一份雷达快照，例如 awesome-claude-trading 为 4288 Star、日增 1383.2。",
       "radarItems": [
         {
-          "id": "gh-tiann-idroid",
+          "id": "gh-misakago-langcore-live2d-studio",
           "kind": "github-alpha",
-          "title": "tiann/iDroid — 在普通 Android 应用里原生运行未修改的 iOS",
-          "sourceUrl": "https://github.com/tiann/iDroid",
-          "verdictTag": "hardcore-alpha",
-          "wrapperRiskScore": 1,
-          "verifiedStats": {
-            "primaryValue": 3468,
-            "primaryUnit": "stars",
-            "secondaryValue": 3468,
-            "secondaryUnit": "stars/day",
-            "label": "★ 3,468 · 3468/day"
-          },
-          "oneLinePitch": "README 写的是在普通 Android 应用里原生跑未修改的 iOS，不刷机、不 root、不做 CPU 模拟。",
-          "codeAuditNotes": "顶层 21 项，isLikelyDocsOrListOnly 为假。树里同时有 CMakeLists.txt、app/、kernel/、guest/、gpu/、fw/、tests/、tools/、spikes/ 与 .github/。repoSignals 标出 hasTests、hasSrcDir、hasCiWorkflows 均为真，hasDockerfile 为假，构建清单是 CMakeLists.txt，语言 C++，协议 GPL-3.0。有测试目录和构建清单，不是文档列表。"
-        },
-        {
-          "id": "gh-51bodila-quant-trading-math",
-          "kind": "github-alpha",
-          "title": "51bodila/quant-trading-math — 带测试的量化交易数学函数库",
-          "sourceUrl": "https://github.com/51bodila/quant-trading-math",
+          "title": "Misakago/langcore-live2d-studio — 带测试的零 SDK WebGL2 Live2D 工作室",
+          "sourceUrl": "https://github.com/Misakago/langcore-live2d-studio",
           "verdictTag": "hardcore-alpha",
           "wrapperRiskScore": 2,
           "verifiedStats": {
-            "primaryValue": 1916,
+            "primaryValue": 2355,
             "primaryUnit": "stars",
-            "secondaryValue": 1916,
+            "secondaryValue": 1177.5,
             "secondaryUnit": "stars/day",
-            "label": "★ 1,916 · 1916/day"
+            "label": "★ 2,355 · 1177.5/day"
           },
-          "oneLinePitch": "仓库自述是量化交易机器人背后的数学：10 个层级、50 个公式，以及放进 tests 的 Python 函数。",
-          "codeAuditNotes": "顶层 11 项，含 pyproject.toml、qtmath/、tests/、levels/、data/、skills/ 与 .github/。repoSignals 标出 hasTests 与 hasCiWorkflows 为真，hasSrcDir 为假，hasDockerfile 为假，isLikelyDocsOrListOnly 为假。构建清单是 pyproject.toml，语言 Python，协议 MIT。函数实现在 qtmath/，测试在 tests/，不是只有 README 的清单仓库。"
+          "oneLinePitch": "零 SDK 的 WebGL2 Live2D 工作室，顶层同时有 package.json、src/ 和 tests/。",
+          "codeAuditNotes": "顶层 18 项，isLikelyDocsOrListOnly 为假。树里同时有 package.json、package-lock.json、src/、tests/、electron/、server/、scripts/ 与 .github/。repoSignals 标出 hasTests、hasSrcDir、hasCiWorkflows 均为真，hasDockerfile 为假，构建清单是 package.json，语言 TypeScript，协议 AGPL-3.0。有源码目录、测试目录和构建清单，不是文档列表。"
         },
         {
-          "id": "gh-google-deepmind-formal-papers",
+          "id": "gh-skuza-oss-vodka",
           "kind": "github-alpha",
-          "title": "google-deepmind/formal-papers — Lean 4 机器检验的论文形式化集",
-          "sourceUrl": "https://github.com/google-deepmind/formal-papers",
+          "title": "skuza-oss/vodka — Windows 上的 D3D12 Xbox Series 兼容层",
+          "sourceUrl": "https://github.com/skuza-oss/vodka",
           "verdictTag": "hardcore-alpha",
           "wrapperRiskScore": 3,
           "verifiedStats": {
-            "primaryValue": 1499,
+            "primaryValue": 2389,
             "primaryUnit": "stars",
-            "secondaryValue": 258.4,
+            "secondaryValue": 519.3,
             "secondaryUnit": "stars/day",
-            "label": "★ 1,499 · 258.4/day"
+            "label": "★ 2,389 · 519.3/day"
           },
-          "oneLinePitch": "README 把它定义成 Lean 4 上的数学与计算机科学形式化文集，共享库叫 PaperLib。",
-          "codeAuditNotes": "顶层 17 项，含 lakefile.toml、lake-manifest.json、lean-toolchain、PaperLib.lean、PaperLib/、formalization.yaml、annotations/、scripts/ 与 .github/。repoSignals 标出 hasCiWorkflows 为真，hasTests 与 hasSrcDir 为假，hasDockerfile 为假，isLikelyDocsOrListOnly 为假。没有独立 tests 目录，所以不是 1 分；可检查的内容是 Lean 源码和 Lake 构建清单，语言 Lean，协议 Apache-2.0。"
+          "oneLinePitch": "Windows 上的 D3D12 Xbox Series 兼容层，Cargo workspace、着色器和启动器都在树里。",
+          "codeAuditNotes": "顶层 17 项，isLikelyDocsOrListOnly 为假。树里有 Cargo.toml、Cargo.lock、crates/、apps/、launcher/、shaders/、scripts/ 与 .github/。repoSignals 标出 hasSrcDir 与 hasCiWorkflows 为真，hasTests 为假，hasDockerfile 为假，构建清单是 Cargo.toml，语言 HLSL，协议 GPL-3.0。没有测试目录，所以不是 1 分；可检查的是 Rust workspace、着色器和启动器，不是只有 README。"
         },
         {
-          "id": "gh-qwinkletee-fastsh",
+          "id": "gh-51bodila-all-uncensored-ai",
           "kind": "github-alpha",
-          "title": "QwinkleTee/fastsh — Windows 上的 Rust 命令运行器与 MCP 服务",
-          "sourceUrl": "https://github.com/QwinkleTee/fastsh",
+          "title": "51bodila/all-uncensored-ai — 按本机显存安装 Ollama 模型的 Python 工具",
+          "sourceUrl": "https://github.com/51bodila/all-uncensored-ai",
           "verdictTag": "practical-tool",
           "wrapperRiskScore": 4,
           "verifiedStats": {
-            "primaryValue": 1783,
+            "primaryValue": 3282,
             "primaryUnit": "stars",
-            "secondaryValue": 434.9,
+            "secondaryValue": 3282,
             "secondaryUnit": "stars/day",
-            "label": "★ 1,783 · 434.9/day"
+            "label": "★ 3,282 · 3282/day"
           },
-          "oneLinePitch": "仓库自述是单个 Rust 可执行文件：加快 Windows 上的命令启动，并带一个 MCP 服务。",
-          "codeAuditNotes": "顶层 19 项，含 Cargo.toml、Cargo.lock、build.rs、rust-toolchain.toml、src/、scripts/、BENCHMARKS.md、llms.txt 与 .github/。repoSignals 标出 hasSrcDir 与 hasCiWorkflows 为真，hasTests 为假，hasDockerfile 为假，isLikelyDocsOrListOnly 为假。有 Rust 构建清单和源码目录，但没有测试目录，所以停在实用工具而不是 1 到 3 分。语言 Rust，协议 MIT。"
+          "oneLinePitch": "一条命令按本机显存挑选并安装 Ollama 模型，仓库里有 uai.py 和 tests/。",
+          "codeAuditNotes": "顶层 18 项，isLikelyDocsOrListOnly 为假。树里有 uai.py、uai/、tests/、scripts/、install.sh、install.ps1、data/ 与 .github/。repoSignals 标出 hasTests 与 hasCiWorkflows 为真，hasSrcDir 为假，hasPackageManifest 为空，hasDockerfile 为假，语言 Python，协议 MIT。有测试目录和入口脚本，但没有构建清单，所以放在实用工具而不是 1 分硬核档。README 写的是一条命令安装并调好 Ollama 本地模型。"
         },
         {
-          "id": "gh-liebridunin1973-meshmuse",
+          "id": "gh-qwenlm-qwen-svg",
           "kind": "github-alpha",
-          "title": "liebridunin1973/meshmuse — 顶层只有文档的 Blender MCP 介绍页",
-          "sourceUrl": "https://github.com/liebridunin1973/meshmuse",
+          "title": "QwenLM/Qwen-SVG — 只有技术报告和 README 的多模态代码表示仓库",
+          "sourceUrl": "https://github.com/QwenLM/Qwen-SVG",
           "verdictTag": "wrapper-warning",
           "wrapperRiskScore": 8,
           "verifiedStats": {
-            "primaryValue": 1424,
+            "primaryValue": 2251,
             "primaryUnit": "stars",
-            "secondaryValue": 406.9,
+            "secondaryValue": 776.2,
             "secondaryUnit": "stars/day",
-            "label": "★ 1,424 · 406.9/day"
+            "label": "★ 2,251 · 776.2/day"
           },
-          "oneLinePitch": "README 声称它是住在 Blender 里的 AI 助手和 MCP 桥，但快照里看不到插件源码。",
-          "codeAuditNotes": "顶层只有 3 项：LICENSE、README.md、docs/。repoSignals 标出 isLikelyDocsOrListOnly 为真，hasTests、hasSrcDir、hasCiWorkflows、hasDockerfile 全为假，构建清单为空，主语言 Unknown，协议 MIT。日增 406.9 颗星，但快照树里没有插件源码、没有测试、没有构建清单。按文档壳处理，下载前要先看到真实代码。"
+          "oneLinePitch": "Qwen-SVG 的公开仓库目前只有技术报告 PDF 和中英 README，没有可运行源码。",
+          "codeAuditNotes": "顶层只有 3 项：Qwen-SVG-tech-report.pdf、README.md、README.zh-CN.md。repoSignals 标出 isLikelyDocsOrListOnly 为真，hasTests、hasSrcDir、hasCiWorkflows、hasDockerfile 均为假，hasPackageManifest 为空，语言 Unknown，协议 Unspecified。没有源码目录、构建清单和测试目录，按套壳预警处理。README 讨论用代码表示视觉、文字和音频，但仓库里看不到可运行实现。"
+        },
+        {
+          "id": "gh-ritonchain-awesome-claude-trading",
+          "kind": "github-alpha",
+          "title": "RitOnchain/awesome-claude-trading — 带回测目录的 Claude 交易资源库",
+          "sourceUrl": "https://github.com/RitOnchain/awesome-claude-trading",
+          "verdictTag": "watch-only",
+          "wrapperRiskScore": 6,
+          "verifiedStats": {
+            "primaryValue": 4288,
+            "primaryUnit": "stars",
+            "secondaryValue": 1383.2,
+            "secondaryUnit": "stars/day",
+            "label": "★ 4,288 · 1383.2/day"
+          },
+          "oneLinePitch": "带 code/ 与 backtesting/ 的 Claude 交易课，但没有测试目录和构建清单。",
+          "codeAuditNotes": "顶层 25 项，isLikelyDocsOrListOnly 为假。树里有 code/、backtesting/、strategies/、claude/、.github/，也有大量 README 与学习目录。repoSignals 标出 hasCiWorkflows 为真，hasTests 与 hasSrcDir 为假，hasPackageManifest 为空，hasDockerfile 为假，语言 Python，协议工单记为 Unspecified。2026-12-11T12:36:04.047Z 的 GitHub 审计给出防套壳 6/10、watch-only、综合分 50。它不是空壳，但也不是带测试的底层库。"
         }
       ],
       "gpuPricingHighlights": [
         {
           "gpuModel": "RTX 4090",
           "vramGb": 24,
-          "cheapestOnDemandUsd": 0.33,
+          "cheapestOnDemandUsd": 0.34,
           "cheapestOnDemandProvider": "Vast.ai",
-          "cheapestSpotUsd": 0.31,
-          "cheapestSpotProvider": "RunPod",
+          "cheapestSpotUsd": 0.28,
+          "cheapestSpotProvider": "Vast.ai",
           "offerCount": 5
         },
         {
           "gpuModel": "L40S",
           "vramGb": 48,
-          "cheapestOnDemandUsd": 0.62,
+          "cheapestOnDemandUsd": 0.66,
           "cheapestOnDemandProvider": "Vast.ai",
           "cheapestSpotUsd": 0.28,
           "cheapestSpotProvider": "Vast.ai",
@@ -210,16 +217,16 @@
         {
           "gpuModel": "A100 80GB",
           "vramGb": 80,
-          "cheapestOnDemandUsd": 1.02,
+          "cheapestOnDemandUsd": 0.89,
           "cheapestOnDemandProvider": "Vast.ai",
-          "cheapestSpotUsd": 0.68,
-          "cheapestSpotProvider": "Azure",
+          "cheapestSpotUsd": 0.23,
+          "cheapestSpotProvider": "Vast.ai",
           "offerCount": 15
         },
         {
           "gpuModel": "H100 80GB",
           "vramGb": 80,
-          "cheapestOnDemandUsd": 2.55,
+          "cheapestOnDemandUsd": 2.21,
           "cheapestOnDemandProvider": "Vast.ai",
           "cheapestSpotUsd": 1.09,
           "cheapestSpotProvider": "Google Cloud",
@@ -230,7 +237,7 @@
           "vramGb": 141,
           "cheapestOnDemandUsd": 3.59,
           "cheapestOnDemandProvider": "RunPod",
-          "cheapestSpotUsd": 1.48,
+          "cheapestSpotUsd": 1.43,
           "cheapestSpotProvider": "Vast.ai",
           "offerCount": 12
         }

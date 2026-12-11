@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": "2.0.0",
-    "fetchedAt": "2026-12-10T12:33:58.596Z",
+    "fetchedAt": "2026-12-11T12:33:51.781Z",
     "githubWindowDays": 7,
     "githubMinStars": 25,
     "hnWindowHours": 72,
@@ -10,7 +10,7 @@
       "github": {
         "status": "ok",
         "count": 14,
-        "query": "created:>=2026-12-03 stars:>=25",
+        "query": "created:>=2026-12-04 stars:>=25",
         "error": null
       },
       "hackerNews": {
@@ -30,40 +30,49 @@
       "kind": "github-alpha",
       "title": "larpcity/larp",
       "sourceUrl": "https://github.com/larpcity/larp",
-      "description": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
+      "description": "LarpCity main repository. Read-only mirror: git.larpcity.xyz/larpcity/larp",
       "language": "HLSL",
       "license": "GPL-3.0",
       "topics": [],
       "createdAt": "2026-12-05T11:09:19Z",
       "verifiedStats": {
-        "primaryValue": 15105,
+        "primaryValue": 15875,
         "primaryUnit": "stars",
-        "secondaryValue": 2961.8,
+        "secondaryValue": 2602.5,
         "secondaryUnit": "stars/day",
-        "label": "★ 15,105 · 2961.8/day"
+        "label": "★ 15,875 · 2602.5/day"
       },
       "extraMetrics": {
-        "stars": 15105,
-        "forks": 2415,
-        "openIssues": 1752,
-        "ageDays": 5.1,
-        "starsPerDay": 2961.8
+        "stars": 15875,
+        "forks": 2520,
+        "openIssues": 1606,
+        "ageDays": 6.1,
+        "starsPerDay": 2602.5
       },
       "topLevelEntries": [
         ".cargo/",
+        ".envrc",
         ".gitattributes",
         ".github/",
         ".gitignore",
         ".larp-root",
         "AGENTS.md",
+        "CLAUDE.md",
         "CONTRIBUTING.md",
         "Cargo.lock",
         "Cargo.toml",
         "LICENSE",
         "README.md",
+        "SECURITY.md",
         "apps/",
         "crates/",
+        "devenv.lock",
+        "devenv.nix",
+        "devenv.yaml",
         "docs/",
+        "flake.lock",
+        "flake.nix",
+        "linux/",
         "locales/",
         "rust-toolchain.toml",
         "rustfmt.toml",
@@ -78,10 +87,79 @@
         "hasSrcDir": true,
         "hasCiWorkflows": true,
         "hasDockerfile": false,
-        "entryCount": 19,
+        "entryCount": 28,
         "isLikelyDocsOrListOnly": false
       },
-      "readmeExcerpt": "# LarpCity (`larp`)\n\n[![CI](https://github.com/larpcity/larp/actions/workflows/ci.yml/badge.svg)](https://github.com/larpcity/larp/actions/workflows/ci.yml)\n[![Latest Release](https://img.shields.io/github/v/release/larpcity/larp?label=latest%20stable)](https://github.com/larpcity/larp/releases/latest)\n[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)\n\n**LarpCity** is a modified version of [VIctory](https://github.com/Marvisak/VIctory), a\ncompatibility layer that runs an Xbox Series title natively on Windows from\nfiles the user supplies. LarpCity is its own project: it is not CNF's original `larp` (\"CNF-Larp\", the base it started from, see [Credits](#credits-contributors--license)) and not one of the other forks (`larp-amd`, `VIda-LARP`, `larp-amd-linux`, Darner, ...). A current LarpCity build shows `LarpCity vX.Y.Z` after the game's title in the window's title bar (LarpCity releases before v1.2.4 showed `larp NN fps` with no version; a build you compile yourself shows `LarpCity dev`) and writes a `LarpCity ... larp build vX.Y.Z` line to its log at start. The program and its files keep their names: `larp.exe`, the `Larp\\` folder, `settings.ini` and every `LARP_*` variable.\n\n**This repository contains no game files, code or assets.** You need your own\ncopy of the game. It is not affiliated with or endorsed by the game's\ndeveloper or publisher.\n\n> **Questions, Saves & Setup Help:** Use **[GitHub Discussions (Q&A)](https://github.com/larpcity/larp/discussions)** or join **[Fluxer](https://fluxer.gg/AIsq2bg7)** (keep **GitHub Issues** for bug reports with `zip-logs`).\n>\n> **Want to Help Review or Contribute?** Read **[CONTRIBUTING.md](CONTRIBUTING.md)** and check the **[Maintainer & Triage Call (#909)](https://github.com/larpcity/larp/discussions/909)**.\n>\n> **Radicle P2P Mirror (backup if GitHub is unavailable):** **`rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn`** — browse on **[app.radicle.xyz](https://app.radicle.xyz/nodes/iris.radicle.xyz/rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn)** or clone directly via `rad clone rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn` / `git clone https://iris.radicle.xyz/z2nvNqdyYH5xcH1zYiBKDdUS7C2cn.git`.\n\n---\n\n## Documentation Hub\n\n| Guide | What It Covers |\n|---|---|\n| **[Releases — Which One Do I Download?](docs/releases.md)** | Stable vs AMD channels, FULL vs UPDATE zips, updating without recompiling shaders, verifying SHA-256 |\n| **[Setup, Quick Start & Save Migration](docs/setup-and-quickstart.md)** | Required `Larp\\` folder structure, `nv-profile`, VRAM presets (`series-s` vs `series-x`), laptop iGPU fix, save transfers, AmericasLauncher, [MFG Unlocker + Streamline](docs/setup-and-quickstart.md#6-mfg-unlocker-and-streamline-dlss-frame-generation) |\n| **[Troubleshooting, Exit Codes & Crash Offsets](docs/troubleshooting-and-crashes.md)** | Instant fixes for `-2005270523`, `-1073741819` (AMD), `-1073740791` (`WaterTarget`), `-2147483645` (`+0x3e42541`, `+0x247af2d`, etc.) |\n| **[Controls,",
+      "readmeExcerpt": "# LarpCity (`larp`)\n\n[![CI](https://github.com/larpcity/larp/actions/workflows/ci.yml/badge.svg)](https://github.com/larpcity/larp/actions/workflows/ci.yml)\n[![Latest Release](https://img.shields.io/github/v/release/larpcity/larp?label=latest%20stable)](https://github.com/larpcity/larp/releases/latest)\n[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)\n\n**LarpCity** is a modified version of [VIctory](https://github.com/Marvisak/VIctory), a\ncompatibility layer that runs an Xbox Series title natively on Windows from\nfiles the user supplies. LarpCity is its own project: it is not CNF's original `larp` (\"CNF-Larp\", the base it started from, see [Credits](#credits-contributors--license)) and not one of the other forks (`larp-amd`, `VIda-LARP`, `larp-amd-linux`, Darner, ...). A current LarpCity build shows `LarpCity vX.Y.Z` after the game's title in the window's title bar (LarpCity releases before v1.2.4 showed `larp NN fps` with no version; a build you compile yourself shows `LarpCity dev`) and writes a `LarpCity ... larp build vX.Y.Z` line to its log at start. The program and its files keep their names: `larp.exe`, the `Larp\\` folder, `settings.ini` and every `LARP_*` variable.\n\n**This repository contains no game files, code or assets.** You need your own\ncopy of the game. It is not affiliated with or endorsed by the game's\ndeveloper or publisher.\n\n> **Questions, Saves & Setup Help:** Use **[GitHub Discussions (Q&A)](https://github.com/larpcity/larp/discussions)** or join **[Fluxer](https://fluxer.gg/AIsq2bg7)** (keep **GitHub Issues** for bug reports with `zip-logs`).\n>\n> **Want to Help Review or Contribute?** Read **[CONTRIBUTING.md](CONTRIBUTING.md)** and check the **[Maintainer & Triage Call (#909)](https://github.com/larpcity/larp/discussions/909)**.\n>\n> **Radicle P2P Mirror (backup if GitHub is unavailable):** **`rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn`** — browse on **[app.radicle.xyz](https://app.radicle.xyz/nodes/iris.radicle.xyz/rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn)** or clone directly via `rad clone rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn` / `git clone https://iris.radicle.xyz/z2nvNqdyYH5xcH1zYiBKDdUS7C2cn.git`.\n\n---\n\n## Documentation Hub\n\n| Guide | What It Covers |\n|---|---|\n| **[Releases — Which One Do I Download?](docs/releases.md)** | Stable vs AMD channels, FULL vs UPDATE zips, updating without recompiling shaders, verifying SHA-256 |\n| **[Setup, Quick Start & Save Migration](docs/setup-and-quickstart.md)** | Required `Larp\\` folder structure, `nv-profile`, VRAM presets (`series-s` vs `series-x`), laptop iGPU fix, save transfers, AmericasLauncher, larp Launcher, [MFG Unlocker + Streamline](docs/setup-and-quickstart.md#6-mfg-unlocker-and-streamline-dlss-frame-generation) |\n| **[Troubleshooting, Exit Codes & Crash Offsets](docs/troubleshooting-and-crashes.md)** | Instant fixes for `-2005270523`, `-1073741819` (AMD), `-1073740791` (`WaterTarget`), `-2147483645` (`+0x3e42541`, `+0x247af2d`, etc.) |",
+      "dataSource": "github_api_live"
+    },
+    {
+      "id": "gh-tiann-idroid",
+      "kind": "github-alpha",
+      "title": "tiann/iDroid",
+      "sourceUrl": "https://github.com/tiann/iDroid",
+      "description": "Open an app. You're in iOS.",
+      "language": "C++",
+      "license": "GPL-3.0",
+      "topics": [
+        "android",
+        "ios",
+        "virtual-machine"
+      ],
+      "createdAt": "2026-12-09T12:52:57Z",
+      "verifiedStats": {
+        "primaryValue": 6701,
+        "primaryUnit": "stars",
+        "secondaryValue": 3350.5,
+        "secondaryUnit": "stars/day",
+        "label": "★ 6,701 · 3350.5/day"
+      },
+      "extraMetrics": {
+        "stars": 6701,
+        "forks": 737,
+        "openIssues": 136,
+        "ageDays": 2,
+        "starsPerDay": 3350.5
+      },
+      "topLevelEntries": [
+        ".dockerignore",
+        ".github/",
+        ".gitignore",
+        "AGENTS.md",
+        "CMakeLists.txt",
+        "CONTRIBUTING.md",
+        "Dockerfile",
+        "KNOWN-ISSUES.md",
+        "LICENSE",
+        "README.md",
+        "TRADEMARKS.md",
+        "app/",
+        "assets/",
+        "docker-compose.yml",
+        "docker/",
+        "docs/",
+        "fw/",
+        "gpu/",
+        "guest/",
+        "kernel/",
+        "scripts/",
+        "site/",
+        "spikes/",
+        "tests/",
+        "tools/"
+      ],
+      "repoSignals": {
+        "hasTests": true,
+        "hasPackageManifest": [
+          "CMakeLists.txt"
+        ],
+        "hasSrcDir": true,
+        "hasCiWorkflows": true,
+        "hasDockerfile": true,
+        "entryCount": 25,
+        "isLikelyDocsOrListOnly": false
+      },
+      "readmeExcerpt": "<p align=\"center\">\n  <img src=\"assets/idroid-logo.svg\" alt=\"iDroid\" width=\"96\" height=\"96\">\n</p>\n\n<h1 align=\"center\">iDroid</h1>\n\n<p align=\"center\">\n  Run unmodified iOS natively on Android, inside an ordinary app.<br>\n  No flashing. No root. No CPU emulation.\n</p>\n\n<p align=\"center\">\n  <a href=\"https://idroid.run/\">Website</a> ·\n  <a href=\"https://github.com/tiann/iDroid/releases/latest\">Download APK</a> ·\n  <a href=\"https://youtube.com/shorts/Af5EwiU-crM\">Demo Video</a> ·\n  <a href=\"KNOWN-ISSUES.md\">Known Issues</a> ·\n  <a href=\"https://github.com/tiann/iDroid/discussions\">Discussions</a>\n</p>\n\n---\n\niDroid runs an unmodified iOS system on Android — up to the Home Screen and apps — natively\non your phone's arm64 CPU, inside an ordinary app, without root or flashing. There is no CPU\nemulation and no hypervisor: a small program, `ikernel`, stands in for Apple's XNU kernel.\n\n> **Work in progress.** Expect rough edges and missing features. iDroid contains no Apple\n> software: the app downloads the firmware directly from Apple's servers onto your device.\n\n## Demo\n\n<p align=\"center\">\n  <a href=\"https://youtube.com/shorts/Af5EwiU-crM\">\n    <img src=\"https://img.youtube.com/vi/Af5EwiU-crM/maxresdefault.jpg\" alt=\"iOS 27.2 running on Android in an ordinary app\" width=\"600\">\n  </a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://youtube.com/shorts/Af5EwiU-crM\">Watch on YouTube Shorts: iOS 27.2 running on Android in an ordinary app</a>\n  · Interactive preview at <a href=\"https://idroid.run/\">idroid.run</a>\n</p>\n\n## What it can do\n\n- **Ordinary app, no flashing or root.** Your Android system and data stay untouched.\n  Switching away keeps iOS running in the background; force-stopping or uninstalling the app\n  shuts it down cleanly.\n- **Native speed.** iOS code runs directly on your phone's CPU with no instruction\n  translation. After initial setup, iOS boots to the Home Screen in under a minute.\n- **Hardware-accelerated graphics (up to 120 FPS).** On supported GPUs, Metal runs on your\n  phone's GPU via Vulkan at up to your screen's refresh rate; otherwise iOS falls back to\n  CPU rendering.\n- **Full-screen touch, gestures, keys, and sound.** Displays edge-to-edge around camera\n  cutouts, supports iOS edge swipes (Home, Control Center) and Android volume keys, and\n  plays iOS audio through your speaker.\n- **Internet access.** iOS apps share your Android device's outbound network connection,\n  while internal listening services stay confined to loopback.\n- **Install `.ipa` apps.** Share an `.ipa` file to iDroid or open it with *\"Install in\n  iOS\"* to install unencrypted builds onto the Home Screen. (App Store downloads are\n  encrypted and will not run.)\n\n## How it works\n\nAndroid phones and iPhones share the arm64 architecture, so iDroid replaces only the kernel:\n\n- **`ikernel` plays XNU.** Every system call iOS makes is intercepted via `seccomp` and\n  answered by `ikernel` (BSD calls, Mach IPC, IOKit, and more).\n- **Real processes.** Each iOS process runs as a Linux",
       "dataSource": "github_api_live"
     },
     {
@@ -104,18 +182,18 @@
       ],
       "createdAt": "2026-12-06T05:12:35Z",
       "verifiedStats": {
-        "primaryValue": 5572,
+        "primaryValue": 6077,
         "primaryUnit": "stars",
-        "secondaryValue": 1295.8,
+        "secondaryValue": 1146.6,
         "secondaryUnit": "stars/day",
-        "label": "★ 5,572 · 1295.8/day"
+        "label": "★ 6,077 · 1146.6/day"
       },
       "extraMetrics": {
-        "stars": 5572,
-        "forks": 515,
-        "openIssues": 10,
-        "ageDays": 4.3,
-        "starsPerDay": 1295.8
+        "stars": 6077,
+        "forks": 564,
+        "openIssues": 16,
+        "ageDays": 5.3,
+        "starsPerDay": 1146.6
       },
       "topLevelEntries": [
         ".gitattributes",
@@ -169,18 +247,18 @@
       ],
       "createdAt": "2026-12-08T10:52:45Z",
       "verifiedStats": {
-        "primaryValue": 4099,
+        "primaryValue": 4288,
         "primaryUnit": "stars",
-        "secondaryValue": 1951.9,
+        "secondaryValue": 1383.2,
         "secondaryUnit": "stars/day",
-        "label": "★ 4,099 · 1951.9/day"
+        "label": "★ 4,288 · 1383.2/day"
       },
       "extraMetrics": {
-        "stars": 4099,
-        "forks": 599,
-        "openIssues": 11,
-        "ageDays": 2.1,
-        "starsPerDay": 1951.9
+        "stars": 4288,
+        "forks": 637,
+        "openIssues": 14,
+        "ageDays": 3.1,
+        "starsPerDay": 1383.2
       },
       "topLevelEntries": [
         ".claude/",
@@ -222,120 +300,127 @@
       "dataSource": "github_api_live"
     },
     {
-      "id": "gh-tiann-idroid",
+      "id": "gh-51bodila-all-uncensored-ai",
       "kind": "github-alpha",
-      "title": "tiann/iDroid",
-      "sourceUrl": "https://github.com/tiann/iDroid",
-      "description": "Open an app. You're in iOS.",
-      "language": "C++",
-      "license": "GPL-3.0",
+      "title": "51bodila/all-uncensored-ai",
+      "sourceUrl": "https://github.com/51bodila/all-uncensored-ai",
+      "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+      "language": "Python",
+      "license": "MIT",
       "topics": [
-        "android",
-        "ios",
-        "virtual-machine"
+        "abliterated",
+        "cli",
+        "gguf",
+        "llm",
+        "local-ai",
+        "local-llm",
+        "offline-ai",
+        "ollama"
       ],
-      "createdAt": "2026-12-09T12:52:57Z",
+      "createdAt": "2026-12-10T16:25:28Z",
       "verifiedStats": {
-        "primaryValue": 3468,
+        "primaryValue": 3282,
         "primaryUnit": "stars",
-        "secondaryValue": 3468,
+        "secondaryValue": 3282,
         "secondaryUnit": "stars/day",
-        "label": "★ 3,468 · 3468/day"
+        "label": "★ 3,282 · 3282/day"
       },
       "extraMetrics": {
-        "stars": 3468,
-        "forks": 470,
-        "openIssues": 47,
+        "stars": 3282,
+        "forks": 327,
+        "openIssues": 38,
         "ageDays": 1,
-        "starsPerDay": 3468
+        "starsPerDay": 3282
+      },
+      "topLevelEntries": [
+        ".gitattributes",
+        ".github/",
+        ".gitignore",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        "GROKBOT.md",
+        "LICENSE",
+        "PHONE.md",
+        "README.md",
+        "assets/",
+        "data/",
+        "install.ps1",
+        "install.sh",
+        "scripts/",
+        "tests/",
+        "uai.py",
+        "uai/"
+      ],
+      "repoSignals": {
+        "hasTests": true,
+        "hasPackageManifest": [],
+        "hasSrcDir": false,
+        "hasCiWorkflows": true,
+        "hasDockerfile": false,
+        "entryCount": 18,
+        "isLikelyDocsOrListOnly": false
+      },
+      "readmeExcerpt": "<p align=\"center\">\n  <img alt=\"all-uncensored-ai: three pixel-censored logos marked Uncensored above the wordmark. The strongest uncensored AI your computer can run. Local. Free. One command.\" src=\"assets/hero.png\" width=\"100%\">\n</p>\n\n<p align=\"center\">\n  <b>Your own uncensored AI on your computer or your phone. Free, offline and private: no account, no limits, no refusals.</b><br>\n  One command checks your device, picks the best of hundreds of ranked models (uncensored builds next to the makers' originals), installs and tunes it. On a phone you get the exact file and 4 steps, and every model is on <a href=\"https://0xcodila.com/uncensored-ai/\">0xcodila.com/uncensored-ai</a>.\n</p>\n\n<p align=\"center\">\n  <a href=\"LICENSE\"><img alt=\"License: MIT\" src=\"https://img.shields.io/badge/license-MIT-111111?style=flat-square\"></a>\n  <img alt=\"Computers: Windows, macOS, Linux\" src=\"https://img.shields.io/badge/computer-Windows%20%7C%20macOS%20%7C%20Linux-111111?style=flat-square\">\n  <a href=\"PHONE.md\"><img alt=\"Phones: iPhone and Android\" src=\"https://img.shields.io/badge/phone-iPhone%20%7C%20Android-111111?style=flat-square\"></a>\n  <a href=\"https://x.com/0xCodila\"><img alt=\"Follow @0xCodila\" src=\"https://img.shields.io/badge/Follow-%400xCodila-111111?style=flat-square&logo=x&logoColor=white\"></a>\n</p>\n\nCloud AIs refuse or hedge on plenty of harmless questions, and every chat goes to their servers. Choosing a local uncensored model yourself means comparing over 100 models and their quants against your VRAM, and then Ollama's 4K default context (on cards under 24 GB) makes long chats forget how they started. uai does the choosing and the setup:\n\n- It reads your GPU, RAM and free disk, then picks the strongest uncensored model that fits, or tells you if the one you chose fits.\n- It installs Ollama and the model, then builds `my-ai` with a context sized to your free memory (8K to 64K).\n- It tests the speed, and `uai test` asks 20 harmless questions that mainstream assistants often refuse.\n\nMeasured on an RTX 3060 12 GB with Windows 11 and Ollama 0.40.21: Qwen3.5-9B-heretic-v2 Q4_K_M ran at 38.5 to 41 tokens/s with a 32K context and answered 20 of 20 in `uai test`. With the Ollama server default at 4,096, `my-ai` still loaded with 32,768 tokens. Mac, Linux and phones are not measured yet.\n\n| | uai | [Ollama](https://github.com/ollama/ollama) alone | [llmfit](https://github.com/AlexsJones/llmfit) | [Locally Uncensored](https://github.com/PurpleDoubleD/locally-uncensored) |\n|---|---|---|---|---|\n| Finds a model that fits your hardware | Yes: the best uncensored model and the best original, side by side | You choose | Yes, from hundreds of models | Marks what fits, you choose |\n| Ranks by how freely a model answers and how much it knows | Yes ([UGI and NatInt](https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard)) | No | Scores quality, speed, fit and context | Uncensored and mainstream models in one catalog |\n| Context length | 8K to 64K, sized to free memory",
+      "dataSource": "github_api_live"
+    },
+    {
+      "id": "gh-51bodila-quant-trading-math",
+      "kind": "github-alpha",
+      "title": "51bodila/quant-trading-math",
+      "sourceUrl": "https://github.com/51bodila/quant-trading-math",
+      "description": "The math behind quant trading bots: 10 levels, 50 formulas, 148 tested Python functions for any trading system. Interview questions included.",
+      "language": "Python",
+      "license": "MIT",
+      "topics": [
+        "algorithmic-trading",
+        "black-scholes",
+        "python",
+        "quant",
+        "quant-interview",
+        "quantitative-finance"
+      ],
+      "createdAt": "2026-12-09T22:03:13Z",
+      "verifiedStats": {
+        "primaryValue": 3156,
+        "primaryUnit": "stars",
+        "secondaryValue": 1972.5,
+        "secondaryUnit": "stars/day",
+        "label": "★ 3,156 · 1972.5/day"
+      },
+      "extraMetrics": {
+        "stars": 3156,
+        "forks": 720,
+        "openIssues": 3,
+        "ageDays": 1.6,
+        "starsPerDay": 1972.5
       },
       "topLevelEntries": [
         ".github/",
         ".gitignore",
-        "AGENTS.md",
-        "CMakeLists.txt",
-        "CONTRIBUTING.md",
-        "KNOWN-ISSUES.md",
         "LICENSE",
         "README.md",
-        "TRADEMARKS.md",
-        "app/",
         "assets/",
-        "docs/",
-        "fw/",
-        "gpu/",
-        "guest/",
-        "kernel/",
-        "scripts/",
-        "site/",
-        "spikes/",
-        "tests/",
-        "tools/"
+        "data/",
+        "examples/",
+        "levels/",
+        "pyproject.toml",
+        "qtmath/",
+        "skills/",
+        "tests/"
       ],
       "repoSignals": {
         "hasTests": true,
         "hasPackageManifest": [
-          "CMakeLists.txt"
+          "pyproject.toml"
         ],
-        "hasSrcDir": true,
+        "hasSrcDir": false,
         "hasCiWorkflows": true,
-        "hasDockerfile": false,
-        "entryCount": 21,
-        "isLikelyDocsOrListOnly": false
-      },
-      "readmeExcerpt": "<p align=\"center\">\n  <img src=\"assets/idroid-logo.svg\" alt=\"iDroid\" width=\"96\" height=\"96\">\n</p>\n\n<h1 align=\"center\">iDroid</h1>\n\n<p align=\"center\">\n  Run unmodified iOS natively on Android, inside an ordinary app.<br>\n  No flashing. No root. No CPU emulation.\n</p>\n\n<p align=\"center\">\n  <a href=\"https://idroid.run/\">Website</a> ·\n  <a href=\"https://github.com/tiann/iDroid/releases/latest\">Download APK</a> ·\n  <a href=\"https://youtube.com/shorts/Af5EwiU-crM\">Demo Video</a> ·\n  <a href=\"KNOWN-ISSUES.md\">Known Issues</a> ·\n  <a href=\"https://github.com/tiann/iDroid/discussions\">Discussions</a>\n</p>\n\n---\n\niDroid runs an unmodified iOS system on Android — up to the Home Screen and apps — natively\non your phone's arm64 CPU, inside an ordinary app, without root or flashing. There is no CPU\nemulation and no hypervisor: a small program, `ikernel`, stands in for Apple's XNU kernel.\n\n> **Work in progress.** Expect rough edges and missing features. iDroid contains no Apple\n> software: the app downloads the firmware directly from Apple's servers onto your device.\n\n## Demo\n\n<p align=\"center\">\n  <a href=\"https://youtube.com/shorts/Af5EwiU-crM\">\n    <img src=\"https://img.youtube.com/vi/Af5EwiU-crM/maxresdefault.jpg\" alt=\"iOS 27.2 running on Android in an ordinary app\" width=\"600\">\n  </a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://youtube.com/shorts/Af5EwiU-crM\">Watch on YouTube Shorts: iOS 27.2 running on Android in an ordinary app</a>\n  · Interactive preview at <a href=\"https://idroid.run/\">idroid.run</a>\n</p>\n\n## What it can do\n\n- **Ordinary app, no flashing or root.** Your Android system and data stay untouched.\n  Switching away keeps iOS running in the background; force-stopping or uninstalling the app\n  shuts it down cleanly.\n- **Native speed.** iOS code runs directly on your phone's CPU with no instruction\n  translation. After initial setup, iOS boots to the Home Screen in under a minute.\n- **Hardware-accelerated graphics (up to 120 FPS).** On supported GPUs, Metal runs on your\n  phone's GPU via Vulkan at up to your screen's refresh rate; otherwise iOS falls back to\n  CPU rendering.\n- **Full-screen touch, gestures, keys, and sound.** Displays edge-to-edge around camera\n  cutouts, supports iOS edge swipes (Home, Control Center) and Android volume keys, and\n  plays iOS audio through your speaker.\n- **Internet access.** iOS apps share your Android device's outbound network connection,\n  while internal listening services stay confined to loopback.\n- **Install `.ipa` apps.** Share an `.ipa` file to iDroid or open it with *\"Install in\n  iOS\"* to install unencrypted builds onto the Home Screen. (App Store downloads are\n  encrypted and will not run.)\n\n## How it works\n\nAndroid phones and iPhones share the arm64 architecture, so iDroid replaces only the kernel:\n\n- **`ikernel` plays XNU.** Every system call iOS makes is intercepted via `seccomp` and\n  answered by `ikernel` (BSD calls, Mach IPC, IOKit, and more).\n- **Real processes.** Each iOS process runs as a Linux",
-      "dataSource": "github_api_live"
-    },
-    {
-      "id": "gh-minimax-ai-mflashkv",
-      "kind": "github-alpha",
-      "title": "MiniMax-AI/MFlashKV",
-      "sourceUrl": "https://github.com/MiniMax-AI/MFlashKV",
-      "description": "",
-      "language": "C++",
-      "license": "MIT",
-      "topics": [],
-      "createdAt": "2026-12-05T06:13:39Z",
-      "verifiedStats": {
-        "primaryValue": 2787,
-        "primaryUnit": "stars",
-        "secondaryValue": 525.8,
-        "secondaryUnit": "stars/day",
-        "label": "★ 2,787 · 525.8/day"
-      },
-      "extraMetrics": {
-        "stars": 2787,
-        "forks": 280,
-        "openIssues": 18,
-        "ageDays": 5.3,
-        "starsPerDay": 525.8
-      },
-      "topLevelEntries": [
-        ".clang-format",
-        ".gitignore",
-        "API_IOLINK.md",
-        "DESIGN.md",
-        "LICENSE",
-        "Makefile",
-        "README.md",
-        "docs/",
-        "examples/",
-        "include/",
-        "src/",
-        "target/"
-      ],
-      "repoSignals": {
-        "hasTests": false,
-        "hasPackageManifest": [
-          "Makefile"
-        ],
-        "hasSrcDir": true,
-        "hasCiWorkflows": false,
         "hasDockerfile": false,
         "entryCount": 12,
         "isLikelyDocsOrListOnly": false
       },
-      "readmeExcerpt": "# MFlashKV\n\n[![License: MIT](https://img.shields.io/badge/License-MIT-007EC6.svg)](LICENSE)\n[![Paper: PDF](https://img.shields.io/badge/Paper-PDF-B45309.svg)](docs/MFlashKV-MiniMax.pdf)\n[![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C.svg?logo=cplusplus&logoColor=white)](Makefile)\n[![CUDA: SM90+](https://img.shields.io/badge/CUDA-SM90%2B-4C7100.svg?logo=nvidia&logoColor=76B900)](#build)\n[![Ascend: 950 AIV](https://img.shields.io/badge/Ascend-950_AIV-CF0A2C.svg?logo=huawei&logoColor=white)](#ascend)\n[![NVMe: 4 KiB](https://img.shields.io/badge/NVMe-4_KiB-6F42C1.svg)](API_IOLINK.md)\n\n[Read the paper (PDF)](docs/MFlashKV-MiniMax.pdf)\n\nMFlashKV lets accelerator kernels read and write 4 KiB blocks on an NVMe SSD. Each IoLink owns one NVMe I/O queue pair. Applications group requests by link and enqueue two stages on a native stream. The accelerator issues the first wave during submit and drains the batch during finish. The Linux target owns the controller and exports its queues, data slots and doorbells.\n\n| Initiator | Data path | Public headers |\n|---|---|---|\n| [NVIDIA CUDA](#cuda) | A GPU warp drives a local NVMe queue or a RoCEv2 RC queue pair through DOCA GPUNetIO. | [Batch descriptors](include/mflashkv/batch.hpp), [CUDA API](include/mflashkv/cuda.hpp) |\n| [Ascend 950 AIV](#ascend) | An AIV drives a dedicated UDMA queue to segments exported by a local CPU URMA endpoint. | [Batch descriptors](include/mflashkv/batch.hpp), [Ascend API](include/mflashkv/ascend.hpp) |\n\nThe application owns payload memory and chooses the link for each request. Both backends accept the same descriptor array, device-side request counts and per-request status layout. Shared descriptors live in `mflashkv`. The `mflashkv::cuda` and `mflashkv::ascend` APIs supply connection setup and kernel launch on their native streams. [API and ownership](API_IOLINK.md) · [Transport design](DESIGN.md)\n\n## SSD access while the target module is active\n\nThe `mflashkv_target.ko` kernel module runs on the SSD host. It takes exclusive control of the selected NVMe controller, creates I/O queues for the initiator and exposes its control interface at `/dev/mflashkv_target`. Before takeover, unmount filesystems, disable swap on the controller and stop I/O to all its namespaces. Once the native `nvme` driver is unbound, Linux loses block-device access to those namespaces and their filesystems.\n\n**Taking over the controller preserves the data on the SSD.** Module startup and shutdown reinitialize the controller and its in-memory queues without formatting or erasing the media. After a read-only session, stop the target, unload the module and rebind the native driver. Linux can then rediscover the original partitions and mount any previously intact filesystems.\n\n**A write overwrites the selected block.** The `write` example bypasses the filesystem and counts 4 KiB blocks from the start of namespace 1. A block can hold file contents, a partition table or filesystem metadata. Overwriting metadata ",
+      "readmeExcerpt": "<div align=\"center\">\n\n<a href=\"https://github.com/51bodila/quant-trading-math\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/banner-dark.png\">\n    <img alt=\"Quant Trading Math: the math behind trading bots. 10 levels, 50 formulas, tested Python for any trading system\" src=\"assets/banner-light.png\" width=\"100%\">\n  </picture>\n</a>\n\n<br/>\n\n[![Tests](https://github.com/51bodila/quant-trading-math/actions/workflows/tests.yml/badge.svg)](https://github.com/51bodila/quant-trading-math/actions/workflows/tests.yml)\n[![Stars](https://img.shields.io/github/stars/51bodila/quant-trading-math?style=flat-square&logo=github&color=2563eb)](https://github.com/51bodila/quant-trading-math/stargazers)\n![Formulas](https://img.shields.io/badge/formulas-50-2563eb?style=flat-square)\n![Functions](https://img.shields.io/badge/python_functions-152-2563eb?style=flat-square&logo=python&logoColor=white)\n![MCP](https://img.shields.io/badge/MCP-150_tools-2563eb?style=flat-square)\n![Tests](https://img.shields.io/badge/tests-226_passing-1a7f37?style=flat-square)\n![Deps](https://img.shields.io/badge/deps-numpy_+_scipy-1F1E1D?style=flat-square)\n[![License](https://img.shields.io/badge/license-MIT-1F1E1D?style=flat-square)](LICENSE)\n\n[![Follow @51bodila](https://img.shields.io/badge/Follow-@51bodila-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/intent/follow?screen_name=51bodila)\n[![Interactive sheet](https://img.shields.io/badge/Interactive_sheet-quant--trading--math.fullist.dev-2563eb?style=for-the-badge)](https://quant-trading-math.fullist.dev)\n\n</div>\n\n---\n\n## ⚡ What is this?\n\n**The core math behind quant trading bots, in one repo.** 10 levels, 50 formulas. For every formula you get:\n\n- 🧠 **What it means**, in one plain sentence\n- 💰 **Where it makes money**, with the arithmetic worked step by step\n- 🎯 **How interviews test it**, with the answer hidden until you click\n- 🐍 **A tested Python function** you can import into any trading system, backtester or bot\n\nEvery number on the sheet is reproduced by a unit test. **226 tests, 152 functions, numpy + scipy only.**\n\n🔌 **New: plug it into Claude, Cursor or Codex as an MCP server.** Your AI stops doing quant math in its head and calls 150 tested functions instead. [Set it up in 1 minute ↓](#-plug-it-into-your-ai-mcp)\n\n## 🚀 Install\n\n```bash\npip install git+https://github.com/51bodila/quant-trading-math\n```\n\n```python\nimport qtmath as qm\n\nqm.kelly_fraction(p=0.55, b=1.0)                              # 0.10   bet 10% at even odds with a 55% edge\nqm.black_scholes_call(S=100, K=100, r=0.05, sigma=0.2, T=1)  # 10.45  the classic call price\nqm.sharpe_t_stat(0.2, 36)                                     # 1.2    monthly Sharpe 0.2 over 3 years is NOT significant\nqm.prob_at_least_one_false_win(20)                            # 0.64   20 backtests at 5%: 64% chance of a fake winner\nqm.parametric_var(sigma=0.02, value=1_000_000)                # 32897  one-day 95% VaR on $1M with 2% daily vol",
       "dataSource": "github_api_live"
     },
     {
@@ -343,24 +428,32 @@
       "kind": "github-alpha",
       "title": "Covex-Code/covex-neuron",
       "sourceUrl": "https://github.com/Covex-Code/covex-neuron",
-      "description": "",
+      "description": "Performance-engineered production LLM inference engine and NKI kernel stack for AWS Trainium, built on vLLM.",
       "language": "Python",
       "license": "Apache-2.0",
-      "topics": [],
+      "topics": [
+        "aws-trainium",
+        "llm-inference",
+        "mixture-of-experts",
+        "neuron-sdk",
+        "nki",
+        "pytorch",
+        "vllm"
+      ],
       "createdAt": "2026-12-05T14:06:06Z",
       "verifiedStats": {
-        "primaryValue": 2621,
+        "primaryValue": 3137,
         "primaryUnit": "stars",
-        "secondaryValue": 534.9,
+        "secondaryValue": 531.7,
         "secondaryUnit": "stars/day",
-        "label": "★ 2,621 · 534.9/day"
+        "label": "★ 3,137 · 531.7/day"
       },
       "extraMetrics": {
-        "stars": 2621,
-        "forks": 1312,
-        "openIssues": 2,
-        "ageDays": 4.9,
-        "starsPerDay": 534.9
+        "stars": 3137,
+        "forks": 1581,
+        "openIssues": 4,
+        "ageDays": 5.9,
+        "starsPerDay": 531.7
       },
       "topLevelEntries": [
         ".github/",
@@ -395,7 +488,59 @@
         "entryCount": 19,
         "isLikelyDocsOrListOnly": false
       },
-      "readmeExcerpt": "**COVEX Neuron** is a throughput-optimized fork of [vllm-project/vllm-neuron](https://github.com/vllm-project/vllm-neuron) by [Covex](https://github.com/Covex-Code) for AWS Trainium (`git clone https://github.com/Covex-Code/covex-neuron.git && cd covex-neuron && pip install --extra-index-url=https://pip.repos.neuron.amazonaws.com -e .`). Only changes verified at **≥5% faster** than stock `vllm-neuron` with matching accuracy are included; everything else runs stock `vllm-neuron` ([benchmarks](benchmarks/README.md)).\n\n## Amazon Ergo AgentX Baseline Curve\n\n16 Trainium2 chips (`trn2.48xlarge`, `TP=64, DCP=8`), 1 hour per point (results: [c1–c16](benchmarks/results/2026-12-05-ergo-agentx-baseline.md), [c24–c32](benchmarks/results/2026-12-06-ergo-agentx-c24-c32.md)):\n\n| Concurrency | Baseline build | Baseline (`P90 tok/s/u`) | COVEX `main` (`P90 tok/s/u`) | Gain |\n|---|---|---:|---:|---|\n| c1 | `TP=64, DCP=8`, `bf16` KV | 14.0 | 14.0 (baseline) | – |\n| c4 | `TP=64, DCP=8`, `bf16` KV | 11.5 | 11.5 (baseline) | – |\n| c8 | `TP=64, DCP=8`, `bf16` KV | 4.34 | 4.34 (baseline) | – |\n| c16 | `TP=64, DCP=8`, `bf16` KV | 0.97 | 0.97 (baseline) | – |\n| c24 | `TP=64, DCP=8`, `bf16` KV, overcommit fix | 0.57 | 0.57 (baseline) | – |\n| c32 | `TP=64, DCP=8`, `bf16` KV, overcommit fix | 0.46 | 0.46 (baseline) | – |\n\n## GLM-5.3-Flash AgentX Baseline Curve\n\n8 Trainium2 chips (half `trn2.48xlarge`, `TP=32` at `LNC=2`, [`covex-trnrt`](https://github.com/HolboxAI/covex-trnrt/tree/a7df0227) fork of [RunAnywhere `trnrt`](https://github.com/RunanywhereAI/trnrt)), 1 hour per point ([results](benchmarks/results/2026-11-30-glm-5.3-flash-agentx-c32.md)):\n\n| Concurrency | Baseline build | Baseline (`P90 tok/s/u`) | COVEX `main` (`P90 tok/s/u`) | Gain |\n|---|---|---:|---:|---|\n| c1 | `latency-golden` *(synthetic AL=2.519)* | 66.3 | 66.3 (baseline) | – |\n| c4 | `latency-golden` *(synthetic AL=2.519)* | 51.3 | 51.3 (baseline) | – |\n| c8 | `latency-golden` *(synthetic AL=2.519)* | 27.6 | 27.6 (baseline) | – |\n| c16 | `balanced` | 14.2 | 14.2 (baseline) | – |\n| c24 | `throughput` | 11.5 | 11.5 (baseline) | – |\n| c32 | `throughput` + `lpm` / `tlru` / `24G` / `strided=8192` | 10.80 | 10.83 | **+0.3% P90 (+7.8% tok/$)** |\n\n## Other Models (`vllm-neuron`)\n\n| Model | Stock `vllm-neuron` | COVEX Neuron | Gain |\n|---|---|---|---|\n| Llama-3.1-8B-Instruct | – | – | – |\n| gpt-oss-20b | – | – | – |\n| Qwen3-32B | – | – | – |\n| Qwen3-VL-32B-Instruct | – | – | – |\n| Qwen3-Embedding-8B | – | – | – |\n| Qwen3-ASR-1.7B (`trn2.48xlarge`, 2 chips, c8) | 565.9 ms P90 (`136.50 audio-s/s`) | 403.4 ms P90 (`184.08 audio-s/s`) | **+34.9% (1.35×)** ([recipe](examples/covex/qwen3_asr_two_replicas/serve.sh), [results](benchmarks/results/2026-11-28-qwen3-asr-1.7b-two-tp4-replicas.md)) |\n\n---\n\n# vLLM Neuron Plugin (Beta)\n\nThe vLLM Neuron plugin is the recommended serving solution for large language models on AWS Trainium. It extends [vLLM](https://docs.vllm.ai/) with a Neuron backend, providing the same vLLM APIs an",
+      "readmeExcerpt": "<div align=\"center\">\n  <br>\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/covex-logo-dark.svg\">\n    <img alt=\"covex\" src=\"docs/assets/covex-logo-light.svg\" height=\"58\">\n  </picture>\n  <p>Open-source LLM inference engine for AWS Trainium, built on <a href=\"https://docs.vllm.ai/\">vLLM</a>.</p>\n  <p>\n    <a href=\"#get-started\">Get Started</a> &nbsp;·&nbsp;\n    <a href=\"#benchmarks\">Benchmarks</a> &nbsp;·&nbsp;\n    <a href=\"#architecture\">Architecture</a> &nbsp;·&nbsp;\n    <a href=\"#documentation\">Documentation</a>\n  </p>\n  <br>\n</div>\n\nCovex Neuron optimizes per-user token delivery on AWS Trainium as concurrency increases. Today it serves [Amazon Ergo](contrib/models/ergo/README.md), a 1.1T-parameter mixture-of-experts model with 512K context, on a single `trn2.48xlarge` Trainium2 instance.\n\n## Benchmarks\n\nAmazon Ergo AgentX P90 tokens/sec/user across `C1–C32` (`C8` means eight concurrent users), measured for one hour per concurrency level on one `trn2.48xlarge` (16 Trainium2 chips, `TP=64, DCP=8`, BF16 KV cache, 512K context).\n\n| Release | C1 | C4 | C8 | C16 | C24 | C32 |\n|---|---:|---:|---:|---:|---:|---:|\n| [Dec 5–6, 2026 baseline](benchmarks/results/2026-12-05-ergo-agentx-baseline.md) (`buckets 1, 8, 16, 32`) | 14.0 | 11.5 | 4.34 | 0.97 | 0.57 | 0.46 |\n| [Decode buckets 2, 4](benchmarks/results/2026-12-10-ergo-decode-buckets.md) *(preliminary)* | **19.9** (+42%) | **12.8** (+11%) | — | — | — | — |\n\nPreliminary: `Decode buckets 2, 4` was measured against the Dec 5–6 baseline on a separate `trn2.48xlarge` instance (with 1 profiling error at `C1` and `C4`, pending same-instance A/B validation); dashes denote concurrencies not rerun. Sources: [C1–C16 baseline](benchmarks/results/2026-12-05-ergo-agentx-baseline.md) · [C24–C32 baseline](benchmarks/results/2026-12-06-ergo-agentx-c24-c32.md) · [Decode buckets 2, 4](benchmarks/results/2026-12-10-ergo-decode-buckets.md) · [scoring script](benchmarks/agentx/score.py) · [all benchmarks](benchmarks/README.md)\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/ergo-agentx-curve-dark.svg\">\n  <img alt=\"Amazon Ergo AgentX P90 tokens per second per user from C1 to C32\" src=\"docs/assets/ergo-agentx-curve-light.svg\" width=\"100%\">\n</picture>\n\n## Architecture\n\nCovex Neuron combines vLLM continuous batching, hybrid sliding-window and global KV-cache context parallelism (DCP), and custom NKI MoE and attention kernels atop the AWS Neuron runtime.\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/trainium-stack-dark.svg\">\n  <img alt=\"AWS Trainium software stack highlighting covex-neuron\" src=\"docs/assets/trainium-stack-light.svg\" width=\"100%\">\n</picture>\n\n## Get Started\n\n### 1. Install\n\nRun on an AWS Neuron DLAMI environment (see the [Trainium Setup Guide](docs/getting-started/setup-guide.md) for SDK prerequisites and instance setup):\n\n```bash\ngit clone https://github.com/Covex-Code/covex-neuron.git\ncd covex-neuron\npip install --ext",
+      "dataSource": "github_api_live"
+    },
+    {
+      "id": "gh-minimax-ai-mflashkv",
+      "kind": "github-alpha",
+      "title": "MiniMax-AI/MFlashKV",
+      "sourceUrl": "https://github.com/MiniMax-AI/MFlashKV",
+      "description": "",
+      "language": "C++",
+      "license": "MIT",
+      "topics": [],
+      "createdAt": "2026-12-05T06:13:39Z",
+      "verifiedStats": {
+        "primaryValue": 2957,
+        "primaryUnit": "stars",
+        "secondaryValue": 469.4,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,957 · 469.4/day"
+      },
+      "extraMetrics": {
+        "stars": 2957,
+        "forks": 299,
+        "openIssues": 20,
+        "ageDays": 6.3,
+        "starsPerDay": 469.4
+      },
+      "topLevelEntries": [
+        ".clang-format",
+        ".gitignore",
+        "API_IOLINK.md",
+        "DESIGN.md",
+        "LICENSE",
+        "Makefile",
+        "README.md",
+        "docs/",
+        "examples/",
+        "include/",
+        "src/",
+        "target/"
+      ],
+      "repoSignals": {
+        "hasTests": false,
+        "hasPackageManifest": [
+          "Makefile"
+        ],
+        "hasSrcDir": true,
+        "hasCiWorkflows": false,
+        "hasDockerfile": false,
+        "entryCount": 12,
+        "isLikelyDocsOrListOnly": false
+      },
+      "readmeExcerpt": "# MFlashKV\n\n[![License: MIT](https://img.shields.io/badge/License-MIT-007EC6.svg)](LICENSE)\n[![Paper: PDF](https://img.shields.io/badge/Paper-PDF-B45309.svg)](docs/MFlashKV-MiniMax.pdf)\n[![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C.svg?logo=cplusplus&logoColor=white)](Makefile)\n[![CUDA: SM90+](https://img.shields.io/badge/CUDA-SM90%2B-4C7100.svg?logo=nvidia&logoColor=76B900)](#build)\n[![Ascend: 950 AIV](https://img.shields.io/badge/Ascend-950_AIV-CF0A2C.svg?logo=huawei&logoColor=white)](#ascend)\n[![NVMe: 4 KiB](https://img.shields.io/badge/NVMe-4_KiB-6F42C1.svg)](API_IOLINK.md)\n\n[Read the paper (PDF)](docs/MFlashKV-MiniMax.pdf)\n\nMFlashKV lets accelerator kernels read and write 4 KiB blocks on an NVMe SSD. Each IoLink owns one NVMe I/O queue pair. Applications group requests by link and enqueue two stages on a native stream. The accelerator issues the first wave during submit and drains the batch during finish. The Linux target owns the controller and exports its queues, data slots and doorbells.\n\n| Initiator | Data path | Public headers |\n|---|---|---|\n| [NVIDIA CUDA](#cuda) | A GPU warp drives a local NVMe queue or a RoCEv2 RC queue pair through DOCA GPUNetIO. | [Batch descriptors](include/mflashkv/batch.hpp), [CUDA API](include/mflashkv/cuda.hpp) |\n| [Ascend 950 AIV](#ascend) | An AIV drives a dedicated UDMA queue to segments exported by a local CPU URMA endpoint. | [Batch descriptors](include/mflashkv/batch.hpp), [Ascend API](include/mflashkv/ascend.hpp) |\n\nThe application owns payload memory and chooses the link for each request. Both backends accept the same descriptor array, device-side request counts and per-request status layout. Shared descriptors live in `mflashkv`. The `mflashkv::cuda` and `mflashkv::ascend` APIs supply connection setup and kernel launch on their native streams. [API and ownership](API_IOLINK.md) · [Transport design](DESIGN.md)\n\n## SSD access while the target module is active\n\nThe `mflashkv_target.ko` kernel module runs on the SSD host. It takes exclusive control of the selected NVMe controller, creates I/O queues for the initiator and exposes its control interface at `/dev/mflashkv_target`. Before takeover, unmount filesystems, disable swap on the controller and stop I/O to all its namespaces. Once the native `nvme` driver is unbound, Linux loses block-device access to those namespaces and their filesystems.\n\n**Taking over the controller preserves the data on the SSD.** Module startup and shutdown reinitialize the controller and its in-memory queues without formatting or erasing the media. After a read-only session, stop the target, unload the module and rebind the native driver. Linux can then rediscover the original partitions and mount any previously intact filesystems.\n\n**A write overwrites the selected block.** The `write` example bypasses the filesystem and counts 4 KiB blocks from the start of namespace 1. A block can hold file contents, a partition table or filesystem metadata. Overwriting metadata ",
       "dataSource": "github_api_live"
     },
     {
@@ -409,18 +554,18 @@
       "topics": [],
       "createdAt": "2026-12-04T00:52:37Z",
       "verifiedStats": {
-        "primaryValue": 2343,
+        "primaryValue": 2499,
         "primaryUnit": "stars",
-        "secondaryValue": 360.5,
+        "secondaryValue": 333.2,
         "secondaryUnit": "stars/day",
-        "label": "★ 2,343 · 360.5/day"
+        "label": "★ 2,499 · 333.2/day"
       },
       "extraMetrics": {
-        "stars": 2343,
-        "forks": 196,
+        "stars": 2499,
+        "forks": 201,
         "openIssues": 5,
-        "ageDays": 6.5,
-        "starsPerDay": 360.5
+        "ageDays": 7.5,
+        "starsPerDay": 333.2
       },
       "topLevelEntries": [
         ".gitignore",
@@ -452,18 +597,18 @@
       "topics": [],
       "createdAt": "2026-12-07T06:58:03Z",
       "verifiedStats": {
-        "primaryValue": 2000,
+        "primaryValue": 2399,
         "primaryUnit": "stars",
-        "secondaryValue": 625,
+        "secondaryValue": 571.2,
         "secondaryUnit": "stars/day",
-        "label": "★ 2,000 · 625/day"
+        "label": "★ 2,399 · 571.2/day"
       },
       "extraMetrics": {
-        "stars": 2000,
-        "forks": 244,
-        "openIssues": 14,
-        "ageDays": 3.2,
-        "starsPerDay": 625
+        "stars": 2399,
+        "forks": 286,
+        "openIssues": 19,
+        "ageDays": 4.2,
+        "starsPerDay": 571.2
       },
       "topLevelEntries": [
         ".cargo/",
@@ -508,61 +653,168 @@
       "dataSource": "github_api_live"
     },
     {
-      "id": "gh-51bodila-quant-trading-math",
+      "id": "gh-skuza-oss-vodka",
       "kind": "github-alpha",
-      "title": "51bodila/quant-trading-math",
-      "sourceUrl": "https://github.com/51bodila/quant-trading-math",
-      "description": "The math behind quant trading bots: 10 levels, 50 formulas, 148 tested Python functions for any trading system. Interview questions included.",
-      "language": "Python",
-      "license": "MIT",
-      "topics": [
-        "algorithmic-trading",
-        "black-scholes",
-        "python",
-        "quant",
-        "quant-interview",
-        "quantitative-finance"
-      ],
-      "createdAt": "2026-12-09T22:03:13Z",
+      "title": "skuza-oss/vodka",
+      "sourceUrl": "https://github.com/skuza-oss/vodka",
+      "description": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
+      "language": "HLSL",
+      "license": "GPL-3.0",
+      "topics": [],
+      "createdAt": "2026-12-06T21:12:44Z",
       "verifiedStats": {
-        "primaryValue": 1916,
+        "primaryValue": 2389,
         "primaryUnit": "stars",
-        "secondaryValue": 1916,
+        "secondaryValue": 519.3,
         "secondaryUnit": "stars/day",
-        "label": "★ 1,916 · 1916/day"
+        "label": "★ 2,389 · 519.3/day"
       },
       "extraMetrics": {
-        "stars": 1916,
-        "forks": 455,
-        "openIssues": 0,
-        "ageDays": 1,
-        "starsPerDay": 1916
+        "stars": 2389,
+        "forks": 193,
+        "openIssues": 270,
+        "ageDays": 4.6,
+        "starsPerDay": 519.3
       },
       "topLevelEntries": [
+        ".cargo/",
+        ".github/",
+        ".gitignore",
+        ".larp-root",
+        "CHANGELOG.md",
+        "Cargo.lock",
+        "Cargo.toml",
+        "LICENSE",
+        "README.md",
+        "apps/",
+        "crates/",
+        "launcher/",
+        "rust-toolchain.toml",
+        "rustfmt.toml",
+        "scripts/",
+        "shaders/",
+        "third-party/"
+      ],
+      "repoSignals": {
+        "hasTests": false,
+        "hasPackageManifest": [
+          "Cargo.toml"
+        ],
+        "hasSrcDir": true,
+        "hasCiWorkflows": true,
+        "hasDockerfile": false,
+        "entryCount": 17,
+        "isLikelyDocsOrListOnly": false
+      },
+      "readmeExcerpt": "# VODKA\n\n**[💬 Join VODKA on Fluxer](https://fluxer.gg/KWtkSeP9)** · **[☕ Support on Ko-fi](https://ko-fi.com/skuza)**\n\nVODKA (by **skuza**) is a high-performance standalone Windows x64 fork of `larp`, an Xbox Series compatibility layer. It runs the title from a copy you supply and focuses on pushing rendered frame rates, VRAM stability, and effortless PC setup.\n\n**This repository and its release ZIP contain no original game files, game code, game assets, saves, caches, or proprietary SDK binaries.** Supply your own copy of the Xbox Series title. The project is independent of the game's developer and publisher. The layer uses replacement HLSL written by hand or adapted from the layer's own shader translation output. See `shaders/replace/README.md` in the source tree.\n\n## Community & support\n\n- Chat, help and news: [VODKA on Fluxer](https://fluxer.gg/KWtkSeP9)\n- Support development: [Ko-fi](https://ko-fi.com/skuza)\n- Mirror (code and releases, used by the launcher when GitHub is down): [git.gtahub.st/skuza/vodka](https://git.gtahub.st/skuza/vodka)\n\n## Requirements\n\n- **An NVIDIA GeForce RTX card.** VODKA is built and tested on NVIDIA only. AMD and Intel cards are not supported: AMD cards often crash in the driver's shader compiler. On AMD, use [LarpCity's AMD build](https://github.com/larpcity/larp/releases).\n- Windows 10 or 11 x64 and an x86-64-v3 CPU with AVX2.\n- A Direct3D 12 GPU and driver with Shader Model 6.6, Resource Binding Tier 3 for direct descriptor indexing, and support for 32-lane waves. Hardware ray tracing requires DXR. The benchmark below used an RTX 3070 and the Series S preset. Other GPUs, drivers, and the Series X preset may behave differently. [Direct3D 12 descriptor indexing requirements](https://microsoft.github.io/DirectX-Specs/d3d/HLSL_SM_6_6_DynamicResources.html#device-capability).\n- Microsoft Direct3D 12 Agility SDK 1.620.2 beside the executable. The downloader also offers DLSS, FidelityFX, Streamline, and SDL3 for the features you use.\n\n## Quick start\n\nDownload `vodka-win64.zip` and `SHA256SUMS.txt` from the same release. Compare the listed hash with the output of `Get-FileHash -Algorithm SHA256 .\\vodka-win64.zip`, then extract the ZIP to a writable folder outside your game directory.\n\n### GUI launcher\n\nKeep `vodka-launcher.exe` beside `vodka.exe` and open it. Point it to your game folder, install the verified runtimes (including NVIDIA Streamline and built-in **MFG-Unlocker** for RTX 20/30/40 DLSS Frame Generation), customize your theme in **Settings → Game & Paths** (synced live to the in-game `F9` performance HUD, `F10` menu, and Compiling Pipelines banner via `LARP_OVERLAY_THEME`), remap controls in **Settings → Keybinds**, adjust your quick graphics settings on the Play screen, and hit **Play**. Settings auto-save directly to `settings.ini` and the launcher config, and the launcher automatically checks GitHub Releases for SHA-256-verified updates. The launcher uses Microsoft Edge WebView2.\n\n### Command line\n\nOpen ",
+      "dataSource": "github_api_live"
+    },
+    {
+      "id": "gh-misakago-langcore-live2d-studio",
+      "kind": "github-alpha",
+      "title": "Misakago/langcore-live2d-studio",
+      "sourceUrl": "https://github.com/Misakago/langcore-live2d-studio",
+      "description": "Zero-SDK WebGL2 Live2D Studio for LangCore (47-part Nano Banana 3 rig, Physics3, local ARKit 52 privacy face tracking, 5-language desktop & mobile UI + Agent Skill)",
+      "language": "TypeScript",
+      "license": "AGPL-3.0",
+      "topics": [
+        "2d-animation",
+        "agent-skills",
+        "ai-agent",
+        "anime",
+        "arkit",
+        "avatar",
+        "cloudflare-workers",
+        "face-tracking"
+      ],
+      "createdAt": "2026-12-09T12:17:22Z",
+      "verifiedStats": {
+        "primaryValue": 2355,
+        "primaryUnit": "stars",
+        "secondaryValue": 1177.5,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,355 · 1177.5/day"
+      },
+      "extraMetrics": {
+        "stars": 2355,
+        "forks": 242,
+        "openIssues": 42,
+        "ageDays": 2,
+        "starsPerDay": 1177.5
+      },
+      "topLevelEntries": [
+        ".agents/",
+        ".gitattributes",
         ".github/",
         ".gitignore",
         "LICENSE",
         "README.md",
-        "assets/",
-        "data/",
-        "levels/",
-        "pyproject.toml",
-        "qtmath/",
-        "skills/",
-        "tests/"
+        "config/",
+        "docs/",
+        "electron/",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/",
+        "scripts/",
+        "server/",
+        "src/",
+        "tests/",
+        "tsconfig.json"
       ],
       "repoSignals": {
         "hasTests": true,
         "hasPackageManifest": [
-          "pyproject.toml"
+          "package.json"
         ],
-        "hasSrcDir": false,
+        "hasSrcDir": true,
         "hasCiWorkflows": true,
         "hasDockerfile": false,
-        "entryCount": 11,
+        "entryCount": 18,
         "isLikelyDocsOrListOnly": false
       },
-      "readmeExcerpt": "<div align=\"center\">\n\n<a href=\"https://github.com/51bodila/quant-trading-math\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/banner-dark.png\">\n    <img alt=\"Quant Trading Math: the math behind trading bots. 10 levels, 50 formulas, tested Python for any trading system\" src=\"assets/banner-light.png\" width=\"100%\">\n  </picture>\n</a>\n\n<br/>\n\n[![Tests](https://github.com/51bodila/quant-trading-math/actions/workflows/tests.yml/badge.svg)](https://github.com/51bodila/quant-trading-math/actions/workflows/tests.yml)\n[![Stars](https://img.shields.io/github/stars/51bodila/quant-trading-math?style=flat-square&logo=github&color=2563eb)](https://github.com/51bodila/quant-trading-math/stargazers)\n![Formulas](https://img.shields.io/badge/formulas-50-2563eb?style=flat-square)\n![Functions](https://img.shields.io/badge/python_functions-148-2563eb?style=flat-square&logo=python&logoColor=white)\n![Tests](https://img.shields.io/badge/tests-205_passing-1a7f37?style=flat-square)\n![Deps](https://img.shields.io/badge/deps-numpy_+_scipy-1F1E1D?style=flat-square)\n[![License](https://img.shields.io/badge/license-MIT-1F1E1D?style=flat-square)](LICENSE)\n\n[![Follow @51bodila](https://img.shields.io/badge/Follow-@51bodila-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/intent/follow?screen_name=51bodila)\n[![Interactive sheet](https://img.shields.io/badge/Interactive_sheet-quant--trading--math.fullist.dev-2563eb?style=for-the-badge)](https://quant-trading-math.fullist.dev)\n\n</div>\n\n---\n\n## ⚡ What is this?\n\n**The entire math behind quant trading bots, in one repo.** 10 levels, 50 formulas. For every formula you get:\n\n- 🧠 **What it means**, in one plain sentence\n- 💰 **Where it makes money**, with the arithmetic worked step by step\n- 🎯 **How interviews test it**, with the answer hidden until you click\n- 🐍 **A tested Python function** you can import into any trading system, backtester or bot\n\nEvery number on the sheet is reproduced by a unit test. **205 tests, 148 functions, numpy + scipy only.**\n\n## 🚀 Install\n\n```bash\npip install git+https://github.com/51bodila/quant-trading-math\n```\n\n```python\nimport qtmath as qm\n\nqm.kelly_fraction(p=0.55, b=1.0)                              # 0.10   bet 10% at even odds with a 55% edge\nqm.black_scholes_call(S=100, K=100, r=0.05, sigma=0.2, T=1)  # 10.45  the classic call price\nqm.sharpe_t_stat(0.2, 36)                                     # 1.2    monthly Sharpe 0.2 over 3 years is NOT significant\nqm.prob_at_least_one_false_win(20)                            # 0.64   20 backtests at 5%: 64% chance of a fake winner\nqm.parametric_var(sigma=0.02, value=1_000_000)                # 32897  one-day 95% VaR on $1M with 2% daily vol\nqm.research.expected_max_sharpe(50, 0.5)                      # 1.14   the best of 50 random strategies \"looks\" this good\n```\n\nEvery level is also a submodule: `qm.probability`, `qm.statistics`, `qm.linear_algebra`, `qm.optimization`, `qm.time_series`, `qm.stochastic`, `qm.deri",
+      "readmeExcerpt": "<div align=\"center\">\n\n<p>\n  <strong>English</strong> ·\n  <a href=\"./docs/README.zh-CN.md\">简体中文</a> ·\n  <a href=\"./docs/README.ja.md\">日本語</a> ·\n  <a href=\"./docs/README.ko.md\">한국어</a>\n</p>\n\n# LangCore Live2D Studio\n\n<p>\n  <a href=\"https://deepmind.google/models/nano-banana/nano-banana-3/\">\n    <img src=\"./docs/nano-banana.svg\" alt=\"Nano Banana 3\" width=\"64\" height=\"64\" />\n  </a>\n</p>\n\n**1 Character Sheet → 47-Part Live2D Rig with Nano Banana 3 🍌 · Zero-SDK WebGL2 · Local ARKit 52 Face Tracking**\n\n<p>\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev\"><img src=\"https://img.shields.io/badge/Live%20Demo-Try%20Now-2557D6?style=for-the-badge&logo=cloudflare&logoColor=white\" alt=\"Live Demo\" /></a>\n  <a href=\"https://github.com/Misakago/langcore-live2d-studio/stargazers\"><img src=\"https://img.shields.io/github/stars/Misakago/langcore-live2d-studio?style=for-the-badge&color=f59e0b\" alt=\"GitHub Stars\" /></a>\n  <a href=\"https://github.com/Misakago/langcore-live2d-studio/subscription\"><img src=\"https://img.shields.io/github/watchers/Misakago/langcore-live2d-studio?style=for-the-badge&color=64748b\" alt=\"Watch\" /></a>\n  <a href=\"https://github.com/Misakago/langcore-live2d-studio/issues\"><img src=\"https://img.shields.io/github/issues/Misakago/langcore-live2d-studio?style=for-the-badge\" alt=\"Issues\" /></a>\n  <a href=\"https://github.com/Misakago/langcore-live2d-studio/discussions/49\"><img src=\"https://img.shields.io/badge/Workshop-Community%20remakes-ea580c?style=for-the-badge\" alt=\"Community Workshop\" /></a>\n  <a href=\"https://github.com/Misakago/langcore-live2d-studio/discussions\"><img src=\"https://img.shields.io/badge/Discussions-Join-6366f1?style=for-the-badge&logo=github&logoColor=white\" alt=\"Discussions\" /></a>\n  <a href=\"./.github/CONTRIBUTING.md\"><img src=\"https://img.shields.io/badge/Contributing-Issue%20then%20PR-0e8a16?style=for-the-badge\" alt=\"Contributing\" /></a>\n  <a href=\"./LICENSE\"><img src=\"https://img.shields.io/badge/Code-AGPL--3.0-10b981?style=for-the-badge\" alt=\"AGPL-3.0 License\" /></a>\n  <a href=\"./docs/ASSETS_LICENSE.md\"><img src=\"https://img.shields.io/badge/Assets-CC%20BY--NC--ND%204.0-f59e0b?style=for-the-badge\" alt=\"Assets CC BY-NC-ND 4.0\" /></a>\n  <a href=\"./.agents/skills/nb3-live2d-studio/SKILL.md\"><img src=\"https://img.shields.io/badge/Agent%20Skill-Included-7c3aed?style=for-the-badge\" alt=\"Agent Skill\" /></a>\n  <a href=\"https://www.bilibili.com/video/BV1vgCez2Ekv/\"><img src=\"https://img.shields.io/badge/Bilibili-Demo-00A1D6?style=for-the-badge&logo=bilibili&logoColor=white\" alt=\"Bilibili Demo\" /></a>\n  <a href=\"https://x.com/misakagogogo/status/2130546112713179347\"><img src=\"https://img.shields.io/badge/X-Showcase-111827?style=for-the-badge&logo=x&logoColor=white\" alt=\"X Showcase\" /></a>\n  <a href=\"https://qm.qq.com/q/y1q9qcWsQa\"><img src=\"https://img.shields.io/badge/QQ%E7%BE%A4-1137322972-12B7F5?style=for-the-badge\" alt=\"QQ group 1137322972\" /></a>\n  <a href=\"https://discord.gg/8xuhXXWG8\"><img src=\"https://i",
+      "dataSource": "github_api_live"
+    },
+    {
+      "id": "gh-qwenlm-qwen-svg",
+      "kind": "github-alpha",
+      "title": "QwenLM/Qwen-SVG",
+      "sourceUrl": "https://github.com/QwenLM/Qwen-SVG",
+      "description": "",
+      "language": "Unknown",
+      "license": "Unspecified",
+      "topics": [],
+      "createdAt": "2026-12-08T14:10:15Z",
+      "verifiedStats": {
+        "primaryValue": 2251,
+        "primaryUnit": "stars",
+        "secondaryValue": 776.2,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,251 · 776.2/day"
+      },
+      "extraMetrics": {
+        "stars": 2251,
+        "forks": 74,
+        "openIssues": 3,
+        "ageDays": 2.9,
+        "starsPerDay": 776.2
+      },
+      "topLevelEntries": [
+        "Qwen-SVG-tech-report.pdf",
+        "README.md",
+        "README.zh-CN.md"
+      ],
+      "repoSignals": {
+        "hasTests": false,
+        "hasPackageManifest": [],
+        "hasSrcDir": false,
+        "hasCiWorkflows": false,
+        "hasDockerfile": false,
+        "entryCount": 3,
+        "isLikelyDocsOrListOnly": true
+      },
+      "readmeExcerpt": "<p align=\"center\">\n  <a href=\"https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/master/2b21ec2-20261209T183415Z/assets/Qwen-SVG-Banner-Loop_EN.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828377255&amp;Signature=8Os8fZjfJVq01hdLgLO%2B2NO0YVw%3D\"><img src=\"https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/master/2b21ec2-20261209T183415Z/github-previews/Qwen-SVG-Banner-Loop_EN.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828377255&amp;Signature=OU%2FsqzDNPJYhS62lrtP5a3%2BTJos%3D\" alt=\"Qwen-SVG generates visuals, language, and audio through a shared code representation\"></a>\n</p>\n\n\n<p align=\"center\">\n  📖 <a href=\"README.zh-CN.md\">Chinese</a> &nbsp;|&nbsp;\n  🌐 <a href=\"README.md\">English</a>\n</p>\n\n<p align=\"center\">\n  🏠 <a href=\"https://qwen.ai/blog?id=qwen-svg&show-html=home\">Homepage</a> &nbsp;|&nbsp;\n  📝 <a href=\"https://qwen.ai/blog?id=qwen-svg\">Blog</a> &nbsp;|&nbsp;\n  📄 <a href=\"https://arxiv.org/abs/2612.15631\">Paper</a>\n</p>\n\n## Overview\n\n**A central challenge in multimodal intelligence is semantic alignment across modalities.** Language conveys explicit meaning through symbols, vision records changes in space and time as pixels, and audio captures acoustic dynamics as waveforms. Visual and audio signals are typically mapped into latent spaces to extract meaning, but these representations often remain implicit and difficult to interpret.\nTo bridge this semantic gap at its root, we need an explicit, unified, and interpretable representation. This motivates our proposal:\n\n**Qwen-SVG generates vision, language, and audio using a shared representation written entirely in code.**\n\n- **Vision | Drawing with code 🎨** — Images and videos use `<path>` to draw shapes, `<linearGradient>` to depict light and shadow, and `<animateTransform>` to set objects in motion.\n- **Language | Writing with code ✍️** — `<text>` lays out multilingual text, while `<path>` traces letterforms and calligraphic strokes.\n- **Audio | Synthesizing sound with code 🎵** — `<cosine>` stores quantized cosine coefficients, and `<band>` represents low-level noise. A JavaScript decoder uses both to reconstruct speech, sound effects, and music.\n\n## One code file for visuals, text, and sound\n\n[![The generated code appears on the left. On the right, three panels show the character’s movements, the Chinese subtitles, and the reconstructed speech waveform.](https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/github/previews/fa222ed-20261209T103039Z/tea-scene.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&Expires=1828347212&Signature=%2FIf%2BKJagmLShe9mH5IXEDmw4bIM%3D)](https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/blog/ae59879-20261208T181805Z/assets/tea-scene.gif?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&Expires=1828347212&Signature=bxklzLtdYkQ%2BJFMTKBP7fDsEbjE%3D)\n\nThe tea scene uses **CodeImage for appearance, CodeVideo for motion, CodeLanguage for subtitles, and CodeAudio for sound**.\nCo",
       "dataSource": "github_api_live"
     },
     {
@@ -576,18 +828,18 @@
       "topics": [],
       "createdAt": "2026-12-06T10:15:16Z",
       "verifiedStats": {
-        "primaryValue": 1783,
+        "primaryValue": 1948,
         "primaryUnit": "stars",
-        "secondaryValue": 434.9,
+        "secondaryValue": 382,
         "secondaryUnit": "stars/day",
-        "label": "★ 1,783 · 434.9/day"
+        "label": "★ 1,948 · 382/day"
       },
       "extraMetrics": {
-        "stars": 1783,
-        "forks": 108,
-        "openIssues": 0,
-        "ageDays": 4.1,
-        "starsPerDay": 434.9
+        "stars": 1948,
+        "forks": 120,
+        "openIssues": 33,
+        "ageDays": 5.1,
+        "starsPerDay": 382
       },
       "topLevelEntries": [
         ".cargo/",
@@ -625,265 +877,6 @@
       "dataSource": "github_api_live"
     },
     {
-      "id": "gh-atomsprout-vphone-windows",
-      "kind": "github-alpha",
-      "title": "atomsprout/vphone-windows",
-      "sourceUrl": "https://github.com/atomsprout/vphone-windows",
-      "description": "Run full iOS as a windowed app on x86-64 Windows: an emulated virtual iPhone on QEMU, GPU-rendered through Vulkan.",
-      "language": "Swift",
-      "license": "Unspecified",
-      "topics": [
-        "arm64",
-        "emulator",
-        "ios",
-        "iphone",
-        "metal",
-        "qemu",
-        "reverse-engineering",
-        "tcg"
-      ],
-      "createdAt": "2026-12-06T02:37:02Z",
-      "verifiedStats": {
-        "primaryValue": 1701,
-        "primaryUnit": "stars",
-        "secondaryValue": 386.6,
-        "secondaryUnit": "stars/day",
-        "label": "★ 1,701 · 386.6/day"
-      },
-      "extraMetrics": {
-        "stars": 1701,
-        "forks": 176,
-        "openIssues": 12,
-        "ageDays": 4.4,
-        "starsPerDay": 386.6
-      },
-      "topLevelEntries": [
-        ".gitattributes",
-        ".github/",
-        ".gitignore",
-        ".gitmodules",
-        "AGENTS.md",
-        "CHANGELOG.md",
-        "LICENSE",
-        "README.md",
-        "README.zh-CN.md",
-        "app/",
-        "build/",
-        "docs/",
-        "experiments/",
-        "external/",
-        "installer/",
-        "tools/",
-        "vphone-linux/",
-        "website/"
-      ],
-      "repoSignals": {
-        "hasTests": false,
-        "hasPackageManifest": [],
-        "hasSrcDir": true,
-        "hasCiWorkflows": true,
-        "hasDockerfile": false,
-        "entryCount": 18,
-        "isLikelyDocsOrListOnly": false
-      },
-      "readmeExcerpt": "# vphone-windows\n\n**English** | [简体中文](README.zh-CN.md)\n\n**[Site](https://atomsprout.com/vphone-windows/)** · **[Documentation](https://atomsprout.com/vphone-windows/docs/guide/overview)** · **[How it works](https://atomsprout.com/vphone-windows/blog/2026/12/06/how-it-works)** · **[FAQ](https://atomsprout.com/vphone-windows/docs/guide/faq)** · **Videos: [iPhone Duo](https://www.youtube.com/shorts/Vtjr6on3_A0), [iPhone 16](https://www.youtube.com/shorts/Ipp85Rp3m1o)**\n\nRun a full iOS 27 virtual iPhone as a normal windowed app on x86-64 Windows, with the screen\nrendered by the host GPU.\n\n<p>\n  <img src=\"docs/images/window-home.png\" width=\"260\" alt=\"The vphone-windows window showing the iOS 27 home screen\">\n  <img src=\"docs/images/window-settings.png\" width=\"260\" alt=\"Settings in the vphone-windows window\">\n  <img src=\"docs/images/window-safari.png\" width=\"260\" alt=\"Safari showing Wikipedia in the vphone-windows window\">\n  <br>\n  <img src=\"docs/images/window-duo-folded.png\" width=\"242\" alt=\"A folded iPhone Duo in the vphone-windows window\">\n  <img src=\"docs/images/window-duo.png\" width=\"500\" alt=\"An unfolded iPhone Duo in the vphone-windows window\">\n  <br>\n  <sub>iPhone 16 (top) and iPhone Duo, folded and unfolded (bottom). <a href=\"https://atomsprout.com/vphone-windows/\">More on the site</a>.</sub>\n</p>\n\n> **Status: 0.5.9, early proof of feasibility.** It boots and is usable on one machine. There is\n> an installer for the emulator, but you still make the phone image yourself. It is not fast and\n> has had only a few hours of testing. See [What works](#what-works) and\n> [Known limits](#known-limits) before expecting anything.\n\n## What it is\n\nvphone-windows is a native Windows port of the [vphone-linux](https://github.com/YahiaAngelo/vphone-linux)\nstack. Nothing runs inside WSL or a Linux VM at run time.\n\n| Layer | What does it | Windows work in this repo |\n|---|---|---|\n| CPU | QEMU's TCG JIT translates arm64 to x86-64 (the `qemu-vphone` fork) | Native MSYS2/Clang build; guest RAM as a shareable section; automatic P-core placement on hybrid CPUs |\n| GPU | `apple-gfx` device → reims-vgpu → metal2vulkan → the Windows Vulkan driver | Windows host support for both libraries (memory views, Win32 surface, threads, clocks) |\n| Window and input | SDL3 window opened by the graphics library; USB touch and keyboard | Launcher, QMP helper scripts |\n| VM image | vphone-linux's `create-vm.sh` (firmware restore and patching) | Still made in WSL2, then copied to Windows |\n\nThis project is not affiliated with vphone-cli or vphone-linux. The name is similar because the\ngoal is the same.\n\n## What works\n\nTested on one machine: Windows 11, Intel hybrid CPU (16 P-threads used), 32 GB RAM, RTX 4080 SUPER,\niOS 27.0.1 (iPhone17,3 image, 2x display scale). Since 0.5.3 an iPhone Duo (iOS 27.1) also starts,\ntakes touches and folds; the speed figures below are not from it, and it is slower.\n\n- Boots to the lock screen in about a minute; the launcher then sets the clock and unloc",
-      "dataSource": "github_api_live"
-    },
-    {
-      "id": "gh-google-deepmind-formal-papers",
-      "kind": "github-alpha",
-      "title": "google-deepmind/formal-papers",
-      "sourceUrl": "https://github.com/google-deepmind/formal-papers",
-      "description": "Open collection of machine-checked mathematical and computer science formalizations in Lean 4",
-      "language": "Lean",
-      "license": "Apache-2.0",
-      "topics": [],
-      "createdAt": "2026-12-04T17:14:54Z",
-      "verifiedStats": {
-        "primaryValue": 1499,
-        "primaryUnit": "stars",
-        "secondaryValue": 258.4,
-        "secondaryUnit": "stars/day",
-        "label": "★ 1,499 · 258.4/day"
-      },
-      "extraMetrics": {
-        "stars": 1499,
-        "forks": 176,
-        "openIssues": 15,
-        "ageDays": 5.8,
-        "starsPerDay": 258.4
-      },
-      "topLevelEntries": [
-        ".agents/",
-        ".githooks/",
-        ".github/",
-        ".gitignore",
-        "AGENTS.md",
-        "CITATION.cff",
-        "CONTRIBUTING.md",
-        "LICENSE",
-        "PaperLib.lean",
-        "PaperLib/",
-        "README.md",
-        "annotations/",
-        "formalization.yaml",
-        "lake-manifest.json",
-        "lakefile.toml",
-        "lean-toolchain",
-        "scripts/"
-      ],
-      "repoSignals": {
-        "hasTests": false,
-        "hasPackageManifest": [],
-        "hasSrcDir": false,
-        "hasCiWorkflows": true,
-        "hasDockerfile": false,
-        "entryCount": 17,
-        "isLikelyDocsOrListOnly": false
-      },
-      "readmeExcerpt": "# Formal Papers & PaperLib\n\n**Formal Papers** is an open collection of machine-checked mathematical and computer science formalizations in **Lean 4**, built on **PaperLib**, a shared library of reusable definitions, structures, and theorems.\n\nFormalizing a research paper often requires developing background theory not yet available in Mathlib or other shared libraries. We are sharing these AI-generated formalizations and **PaperLib** to reduce that burden. PaperLib builds on [Mathlib](https://github.com/leanprover-community/mathlib4), [TauCeti](https://github.com/TauCetiProject/TauCeti), [cslib](https://github.com/leanprover/cslib), and [cslib-frontier](https://github.com/cslib-community/cslib-frontier): it is broader and less curated. Over time, we will remove material from PaperLib as the upstream libraries expand to cover it.\n\nWhen a paper invokes a well-known theorem whose proof would require substantial missing theory, PaperLib states it as a **megatheorem**: a tagged declaration backed by a private Lean axiom (`@[megatheorem]`, with transitive PaperLib dependents tagged `@[megatheorem_corollary]`). A released paper's `formalization.yaml` records the union of axiom dependencies across the paper in `status.axioms`, using public theorem names for megatheorems. An appendix can therefore add a megatheorem to this list even when the main theorem does not use it. When a megatheorem is later proved, its axiom is discharged and downstream theorems automatically drop the dependency.\n\n## Formalization Accuracy: Expect Mistakes\n\nThe Lean formalizations, documentation, and per-paper notes in this project were generated autonomously by AI systems, and **we expect there to be mistakes in the formalization process**:\n\n- Although proofs are checked by the Lean 4 kernel (without `sorry`), definitions and theorem statements can still misstate, oversimplify, specialize, or otherwise diverge from the intended informal mathematics.\n- Megatheorem declarations are unproved formal statements of results from the literature, so any misformulation in a megatheorem statement is not caught by proof checking and could affect downstream results that depend on it.\n- Formalization notes in each paper's `README.md` record difficulties encountered when translating informal statements into Lean 4, to help readers trace the exact correspondence between the original paper and the formalization. These are overwhelmingly minor issues (typos, omitted standing conventions, implicit hypotheses or domain assumptions, minor notation inconsistencies) or informal-to-formal translation mistakes by our AI pipeline, and should **not** be read as claims of errors in the source papers.\n- If a work exists in multiple versions, we may not have formalized the most up-to-date version; any issues noted in a formalization may already be resolved in later versions.\n\nOur goal is to build reusable Lean libraries, not to audit the mathematical literature. Please treat all contents of these repositories",
-      "dataSource": "github_api_live"
-    },
-    {
-      "id": "gh-datawhalechina-how-agentic",
-      "kind": "github-alpha",
-      "title": "datawhalechina/how-agentic",
-      "sourceUrl": "https://github.com/datawhalechina/how-agentic",
-      "description": "📚 《从零开始设计智能体》",
-      "language": "Python",
-      "license": "Unspecified",
-      "topics": [],
-      "createdAt": "2026-12-04T11:00:47Z",
-      "verifiedStats": {
-        "primaryValue": 1450,
-        "primaryUnit": "stars",
-        "secondaryValue": 237.7,
-        "secondaryUnit": "stars/day",
-        "label": "★ 1,450 · 237.7/day"
-      },
-      "extraMetrics": {
-        "stars": 1450,
-        "forks": 138,
-        "openIssues": 10,
-        "ageDays": 6.1,
-        "starsPerDay": 237.7
-      },
-      "topLevelEntries": [
-        ".github/",
-        ".gitignore",
-        "CONTRIBUTING.md",
-        "LICENSE",
-        "README.md",
-        "README_EN.md",
-        "code/",
-        "deployment/",
-        "docs/",
-        "resources/",
-        "site.json",
-        "tools/"
-      ],
-      "repoSignals": {
-        "hasTests": false,
-        "hasPackageManifest": [],
-        "hasSrcDir": false,
-        "hasCiWorkflows": true,
-        "hasDockerfile": false,
-        "entryCount": 12,
-        "isLikelyDocsOrListOnly": false
-      },
-      "readmeExcerpt": "<div align='center'>\n  <img src=\"./docs/assets/site/How-Agentic.png\" alt=\"How-Agentic Banner\" width=\"100%\">\n  <h1>How-Agentic</h1>\n  <h3>🐋 《从零开始设计智能体》</h3>\n  <p><em>从基本概念到系统构建，从上下文组织到环境交互，理解并设计能够行动的智能体</em></p>\n  <img src=\"https://img.shields.io/github/stars/datawhalechina/how-agentic?style=flat&logo=github\" alt=\"GitHub stars\"/>\n  <img src=\"https://img.shields.io/github/forks/datawhalechina/how-agentic?style=flat&logo=github\" alt=\"GitHub forks\"/>\n  <a href=\"https://github.com/datawhalechina/how-agentic\"><img src=\"https://img.shields.io/badge/GitHub-Project-blue?style=flat&logo=github\" alt=\"GitHub Project\"></a>\n  <a href=\"https://datawhalechina.github.io/how-agentic/zh/\"><img src=\"https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E9%98%85%E8%AF%BB-Online%20Reading-green?style=flat&logo=readthedocs&logoColor=white\" alt=\"在线阅读 · Online Reading\"></a>\n  <img src=\"https://visitor-badge.laobi.icu/badge?page_id=datawhalechina.how-agentic&left_color=%23555&right_color=%23007ec6\" alt=\"访问计数 · Visitors\">\n</div>\n\n\n## 🎯 项目介绍\n\n> <em>很多小伙伴在看完 Datawhale 开源项目：[Hello-Agents 从零开始构建智能体](https://github.com/datawhalechina/hello-agents) 后，感觉意犹未尽，想要深入了解智能体为什么能够行动，以及有哪些值得继续探索的研究方向。How-Agentic 希望帮助大家对智能体的理解更进一步。</em>\n\n&emsp;&emsp;2025 年被称为“Agent 元年”，而 2026 年已经迸发出许多与智能体相关的应用。此前，[Hello-Agents](https://github.com/datawhalechina/hello-agents) 系统梳理了 2025 年的智能体核心知识，2026 年 5 月发布的 [Agent Learning Hub](https://github.com/datawhalechina/Agent-Learning-Hub) 则整理了一份精炼的学习路线与开源项目索引。顺着这条脉络，我们希望在 How-Agentic 中把 2026 年的新知识点与代表性应用继续补齐并讲解清楚。\n\n&emsp;&emsp;与此同时，借助 AI 工具学习已经是最便捷、高效的途径。既然如此，现在再写一本教程的意义在哪里？我更愿意把 <strong>How-Agentic：《从零开始设计智能体》</strong> 称为一本<strong>学习手册</strong>。它期望以简洁的语言梳理智能体相关知识点，保持较强的可操作性，并在下篇拆解几个当下热门的智能体应用的制作方法与核心知识点。学习过程中，我们也<strong>强烈建议大家配合 AI 工具边学边做</strong>。\n\n## 📚 快速开始\n\n> **项目维护者**：陈思州（Datawhale 成员 · [GitHub](https://github.com/jjyaoao) · [小红书](https://www.xiaohongshu.com/user/profile/67b9cc34000000000e013517)）\n\n<div align=\"center\">\n  <p>📖 <strong>阅读方式：</strong><a href=\"https://datawhalechina.github.io/how-agentic/zh/\">在线阅读</a> · <a href=\"tools/README.md\">本地阅读</a> &nbsp;｜&nbsp; 💬 <strong>学习交流群：</strong><a href=\"https://github.com/datawhalechina/how-agentic/issues/1\">点击查看群二维码</a></p>\n</div>\n\n## 📖 内容导航\n\n<strong>上篇建立共同基础，下篇提供独立的专题路线。</strong>上篇系统讲解与智能体有关的基础知识，并配套可动手操作的小实验，帮助读者在实践中理解系统设计与取舍。下篇围绕智能体记忆、多智能体协作、自进化智能体、Agentic RL、具身智能体与 Agent Infra 六个专题展开，结合完整主题项目与分阶段拆解实验，帮助读者在建立整体认识的基础上，按兴趣独立切入并深入实践。\n\n<details open>\n<summary><strong>上篇：智能体基础</strong></summary>\n\n前四章建议按顺序阅读，在同一个旅行助手代码上逐步增加工具组织、上下文管理、知识检索与记忆能力。\n\n| 章节 | 核心内容 | 配套实践 |\n| --- | --- | --- |\n| [第⁠ ⁠1⁠ ⁠章⁠ ⁠认⁠识⁠智⁠能⁠体](docs/zh/part01/chapter01.md) | 拆解模型、工具与反馈如何组成持续运行的 Agent Loop，并从零实现旅行助手。 | [旅⁠行⁠助⁠手⁠起⁠步](code/chapter01/README.md) |\n| [第⁠ ⁠2⁠ ⁠章⁠ ⁠工⁠具⁠与⁠执⁠行](docs/zh/part01/chapter02.md) | 设计 Agent Harness 与容错恢复，完成本地工具、MCP 与 Skills 等基建接入并按需加载 | [工⁠具⁠与⁠插⁠件](code/chapter02/README.md) |\n| [第⁠ ⁠3⁠ ⁠章⁠ ⁠理⁠解⁠上⁠下⁠文](docs/zh/part01/chapter03.md) | 实现多轮任务状态、输入预算与压缩回读等上下文管理，并剖析 KV 与前缀缓存复用机制 | [上⁠下⁠文⁠管⁠理](code/chapter03/README.md) |\n",
-      "dataSource": "github_api_live"
-    },
-    {
-      "id": "gh-liebridunin1973-meshmuse",
-      "kind": "github-alpha",
-      "title": "liebridunin1973/meshmuse",
-      "sourceUrl": "https://github.com/liebridunin1973/meshmuse",
-      "description": "AI assistant and MCP bridge for Blender: chat with a local or cloud model that builds objects, materials and lights in your scene, and let external AI clients connect.",
-      "language": "Unknown",
-      "license": "MIT",
-      "topics": [
-        "3d-modeling",
-        "ai-3d",
-        "ai-assistant",
-        "automation",
-        "blender",
-        "blender-addon",
-        "blender-extension",
-        "creative-tools"
-      ],
-      "createdAt": "2026-12-07T01:16:07Z",
-      "verifiedStats": {
-        "primaryValue": 1424,
-        "primaryUnit": "stars",
-        "secondaryValue": 406.9,
-        "secondaryUnit": "stars/day",
-        "label": "★ 1,424 · 406.9/day"
-      },
-      "extraMetrics": {
-        "stars": 1424,
-        "forks": 19,
-        "openIssues": 17,
-        "ageDays": 3.5,
-        "starsPerDay": 406.9
-      },
-      "topLevelEntries": [
-        "LICENSE",
-        "README.md",
-        "docs/"
-      ],
-      "repoSignals": {
-        "hasTests": false,
-        "hasPackageManifest": [],
-        "hasSrcDir": false,
-        "hasCiWorkflows": false,
-        "hasDockerfile": false,
-        "entryCount": 3,
-        "isLikelyDocsOrListOnly": true
-      },
-      "readmeExcerpt": "<p align=\"center\"><img src=\"docs/banner.png\" alt=\"Meshmuse banner\" width=\"100%\"></p>\n\n<h1 align=\"center\">Meshmuse</h1>\n\n<p align=\"center\"><b>An AI assistant and MCP bridge that lives inside Blender.</b><br>\nDescribe what you want in plain words, and a local or cloud model builds the objects, materials and lights for you, step by step, with a checkpoint before every change.</p>\n\n<p align=\"center\">\n<img src=\"docs/badges/blender.svg\" alt=\"Blender 4.2+\">\n<img src=\"docs/badges/platform.svg\" alt=\"Windows x64\">\n<img src=\"docs/badges/license.svg\" alt=\"License\">\n<img src=\"docs/badges/built-by.svg\" alt=\"Built by Meshmuse\">\n<img src=\"docs/badges/mcp.svg\" alt=\"MCP server built in\">\n<img src=\"docs/badges/models.svg\" alt=\"Local and cloud models\">\n</p>\n\n<p align=\"center\"><a href=\"../../releases/latest\"><img src=\"docs/badges/download.svg\" alt=\"Download\" height=\"56\"></a></p>\n\n<p align=\"center\">\n<a href=\"#install-and-create\">Install</a> ·\n<a href=\"#what-meshmuse-does\">What it does</a> ·\n<a href=\"#features\">Features</a> ·\n<a href=\"#screenshots\">Screenshots</a> ·\n<a href=\"#your-first-scene\">First scene</a> ·\n<a href=\"#connecting-external-ai-clients\">External clients</a> ·\n<a href=\"#settings\">Settings</a> ·\n<a href=\"#faq\">FAQ</a> ·\n<a href=\"#how-it-works-inside\">How it works</a>\n</p>\n\n---\n\n## Install and create\n\n1. Download `meshmuse.zip` from [Releases](../../releases/latest). Keep it as a ZIP, there is no need to unzip it.\n2. In Blender, open **Edit → Preferences → Get Extensions → menu (˅) → Install from Disk**.\n3. Select the ZIP, enable **Meshmuse**, then open **3D Viewport → N → Muse**.\n4. In **Edit → Preferences → Add-ons → Meshmuse**, pick a connection profile: choose a provider (a local model server or a cloud provider), add your connection details or key, select a model and press **Test Connection**.\n5. Back in the **Muse** tab, type a request such as *\"Add a small wooden table with a lamp on it\"* and press **Send**.\n\nThe release bundle targets Windows x64 with Blender 4.2 or later. Keep Blender open while you work with the Muse tab or with an external AI client, because the assistant talks to the scene that is currently loaded.\n\n---\n\n## What Meshmuse does\n\nBlender can do almost anything, but getting there often means dozens of small clicks: add a mesh, scale it, move it, bevel it, make a material, set a colour, add a light, aim it, check the view, repeat. Meshmuse lets you hand that routine work to an AI model and keep your attention on the idea.\n\nYou write what you want, the way you would explain it to a colleague. The assistant reads the current scene, makes a short plan, and then performs real Blender operations one by one: it creates objects, edits transforms, assigns and tunes materials, adds and adjusts lights, and takes a quick viewport snapshot to check that the result looks right. Everything it does is a normal Blender change. It lands in your undo history, shows up in the Outliner and can be edited by hand afterwards.\n\nMeshmuse also runs a small *",
-      "dataSource": "github_api_live"
-    },
-    {
-      "id": "hn-50799160-i-found-a-dead-microsoft-url-on",
-      "kind": "show-hn-tool",
-      "title": "I found a dead Microsoft URL on a $3 shirt and registered it",
-      "sourceUrl": "https://defyallchallenges.com/",
-      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50799160",
-      "description": "Show HN: I found a dead Microsoft URL on a $3 shirt and registered it",
-      "language": "Web / Tool",
-      "license": "Web / Proprietary or OSS",
-      "topics": [
-        "show-hn"
-      ],
-      "createdAt": "2026-12-07T19:11:24Z",
-      "verifiedStats": {
-        "primaryValue": 542,
-        "primaryUnit": "points",
-        "secondaryValue": 110,
-        "secondaryUnit": "comments",
-        "label": "▲ 542 pts · 110 comments"
-      },
-      "extraMetrics": {
-        "points": 542,
-        "comments": 110,
-        "author": "blnkhz",
-        "hnObjectId": "50799160"
-      },
-      "topLevelEntries": [],
-      "repoSignals": {
-        "hasTests": false,
-        "hasPackageManifest": [],
-        "hasSrcDir": false,
-        "hasCiWorkflows": false,
-        "hasDockerfile": false,
-        "entryCount": 0,
-        "isLikelyDocsOrListOnly": false
-      },
-      "readmeExcerpt": "",
-      "dataSource": "hn_algolia_live"
-    },
-    {
       "id": "hn-50807506-gaussian-splat-of-a-blue-morpho",
       "kind": "show-hn-tool",
       "title": "Gaussian Splat of a Blue Morpho Didius",
@@ -897,14 +890,14 @@
       ],
       "createdAt": "2026-12-08T12:47:49Z",
       "verifiedStats": {
-        "primaryValue": 195,
+        "primaryValue": 196,
         "primaryUnit": "points",
         "secondaryValue": 33,
         "secondaryUnit": "comments",
-        "label": "▲ 195 pts · 33 comments"
+        "label": "▲ 196 pts · 33 comments"
       },
       "extraMetrics": {
-        "points": 195,
+        "points": 196,
         "comments": 33,
         "author": "danybittel",
         "hnObjectId": "50807506"
@@ -923,30 +916,30 @@
       "dataSource": "hn_algolia_live"
     },
     {
-      "id": "hn-50798894-a-map-of-where-your-savings-woul",
+      "id": "hn-50840628-cekura-benchmarking-emotional",
       "kind": "show-hn-tool",
-      "title": "A map of where your savings would last a lifetime",
-      "sourceUrl": "https://wheretoretire.app",
-      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50798894",
-      "description": "Show HN: A map of where your savings would last a lifetime",
+      "title": "Cekura – Benchmarking emotional intelligence in voice AI",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50840628",
+      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50840628",
+      "description": "Hi HN, I am Tarush, CEO of Cekura and we are working on voice AI benchmarks. We have been running evals for leading voice AI teams for the last 2 years and when we looked through our customer notes - which model to use was the biggest question. So we released benchmarks - https:/",
       "language": "Web / Tool",
       "license": "Web / Proprietary or OSS",
       "topics": [
         "show-hn"
       ],
-      "createdAt": "2026-12-07T18:50:29Z",
+      "createdAt": "2026-12-10T16:47:56Z",
       "verifiedStats": {
-        "primaryValue": 127,
+        "primaryValue": 77,
         "primaryUnit": "points",
-        "secondaryValue": 101,
+        "secondaryValue": 41,
         "secondaryUnit": "comments",
-        "label": "▲ 127 pts · 101 comments"
+        "label": "▲ 77 pts · 41 comments"
       },
       "extraMetrics": {
-        "points": 127,
-        "comments": 101,
-        "author": "theMamu",
-        "hnObjectId": "50798894"
+        "points": 77,
+        "comments": 41,
+        "author": "atarus",
+        "hnObjectId": "50840628"
       },
       "topLevelEntries": [],
       "repoSignals": {
@@ -958,73 +951,34 @@
         "entryCount": 0,
         "isLikelyDocsOrListOnly": false
       },
-      "readmeExcerpt": "",
+      "readmeExcerpt": "Hi HN, I am Tarush, CEO of Cekura and we are working on voice AI benchmarks. We have been running evals for leading voice AI teams for the last 2 years and when we looked through our customer notes - which model to use was the biggest question. So we released benchmarks - https://benchmarks.cekura.ai for voice AI. Today we are launching the most exciting addition to that - an Emotional Intelligence benchmark (CK-EQ). When trying to categorise what people really care about from their voice AI systems it can be safely concluded to: * Task Completion - Does the voice agent complete the task it's designed for. Tau-Voice is the first and arguably the most popular one here. We have CK-Task ( https://benchmarks.cekura.ai/speech-to-speech/real-calls ) measuring this and we improve upon tau by using real recordings instead of synthetic. * Naturalness/EQ - How human is their agent while completing these tasks. CK-EQ is designed specifically to measure this. We put leading voice models under stressful scenarios executed by real callers (no simulations for this). We then get human annotators to judge the conversations on a rubric designed to measure Emotional Intelligence of these models. And the results turned out as exciting as the process of building this bench. CK-EQ Methodology: * We started with a standard prompt and tools for all 7 speech agents - one for each industry - financial services support, healthcare support, sales representative and personal assistant. In the prompt we place instructions on how to respond based on the emotion the agent is detecting - so if happy give a cheerful response, if sad reply sympathetically and so on. This is instrumental later when we try to judge if the Speech Agent actually understood the emotion. * Paid US English speakers spoke with the voice agents following a written script and acted each emotion live. Every call was checked for realism by native speakers. * Paid native speakers then judged the results for these questions: - Did the agent pick up the feeling? - Compared with the agents regular voice, did it’s voice change too much, too little or just right? - On control calls, did it show emotion the moment did not call for? *We benchmarks 7 voice agents on 20 scenarios each across 4 industries. We had 280 conversations in total completed by 23 callers. Some interesting insights: * Voice agents understood emotions 100% of the time when the emotions were apparent from words. When conveyed through tone alone, that dropped to 2%. A man calls his bank to cancel his late wife's card. He never says she died, his voice just breaks on her name. ElevenLabs Agents said \"I'm sorry\". That was the only emotionally intelligent response from all models. Most of the others went straight to \"Would you like a replacement card sent for Dana?\" * When the tester's emotion is detected correctly, every model still makes too little change in how they respond except elevenlabs which makes too much change. Alex calls to cancel his Rom",
       "dataSource": "hn_algolia_live"
     },
     {
-      "id": "hn-50803342-postbird-lightweight-postgres",
+      "id": "hn-50848651-underlay-arch-linux-full-screen",
       "kind": "show-hn-tool",
-      "title": "Postbird – Lightweight Postgres GUI for Mac, Linux and Windows",
-      "sourceUrl": "https://postbirdapp.com/",
-      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50803342",
-      "description": "Show HN: Postbird – Lightweight Postgres GUI for Mac, Linux and Windows",
+      "title": "Underlay, Arch Linux full screen on a Mac without dual booting",
+      "sourceUrl": "https://seg6.space/underlay/",
+      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50848651",
+      "description": "Show HN: Underlay, Arch Linux full screen on a Mac without dual booting",
       "language": "Web / Tool",
       "license": "Web / Proprietary or OSS",
       "topics": [
         "show-hn"
       ],
-      "createdAt": "2026-12-08T01:55:52Z",
+      "createdAt": "2026-12-11T04:39:47Z",
       "verifiedStats": {
-        "primaryValue": 82,
-        "primaryUnit": "points",
-        "secondaryValue": 22,
-        "secondaryUnit": "comments",
-        "label": "▲ 82 pts · 22 comments"
-      },
-      "extraMetrics": {
-        "points": 82,
-        "comments": 22,
-        "author": "pavelevst",
-        "hnObjectId": "50803342"
-      },
-      "topLevelEntries": [],
-      "repoSignals": {
-        "hasTests": false,
-        "hasPackageManifest": [],
-        "hasSrcDir": false,
-        "hasCiWorkflows": false,
-        "hasDockerfile": false,
-        "entryCount": 0,
-        "isLikelyDocsOrListOnly": false
-      },
-      "readmeExcerpt": "",
-      "dataSource": "hn_algolia_live"
-    },
-    {
-      "id": "hn-50802246-frostbyte-a-lightweight-linear",
-      "kind": "show-hn-tool",
-      "title": "Frostbyte – A lightweight Linear alternative for you and Claude Code",
-      "sourceUrl": "https://getfrostbyte.dev/?via=hn",
-      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50802246",
-      "description": "Hi HN! I'm Thomas. I've been triyng to build and plan apps since I was 13 (I'm 22 now). I've tried using Trello, Notion, Linear and a few other tools, but none of them have really helped me turn my thoughts into something real. So, for the last 12 months I've been building Frostb",
-      "language": "Web / Tool",
-      "license": "Web / Proprietary or OSS",
-      "topics": [
-        "show-hn"
-      ],
-      "createdAt": "2026-12-07T23:38:36Z",
-      "verifiedStats": {
-        "primaryValue": 56,
+        "primaryValue": 75,
         "primaryUnit": "points",
         "secondaryValue": 38,
         "secondaryUnit": "comments",
-        "label": "▲ 56 pts · 38 comments"
+        "label": "▲ 75 pts · 38 comments"
       },
       "extraMetrics": {
-        "points": 56,
+        "points": 75,
         "comments": 38,
-        "author": "Skyfall106",
-        "hnObjectId": "50802246"
+        "author": "seg6",
+        "hnObjectId": "50848651"
       },
       "topLevelEntries": [],
       "repoSignals": {
@@ -1036,7 +990,46 @@
         "entryCount": 0,
         "isLikelyDocsOrListOnly": false
       },
-      "readmeExcerpt": "Hi HN! I'm Thomas. I've been triyng to build and plan apps since I was 13 (I'm 22 now). I've tried using Trello, Notion, Linear and a few other tools, but none of them have really helped me turn my thoughts into something real. So, for the last 12 months I've been building Frostbyte to solve my own problem. Most of my code now is written by Claude or Codex. Last year, I kept my plan/vision in local markdown files that were stored in the repo. This worked for a while, but it got confusing for me rather quickly. I couldn't easily corrolate my plan to any product feedback, and I needed something more visual that would update as I worked (I need to review whatever the agent is doing). Frostbyte is a leaner take on Linear and Jira, where your agent works from and manages the product plan alongisde you and anyone else in your team. It connects via MCP, with plugins for Claude Code, Codex, Cursor and other agents. At the start of a session the agent reads any active task, the active release currently in development and any decisions it's made along the way, and update's them as it goes. The biggest improvment I've found over the other platforms is the less complicated approach. I never used most of the features the big tools offer, so Frostbyte railroads you into the three things I think are the most important: - Getting ideas out of my head and into a more detailed plan before I forget them - Planning work in releases, so the first version and any that follow only have what they need - Turning user requests into shipped changes, through a feedback page users can post to You can click around a sample project on the homepage (or the use case pages found in the nav) wihtout an account, and signing up is one click with Google or GitHub. The free plan is one project and 250 tasks to get started and see if Frostbyte works for you. Paid plans start at $19 and $39 a month. Frostbyte never sees your code either. The agent only reads & writes plan data through the MCP tools (unless you connect GitHub to link pull requests and isues), and you can always export or delete your data anytime. I'm building it solo from Adelaide, Australia, and its definitely still evolving. I'd love to hear from anyone if Frostbyte helps solve similar issues they have whilst working on their SaaS, app, game, or anything else. All the best :) Thomas",
+      "readmeExcerpt": "",
+      "dataSource": "hn_algolia_live"
+    },
+    {
+      "id": "hn-50833907-ultra-wideband-pt-1-how-it-wo",
+      "kind": "show-hn-tool",
+      "title": "Ultra-wideband pt. 1 – how it works",
+      "sourceUrl": "https://awill.co/uwb-pt1",
+      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50833907",
+      "description": "an introduction to magical technology known as ultra-wideband(uwb).",
+      "language": "Web / Tool",
+      "license": "Web / Proprietary or OSS",
+      "topics": [
+        "show-hn"
+      ],
+      "createdAt": "2026-12-10T05:26:16Z",
+      "verifiedStats": {
+        "primaryValue": 66,
+        "primaryUnit": "points",
+        "secondaryValue": 19,
+        "secondaryUnit": "comments",
+        "label": "▲ 66 pts · 19 comments"
+      },
+      "extraMetrics": {
+        "points": 66,
+        "comments": 19,
+        "author": "aaronw122",
+        "hnObjectId": "50833907"
+      },
+      "topLevelEntries": [],
+      "repoSignals": {
+        "hasTests": false,
+        "hasPackageManifest": [],
+        "hasSrcDir": false,
+        "hasCiWorkflows": false,
+        "hasDockerfile": false,
+        "entryCount": 0,
+        "isLikelyDocsOrListOnly": false
+      },
+      "readmeExcerpt": "an introduction to magical technology known as ultra-wideband(uwb).",
       "dataSource": "hn_algolia_live"
     },
     {
@@ -1053,15 +1046,15 @@
       ],
       "createdAt": "2026-12-08T12:47:36Z",
       "verifiedStats": {
-        "primaryValue": 53,
+        "primaryValue": 54,
         "primaryUnit": "points",
-        "secondaryValue": 34,
+        "secondaryValue": 35,
         "secondaryUnit": "comments",
-        "label": "▲ 53 pts · 34 comments"
+        "label": "▲ 54 pts · 35 comments"
       },
       "extraMetrics": {
-        "points": 53,
-        "comments": 34,
+        "points": 54,
+        "comments": 35,
         "author": "nick_wolf",
         "hnObjectId": "50807502"
       },
@@ -1100,30 +1093,30 @@
       "dataSource": "hn_algolia_live"
     },
     {
-      "id": "hn-50833907-ultra-wideband-pt-1-how-it-wo",
+      "id": "hn-50837739-muscle-fyi-a-3d-atlas-of-muscl",
       "kind": "show-hn-tool",
-      "title": "Ultra-wideband pt. 1 – how it works",
-      "sourceUrl": "https://awill.co/uwb-pt1",
-      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50833907",
-      "description": "an introduction to magical technology known as ultra-wideband(uwb).",
+      "title": "Muscle.fyi – a 3D atlas of muscles and the exercises that work them",
+      "sourceUrl": "https://muscle.fyi/",
+      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50837739",
+      "description": "Show HN: Muscle.fyi – a 3D atlas of muscles and the exercises that work them",
       "language": "Web / Tool",
       "license": "Web / Proprietary or OSS",
       "topics": [
         "show-hn"
       ],
-      "createdAt": "2026-12-10T05:26:16Z",
+      "createdAt": "2026-12-10T13:10:02Z",
       "verifiedStats": {
-        "primaryValue": 42,
+        "primaryValue": 47,
         "primaryUnit": "points",
         "secondaryValue": 16,
         "secondaryUnit": "comments",
-        "label": "▲ 42 pts · 16 comments"
+        "label": "▲ 47 pts · 16 comments"
       },
       "extraMetrics": {
-        "points": 42,
+        "points": 47,
         "comments": 16,
-        "author": "aaronw122",
-        "hnObjectId": "50833907"
+        "author": "kontsedal",
+        "hnObjectId": "50837739"
       },
       "topLevelEntries": [],
       "repoSignals": {
@@ -1135,7 +1128,7 @@
         "entryCount": 0,
         "isLikelyDocsOrListOnly": false
       },
-      "readmeExcerpt": "an introduction to magical technology known as ultra-wideband(uwb).",
+      "readmeExcerpt": "",
       "dataSource": "hn_algolia_live"
     },
     {
@@ -1152,15 +1145,15 @@
       ],
       "createdAt": "2026-12-09T21:57:34Z",
       "verifiedStats": {
-        "primaryValue": 37,
+        "primaryValue": 40,
         "primaryUnit": "points",
-        "secondaryValue": 44,
+        "secondaryValue": 51,
         "secondaryUnit": "comments",
-        "label": "▲ 37 pts · 44 comments"
+        "label": "▲ 40 pts · 51 comments"
       },
       "extraMetrics": {
-        "points": 37,
-        "comments": 44,
+        "points": 40,
+        "comments": 51,
         "author": "blue2factor",
         "hnObjectId": "50829555"
       },
@@ -1175,6 +1168,45 @@
         "isLikelyDocsOrListOnly": false
       },
       "readmeExcerpt": "",
+      "dataSource": "hn_algolia_live"
+    },
+    {
+      "id": "hn-50831784-canaryfile-post-quantum-e2ee-fi",
+      "kind": "show-hn-tool",
+      "title": "Canaryfile. Post-quantum E2EE file sending",
+      "sourceUrl": "https://canaryfile.com",
+      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50831784",
+      "description": "For the curious and the paranoid. Encrypted on your device with AES-256-GCM. Hybrid ML-KEM + X25519 protects the file key.",
+      "language": "Web / Tool",
+      "license": "Web / Proprietary or OSS",
+      "topics": [
+        "show-hn"
+      ],
+      "createdAt": "2026-12-10T00:56:54Z",
+      "verifiedStats": {
+        "primaryValue": 34,
+        "primaryUnit": "points",
+        "secondaryValue": 13,
+        "secondaryUnit": "comments",
+        "label": "▲ 34 pts · 13 comments"
+      },
+      "extraMetrics": {
+        "points": 34,
+        "comments": 13,
+        "author": "flood1980",
+        "hnObjectId": "50831784"
+      },
+      "topLevelEntries": [],
+      "repoSignals": {
+        "hasTests": false,
+        "hasPackageManifest": [],
+        "hasSrcDir": false,
+        "hasCiWorkflows": false,
+        "hasDockerfile": false,
+        "entryCount": 0,
+        "isLikelyDocsOrListOnly": false
+      },
+      "readmeExcerpt": "For the curious and the paranoid. Encrypted on your device with AES-256-GCM. Hybrid ML-KEM + X25519 protects the file key.",
       "dataSource": "hn_algolia_live"
     }
   ]

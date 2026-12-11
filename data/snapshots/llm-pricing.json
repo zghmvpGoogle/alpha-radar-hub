@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": "1.0.0",
-    "fetchedAt": "2026-12-11T03:31:30.478Z",
+    "fetchedAt": "2026-12-11T12:33:44.332Z",
     "source": "BerriAI/litellm",
     "sourceUrl": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
     "sourceEtag": "W/1ef01a5fcb819c4c2a9937ff703e0f7ceec4ffdf49c9f6bcd9c7f4b305775fc9",

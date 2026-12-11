@@ -1,0 +1,135 @@
+{
+  "slug": "a100-40gb-vs-a100-80gb-cloud-pricing",
+  "title": "A100 40GB 与 A100 80GB 云端按需月账单和竞价显存对照",
+  "subtitle": "同代 A100 的 40GB 与 80GB：按需月成本比 1.85，80GB 竞价时租却低于 40GB",
+  "category": "gpu-vs-gpu",
+  "updatedAt": "2026-12-11",
+  "summary": "当前快照里，A100 40GB 最低按需时租是 0.48 USD/hr，按 730 小时计月成本 350.4 USD/mo；A100 80GB 最低按需时租是 0.89 USD/hr，月成本 649.7 USD/mo。派生月成本比为 1.85，两边每 GB 显存时租都是 0.01。40GB 最低竞价 0.46 USD/hr，相对按需节省 4.17%；80GB 最低竞价 0.23 USD/hr，低于 40GB 的竞价时租。显存需求停在 40GB 时优先小卡按需，只有权重放不下时才支付 1.85 倍月账单。",
+  "verdict": "分界线是显存够不够，以及任务能不能被抢占。A100 40GB 按需月成本 350.4 美元，80GB 为 649.7 美元，派生比为 1.85，但每 GB 时租同为 0.01 美元。可中断任务要单独看竞价：40GB 竞价 0.46 USD/hr，只比按需节省 4.17%；80GB 竞价 0.23 USD/hr，在这张快照里比 40GB 竞价更低。不能接受抢占的在线服务应留在按需档，分别是 0.48 USD/hr 与 0.89 USD/hr。",
+  "primaryProviders": [
+    "vastai",
+    "runpod"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "a100_40gb_ondemand_hourly",
+      "label": "A100 40GB 最低按需时租",
+      "value": 0.48,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-40gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_40gb_ondemand_monthly",
+      "label": "A100 40GB 按需月成本 (730h)",
+      "value": 350.4,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-40gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_ondemand_hourly",
+      "label": "A100 80GB 最低按需时租",
+      "value": 0.89,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_ondemand_monthly",
+      "label": "A100 80GB 按需月成本 (730h)",
+      "value": 649.7,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "a100_40gb_spot_hourly",
+      "label": "A100 40GB 最低竞价时租",
+      "value": 0.46,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-40gb-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_spot_hourly",
+      "label": "A100 80GB 最低竞价时租",
+      "value": 0.23,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "对比维度",
+      "A100 40GB",
+      "A100 80GB",
+      "差异与结论"
+    ],
+    "rows": [
+      [
+        "最低按需时租",
+        "0.48 USD/hr",
+        "0.89 USD/hr",
+        "派生月成本比为 1.85，不是简单的两倍"
+      ],
+      [
+        "按需月成本（730 小时）",
+        "350.4 USD/mo",
+        "649.7 USD/mo",
+        "满载一月分别为 350.4 与 649.7 美元"
+      ],
+      [
+        "最低竞价时租",
+        "0.46 USD/hr",
+        "0.23 USD/hr",
+        "40GB 竞价相对按需节省 4.17%，80GB 竞价更低"
+      ],
+      [
+        "显存与每 GB 时租",
+        "40GB，0.01 USD",
+        "80GB，0.01 USD",
+        "两边每 GB 时租同为 0.01，溢价来自容量"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "按 730 小时满载，对比单卡 A100 40GB 与单卡 A100 80GB 的最低按需月账单，并对照两侧竞价时租。",
+    "highlights": [
+      "按需全月：A100 40GB 为 350.4 USD/mo，A100 80GB 为 649.7 USD/mo，派生月成本比为 1.85。",
+      "单位显存：两边每 GB 时租都是 0.01，80GB 的额外支出主要换取容量，而不是更高的单位显存租金。",
+      "竞价档：40GB 最低竞价 0.46 USD/hr，相对按需节省 4.17%；80GB 最低竞价 0.23 USD/hr，适合可以断点续跑的任务。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "40GB 放得下就留在小卡按需",
+      "audience": "显存放得进 40GB 的微调与推理",
+      "reason": "A100 40GB 按需是 0.48 USD/hr，月成本 350.4 美元。80GB 按需月成本 649.7 美元，比为 1.85。权重和优化器状态已经放得下时，不必为双倍容量支付这张账单。",
+      "providerId": "vastai"
+    },
+    {
+      "title": "可中断任务先看 80GB 竞价",
+      "audience": "能断点续跑的训练与批处理",
+      "reason": "这张快照里 80GB 竞价是 0.23 USD/hr，低于 40GB 竞价 0.46 USD/hr。40GB 竞价相对自身按需只节省 4.17%。在线服务不能被抢占，应留在 0.48 与 0.89 USD/hr 的按需档。",
+      "providerId": "runpod"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "80GB 按需为什么不是 40GB 的两倍？",
+      "answer": "40GB 月成本是 350.4 美元，80GB 是 649.7 美元，工单给出的派生比是 1.85，不是 2。两边每 GB 时租都是 0.01 美元，多付的钱主要换成 80GB 容量。"
+    },
+    {
+      "question": "竞价里为什么 80GB 比 40GB 更便宜？",
+      "answer": "快照锁死的数字是 40GB 竞价 0.46 USD/hr、80GB 竞价 0.23 USD/hr。工单只给出 40GB 相对按需节省 4.17%。竞价可以被抢占，不能中断的服务仍应使用按需档 0.48 与 0.89 USD/hr。"
+    }
+  ]
+}

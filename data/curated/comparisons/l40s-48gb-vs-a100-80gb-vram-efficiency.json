@@ -1,0 +1,135 @@
+{
+  "slug": "l40s-48gb-vs-a100-80gb-vram-efficiency",
+  "title": "L40S 48GB 与 A100 80GB 云端推理时租和显存溢价对照",
+  "subtitle": "L40S 按需月成本 481.8 美元，A100 80GB 为 649.7 美元，派生月成本比 1.35",
+  "category": "gpu-vs-gpu",
+  "updatedAt": "2026-12-11",
+  "summary": "当前快照里，L40S 48GB 最低按需时租是 0.66 USD/hr，按 730 小时计月成本 481.8 USD/mo；A100 80GB 最低按需时租是 0.89 USD/hr，月成本 649.7 USD/mo。派生月成本比为 1.35，两边每 GB 显存时租都是 0.01。L40S 最低竞价 0.28 USD/hr，相对按需节省 57.58%；A100 80GB 最低竞价 0.23 USD/hr。48GB 放得下时不必为 80GB 支付 1.35 倍按需月账单，可中断推理再比较两侧竞价。",
+  "verdict": "分界线仍然是显存够不够。L40S 按需月成本 481.8 美元，A100 80GB 为 649.7 美元，约为前者的 1.35 倍，两边每 GB 时租同为 0.01 美元，多付的钱主要换成 80GB 容量。可中断任务看竞价：L40S 竞价 0.28 USD/hr，相对按需节省 57.58%；A100 80GB 竞价 0.23 USD/hr。不能接受抢占的在线推理应留在按需档，分别是 0.66 USD/hr 与 0.89 USD/hr。",
+  "primaryProviders": [
+    "vastai",
+    "runpod"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "l40s_ondemand_hourly",
+      "label": "L40S 最低按需时租",
+      "value": 0.66,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-l40s-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "l40s_ondemand_monthly",
+      "label": "L40S 按需月成本 (730h)",
+      "value": 481.8,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-l40s-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_ondemand_hourly",
+      "label": "A100 80GB 最低按需时租",
+      "value": 0.89,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_ondemand_monthly",
+      "label": "A100 80GB 按需月成本 (730h)",
+      "value": 649.7,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "l40s_spot_hourly",
+      "label": "L40S 最低竞价时租",
+      "value": 0.28,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-l40s-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_80gb_spot_hourly",
+      "label": "A100 80GB 最低竞价时租",
+      "value": 0.23,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-80gb-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "对比维度",
+      "L40S 48GB",
+      "A100 80GB",
+      "差异与结论"
+    ],
+    "rows": [
+      [
+        "最低按需时租",
+        "0.66 USD/hr",
+        "0.89 USD/hr",
+        "派生月成本比为 1.35，容量并不相同"
+      ],
+      [
+        "按需月成本（730 小时）",
+        "481.8 USD/mo",
+        "649.7 USD/mo",
+        "满载一月分别为 481.8 与 649.7 美元"
+      ],
+      [
+        "最低竞价时租",
+        "0.28 USD/hr",
+        "0.23 USD/hr",
+        "L40S 竞价相对按需节省 57.58%"
+      ],
+      [
+        "显存与每 GB 时租",
+        "48GB，0.01 USD",
+        "80GB，0.01 USD",
+        "两边每 GB 时租同为 0.01，溢价来自 80GB"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "按 730 小时满载，对比单卡 L40S 48GB 与单卡 A100 80GB 的最低按需月账单，并对照两侧最低竞价时租。",
+    "highlights": [
+      "按需全月：L40S 为 481.8 USD/mo，A100 80GB 为 649.7 USD/mo，派生月成本比为 1.35。",
+      "单位显存：两边每 GB 时租都是 0.01。这不是同显存对比，A100 的额外支出主要换取 80GB 容量。",
+      "竞价档：L40S 最低竞价 0.28 USD/hr，相对按需节省 57.58%；A100 80GB 最低竞价 0.23 USD/hr。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "48GB 够用就不要上 A100 80GB",
+      "audience": "上下文放得进 48GB 的推理服务",
+      "reason": "L40S 按需是 0.66 USD/hr，月成本 481.8 美元。A100 80GB 月成本 649.7 美元，比为 1.35。每 GB 时租同为 0.01 美元，多付的是容量而不是更便宜的单位显存。",
+      "providerId": "vastai"
+    },
+    {
+      "title": "可恢复的批处理优先看竞价",
+      "audience": "能断点续跑的离线推理",
+      "reason": "L40S 竞价 0.28 USD/hr，相对按需 0.66 USD/hr 节省 57.58%。A100 80GB 竞价是 0.23 USD/hr。在线服务不能被抢占，应留在 0.66 与 0.89 USD/hr 的按需档。",
+      "providerId": "runpod"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "L40S 和 A100 80GB 是同显存对比吗？",
+      "answer": "不是。工单把 sameVramComparison 标成 false：L40S 是 48GB，A100 是 80GB。派生月成本比 1.35，每 GB 时租却都是 0.01 美元。"
+    },
+    {
+      "question": "L40S 竞价到底省了多少？",
+      "answer": "工单给出的节省比例是 57.58%，对应最低竞价 0.28 USD/hr 和按需 0.66 USD/hr。A100 80GB 的最低竞价是 0.23 USD/hr。竞价可能被抢占，在线服务不要直接换成竞价档。"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "slug": "ritonchain-awesome-claude-trading-repo",
+  "kind": "github-repo",
+  "target": "RitOnchain/awesome-claude-trading",
+  "title": "RitOnchain/awesome-claude-trading 仓库防套壳预热审计",
+  "updatedAt": "2026-12-11",
+  "overallScore": 50,
+  "grade": "D",
+  "summary": "RitOnchain/awesome-claude-trading 的 GitHub API 审计时间是 2026-12-11T12:36:04.047Z：4288 Stars（日均 1395.95 Stars/天）、637 Forks、14 个开放 Issue，仓库年龄 3 天，最近推送 2026-12-09T10:21:23Z。主语言 Python，协议 NOASSERTION，顶层 25 项。hasCiWorkflow 为真，hasSourceDir、hasTests、hasBuildManifest、hasLicense、isDocsOnly 均为假。防套壳风险 6/10（watch-only），综合分 50（D）。仓库自述：Curated list of awesome Claude trading resources. 工单推荐供应商为 RunPod。同一次 GPU 快照挂上的锚点是 Vast.ai RTX 3090 on-demand 0.21 USD/hr (153.3 USD/mo)；Vast.ai RTX 3090 spot 0.21 USD/hr (153.3 USD/mo)；TensorDock RTX 3090 on-demand 0.22 USD/hr (160.6 USD/mo)。这些显卡价格不是该仓库的运行要求。",
+  "highlights": [
+    "防套壳风险 6/10（watch-only）：综合分 50，等级 D，主语言 Python，协议 NOASSERTION，顶层 25 项",
+    "GitHub API 实时快照：4288 Stars，日均 1395.95，Forks 637，开放 Issue 14，年龄 3 天",
+    "信号：hasCiWorkflow 为真，hasSourceDir、hasTests、hasBuildManifest、hasLicense、isDocsOnly 为假",
+    "可选 GPU 锚点：Vast.ai RTX 3090 按需与竞价均为 0.21 美元/时（153.3 美元/月）；TensorDock 按需 0.22 美元/时（160.6 美元/月）"
+  ],
+  "recommendedProviderId": "runpod",
+  "auditPayload": {
+    "repo": "RitOnchain/awesome-claude-trading",
+    "sourceUrl": "https://github.com/RitOnchain/awesome-claude-trading",
+    "description": "Curated list of awesome Claude trading resources.",
+    "auditedAt": "2026-12-11T12:36:04.047Z",
+    "overallScore": 50,
+    "wrapperRiskScore": 6,
+    "verdictTag": "watch-only",
+    "stats": {
+      "stars": 4288,
+      "forks": 637,
+      "openIssues": 14,
+      "ageDays": 3,
+      "starsPerDay": 1395.95,
+      "pushedAt": "2026-12-09T10:21:23Z"
+    },
+    "signals": {
+      "hasSourceDir": false,
+      "hasTests": false,
+      "hasBuildManifest": false,
+      "hasCiWorkflow": true,
+      "hasLicense": false,
+      "isDocsOnly": false,
+      "primaryLanguage": "Python",
+      "license": "NOASSERTION",
+      "topLevelFilesCount": 25,
+      "topLevelSample": [
+        ".claude",
+        ".github",
+        ".gitignore",
+        "CLAUDE.md",
+        "CONTRIBUTING.md",
+        "DISCLAIMER.md",
+        "LICENSE",
+        "README.ja.md",
+        "README.md",
+        "README.zh-CN.md",
+        "assets",
+        "backtesting",
+        "claude",
+        "code",
+        "foundations",
+        "glossary.md",
+        "interview-prep",
+        "ja",
+        "learn",
+        "learning-map"
+      ]
+    },
+    "gpuRecommendations": [
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.21,
+        "monthlyPriceUsd": 153.3,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.21,
+        "monthlyPriceUsd": 153.3,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "tensordock",
+        "providerName": "TensorDock",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.22,
+        "monthlyPriceUsd": 160.6,
+        "outboundUrl": "https://marketplace.tensordock.com/"
+      }
+    ]
+  },
+  "remediationTemplates": {
+    "sourceNotes": "顶层有 .github、code、backtesting、claude 与多份 README，但没有 src 目录、测试目录和构建清单。协议审计结果是 NOASSERTION。把它当课程目录，不要当可安装的交易引擎。",
+    "gpuAnchorNote": "工单推荐供应商为 RunPod。同一次快照中的最低 GPU 锚点是 Vast.ai RTX 3090 按需与竞价均为 0.21 美元/时（153.3 美元/月），TensorDock RTX 3090 按需为 0.22 美元/时（160.6 美元/月）。不要把这些价格写成该仓库的硬件要求。"
+  }
+}

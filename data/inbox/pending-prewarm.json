@@ -1,21 +1,23 @@
 {
   "meta": {
     "module": "module-6-prewarmed-audits",
-    "generatedAt": "2026-12-11T03:32:00.243Z",
+    "generatedAt": "2026-12-11T12:34:04.397Z",
     "date": "2026-12-11",
-    "radarSnapshotFetchedAt": "2026-12-10T12:33:58.596Z",
-    "totalCandidates": 41,
-    "pendingCount": 28,
-    "doneCount": 13,
+    "radarSnapshotFetchedAt": "2026-12-11T12:33:51.781Z",
+    "totalCandidates": 43,
+    "pendingCount": 29,
+    "doneCount": 15,
     "existingSlugs": [
       "alpha-radar-hub-seo-geo",
       "deepseek-com-seo-geo",
       "docs-anthropic-com-seo-geo",
       "getfrostbyte-dev-seo-geo",
       "ggml-org-llama-cpp-repo",
+      "hkuds-game-anything-repo",
       "larpcity-larp-repo",
       "mxhm11cr-wsm-repo",
       "openai-mcpfs-repo",
+      "openrouter-ai-seo-geo",
       "runpod-io-seo-geo",
       "sgl-project-sglang-repo",
       "tiann-idroid-repo",
@@ -58,40 +60,6 @@
   },
   "items": [
     {
-      "slug": "openrouter-ai-seo-geo",
-      "kind": "seo-geo",
-      "target": "https://openrouter.ai/",
-      "suggestedTitle": "OpenRouter 模型聚合网关 AI-SEO 与 GEO 预热体检",
-      "recommendedProviderId": "openrouter",
-      "source": "seed",
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/openrouter-ai-seo-geo.json",
-      "lockedFields": {
-        "slug": "openrouter-ai-seo-geo",
-        "kind": "seo-geo",
-        "target": "https://openrouter.ai/"
-      }
-    },
-    {
-      "slug": "hkuds-game-anything-repo",
-      "kind": "github-repo",
-      "target": "HKUDS/Game-Anything",
-      "suggestedTitle": "HKUDS/Game-Anything 高星开源项目防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "radar-candidates",
-      "radarCandidateId": "gh-hkuds-game-anything",
-      "stars": 5572,
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/hkuds-game-anything-repo.json",
-      "lockedFields": {
-        "slug": "hkuds-game-anything-repo",
-        "kind": "github-repo",
-        "target": "HKUDS/Game-Anything"
-      }
-    },
-    {
       "slug": "ritonchain-awesome-claude-trading-repo",
       "kind": "github-repo",
       "target": "RitOnchain/awesome-claude-trading",
@@ -99,7 +67,7 @@
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
       "radarCandidateId": "gh-ritonchain-awesome-claude-trading",
-      "stars": 4099,
+      "stars": 4288,
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/ritonchain-awesome-claude-trading-repo.json",
@@ -110,21 +78,39 @@
       }
     },
     {
-      "slug": "minimax-ai-mflashkv-repo",
+      "slug": "51bodila-all-uncensored-ai-repo",
       "kind": "github-repo",
-      "target": "MiniMax-AI/MFlashKV",
-      "suggestedTitle": "MiniMax-AI/MFlashKV 高星开源项目防套壳预热审计档案",
+      "target": "51bodila/all-uncensored-ai",
+      "suggestedTitle": "51bodila/all-uncensored-ai 高星开源项目防套壳预热审计档案",
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
-      "radarCandidateId": "gh-minimax-ai-mflashkv",
-      "stars": 2787,
+      "radarCandidateId": "gh-51bodila-all-uncensored-ai",
+      "stars": 3282,
       "status": "pending",
       "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/minimax-ai-mflashkv-repo.json",
+      "outputPath": "data/curated/prewarmed-audits/51bodila-all-uncensored-ai-repo.json",
       "lockedFields": {
-        "slug": "minimax-ai-mflashkv-repo",
+        "slug": "51bodila-all-uncensored-ai-repo",
         "kind": "github-repo",
-        "target": "MiniMax-AI/MFlashKV"
+        "target": "51bodila/all-uncensored-ai"
+      }
+    },
+    {
+      "slug": "51bodila-quant-trading-math-repo",
+      "kind": "github-repo",
+      "target": "51bodila/quant-trading-math",
+      "suggestedTitle": "51bodila/quant-trading-math 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-51bodila-quant-trading-math",
+      "stars": 3156,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/51bodila-quant-trading-math-repo.json",
+      "lockedFields": {
+        "slug": "51bodila-quant-trading-math-repo",
+        "kind": "github-repo",
+        "target": "51bodila/quant-trading-math"
       }
     },
     {
@@ -135,7 +121,7 @@
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
       "radarCandidateId": "gh-covex-code-covex-neuron",
-      "stars": 2621,
+      "stars": 3137,
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/covex-code-covex-neuron-repo.json",
@@ -146,6 +132,24 @@
       }
     },
     {
+      "slug": "minimax-ai-mflashkv-repo",
+      "kind": "github-repo",
+      "target": "MiniMax-AI/MFlashKV",
+      "suggestedTitle": "MiniMax-AI/MFlashKV 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-minimax-ai-mflashkv",
+      "stars": 2957,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/minimax-ai-mflashkv-repo.json",
+      "lockedFields": {
+        "slug": "minimax-ai-mflashkv-repo",
+        "kind": "github-repo",
+        "target": "MiniMax-AI/MFlashKV"
+      }
+    },
+    {
       "slug": "xikhar-pixelcore-repo",
       "kind": "github-repo",
       "target": "xikhar/pixelcore",
@@ -153,7 +157,7 @@
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
       "radarCandidateId": "gh-xikhar-pixelcore",
-      "stars": 2343,
+      "stars": 2499,
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/xikhar-pixelcore-repo.json",
@@ -171,7 +175,7 @@
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
       "radarCandidateId": "gh-sai2fast-zword",
-      "stars": 2000,
+      "stars": 2399,
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/sai2fast-zword-repo.json",
@@ -182,21 +186,57 @@
       }
     },
     {
-      "slug": "51bodila-quant-trading-math-repo",
+      "slug": "skuza-oss-vodka-repo",
       "kind": "github-repo",
-      "target": "51bodila/quant-trading-math",
-      "suggestedTitle": "51bodila/quant-trading-math 高星开源项目防套壳预热审计档案",
+      "target": "skuza-oss/vodka",
+      "suggestedTitle": "skuza-oss/vodka 高星开源项目防套壳预热审计档案",
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
-      "radarCandidateId": "gh-51bodila-quant-trading-math",
-      "stars": 1916,
+      "radarCandidateId": "gh-skuza-oss-vodka",
+      "stars": 2389,
       "status": "pending",
       "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/51bodila-quant-trading-math-repo.json",
+      "outputPath": "data/curated/prewarmed-audits/skuza-oss-vodka-repo.json",
       "lockedFields": {
-        "slug": "51bodila-quant-trading-math-repo",
+        "slug": "skuza-oss-vodka-repo",
         "kind": "github-repo",
-        "target": "51bodila/quant-trading-math"
+        "target": "skuza-oss/vodka"
+      }
+    },
+    {
+      "slug": "misakago-langcore-live2d-studio-repo",
+      "kind": "github-repo",
+      "target": "Misakago/langcore-live2d-studio",
+      "suggestedTitle": "Misakago/langcore-live2d-studio 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-misakago-langcore-live2d-studio",
+      "stars": 2355,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/misakago-langcore-live2d-studio-repo.json",
+      "lockedFields": {
+        "slug": "misakago-langcore-live2d-studio-repo",
+        "kind": "github-repo",
+        "target": "Misakago/langcore-live2d-studio"
+      }
+    },
+    {
+      "slug": "qwenlm-qwen-svg-repo",
+      "kind": "github-repo",
+      "target": "QwenLM/Qwen-SVG",
+      "suggestedTitle": "QwenLM/Qwen-SVG 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-qwenlm-qwen-svg",
+      "stars": 2251,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/qwenlm-qwen-svg-repo.json",
+      "lockedFields": {
+        "slug": "qwenlm-qwen-svg-repo",
+        "kind": "github-repo",
+        "target": "QwenLM/Qwen-SVG"
       }
     },
     {
@@ -207,7 +247,7 @@
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
       "radarCandidateId": "gh-qwinkletee-fastsh",
-      "stars": 1783,
+      "stars": 1948,
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/qwinkletee-fastsh-repo.json",
@@ -215,95 +255,6 @@
         "slug": "qwinkletee-fastsh-repo",
         "kind": "github-repo",
         "target": "QwinkleTee/fastsh"
-      }
-    },
-    {
-      "slug": "atomsprout-vphone-windows-repo",
-      "kind": "github-repo",
-      "target": "atomsprout/vphone-windows",
-      "suggestedTitle": "atomsprout/vphone-windows 高星开源项目防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "radar-candidates",
-      "radarCandidateId": "gh-atomsprout-vphone-windows",
-      "stars": 1701,
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/atomsprout-vphone-windows-repo.json",
-      "lockedFields": {
-        "slug": "atomsprout-vphone-windows-repo",
-        "kind": "github-repo",
-        "target": "atomsprout/vphone-windows"
-      }
-    },
-    {
-      "slug": "google-deepmind-formal-papers-repo",
-      "kind": "github-repo",
-      "target": "google-deepmind/formal-papers",
-      "suggestedTitle": "google-deepmind/formal-papers 高星开源项目防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "radar-candidates",
-      "radarCandidateId": "gh-google-deepmind-formal-papers",
-      "stars": 1499,
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/google-deepmind-formal-papers-repo.json",
-      "lockedFields": {
-        "slug": "google-deepmind-formal-papers-repo",
-        "kind": "github-repo",
-        "target": "google-deepmind/formal-papers"
-      }
-    },
-    {
-      "slug": "datawhalechina-how-agentic-repo",
-      "kind": "github-repo",
-      "target": "datawhalechina/how-agentic",
-      "suggestedTitle": "datawhalechina/how-agentic 高星开源项目防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "radar-candidates",
-      "radarCandidateId": "gh-datawhalechina-how-agentic",
-      "stars": 1450,
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/datawhalechina-how-agentic-repo.json",
-      "lockedFields": {
-        "slug": "datawhalechina-how-agentic-repo",
-        "kind": "github-repo",
-        "target": "datawhalechina/how-agentic"
-      }
-    },
-    {
-      "slug": "liebridunin1973-meshmuse-repo",
-      "kind": "github-repo",
-      "target": "liebridunin1973/meshmuse",
-      "suggestedTitle": "liebridunin1973/meshmuse 高星开源项目防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "radar-candidates",
-      "radarCandidateId": "gh-liebridunin1973-meshmuse",
-      "stars": 1424,
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/liebridunin1973-meshmuse-repo.json",
-      "lockedFields": {
-        "slug": "liebridunin1973-meshmuse-repo",
-        "kind": "github-repo",
-        "target": "liebridunin1973/meshmuse"
-      }
-    },
-    {
-      "slug": "defyallchallenges-com-seo-geo",
-      "kind": "seo-geo",
-      "target": "https://defyallchallenges.com/",
-      "suggestedTitle": "I found a dead Microsoft URL on a $3 shirt and r 官网 AI-SEO 与 GEO 预热体检",
-      "recommendedProviderId": "openrouter",
-      "source": "radar-candidates",
-      "radarCandidateId": "hn-50799160-i-found-a-dead-microsoft-url-on",
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/defyallchallenges-com-seo-geo.json",
-      "lockedFields": {
-        "slug": "defyallchallenges-com-seo-geo",
-        "kind": "seo-geo",
-        "target": "https://defyallchallenges.com/"
       }
     },
     {
@@ -324,55 +275,20 @@
       }
     },
     {
-      "slug": "wheretoretire-app-seo-geo",
+      "slug": "seg6-space-underlay-seo-geo",
       "kind": "seo-geo",
-      "target": "https://wheretoretire.app/",
-      "suggestedTitle": "A map of where your savings would last a lifetim 官网 AI-SEO 与 GEO 预热体检",
+      "target": "https://seg6.space/underlay/",
+      "suggestedTitle": "Underlay, Arch Linux full screen on a Mac withou 官网 AI-SEO 与 GEO 预热体检",
       "recommendedProviderId": "openrouter",
       "source": "radar-candidates",
-      "radarCandidateId": "hn-50798894-a-map-of-where-your-savings-woul",
+      "radarCandidateId": "hn-50848651-underlay-arch-linux-full-screen",
       "status": "pending",
       "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/wheretoretire-app-seo-geo.json",
+      "outputPath": "data/curated/prewarmed-audits/seg6-space-underlay-seo-geo.json",
       "lockedFields": {
-        "slug": "wheretoretire-app-seo-geo",
+        "slug": "seg6-space-underlay-seo-geo",
         "kind": "seo-geo",
-        "target": "https://wheretoretire.app/"
-      }
-    },
-    {
-      "slug": "postbirdapp-com-seo-geo",
-      "kind": "seo-geo",
-      "target": "https://postbirdapp.com/",
-      "suggestedTitle": "Postbird – Lightweight Postgres GUI for Mac, Lin 官网 AI-SEO 与 GEO 预热体检",
-      "recommendedProviderId": "openrouter",
-      "source": "radar-candidates",
-      "radarCandidateId": "hn-50803342-postbird-lightweight-postgres",
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/postbirdapp-com-seo-geo.json",
-      "lockedFields": {
-        "slug": "postbirdapp-com-seo-geo",
-        "kind": "seo-geo",
-        "target": "https://postbirdapp.com/"
-      }
-    },
-    {
-      "slug": "riseandignite-minimail-repo",
-      "kind": "github-repo",
-      "target": "riseandignite/minimail",
-      "suggestedTitle": "riseandignite/minimail 高星开源项目防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "radar-candidates",
-      "radarCandidateId": "hn-50807502-minimail-a-gmail-client-for-mu",
-      "stars": 53,
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/riseandignite-minimail-repo.json",
-      "lockedFields": {
-        "slug": "riseandignite-minimail-repo",
-        "kind": "github-repo",
-        "target": "riseandignite/minimail"
+        "target": "https://seg6.space/underlay/"
       }
     },
     {
@@ -393,6 +309,41 @@
       }
     },
     {
+      "slug": "riseandignite-minimail-repo",
+      "kind": "github-repo",
+      "target": "riseandignite/minimail",
+      "suggestedTitle": "riseandignite/minimail 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "hn-50807502-minimail-a-gmail-client-for-mu",
+      "stars": 54,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/riseandignite-minimail-repo.json",
+      "lockedFields": {
+        "slug": "riseandignite-minimail-repo",
+        "kind": "github-repo",
+        "target": "riseandignite/minimail"
+      }
+    },
+    {
+      "slug": "muscle-fyi-seo-geo",
+      "kind": "seo-geo",
+      "target": "https://muscle.fyi/",
+      "suggestedTitle": "Muscle.fyi – a 3D atlas of muscles and the exerc 官网 AI-SEO 与 GEO 预热体检",
+      "recommendedProviderId": "openrouter",
+      "source": "radar-candidates",
+      "radarCandidateId": "hn-50837739-muscle-fyi-a-3d-atlas-of-muscl",
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/muscle-fyi-seo-geo.json",
+      "lockedFields": {
+        "slug": "muscle-fyi-seo-geo",
+        "kind": "seo-geo",
+        "target": "https://muscle.fyi/"
+      }
+    },
+    {
       "slug": "nearauth-ai-continuous-authentication-seo-geo",
       "kind": "seo-geo",
       "target": "https://nearauth.ai/continuous-authentication/",
@@ -407,6 +358,107 @@
         "slug": "nearauth-ai-continuous-authentication-seo-geo",
         "kind": "seo-geo",
         "target": "https://nearauth.ai/continuous-authentication/"
+      }
+    },
+    {
+      "slug": "canaryfile-com-seo-geo",
+      "kind": "seo-geo",
+      "target": "https://canaryfile.com/",
+      "suggestedTitle": "Canaryfile. Post-quantum E2EE file sending 官网 AI-SEO 与 GEO 预热体检",
+      "recommendedProviderId": "openrouter",
+      "source": "radar-candidates",
+      "radarCandidateId": "hn-50831784-canaryfile-post-quantum-e2ee-fi",
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/canaryfile-com-seo-geo.json",
+      "lockedFields": {
+        "slug": "canaryfile-com-seo-geo",
+        "kind": "seo-geo",
+        "target": "https://canaryfile.com/"
+      }
+    },
+    {
+      "slug": "google-deepmind-formal-papers-repo",
+      "kind": "github-repo",
+      "target": "google-deepmind/formal-papers",
+      "suggestedTitle": "google-deepmind/formal-papers 开源黑马仓库防套壳预热审计档案",
+      "recommendedProviderId": "openrouter",
+      "source": "curated-radar",
+      "radarAnchor": {
+        "id": "gh-google-deepmind-formal-papers",
+        "wrapperRiskScore": 3,
+        "verdictTag": "hardcore-alpha",
+        "verifiedStats": {
+          "primaryValue": 1499,
+          "primaryUnit": "stars",
+          "secondaryValue": 258.4,
+          "secondaryUnit": "stars/day",
+          "label": "★ 1,499 · 258.4/day"
+        }
+      },
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/google-deepmind-formal-papers-repo.json",
+      "lockedFields": {
+        "slug": "google-deepmind-formal-papers-repo",
+        "kind": "github-repo",
+        "target": "google-deepmind/formal-papers"
+      }
+    },
+    {
+      "slug": "atomsprout-vphone-windows-repo",
+      "kind": "github-repo",
+      "target": "atomsprout/vphone-windows",
+      "suggestedTitle": "atomsprout/vphone-windows 开源黑马仓库防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "curated-radar",
+      "radarAnchor": {
+        "id": "gh-atomsprout-vphone-windows",
+        "wrapperRiskScore": 4,
+        "verdictTag": "practical-tool",
+        "verifiedStats": {
+          "primaryValue": 1701,
+          "primaryUnit": "stars",
+          "secondaryValue": 386.6,
+          "secondaryUnit": "stars/day",
+          "label": "★ 1,701 · 386.6/day"
+        }
+      },
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/atomsprout-vphone-windows-repo.json",
+      "lockedFields": {
+        "slug": "atomsprout-vphone-windows-repo",
+        "kind": "github-repo",
+        "target": "atomsprout/vphone-windows"
+      }
+    },
+    {
+      "slug": "liebridunin1973-meshmuse-repo",
+      "kind": "github-repo",
+      "target": "liebridunin1973/meshmuse",
+      "suggestedTitle": "liebridunin1973/meshmuse 开源黑马仓库防套壳预热审计档案",
+      "recommendedProviderId": "openrouter",
+      "source": "curated-radar",
+      "radarAnchor": {
+        "id": "gh-liebridunin1973-meshmuse",
+        "wrapperRiskScore": 8,
+        "verdictTag": "wrapper-warning",
+        "verifiedStats": {
+          "primaryValue": 1424,
+          "primaryUnit": "stars",
+          "secondaryValue": 406.9,
+          "secondaryUnit": "stars/day",
+          "label": "★ 1,424 · 406.9/day"
+        }
+      },
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/liebridunin1973-meshmuse-repo.json",
+      "lockedFields": {
+        "slug": "liebridunin1973-meshmuse-repo",
+        "kind": "github-repo",
+        "target": "liebridunin1973/meshmuse"
       }
     },
     {
