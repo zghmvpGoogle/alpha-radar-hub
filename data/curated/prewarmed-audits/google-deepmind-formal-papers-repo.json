@@ -1,0 +1,62 @@
+{
+  "slug": "google-deepmind-formal-papers-repo",
+  "kind": "github-repo",
+  "target": "google-deepmind/formal-papers",
+  "title": "google-deepmind/formal-papers Lean 形式化仓库预热审计",
+  "updatedAt": "2026-12-12",
+  "overallScore": 84,
+  "grade": "A",
+  "summary": "google-deepmind/formal-papers 在已发布雷达中为 1,499 Stars、日均 258.4 Stars，标签为 ★ 1,499 · 258.4/day。顶层 17 项含 lakefile.toml、PaperLib.lean、PaperLib/ 与 .github/，语言 Lean，协议 Apache-2.0。没有独立 tests 目录，防套壳风险记 3/10，结论 hardcore-alpha。适合作为可检查的形式化源码，而不是文档列表。",
+  "highlights": [
+    "防套壳风险 3/10（hardcore-alpha）：Lake 构建清单和 Lean 源码在，独立 tests 目录不在",
+    "雷达锁定数：1,499 Stars，日均 258.4，标签 ★ 1,499 · 258.4/day",
+    "顶层 17 项含 lakefile.toml、lake-manifest.json、lean-toolchain、PaperLib/ 与 formalization.yaml"
+  ],
+  "recommendedProviderId": "openrouter",
+  "auditPayload": {
+    "repo": "google-deepmind/formal-papers",
+    "sourceUrl": "https://github.com/google-deepmind/formal-papers",
+    "overallScore": 84,
+    "wrapperRiskScore": 3,
+    "verdictTag": "hardcore-alpha",
+    "stats": {
+      "stars": 1499,
+      "starsPerDay": 258.4,
+      "label": "★ 1,499 · 258.4/day"
+    },
+    "signals": {
+      "hasSourceDir": false,
+      "hasTests": false,
+      "hasBuildManifest": true,
+      "hasCiWorkflow": true,
+      "hasDockerfile": false,
+      "isDocsOnly": false,
+      "primaryLanguage": "Lean",
+      "license": "Apache-2.0",
+      "topLevelFilesCount": 17,
+      "topLevelSample": [
+        "lakefile.toml",
+        "lake-manifest.json",
+        "lean-toolchain",
+        "PaperLib.lean",
+        "PaperLib/",
+        "formalization.yaml",
+        "annotations/",
+        "scripts/",
+        ".github/"
+      ]
+    }
+  },
+  "remediationTemplates": {
+    "buildHint": "Use the Lake manifest already in the repo: lakefile.toml, lake-manifest.json, and lean-toolchain. Do not expect a top-level tests directory.",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "formal-papers",
+      "codeRepository": "https://github.com/google-deepmind/formal-papers",
+      "programmingLanguage": "Lean",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "description": "Lean 4 formalizations of mathematics and computer science papers, with the shared PaperLib library."
+    }
+  }
+}

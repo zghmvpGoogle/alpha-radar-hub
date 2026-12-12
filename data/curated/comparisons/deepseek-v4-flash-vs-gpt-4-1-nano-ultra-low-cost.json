@@ -1,0 +1,89 @@
+{
+  "slug": "deepseek-v4-flash-vs-gpt-4-1-nano-ultra-low-cost",
+  "title": "DeepSeek V4 Flash 与 GPT-4.1 nano 超低价批处理账单",
+  "subtitle": "每天 20 万次、1000 进 300 出、20% 缓存命中的批量 API 成本对照",
+  "category": "llm-vs-llm",
+  "updatedAt": "2026-12-12",
+  "summary": "快照单价：经 OpenRouter 的 DeepSeek V4 Flash 输入 0.09 USD/1M、输出 0.18 USD/1M；GPT-4.1 nano 输入 0.1 USD/1M、输出 0.4 USD/1M。工单场景为每天 200,000 次请求、1000 输入与 300 输出 token、20% 缓存命中。派生月账单是 V4 Flash 777.6 美元、nano 1230 美元，Flash 相对节省 36.78%。两边都在超低价区间，输出单价差距比输入更大。",
+  "verdict": "批量分类、抽取和短摘要先走 DeepSeek V4 Flash。同一天 20 万次的派生月账单是 777.6 美元，GPT-4.1 nano 是 1230 美元，节省 36.78%。输入只差 0.09 对 0.1，输出是 0.18 对 0.4。若调用必须留在 OpenAI 账号或额度合同里，再接受 nano 的 1230 美元，而不是把整条批处理默认放在更贵的输出价上。",
+  "primaryProviders": ["openrouter", "openai"],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_v4_flash_input_1m",
+      "label": "DeepSeek V4 Flash (OpenRouter) 输入单价",
+      "value": 0.09,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "openrouter-deepseek-v4-flash",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_v4_flash_output_1m",
+      "label": "DeepSeek V4 Flash (OpenRouter) 输出单价",
+      "value": 0.18,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "openrouter-deepseek-v4-flash",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gpt41_nano_input_1m",
+      "label": "GPT-4.1 nano 输入单价",
+      "value": 0.1,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1-nano",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt41_nano_output_1m",
+      "label": "GPT-4.1 nano 输出单价",
+      "value": 0.4,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1-nano",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "DeepSeek V4 Flash", "GPT-4.1 nano", "差异与结论"],
+    "rows": [
+      ["输入单价", "0.09 USD/1M", "0.1 USD/1M", "列表输入接近，Flash 略低"],
+      ["输出单价", "0.18 USD/1M", "0.4 USD/1M", "nano 输出单价更高，短回答也会累积"],
+      ["场景月账单", "777.6 USD/mo", "1230 USD/mo", "每天 20 万次、20% 缓存命中下 Flash 省 36.78%"],
+      ["场景形状", "1000 进 / 300 出", "1000 进 / 300 出", "批处理形状，差价来自列表价"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "每天 200,000 次请求，1000 输入 token 与 300 输出 token，20% 缓存命中，对照两条超低价列表单价的派生月账单。",
+    "highlights": [
+      "DeepSeek V4 Flash 在该场景的派生月账单是 777.6 美元，输入 0.09 USD/1M，输出 0.18 USD/1M。",
+      "GPT-4.1 nano 的派生月账单是 1230 美元，输入 0.1 USD/1M，输出 0.4 USD/1M。",
+      "同一形状下 Flash 相对节省 36.78%，输出 0.18 对 0.4 是主要价差。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "批量短任务默认走 V4 Flash",
+      "audience": "分类抽取与离线批处理",
+      "reason": "每天 200,000 次、1000 进 300 出、20% 缓存命中的派生月账单是 777.6 美元。相对 nano 的 1230 美元节省 36.78%，适合作为超低价通道的默认路由。",
+      "providerId": "openrouter"
+    },
+    {
+      "title": "必须留在 OpenAI 时再用 nano",
+      "audience": "合同或 SDK 锁定 OpenAI 的团队",
+      "reason": "nano 输入 0.1 USD/1M、输出 0.4 USD/1M，本场景月账单 1230 美元。它仍在超低价区间，但输出比 Flash 的 0.18 更贵，只应在路由不能出 OpenAI 时使用。",
+      "providerId": "openai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "输入几乎一样，为什么还能省 36.78%？",
+      "answer": "输入是 0.09 对 0.1，差距很小。输出是 0.18 对 0.4。场景里每次有 300 个输出 token，每天 20 万次之后，输出价差把月账单拉开到 777.6 对 1230 美元。"
+    },
+    {
+      "question": "20% 缓存命中升高后，nano 会不会反超？",
+      "answer": "缓存只影响输入。输出仍按 0.18 与 0.4 计，而本场景输出并不短。缓存命中升高会缩小输入侧的微小差距，不会单独把 1230 美元打到 777.6 美元以下。"
+    }
+  ]
+}

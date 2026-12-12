@@ -1,12 +1,12 @@
 {
   "meta": {
     "module": "module-6-prewarmed-audits",
-    "generatedAt": "2026-12-11T12:34:04.397Z",
-    "date": "2026-12-11",
+    "generatedAt": "2026-12-12T02:04:08.115Z",
+    "date": "2026-12-12",
     "radarSnapshotFetchedAt": "2026-12-11T12:33:51.781Z",
-    "totalCandidates": 43,
-    "pendingCount": 29,
-    "doneCount": 15,
+    "totalCandidates": 35,
+    "pendingCount": 21,
+    "doneCount": 16,
     "existingSlugs": [
       "alpha-radar-hub-seo-geo",
       "deepseek-com-seo-geo",
@@ -18,6 +18,7 @@
       "mxhm11cr-wsm-repo",
       "openai-mcpfs-repo",
       "openrouter-ai-seo-geo",
+      "ritonchain-awesome-claude-trading-repo",
       "runpod-io-seo-geo",
       "sgl-project-sglang-repo",
       "tiann-idroid-repo",
@@ -59,24 +60,6 @@
     ]
   },
   "items": [
-    {
-      "slug": "ritonchain-awesome-claude-trading-repo",
-      "kind": "github-repo",
-      "target": "RitOnchain/awesome-claude-trading",
-      "suggestedTitle": "RitOnchain/awesome-claude-trading 高星开源项目防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "radar-candidates",
-      "radarCandidateId": "gh-ritonchain-awesome-claude-trading",
-      "stars": 4288,
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/ritonchain-awesome-claude-trading-repo.json",
-      "lockedFields": {
-        "slug": "ritonchain-awesome-claude-trading-repo",
-        "kind": "github-repo",
-        "target": "RitOnchain/awesome-claude-trading"
-      }
-    },
     {
       "slug": "51bodila-all-uncensored-ai-repo",
       "kind": "github-repo",
@@ -487,190 +470,6 @@
         "slug": "minimax-ai-minimax-m4-repo",
         "kind": "github-repo",
         "target": "MiniMax-AI/MiniMax-M4"
-      }
-    },
-    {
-      "slug": "wrong-nebula-forma-repo",
-      "kind": "github-repo",
-      "target": "wrong-nebula/forma",
-      "suggestedTitle": "wrong-nebula/forma 开源黑马仓库防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "curated-radar",
-      "radarAnchor": {
-        "id": "gh-wrong-nebula-forma",
-        "wrapperRiskScore": 1,
-        "verdictTag": "hardcore-alpha",
-        "verifiedStats": {
-          "primaryValue": 11818,
-          "primaryUnit": "stars",
-          "secondaryValue": 2569.1,
-          "secondaryUnit": "stars/day",
-          "label": "★ 11,818 · 2569.1/day"
-        }
-      },
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/wrong-nebula-forma-repo.json",
-      "lockedFields": {
-        "slug": "wrong-nebula-forma-repo",
-        "kind": "github-repo",
-        "target": "wrong-nebula/forma"
-      }
-    },
-    {
-      "slug": "weavon-weavon-repo",
-      "kind": "github-repo",
-      "target": "weavon/weavon",
-      "suggestedTitle": "weavon/weavon 开源黑马仓库防套壳预热审计档案",
-      "recommendedProviderId": "digitalocean",
-      "source": "curated-radar",
-      "radarAnchor": {
-        "id": "hn-50762625-weavon-99-93-pandoc-in-9-3-mb",
-        "wrapperRiskScore": 1,
-        "verdictTag": "hardcore-alpha",
-        "verifiedStats": {
-          "primaryValue": 348,
-          "primaryUnit": "points",
-          "secondaryValue": 168,
-          "secondaryUnit": "comments",
-          "label": "▲ 348 pts · 168 comments"
-        }
-      },
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/weavon-weavon-repo.json",
-      "lockedFields": {
-        "slug": "weavon-weavon-repo",
-        "kind": "github-repo",
-        "target": "weavon/weavon"
-      }
-    },
-    {
-      "slug": "luka0x12-lyra-repo",
-      "kind": "github-repo",
-      "target": "luka0x12/Lyra",
-      "suggestedTitle": "luka0x12/Lyra 开源黑马仓库防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "curated-radar",
-      "radarAnchor": {
-        "id": "gh-luka0x12-lyra",
-        "wrapperRiskScore": 2,
-        "verdictTag": "hardcore-alpha",
-        "verifiedStats": {
-          "primaryValue": 1752,
-          "primaryUnit": "stars",
-          "secondaryValue": 389.3,
-          "secondaryUnit": "stars/day",
-          "label": "★ 1,752 · 389.3/day"
-        }
-      },
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/luka0x12-lyra-repo.json",
-      "lockedFields": {
-        "slug": "luka0x12-lyra-repo",
-        "kind": "github-repo",
-        "target": "luka0x12/Lyra"
-      }
-    },
-    {
-      "slug": "seearms-keystone-repo",
-      "kind": "github-repo",
-      "target": "seeARMS/keystone",
-      "suggestedTitle": "seeARMS/keystone 开源黑马仓库防套壳预热审计档案",
-      "recommendedProviderId": "vastai",
-      "source": "curated-radar",
-      "radarAnchor": {
-        "id": "gh-seearms-keystone",
-        "wrapperRiskScore": 3,
-        "verdictTag": "practical-tool",
-        "verifiedStats": {
-          "primaryValue": 1232,
-          "primaryUnit": "stars",
-          "secondaryValue": 224,
-          "secondaryUnit": "stars/day",
-          "label": "★ 1,232 · 224/day"
-        }
-      },
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/seearms-keystone-repo.json",
-      "lockedFields": {
-        "slug": "seearms-keystone-repo",
-        "kind": "github-repo",
-        "target": "seeARMS/keystone"
-      }
-    },
-    {
-      "slug": "offlaneai-com-seo-geo",
-      "kind": "seo-geo",
-      "target": "https://offlaneai.com/",
-      "suggestedTitle": "OfflaneAI — 基于 WebGPU 的 50 款纯浏览器离线免费 AI 多媒体工具箱 官网 AI-SEO 与 GEO 预热体检",
-      "recommendedProviderId": "appsumo",
-      "source": "curated-radar",
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/offlaneai-com-seo-geo.json",
-      "lockedFields": {
-        "slug": "offlaneai-com-seo-geo",
-        "kind": "seo-geo",
-        "target": "https://offlaneai.com/"
-      }
-    },
-    {
-      "slug": "ibelick-skills-repo",
-      "kind": "github-repo",
-      "target": "ibelick/skills",
-      "suggestedTitle": "ibelick/skills 开源黑马仓库防套壳预热审计档案",
-      "recommendedProviderId": "anthropic",
-      "source": "curated-radar",
-      "radarAnchor": {
-        "id": "gh-ibelick-skills",
-        "wrapperRiskScore": 6,
-        "verdictTag": "watch-only",
-        "verifiedStats": {
-          "primaryValue": 2094,
-          "primaryUnit": "stars",
-          "secondaryValue": 299.1,
-          "secondaryUnit": "stars/day",
-          "label": "★ 2,094 · 299.1/day"
-        }
-      },
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/ibelick-skills-repo.json",
-      "lockedFields": {
-        "slug": "ibelick-skills-repo",
-        "kind": "github-repo",
-        "target": "ibelick/skills"
-      }
-    },
-    {
-      "slug": "okimesem1983-blender-ai-mcp-addon-repo",
-      "kind": "github-repo",
-      "target": "okimesem1983/blender-ai-mcp-addon",
-      "suggestedTitle": "okimesem1983/blender-ai-mcp-addon 开源黑马仓库防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "curated-radar",
-      "radarAnchor": {
-        "id": "gh-okimesem1983-blender-ai-mcp-addon",
-        "wrapperRiskScore": 9,
-        "verdictTag": "wrapper-warning",
-        "verifiedStats": {
-          "primaryValue": 1580,
-          "primaryUnit": "stars",
-          "secondaryValue": 585.2,
-          "secondaryUnit": "stars/day",
-          "label": "★ 1,580 · 585.2/day"
-        }
-      },
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/okimesem1983-blender-ai-mcp-addon-repo.json",
-      "lockedFields": {
-        "slug": "okimesem1983-blender-ai-mcp-addon-repo",
-        "kind": "github-repo",
-        "target": "okimesem1983/blender-ai-mcp-addon"
       }
     }
   ]

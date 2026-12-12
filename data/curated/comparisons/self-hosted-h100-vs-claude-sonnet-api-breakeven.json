@@ -1,0 +1,89 @@
+{
+  "slug": "self-hosted-h100-vs-claude-sonnet-api-breakeven",
+  "title": "单卡 H100 80GB 私有化与 Claude Sonnet 4.6 回本线",
+  "subtitle": "用 1854.2 美元月租对照输入 3、输出 15 的 API，看 70B 自建何时更便宜",
+  "category": "self-host-vs-api",
+  "updatedAt": "2026-12-12",
+  "summary": "快照里 1 张 H100 80GB 按需时租 2.54 USD/hr，730 小时月成本 1854.2 USD/mo。Claude Sonnet 4.6 输入 3 USD/1M、输出 15 USD/1M，工单混合单价为 6。派生测算按 1 卡、70B 标签、68GB 显存需求、8 并发：月回本阈值 309.03 百万 token，日回本阈值 10.3 百万 token。自建模型是 70B 档，API 是 Sonnet 4.6，两边不是同一个权重。",
+  "verdict": "月用量超过 309.03 百万 token（大约每天 10.3 百万 token）时，单卡 H100 的 1854.2 美元月租才低于按混合单价 6 计算的 Sonnet 账单。低于这条线，继续调用 Claude Sonnet 4.6，输入 3、输出 15。68GB 显存需求说明这张 80GB 卡是按 70B 服务来估的，不能把回本线理解成已经复现了 Sonnet 的质量。",
+  "primaryProviders": ["vastai", "anthropic"],
+  "verifiedMetrics": [
+    {
+      "key": "h100_monthly",
+      "label": "1× H100 80GB 按需月成本",
+      "value": 1854.2,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-h100-80gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "h100_hourly",
+      "label": "1× H100 80GB 按需时租",
+      "value": 2.54,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-h100-80gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "claude_sonnet_input_1m",
+      "label": "Claude Sonnet 4.6 输入单价",
+      "value": 3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_sonnet_output_1m",
+      "label": "Claude Sonnet 4.6 输出单价",
+      "value": 15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "1× H100 80GB 自建", "Claude Sonnet 4.6", "差异与结论"],
+    "rows": [
+      ["按需价格", "2.54 USD/hr，1854.2 USD/mo", "输入 3，输出 15 USD/1M", "自建是月租，API 按 token 计"],
+      ["工单负载", "70B 标签，68GB，8 并发，1 卡", "混合单价 6 USD/1M", "质量并不等价，只比较这组成本"],
+      ["回本阈值", "月 309.03 百万 token", "日 10.3 百万 token", "超过这条线，1854.2 美元月租才低于 API"],
+      ["显存边界", "需求 68GB，卡为 80GB", "无显存占用", "放不进 68GB 的权重不要套用这张表"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "1 张 H100 80GB 按 730 小时满载，月租 1854.2 美元，对照 Sonnet 4.6 混合单价 6 美元每百万 token 的回本用量。",
+    "highlights": [
+      "GPU 侧锁定价是 2.54 USD/hr 与 1854.2 USD/mo，派生测算为 1 卡、68GB、8 并发、70B 标签。",
+      "API 侧输入 3 USD/1M、输出 15 USD/1M，工单混合单价为 6。",
+      "回本线是每月 309.03 百万 token，约每天 10.3 百万 token。低于这条线继续用 API。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "日用量过 10.3 百万再租 H100",
+      "audience": "能把 70B 稳定放进 68GB 的团队",
+      "reason": "月租 1854.2 美元对应每月 309.03 百万 token。并发吃得到 8 路、卡不空转时，自建才低于混合单价 6 的 Sonnet 账单。",
+      "providerId": "vastai"
+    },
+    {
+      "title": "量不足就继续调 Sonnet",
+      "audience": "日用量低于 10.3 百万 token",
+      "reason": "Sonnet 4.6 输入 3 USD/1M、输出 15 USD/1M。达不到日阈值时，1854.2 美元月租加运维更贵，API 仍是更低的现金支出。",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "自建 70B 和 Sonnet 4.6 是同一个模型吗？",
+      "answer": "不是。工单把 70B、68GB、8 并发的单卡 H100 成本，去对照 Sonnet 4.6 的混合单价 6。回本只说明账单交叉点，不说明两边回答质量相同。"
+    },
+    {
+      "question": "H100 按需时租为什么按 2.54 美元算？",
+      "answer": "本页锁死的是快照 vastai-h100-80gb-on-demand 的 hourlyPriceUsd 2.54 与 monthlyPriceUsd 1854.2。回本阈值 309.03 与 10.3 都建立在这组月租上。"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "slug": "deepseek-chat-vs-gemini-2-5-flash-50k-daily-req-bill",
+  "lang": "en",
+  "title": "DeepSeek V3 vs Gemini 2.5 Flash at 50,000 Requests per Day",
+  "subtitle": "A 35% cache model of 2,000 input and 600 output tokens, with the locked monthly bills side by side",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "summary": "At 50,000 requests per day with 2,000 input tokens, 600 output tokens, and a 35% prompt cache hit, DeepSeek V3 (Chat) is $953.40/mo and Gemini 2.5 Flash is $2,866.50/mo. The locked savings figure is 66.74%. List rates are $0.28/1M input and $0.42/1M output on DeepSeek V3 versus $0.30/1M input and $2.50/1M output on Gemini 2.5 Flash. Flash is slightly cheaper on input and much more expensive on output.",
+  "verdict": "For this 50,000-request lane, price the text path on DeepSeek V3 at $953.40/mo. Gemini 2.5 Flash lands at $2,866.50/mo, 66.74% higher on the locked scenario. The input gap is small ($0.30 vs $0.28 per million), so the bill splits on output: $2.50/1M versus $0.42/1M across 600-token answers. Keep Flash for calls that already depend on Gemini-specific behavior, not for the whole 50k/day volume.",
+  "takeaways": [
+    "The locked scenario is 50,000 requests/day, 2,000 input tokens, 600 output tokens, and a 35% cache hit.",
+    "DeepSeek V3 bills $953.40/mo at $0.28/1M input and $0.42/1M output. Gemini 2.5 Flash bills $2,866.50/mo at $0.30/1M and $2.50/1M.",
+    "Savings versus Flash are 66.74% on this shape because output, not the small input gap, carries the invoice."
+  ],
+  "primaryProviders": ["deepseek", "google"],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_chat_input_1m",
+      "label": "DeepSeek V3 (Chat) Input Rate",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_chat_output_1m",
+      "label": "DeepSeek V3 (Chat) Output Rate",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gemini_2_5_flash_input_1m",
+      "label": "Gemini 2.5 Flash Input Rate",
+      "value": 0.3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gemini_2_5_flash_output_1m",
+      "label": "Gemini 2.5 Flash Output Rate",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["Metric", "DeepSeek V3 (Chat)", "Gemini 2.5 Flash", "Cost Delta"],
+    "rows": [
+      ["Input Token Price", "$0.28 / 1M", "$0.30 / 1M", "Flash list input is only slightly above DeepSeek V3"],
+      ["Output Token Price", "$0.42 / 1M", "$2.50 / 1M", "Flash output is the expensive side of this lane"],
+      ["Monthly Bill at 50K req/day", "$953.40 / mo", "$2,866.50 / mo", "DeepSeek V3 saves 66.74% on the locked scenario"],
+      ["Prompt Shape", "2,000 in / 600 out", "2,000 in / 600 out", "35% cache hit applies to both monthly figures"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "50,000 requests per day, 2,000 input tokens and 600 output tokens, 35% prompt cache hit, using the work-order monthly totals.",
+    "highlights": [
+      "DeepSeek V3 list rates are $0.28/1M input and $0.42/1M output, and the locked monthly total is $953.40.",
+      "Gemini 2.5 Flash list rates are $0.30/1M input and $2.50/1M output, and the locked monthly total is $2,866.50.",
+      "The work order records 66.74% savings for DeepSeek V3 on this exact 50,000-request shape."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Route the 50k text lane to DeepSeek V3",
+      "audience": "Teams running support and extraction at 50k/day",
+      "reason": "The locked bill is $953.40/mo at $0.28/1M input and $0.42/1M output. That is 66.74% under the Flash total for the same 2,000/600 shape with a 35% cache hit.",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "Keep Flash on Gemini-specific calls",
+      "audience": "Products that already depend on Gemini behavior",
+      "reason": "Flash at $0.30/1M input and $2.50/1M output becomes $2,866.50/mo if it carries the whole lane. Limit it to calls that need that model, and leave the rest on the $953.40 path.",
+      "providerId": "google"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why is Flash more expensive when its input rate is close?",
+      "answer": "Input is $0.30 versus $0.28 per million. Output is $2.50 versus $0.42, and each request writes 600 output tokens. The locked totals are $2,866.50 and $953.40, so the output rate decides the month."
+    },
+    {
+      "question": "Does a different cache hit keep the 66.74% gap?",
+      "answer": "66.74% belongs to the 35% cache hit in the work order. Cache changes input billing only. Output stays at $0.42/1M and $2.50/1M, so recompute input before reusing either monthly total."
+    }
+  ]
+}

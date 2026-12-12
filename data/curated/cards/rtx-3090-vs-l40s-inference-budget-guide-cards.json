@@ -1,0 +1,115 @@
+{
+  "slug": "rtx-3090-vs-l40s-inference-budget-guide-cards",
+  "date": "2026-12-07",
+  "title": "RTX 3090 与 L40S 48GB 推理预算 3:4 视觉套卡",
+  "subtitle": "3090 月成本 153.3 美元，L40S 约为它的 2.33 倍。",
+  "theme": "cyber-emerald",
+  "sourceRefs": {
+    "comparisonSlugs": ["rtx-3090-vs-l40s-inference-budget-guide"],
+    "radarIds": []
+  },
+  "slides": [
+    {
+      "slideNumber": 1,
+      "kind": "cover",
+      "kicker": "ALPHA RADAR HUB · BUDGET",
+      "headline": "L40S 按需月账单约为 3090 的 2.33 倍",
+      "subheadline": "0.21 对 0.49 USD/hr，24GB 对 48GB",
+      "bullets": [
+        "RTX 3090 最低按需 0.21 USD/hr，730 小时月成本 153.3 USD/mo",
+        "L40S 最低按需 0.49 USD/hr，730 小时月成本 357.7 USD/mo",
+        "月成本约为 3090 的 2.33 倍，每 GB 时租同为 0.01 USD"
+      ],
+      "footerNote": "快照 · 2026-12-07"
+    },
+    {
+      "slideNumber": 2,
+      "kind": "metric-battle",
+      "kicker": "SLIDE 02 · 预算对照",
+      "headline": "按需、月账单、竞价一次对齐",
+      "subheadline": "左列 RTX 3090 · 右列 L40S",
+      "metricRows": [
+        {
+          "label": "最低按需时租",
+          "leftValue": "3090 0.21 USD/hr",
+          "rightValue": "L40S 0.49 USD/hr",
+          "highlight": "约 2.33 倍"
+        },
+        {
+          "label": "按需月成本",
+          "leftValue": "153.3 USD/mo",
+          "rightValue": "357.7 USD/mo",
+          "highlight": "满载一月"
+        },
+        {
+          "label": "最低竞价时租",
+          "leftValue": "3090 0.21 USD/hr",
+          "rightValue": "L40S 0.45 USD/hr",
+          "highlight": "3090 节省为 0"
+        },
+        {
+          "label": "每 GB 时租",
+          "leftValue": "0.01 USD",
+          "rightValue": "0.01 USD",
+          "highlight": "单价相同"
+        }
+      ],
+      "footerNote": "来源 vastai 快照"
+    },
+    {
+      "slideNumber": 3,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 03 · 2.33 倍买什么",
+      "headline": "溢价换成 48GB，单位显存并没有更贵",
+      "subheadline": "两边每 GB 时租都是 0.01 美元",
+      "bullets": [
+        "满载一月：3090 为 153.3 美元，L40S 为 357.7 美元",
+        "派生月成本约为 2.33 倍，对应 0.21 与 0.49 USD/hr",
+        "每 GB 时租同为 0.01，多付的钱来自 48GB 容量",
+        "24GB 放得下的模型，不必为 L40S 支付 357.7 美元"
+      ],
+      "footerNote": "公开 GPU 快照"
+    },
+    {
+      "slideNumber": 4,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 04 · 竞价几乎没差",
+      "headline": "3090 竞价节省为 0，别等折扣",
+      "subheadline": "竞价与按需同为 0.21 USD/hr",
+      "bullets": [
+        "3090 最低竞价 0.21 USD/hr，相对按需节省为 0",
+        "L40S 最低竞价 0.45 USD/hr，仍高于 3090 按需",
+        "想靠竞价把 3090 再打下去，这张快照里没有空间",
+        "在线服务按按需档规划：0.21 与 0.49 USD/hr"
+      ],
+      "footerNote": "3090 竞价节省为 0"
+    },
+    {
+      "slideNumber": 5,
+      "kind": "verdict-cta",
+      "kicker": "SLIDE 05 · 选型",
+      "headline": "24GB 够用就停在 153.3 美元",
+      "subheadline": "要 48GB 再接受 2.33 倍月账单",
+      "bullets": [
+        "中小模型：RTX 3090 按需月成本 153.3 USD/mo",
+        "必须 48GB：L40S 按需月成本 357.7 USD/mo",
+        "每 GB 时租仍是 0.01，竞价不会改写 3090 的 0.21",
+        "对照页：alpha.19970128.xyz/compare/rtx-3090-vs-l40s-inference-budget-guide/"
+      ],
+      "footerNote": "Alpha Radar Hub"
+    }
+  ],
+  "monetizationProviderId": "vastai",
+  "socialCopy": {
+    "xiaohongshuTitle": "3090月费153美元约2.33倍",
+    "xiaohongshuBody": "中小模型推理先看 24GB 够不够。公开快照：RTX 3090 最低按需 0.21 USD/hr，月成本 153.3 USD/mo；L40S 最低按需 0.49 USD/hr，月成本 357.7 USD/mo，约为 3090 的 2.33 倍。两边每 GB 时租都是 0.01 美元。3090 竞价也是 0.21 USD/hr，相对按需节省为 0；L40S 竞价 0.45 USD/hr。放得进 24GB，就停在 153.3 美元。\n\n#云算力 #RTX3090 #L40S",
+    "wechatMarkdown": "## RTX 3090 与 L40S：月账单约为 2.33 倍\n\n中小模型的分界线是 24GB 够不够。公开快照：3090 按需 0.21 USD/hr，月成本 153.3 USD/mo；L40S 按需 0.49 USD/hr，月成本 357.7 USD/mo。派生月成本约为 2.33 倍，每 GB 时租都是 0.01 美元。\n\n### 竞价\n\n3090 竞价 0.21 USD/hr，相对按需节省为 0。L40S 竞价 0.45 USD/hr。不要等 3090 再降一档，这张快照里没有这个折扣。\n\n对照页：https://alpha.19970128.xyz/compare/rtx-3090-vs-l40s-inference-budget-guide/",
+    "xThread": [
+      "1/ RTX 3090 vs L40S, locked snapshot: on-demand 0.21 vs 0.49 USD/hr. Monthly bills at 730 hours are 153.3 vs 357.7 USD. L40S is about 2.33x.",
+      "2/ Per-GB rent is 0.01 USD on both. The premium buys 48GB. If the model fits in 24GB, the bill to keep is 153.3 USD/mo.",
+      "3/ Spot does not discount the 3090 here: spot and on-demand are both 0.21 USD/hr, so the spot savings figure is 0. L40S spot is 0.45 USD/hr.",
+      "4/ Same numbers: https://alpha.19970128.xyz/compare/rtx-3090-vs-l40s-inference-budget-guide/"
+    ],
+    "devtoMarkdown": "## RTX 3090 vs L40S 48GB: About 2.33x on the Monthly Bill\n\nUse the locked snapshot, not a guessed discount.\n\n| Metric | RTX 3090 | L40S |\n| --- | --- | --- |\n| Lowest on-demand hourly | 0.21 USD/hr | 0.49 USD/hr |\n| On-demand month (730 hours) | 153.3 USD/mo | 357.7 USD/mo |\n| Lowest spot hourly | 0.21 USD/hr | 0.45 USD/hr |\n| Rent per GB-hour | 0.01 USD | 0.01 USD |\n\nL40S monthly cost is about 2.33x the 3090. Spot savings on the 3090 are 0 because spot and on-demand are both 0.21 USD/hr. Stay on the 153.3 USD month when 24GB is enough.\n\nFull comparison: https://alpha.19970128.xyz/compare/rtx-3090-vs-l40s-inference-budget-guide/"
+  }
+}

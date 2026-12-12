@@ -1,0 +1,89 @@
+{
+  "slug": "gemini-2-5-pro-vs-claude-opus-4-6-frontier-api",
+  "title": "Gemini 2.5 Pro 与 Claude Opus 4.6 旗舰推理账单对比",
+  "subtitle": "每天 5,000 次、5000 进 1200 出、40% 缓存命中下的旗舰 API 月成本",
+  "category": "llm-vs-llm",
+  "updatedAt": "2026-12-12",
+  "summary": "快照单价：Gemini 2.5 Pro 输入 1.25 USD/1M、输出 10 USD/1M；Claude Opus 4.6 输入 5 USD/1M、输出 25 USD/1M。工单场景为每天 5,000 次请求、5000 输入与 1200 输出 token、40% 缓存命中。派生月账单是 Pro 2400 美元、Opus 6900 美元，Pro 相对节省 65.22%。两边都是旗舰价，差价主要来自 Opus 更高的输入和输出列表价。",
+  "verdict": "复杂推理的默认账单应先落在 Gemini 2.5 Pro。同一长上下文场景月成本 2400 美元，Claude Opus 4.6 为 6900 美元，节省 65.22%。Opus 输入 5 对 Pro 的 1.25，输出 25 对 Pro 的 10。只有评测已经证明这一跳质量必须由 Opus 承担时，才把 6900 美元的月账单留给异常路径，而不是整条 5,000 次每天的流量。",
+  "primaryProviders": ["google", "anthropic"],
+  "verifiedMetrics": [
+    {
+      "key": "gemini_pro_input_1m",
+      "label": "Gemini 2.5 Pro 输入单价",
+      "value": 1.25,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-pro",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gemini_pro_output_1m",
+      "label": "Gemini 2.5 Pro 输出单价",
+      "value": 10,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-pro",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "claude_opus_input_1m",
+      "label": "Claude Opus 4.6 输入单价",
+      "value": 5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-opus-4-6",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_opus_output_1m",
+      "label": "Claude Opus 4.6 输出单价",
+      "value": 25,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-opus-4-6",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "Gemini 2.5 Pro", "Claude Opus 4.6", "差异与结论"],
+    "rows": [
+      ["输入单价", "1.25 USD/1M", "5 USD/1M", "Opus 列表输入是 Pro 的 4 倍"],
+      ["输出单价", "10 USD/1M", "25 USD/1M", "Opus 列表输出是 Pro 的 2.5 倍"],
+      ["场景月账单", "2400 USD/mo", "6900 USD/mo", "每天 5,000 次、40% 缓存命中下 Pro 省 65.22%"],
+      ["场景形状", "5000 进 / 1200 出", "5000 进 / 1200 出", "长提示加长回答，两边都按旗舰价计"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "每天 5,000 次请求，5000 输入 token 与 1200 输出 token，40% 缓存命中，对照两条旗舰列表单价的派生月账单。",
+    "highlights": [
+      "Gemini 2.5 Pro 在该场景的派生月账单是 2400 美元，输入 1.25 USD/1M，输出 10 USD/1M。",
+      "Claude Opus 4.6 的派生月账单是 6900 美元，输入 5 USD/1M，输出 25 USD/1M。",
+      "同一形状下 Pro 相对节省 65.22%，输入和输出两侧的列表价都更高是 Opus 账单的来源。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "旗舰默认流量先走 Pro",
+      "audience": "每天数千次长上下文推理",
+      "reason": "5,000 次每天、5000 进 1200 出、40% 缓存命中的派生月账单是 2400 美元。相对 Opus 的 6900 美元节省 65.22%，适合作为复杂任务的基线预算。",
+      "providerId": "google"
+    },
+    {
+      "title": "Opus 只留给已验证的难例",
+      "audience": "必须用 Claude 旗舰的评审流",
+      "reason": "Opus 输入 5 USD/1M、输出 25 USD/1M。整条流量都走它会到 6900 美元每月。把调用限制在评测失败或合同指定的子集，才能保住 65.22% 的差价。",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "40% 缓存命中会不会抹平两边的差价？",
+      "answer": "不会抹平。工单在 40% 缓存命中下仍是 Pro 2400 美元、Opus 6900 美元，节省 65.22%。缓存只降低输入计费，输出仍按 10 与 25 美元每百万 token 计。"
+    },
+    {
+      "question": "什么时候值得付 Opus 的 6900 美元？",
+      "answer": "当同一批 5,000 次请求里，Pro 的失败成本高于 4500 美元的月差时。列表价本身是输入 5 对 1.25、输出 25 对 10，质量差必须大到能覆盖这张账单。"
+    }
+  ]
+}

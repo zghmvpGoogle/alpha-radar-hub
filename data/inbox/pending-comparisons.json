@@ -1,9 +1,9 @@
 {
   "meta": {
     "lang": "zh-CN",
-    "generatedAt": "2026-12-11T12:34:03.958Z",
-    "gpuSnapshotFetchedAt": "2026-12-11T12:33:51.693501Z",
-    "llmSnapshotFetchedAt": "2026-12-11T12:33:44.332Z",
+    "generatedAt": "2026-12-12T02:04:07.825Z",
+    "gpuSnapshotFetchedAt": "2026-12-12T02:04:07.706547Z",
+    "llmSnapshotFetchedAt": "2026-12-12T02:03:52.105Z",
     "totalCandidateCount": 370,
     "totalCandidatePoolSize": 370,
     "categoryCounts": {
@@ -11,11 +11,11 @@
       "llm-vs-llm": 280,
       "self-host-vs-api": 54
     },
-    "curatedCount": 13,
+    "curatedCount": 15,
     "staleRefreshCount": 0,
-    "totalPendingAvailable": 357,
-    "pendingInThisBatch": 15,
-    "pendingLimitApplied": 15,
+    "totalPendingAvailable": 355,
+    "pendingInThisBatch": 12,
+    "pendingLimitApplied": 12,
     "allowedSlugs": [
       "rtx-4090-vs-a100-80gb-cloud-pricing",
       "deepseek-vs-openai-gpt4o-api-cost",
@@ -49,8 +49,8 @@
       "self-hosted-h200-141gb-vs-deepseek-r1-api-breakeven",
       "rtx-4000-ada-vs-rtx-4090-cloud-gpu-cost",
       "rtx-4000-ada-vs-a100-40gb-cloud-gpu-cost",
-      "rtx-4000-ada-vs-l40s-cloud-gpu-cost",
       "rtx-4000-ada-vs-rtx-a6000-cloud-gpu-cost",
+      "rtx-4000-ada-vs-l40s-cloud-gpu-cost",
       "rtx-4000-ada-vs-a100-80gb-cloud-gpu-cost",
       "rtx-4000-ada-vs-h100-80gb-cloud-gpu-cost",
       "rtx-4000-ada-vs-h200-141gb-cloud-gpu-cost",
@@ -66,11 +66,11 @@
       "a100-40gb-vs-l40s-cloud-gpu-cost",
       "a100-40gb-vs-h100-80gb-cloud-gpu-cost",
       "a100-40gb-vs-h200-141gb-cloud-gpu-cost",
-      "l40s-vs-h100-80gb-cloud-gpu-cost",
-      "l40s-vs-h200-141gb-cloud-gpu-cost",
       "rtx-a6000-vs-a100-80gb-cloud-gpu-cost",
       "rtx-a6000-vs-h100-80gb-cloud-gpu-cost",
       "rtx-a6000-vs-h200-141gb-cloud-gpu-cost",
+      "l40s-vs-h100-80gb-cloud-gpu-cost",
+      "l40s-vs-h200-141gb-cloud-gpu-cost",
       "a100-80gb-vs-h200-141gb-cloud-gpu-cost",
       "deepseek-chat-vs-gpt-4o-1k-daily-req-bill",
       "deepseek-chat-vs-gpt-4o-10k-daily-req-bill",
@@ -361,21 +361,21 @@
       "self-host-32b-c4-rtx-3090-vs-deepseek-chat-breakeven",
       "self-host-32b-c4-rtx-3090-vs-claude-sonnet-4-6-breakeven",
       "self-host-32b-c4-rtx-3090-vs-llama-3-3-70b-together-breakeven",
-      "self-host-32b-c16-rtx-3090-vs-deepseek-chat-breakeven",
-      "self-host-32b-c16-rtx-3090-vs-claude-sonnet-4-6-breakeven",
-      "self-host-32b-c16-rtx-3090-vs-llama-3-3-70b-together-breakeven",
-      "self-host-32b-c32-rtx-3090-vs-deepseek-chat-breakeven",
-      "self-host-32b-c32-rtx-3090-vs-claude-sonnet-4-6-breakeven",
-      "self-host-32b-c32-rtx-3090-vs-llama-3-3-70b-together-breakeven",
+      "self-host-32b-c16-a100-40gb-vs-deepseek-chat-breakeven",
+      "self-host-32b-c16-a100-40gb-vs-claude-sonnet-4-6-breakeven",
+      "self-host-32b-c16-a100-40gb-vs-llama-3-3-70b-together-breakeven",
+      "self-host-32b-c32-a100-40gb-vs-deepseek-chat-breakeven",
+      "self-host-32b-c32-a100-40gb-vs-claude-sonnet-4-6-breakeven",
+      "self-host-32b-c32-a100-40gb-vs-llama-3-3-70b-together-breakeven",
       "self-host-70b-c1-rtx-3090-vs-deepseek-chat-breakeven",
       "self-host-70b-c1-rtx-3090-vs-claude-sonnet-4-6-breakeven",
       "self-host-70b-c1-rtx-3090-vs-llama-3-3-70b-together-breakeven",
       "self-host-70b-c4-rtx-3090-vs-deepseek-chat-breakeven",
       "self-host-70b-c4-rtx-3090-vs-claude-sonnet-4-6-breakeven",
       "self-host-70b-c4-rtx-3090-vs-llama-3-3-70b-together-breakeven",
-      "self-host-70b-c16-rtx-3090-vs-deepseek-chat-breakeven",
-      "self-host-70b-c16-rtx-3090-vs-claude-sonnet-4-6-breakeven",
-      "self-host-70b-c16-rtx-3090-vs-llama-3-3-70b-together-breakeven",
+      "self-host-70b-c16-a100-40gb-vs-deepseek-chat-breakeven",
+      "self-host-70b-c16-a100-40gb-vs-claude-sonnet-4-6-breakeven",
+      "self-host-70b-c16-a100-40gb-vs-llama-3-3-70b-together-breakeven",
       "self-host-70b-c32-rtx-3090-vs-deepseek-chat-breakeven",
       "self-host-70b-c32-rtx-3090-vs-claude-sonnet-4-6-breakeven",
       "self-host-70b-c32-rtx-3090-vs-llama-3-3-70b-together-breakeven",
@@ -403,32 +403,32 @@
       "priority": 100,
       "targetTitleHint": "RTX 4090 vs A100 80GB 云算力实时价格与性价比深度对比",
       "primaryProviders": [
-        "vastai",
-        "runpod"
+        "tensordock",
+        "vastai"
       ],
       "verifiedMetrics": [
         {
           "key": "rtx4090_ondemand_hourly",
           "label": "RTX 4090 最低按需时租",
-          "value": 0.34,
+          "value": 0.38,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-rtx-4090-on-demand",
+          "snapshotRefId": "tensordock-rtx-4090-on-demand",
           "field": "hourlyPriceUsd"
         },
         {
           "key": "rtx4090_ondemand_monthly",
           "label": "RTX 4090 按需月成本 (730h)",
-          "value": 248.2,
+          "value": 277.4,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-rtx-4090-on-demand",
+          "snapshotRefId": "tensordock-rtx-4090-on-demand",
           "field": "monthlyPriceUsd"
         },
         {
           "key": "a100_80gb_ondemand_hourly",
           "label": "A100 80GB 最低按需时租",
-          "value": 0.89,
+          "value": 0.97,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-on-demand",
@@ -437,7 +437,7 @@
         {
           "key": "a100_80gb_ondemand_monthly",
           "label": "A100 80GB 按需月成本 (730h)",
-          "value": 649.7,
+          "value": 708.1,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-on-demand",
@@ -446,16 +446,16 @@
         {
           "key": "rtx4090_spot_hourly",
           "label": "RTX 4090 最低竞价时租",
-          "value": 0.28,
+          "value": 0.31,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-rtx-4090-spot",
+          "snapshotRefId": "runpod-rtx-4090-spot",
           "field": "hourlyPriceUsd"
         },
         {
           "key": "a100_80gb_spot_hourly",
           "label": "A100 80GB 最低竞价时租",
-          "value": 0.23,
+          "value": 0.44,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-spot",
@@ -463,13 +463,13 @@
         }
       ],
       "derivedCalculations": {
-        "rtx4090MonthlyUsd": 248.2,
-        "a100_80gbMonthlyUsd": 649.7,
-        "costRatioBToA": 2.62,
-        "rtx4090UsdPerGbHour": 0.01,
+        "rtx4090MonthlyUsd": 277.4,
+        "a100_80gbMonthlyUsd": 708.1,
+        "costRatioBToA": 2.55,
+        "rtx4090UsdPerGbHour": 0.02,
         "a100_80gbUsdPerGbHour": 0.01,
         "sameVramComparison": false,
-        "rtx4090SpotSavingsPercent": 17.65
+        "rtx4090SpotSavingsPercent": 18.42
       }
     },
     {
@@ -542,7 +542,7 @@
         {
           "key": "a100_80gb_monthly",
           "label": "1× A100 80GB 按需月成本",
-          "value": 649.7,
+          "value": 708.1,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-on-demand",
@@ -551,7 +551,7 @@
         {
           "key": "a100_80gb_hourly",
           "label": "1× A100 80GB 按需时租",
-          "value": 0.89,
+          "value": 0.97,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-on-demand",
@@ -580,12 +580,12 @@
         "modelSizeLabel": "70B",
         "concurrency": 4,
         "gpuCount": 1,
-        "clusterHourlyUsd": 0.89,
-        "clusterMonthlyUsd": 649.7,
+        "clusterHourlyUsd": 0.97,
+        "clusterMonthlyUsd": 708.1,
         "vramRequirementGb": 46.8,
         "blendedApiPer1M": 1.04,
-        "breakevenMonthlyMillionsTokens": 624.71,
-        "breakevenDailyMillionsTokens": 20.82
+        "breakevenMonthlyMillionsTokens": 680.87,
+        "breakevenDailyMillionsTokens": 22.7
       }
     },
     {
@@ -602,7 +602,7 @@
         {
           "key": "h100_ondemand_hourly",
           "label": "H100 80GB 最低按需时租",
-          "value": 2.21,
+          "value": 2.54,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-h100-80gb-on-demand",
@@ -611,7 +611,7 @@
         {
           "key": "h100_ondemand_monthly",
           "label": "H100 80GB 按需月成本 (730h)",
-          "value": 1613.3,
+          "value": 1854.2,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-h100-80gb-on-demand",
@@ -647,7 +647,7 @@
         {
           "key": "h200_spot_hourly",
           "label": "H200 141GB 最低竞价时租",
-          "value": 1.43,
+          "value": 1.46,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-h200-141gb-spot",
@@ -655,13 +655,13 @@
         }
       ],
       "derivedCalculations": {
-        "h100MonthlyUsd": 1613.3,
+        "h100MonthlyUsd": 1854.2,
         "h200MonthlyUsd": 2620.7,
-        "costRatioBToA": 1.62,
+        "costRatioBToA": 1.41,
         "h100UsdPerGbHour": 0.03,
         "h200UsdPerGbHour": 0.03,
         "sameVramComparison": false,
-        "h100SpotSavingsPercent": 50.68
+        "h100SpotSavingsPercent": 57.09
       }
     },
     {
@@ -696,7 +696,7 @@
         {
           "key": "l40s_ondemand_hourly",
           "label": "L40S 最低按需时租",
-          "value": 0.66,
+          "value": 0.77,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-l40s-on-demand",
@@ -705,7 +705,7 @@
         {
           "key": "l40s_ondemand_monthly",
           "label": "L40S 按需月成本 (730h)",
-          "value": 481.8,
+          "value": 562.1,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-l40s-on-demand",
@@ -723,7 +723,7 @@
         {
           "key": "l40s_spot_hourly",
           "label": "L40S 最低竞价时租",
-          "value": 0.28,
+          "value": 0.71,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-l40s-spot",
@@ -732,10 +732,10 @@
       ],
       "derivedCalculations": {
         "rtx3090MonthlyUsd": 153.3,
-        "l40sMonthlyUsd": 481.8,
-        "costRatioBToA": 3.14,
+        "l40sMonthlyUsd": 562.1,
+        "costRatioBToA": 3.67,
         "rtx3090UsdPerGbHour": 0.01,
-        "l40sUsdPerGbHour": 0.01,
+        "l40sUsdPerGbHour": 0.02,
         "sameVramComparison": false,
         "rtx3090SpotSavingsPercent": 0
       }
@@ -748,7 +748,7 @@
       "targetTitleHint": "RTX 3090 vs RTX 4090 24GB 云算力时租与微调性价比对比",
       "primaryProviders": [
         "vastai",
-        "runpod"
+        "tensordock"
       ],
       "verifiedMetrics": [
         {
@@ -772,19 +772,19 @@
         {
           "key": "rtx4090_ondemand_hourly",
           "label": "RTX 4090 最低按需时租",
-          "value": 0.34,
+          "value": 0.38,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-rtx-4090-on-demand",
+          "snapshotRefId": "tensordock-rtx-4090-on-demand",
           "field": "hourlyPriceUsd"
         },
         {
           "key": "rtx4090_ondemand_monthly",
           "label": "RTX 4090 按需月成本 (730h)",
-          "value": 248.2,
+          "value": 277.4,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-rtx-4090-on-demand",
+          "snapshotRefId": "tensordock-rtx-4090-on-demand",
           "field": "monthlyPriceUsd"
         },
         {
@@ -799,19 +799,19 @@
         {
           "key": "rtx4090_spot_hourly",
           "label": "RTX 4090 最低竞价时租",
-          "value": 0.28,
+          "value": 0.31,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-rtx-4090-spot",
+          "snapshotRefId": "runpod-rtx-4090-spot",
           "field": "hourlyPriceUsd"
         }
       ],
       "derivedCalculations": {
         "rtx3090MonthlyUsd": 153.3,
-        "rtx4090MonthlyUsd": 248.2,
-        "costRatioBToA": 1.62,
+        "rtx4090MonthlyUsd": 277.4,
+        "costRatioBToA": 1.81,
         "rtx3090UsdPerGbHour": 0.01,
-        "rtx4090UsdPerGbHour": 0.01,
+        "rtx4090UsdPerGbHour": 0.02,
         "sameVramComparison": true,
         "rtx3090SpotSavingsPercent": 0
       }
@@ -823,32 +823,32 @@
       "priority": 95,
       "targetTitleHint": "RTX 4090 24GB vs L40S 48GB 生产推理与双倍显存溢价评估",
       "primaryProviders": [
-        "vastai",
-        "runpod"
+        "tensordock",
+        "vastai"
       ],
       "verifiedMetrics": [
         {
           "key": "rtx4090_ondemand_hourly",
           "label": "RTX 4090 最低按需时租",
-          "value": 0.34,
+          "value": 0.38,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-rtx-4090-on-demand",
+          "snapshotRefId": "tensordock-rtx-4090-on-demand",
           "field": "hourlyPriceUsd"
         },
         {
           "key": "rtx4090_ondemand_monthly",
           "label": "RTX 4090 按需月成本 (730h)",
-          "value": 248.2,
+          "value": 277.4,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-rtx-4090-on-demand",
+          "snapshotRefId": "tensordock-rtx-4090-on-demand",
           "field": "monthlyPriceUsd"
         },
         {
           "key": "l40s_ondemand_hourly",
           "label": "L40S 最低按需时租",
-          "value": 0.66,
+          "value": 0.77,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-l40s-on-demand",
@@ -857,7 +857,7 @@
         {
           "key": "l40s_ondemand_monthly",
           "label": "L40S 按需月成本 (730h)",
-          "value": 481.8,
+          "value": 562.1,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-l40s-on-demand",
@@ -866,16 +866,16 @@
         {
           "key": "rtx4090_spot_hourly",
           "label": "RTX 4090 最低竞价时租",
-          "value": 0.28,
+          "value": 0.31,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-rtx-4090-spot",
+          "snapshotRefId": "runpod-rtx-4090-spot",
           "field": "hourlyPriceUsd"
         },
         {
           "key": "l40s_spot_hourly",
           "label": "L40S 最低竞价时租",
-          "value": 0.28,
+          "value": 0.71,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-l40s-spot",
@@ -883,13 +883,165 @@
         }
       ],
       "derivedCalculations": {
-        "rtx4090MonthlyUsd": 248.2,
-        "l40sMonthlyUsd": 481.8,
-        "costRatioBToA": 1.94,
-        "rtx4090UsdPerGbHour": 0.01,
-        "l40sUsdPerGbHour": 0.01,
+        "rtx4090MonthlyUsd": 277.4,
+        "l40sMonthlyUsd": 562.1,
+        "costRatioBToA": 2.03,
+        "rtx4090UsdPerGbHour": 0.02,
+        "l40sUsdPerGbHour": 0.02,
         "sameVramComparison": false,
-        "rtx4090SpotSavingsPercent": 17.65
+        "rtx4090SpotSavingsPercent": 18.42
+      }
+    },
+    {
+      "slug": "a100-40gb-vs-a100-80gb-cloud-pricing",
+      "status": "curated",
+      "category": "gpu-vs-gpu",
+      "priority": 90,
+      "targetTitleHint": "A100 40GB vs A100 80GB 云端按需与竞价显存性价比全解析",
+      "primaryProviders": [
+        "vastai",
+        "runpod"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "a100_40gb_ondemand_hourly",
+          "label": "A100 40GB 最低按需时租",
+          "value": 0.38,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-a100-40gb-on-demand",
+          "field": "hourlyPriceUsd"
+        },
+        {
+          "key": "a100_40gb_ondemand_monthly",
+          "label": "A100 40GB 按需月成本 (730h)",
+          "value": 277.4,
+          "unit": "USD/mo",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-a100-40gb-on-demand",
+          "field": "monthlyPriceUsd"
+        },
+        {
+          "key": "a100_80gb_ondemand_hourly",
+          "label": "A100 80GB 最低按需时租",
+          "value": 0.97,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-a100-80gb-on-demand",
+          "field": "hourlyPriceUsd"
+        },
+        {
+          "key": "a100_80gb_ondemand_monthly",
+          "label": "A100 80GB 按需月成本 (730h)",
+          "value": 708.1,
+          "unit": "USD/mo",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-a100-80gb-on-demand",
+          "field": "monthlyPriceUsd"
+        },
+        {
+          "key": "a100_40gb_spot_hourly",
+          "label": "A100 40GB 最低竞价时租",
+          "value": 0.36,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-a100-40gb-spot",
+          "field": "hourlyPriceUsd"
+        },
+        {
+          "key": "a100_80gb_spot_hourly",
+          "label": "A100 80GB 最低竞价时租",
+          "value": 0.44,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-a100-80gb-spot",
+          "field": "hourlyPriceUsd"
+        }
+      ],
+      "derivedCalculations": {
+        "a100_40gbMonthlyUsd": 277.4,
+        "a100_80gbMonthlyUsd": 708.1,
+        "costRatioBToA": 2.55,
+        "a100_40gbUsdPerGbHour": 0.01,
+        "a100_80gbUsdPerGbHour": 0.01,
+        "sameVramComparison": false,
+        "a100_40gbSpotSavingsPercent": 5.26
+      }
+    },
+    {
+      "slug": "l40s-48gb-vs-a100-80gb-vram-efficiency",
+      "status": "curated",
+      "category": "gpu-vs-gpu",
+      "priority": 90,
+      "targetTitleHint": "L40S 48GB vs A100 80GB 多模态与 32B 模型云端推理成本对比",
+      "primaryProviders": [
+        "vastai",
+        "runpod"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "l40s_ondemand_hourly",
+          "label": "L40S 最低按需时租",
+          "value": 0.77,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-l40s-on-demand",
+          "field": "hourlyPriceUsd"
+        },
+        {
+          "key": "l40s_ondemand_monthly",
+          "label": "L40S 按需月成本 (730h)",
+          "value": 562.1,
+          "unit": "USD/mo",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-l40s-on-demand",
+          "field": "monthlyPriceUsd"
+        },
+        {
+          "key": "a100_80gb_ondemand_hourly",
+          "label": "A100 80GB 最低按需时租",
+          "value": 0.97,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-a100-80gb-on-demand",
+          "field": "hourlyPriceUsd"
+        },
+        {
+          "key": "a100_80gb_ondemand_monthly",
+          "label": "A100 80GB 按需月成本 (730h)",
+          "value": 708.1,
+          "unit": "USD/mo",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-a100-80gb-on-demand",
+          "field": "monthlyPriceUsd"
+        },
+        {
+          "key": "l40s_spot_hourly",
+          "label": "L40S 最低竞价时租",
+          "value": 0.71,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-l40s-spot",
+          "field": "hourlyPriceUsd"
+        },
+        {
+          "key": "a100_80gb_spot_hourly",
+          "label": "A100 80GB 最低竞价时租",
+          "value": 0.44,
+          "unit": "USD/hr",
+          "snapshotSource": "gpu",
+          "snapshotRefId": "vastai-a100-80gb-spot",
+          "field": "hourlyPriceUsd"
+        }
+      ],
+      "derivedCalculations": {
+        "l40sMonthlyUsd": 562.1,
+        "a100_80gbMonthlyUsd": 708.1,
+        "costRatioBToA": 1.26,
+        "l40sUsdPerGbHour": 0.02,
+        "a100_80gbUsdPerGbHour": 0.01,
+        "sameVramComparison": false,
+        "l40sSpotSavingsPercent": 7.79
       }
     },
     {
@@ -906,7 +1058,7 @@
         {
           "key": "a100_80gb_ondemand_hourly",
           "label": "A100 80GB 最低按需时租",
-          "value": 0.89,
+          "value": 0.97,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-on-demand",
@@ -915,7 +1067,7 @@
         {
           "key": "a100_80gb_ondemand_monthly",
           "label": "A100 80GB 按需月成本 (730h)",
-          "value": 649.7,
+          "value": 708.1,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-on-demand",
@@ -924,7 +1076,7 @@
         {
           "key": "h100_ondemand_hourly",
           "label": "H100 80GB 最低按需时租",
-          "value": 2.21,
+          "value": 2.54,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-h100-80gb-on-demand",
@@ -933,7 +1085,7 @@
         {
           "key": "h100_ondemand_monthly",
           "label": "H100 80GB 按需月成本 (730h)",
-          "value": 1613.3,
+          "value": 1854.2,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-h100-80gb-on-demand",
@@ -942,7 +1094,7 @@
         {
           "key": "a100_80gb_spot_hourly",
           "label": "A100 80GB 最低竞价时租",
-          "value": 0.23,
+          "value": 0.44,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-spot",
@@ -959,13 +1111,13 @@
         }
       ],
       "derivedCalculations": {
-        "a100_80gbMonthlyUsd": 649.7,
-        "h100MonthlyUsd": 1613.3,
-        "costRatioBToA": 2.48,
+        "a100_80gbMonthlyUsd": 708.1,
+        "h100MonthlyUsd": 1854.2,
+        "costRatioBToA": 2.62,
         "a100_80gbUsdPerGbHour": 0.01,
         "h100UsdPerGbHour": 0.03,
         "sameVramComparison": true,
-        "a100_80gbSpotSavingsPercent": 74.16
+        "a100_80gbSpotSavingsPercent": 54.64
       }
     },
     {
@@ -1199,26 +1351,26 @@
       "priority": 90,
       "targetTitleHint": "单卡 RTX 4090 自建 14B/32B 量化推理 vs DeepSeek V3 API 回本测算",
       "primaryProviders": [
-        "vastai",
+        "tensordock",
         "deepseek"
       ],
       "verifiedMetrics": [
         {
           "key": "rtx4090_monthly",
           "label": "1× RTX 4090 按需月成本",
-          "value": 248.2,
+          "value": 277.4,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-rtx-4090-on-demand",
+          "snapshotRefId": "tensordock-rtx-4090-on-demand",
           "field": "monthlyPriceUsd"
         },
         {
           "key": "rtx4090_hourly",
           "label": "1× RTX 4090 按需时租",
-          "value": 0.34,
+          "value": 0.38,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-rtx-4090-on-demand",
+          "snapshotRefId": "tensordock-rtx-4090-on-demand",
           "field": "hourlyPriceUsd"
         },
         {
@@ -1244,164 +1396,12 @@
         "modelSizeLabel": "14B",
         "concurrency": 4,
         "gpuCount": 1,
-        "clusterHourlyUsd": 0.34,
-        "clusterMonthlyUsd": 248.2,
+        "clusterHourlyUsd": 0.38,
+        "clusterMonthlyUsd": 277.4,
         "vramRequirementGb": 19.6,
         "blendedApiPer1M": 0.32,
-        "breakevenMonthlyMillionsTokens": 775.63,
-        "breakevenDailyMillionsTokens": 25.85
-      }
-    },
-    {
-      "slug": "a100-40gb-vs-a100-80gb-cloud-pricing",
-      "status": "pending",
-      "category": "gpu-vs-gpu",
-      "priority": 90,
-      "targetTitleHint": "A100 40GB vs A100 80GB 云端按需与竞价显存性价比全解析",
-      "primaryProviders": [
-        "vastai",
-        "runpod"
-      ],
-      "verifiedMetrics": [
-        {
-          "key": "a100_40gb_ondemand_hourly",
-          "label": "A100 40GB 最低按需时租",
-          "value": 0.48,
-          "unit": "USD/hr",
-          "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-a100-40gb-on-demand",
-          "field": "hourlyPriceUsd"
-        },
-        {
-          "key": "a100_40gb_ondemand_monthly",
-          "label": "A100 40GB 按需月成本 (730h)",
-          "value": 350.4,
-          "unit": "USD/mo",
-          "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-a100-40gb-on-demand",
-          "field": "monthlyPriceUsd"
-        },
-        {
-          "key": "a100_80gb_ondemand_hourly",
-          "label": "A100 80GB 最低按需时租",
-          "value": 0.89,
-          "unit": "USD/hr",
-          "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-a100-80gb-on-demand",
-          "field": "hourlyPriceUsd"
-        },
-        {
-          "key": "a100_80gb_ondemand_monthly",
-          "label": "A100 80GB 按需月成本 (730h)",
-          "value": 649.7,
-          "unit": "USD/mo",
-          "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-a100-80gb-on-demand",
-          "field": "monthlyPriceUsd"
-        },
-        {
-          "key": "a100_40gb_spot_hourly",
-          "label": "A100 40GB 最低竞价时租",
-          "value": 0.46,
-          "unit": "USD/hr",
-          "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-a100-40gb-spot",
-          "field": "hourlyPriceUsd"
-        },
-        {
-          "key": "a100_80gb_spot_hourly",
-          "label": "A100 80GB 最低竞价时租",
-          "value": 0.23,
-          "unit": "USD/hr",
-          "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-a100-80gb-spot",
-          "field": "hourlyPriceUsd"
-        }
-      ],
-      "derivedCalculations": {
-        "a100_40gbMonthlyUsd": 350.4,
-        "a100_80gbMonthlyUsd": 649.7,
-        "costRatioBToA": 1.85,
-        "a100_40gbUsdPerGbHour": 0.01,
-        "a100_80gbUsdPerGbHour": 0.01,
-        "sameVramComparison": false,
-        "a100_40gbSpotSavingsPercent": 4.17
-      }
-    },
-    {
-      "slug": "l40s-48gb-vs-a100-80gb-vram-efficiency",
-      "status": "pending",
-      "category": "gpu-vs-gpu",
-      "priority": 90,
-      "targetTitleHint": "L40S 48GB vs A100 80GB 多模态与 32B 模型云端推理成本对比",
-      "primaryProviders": [
-        "vastai",
-        "runpod"
-      ],
-      "verifiedMetrics": [
-        {
-          "key": "l40s_ondemand_hourly",
-          "label": "L40S 最低按需时租",
-          "value": 0.66,
-          "unit": "USD/hr",
-          "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-l40s-on-demand",
-          "field": "hourlyPriceUsd"
-        },
-        {
-          "key": "l40s_ondemand_monthly",
-          "label": "L40S 按需月成本 (730h)",
-          "value": 481.8,
-          "unit": "USD/mo",
-          "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-l40s-on-demand",
-          "field": "monthlyPriceUsd"
-        },
-        {
-          "key": "a100_80gb_ondemand_hourly",
-          "label": "A100 80GB 最低按需时租",
-          "value": 0.89,
-          "unit": "USD/hr",
-          "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-a100-80gb-on-demand",
-          "field": "hourlyPriceUsd"
-        },
-        {
-          "key": "a100_80gb_ondemand_monthly",
-          "label": "A100 80GB 按需月成本 (730h)",
-          "value": 649.7,
-          "unit": "USD/mo",
-          "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-a100-80gb-on-demand",
-          "field": "monthlyPriceUsd"
-        },
-        {
-          "key": "l40s_spot_hourly",
-          "label": "L40S 最低竞价时租",
-          "value": 0.28,
-          "unit": "USD/hr",
-          "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-l40s-spot",
-          "field": "hourlyPriceUsd"
-        },
-        {
-          "key": "a100_80gb_spot_hourly",
-          "label": "A100 80GB 最低竞价时租",
-          "value": 0.23,
-          "unit": "USD/hr",
-          "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-a100-80gb-spot",
-          "field": "hourlyPriceUsd"
-        }
-      ],
-      "derivedCalculations": {
-        "l40sMonthlyUsd": 481.8,
-        "a100_80gbMonthlyUsd": 649.7,
-        "costRatioBToA": 1.35,
-        "l40sUsdPerGbHour": 0.01,
-        "a100_80gbUsdPerGbHour": 0.01,
-        "sameVramComparison": false,
-        "l40sSpotSavingsPercent": 57.58
+        "breakevenMonthlyMillionsTokens": 866.87,
+        "breakevenDailyMillionsTokens": 28.9
       }
     },
     {
@@ -1418,7 +1418,7 @@
         {
           "key": "a6000_ondemand_hourly",
           "label": "RTX A6000 最低按需时租",
-          "value": 0.76,
+          "value": 0.73,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-rtx-a6000-on-demand",
@@ -1427,7 +1427,7 @@
         {
           "key": "a6000_ondemand_monthly",
           "label": "RTX A6000 按需月成本 (730h)",
-          "value": 554.8,
+          "value": 532.9,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-rtx-a6000-on-demand",
@@ -1436,7 +1436,7 @@
         {
           "key": "l40s_ondemand_hourly",
           "label": "L40S 最低按需时租",
-          "value": 0.66,
+          "value": 0.77,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-l40s-on-demand",
@@ -1445,7 +1445,7 @@
         {
           "key": "l40s_ondemand_monthly",
           "label": "L40S 按需月成本 (730h)",
-          "value": 481.8,
+          "value": 562.1,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-l40s-on-demand",
@@ -1463,7 +1463,7 @@
         {
           "key": "l40s_spot_hourly",
           "label": "L40S 最低竞价时租",
-          "value": 0.28,
+          "value": 0.71,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-l40s-spot",
@@ -1471,13 +1471,13 @@
         }
       ],
       "derivedCalculations": {
-        "a6000MonthlyUsd": 554.8,
-        "l40sMonthlyUsd": 481.8,
-        "costRatioBToA": 0.87,
+        "a6000MonthlyUsd": 532.9,
+        "l40sMonthlyUsd": 562.1,
+        "costRatioBToA": 1.05,
         "a6000UsdPerGbHour": 0.02,
-        "l40sUsdPerGbHour": 0.01,
+        "l40sUsdPerGbHour": 0.02,
         "sameVramComparison": true,
-        "a6000SpotSavingsPercent": 36.84
+        "a6000SpotSavingsPercent": 34.25
       }
     },
     {
@@ -1662,7 +1662,7 @@
         {
           "key": "l40s_monthly",
           "label": "1× L40S 按需月成本",
-          "value": 481.8,
+          "value": 562.1,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-l40s-on-demand",
@@ -1671,7 +1671,7 @@
         {
           "key": "l40s_hourly",
           "label": "1× L40S 按需时租",
-          "value": 0.66,
+          "value": 0.77,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-l40s-on-demand",
@@ -1700,12 +1700,12 @@
         "modelSizeLabel": "32B",
         "concurrency": 8,
         "gpuCount": 1,
-        "clusterHourlyUsd": 0.66,
-        "clusterMonthlyUsd": 481.8,
+        "clusterHourlyUsd": 0.77,
+        "clusterMonthlyUsd": 562.1,
         "vramRequirementGb": 42.5,
         "blendedApiPer1M": 1.2,
-        "breakevenMonthlyMillionsTokens": 401.5,
-        "breakevenDailyMillionsTokens": 13.38
+        "breakevenMonthlyMillionsTokens": 468.42,
+        "breakevenDailyMillionsTokens": 15.61
       }
     },
     {
@@ -1722,7 +1722,7 @@
         {
           "key": "h100_monthly",
           "label": "1× H100 80GB 按需月成本",
-          "value": 1613.3,
+          "value": 1854.2,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-h100-80gb-on-demand",
@@ -1731,7 +1731,7 @@
         {
           "key": "h100_hourly",
           "label": "1× H100 80GB 按需时租",
-          "value": 2.21,
+          "value": 2.54,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-h100-80gb-on-demand",
@@ -1760,12 +1760,12 @@
         "modelSizeLabel": "70B",
         "concurrency": 8,
         "gpuCount": 1,
-        "clusterHourlyUsd": 2.21,
-        "clusterMonthlyUsd": 1613.3,
+        "clusterHourlyUsd": 2.54,
+        "clusterMonthlyUsd": 1854.2,
         "vramRequirementGb": 68,
         "blendedApiPer1M": 6,
-        "breakevenMonthlyMillionsTokens": 268.88,
-        "breakevenDailyMillionsTokens": 8.96
+        "breakevenMonthlyMillionsTokens": 309.03,
+        "breakevenDailyMillionsTokens": 10.3
       }
     },
     {
@@ -2020,7 +2020,7 @@
         {
           "key": "a6000_ondemand_hourly",
           "label": "RTX A6000 最低按需时租",
-          "value": 0.76,
+          "value": 0.73,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-rtx-a6000-on-demand",
@@ -2029,7 +2029,7 @@
         {
           "key": "a6000_ondemand_monthly",
           "label": "RTX A6000 按需月成本 (730h)",
-          "value": 554.8,
+          "value": 532.9,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-rtx-a6000-on-demand",
@@ -2038,7 +2038,7 @@
         {
           "key": "a100_40gb_ondemand_hourly",
           "label": "A100 40GB 最低按需时租",
-          "value": 0.48,
+          "value": 0.38,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-40gb-on-demand",
@@ -2047,7 +2047,7 @@
         {
           "key": "a100_40gb_ondemand_monthly",
           "label": "A100 40GB 按需月成本 (730h)",
-          "value": 350.4,
+          "value": 277.4,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-40gb-on-demand",
@@ -2065,7 +2065,7 @@
         {
           "key": "a100_40gb_spot_hourly",
           "label": "A100 40GB 最低竞价时租",
-          "value": 0.46,
+          "value": 0.36,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-40gb-spot",
@@ -2073,13 +2073,13 @@
         }
       ],
       "derivedCalculations": {
-        "a6000MonthlyUsd": 554.8,
-        "a100_40gbMonthlyUsd": 350.4,
-        "costRatioBToA": 0.63,
+        "a6000MonthlyUsd": 532.9,
+        "a100_40gbMonthlyUsd": 277.4,
+        "costRatioBToA": 0.52,
         "a6000UsdPerGbHour": 0.02,
         "a100_40gbUsdPerGbHour": 0.01,
         "sameVramComparison": false,
-        "a6000SpotSavingsPercent": 36.84
+        "a6000SpotSavingsPercent": 34.25
       }
     },
     {
@@ -2136,62 +2136,6 @@
         "fireworks_70bMonthlyUsd": 2268,
         "together_70bMonthlyUsd": 2620.8,
         "savingsPercent": 13.46
-      }
-    },
-    {
-      "slug": "deepseek-v3-official-vs-fireworks-hosting-cost",
-      "status": "pending",
-      "category": "llm-vs-llm",
-      "priority": 85,
-      "targetTitleHint": "DeepSeek V3 官方 API vs Fireworks AI 托管节点单价与缓存策略对比",
-      "primaryProviders": [
-        "deepseek",
-        "fireworks"
-      ],
-      "verifiedMetrics": [
-        {
-          "key": "deepseek_official_input_1m",
-          "label": "DeepSeek V3 (Chat) 输入单价",
-          "value": 0.28,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "deepseek-chat",
-          "field": "inputPer1M"
-        },
-        {
-          "key": "deepseek_official_output_1m",
-          "label": "DeepSeek V3 (Chat) 输出单价",
-          "value": 0.42,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "deepseek-chat",
-          "field": "outputPer1M"
-        },
-        {
-          "key": "deepseek_fireworks_input_1m",
-          "label": "DeepSeek V3 (Fireworks) 输入单价",
-          "value": 0.9,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "deepseek-v3-fireworks",
-          "field": "inputPer1M"
-        },
-        {
-          "key": "deepseek_fireworks_output_1m",
-          "label": "DeepSeek V3 (Fireworks) 输出单价",
-          "value": 0.9,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "deepseek-v3-fireworks",
-          "field": "outputPer1M"
-        }
-      ],
-      "derivedCalculations": {
-        "dailyRequests": 30000,
-        "scenario": "30,000 req/day, 2000 in / 600 out tokens, 40% cache hit",
-        "deepseek_officialMonthlyUsd": 549.36,
-        "deepseek_fireworksMonthlyUsd": 2106,
-        "savingsPercent": 73.91
       }
     }
   ]

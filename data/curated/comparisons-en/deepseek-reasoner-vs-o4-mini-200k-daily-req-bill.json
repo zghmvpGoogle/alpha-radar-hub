@@ -1,0 +1,96 @@
+{
+  "slug": "deepseek-reasoner-vs-o4-mini-200k-daily-req-bill",
+  "lang": "en",
+  "title": "DeepSeek R1 vs o4-mini Bill at 200,000 Requests per Day",
+  "subtitle": "A 40% cache model of 1,500 input and 450 output tokens at batch reasoning scale",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "summary": "At 200,000 requests per day with 1,500 input tokens, 450 output tokens, and a 40% prompt cache hit, DeepSeek R1 (Reasoner) is $2,746.80/mo and OpenAI o4-mini is $18,810/mo. The locked savings figure is 85.40%. List rates stay $0.28/1M input and $0.42/1M output on DeepSeek R1 versus $1.10/1M input and $4.40/1M output on o4-mini. Volume changes the invoice, not which list price is lower.",
+  "verdict": "At 200,000 requests per day the absolute gap is the planning number: $2,746.80 on DeepSeek R1 versus $18,810 on o4-mini, 85.40% on the locked scenario. Shorter prompts (1,500 in / 450 out) and a 40% cache hit do not flip the result, because both o4-mini rates remain higher. Treat o4-mini as an exception router. The default batch should stay on the $2,746.80 path.",
+  "takeaways": [
+    "This lane is 200,000 requests/day, 1,500 input tokens, 450 output tokens, and a 40% cache hit.",
+    "DeepSeek R1 is $2,746.80/mo. o4-mini is $18,810/mo. List rates are $0.28/$0.42 versus $1.10/$4.40 per million tokens.",
+    "Locked savings are 85.40%. A higher cache hit and a shorter answer still leave o4-mini as the larger invoice."
+  ],
+  "primaryProviders": ["deepseek", "openai"],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_reasoner_input_1m",
+      "label": "DeepSeek R1 (Reasoner) Input Rate",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-reasoner",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_reasoner_output_1m",
+      "label": "DeepSeek R1 (Reasoner) Output Rate",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-reasoner",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "o4_mini_input_1m",
+      "label": "OpenAI o4-mini Input Rate",
+      "value": 1.1,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "o4-mini",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "o4_mini_output_1m",
+      "label": "OpenAI o4-mini Output Rate",
+      "value": 4.4,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "o4-mini",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["Metric", "DeepSeek R1 (Reasoner)", "OpenAI o4-mini", "Cost Delta"],
+    "rows": [
+      ["Input Token Price", "$0.28 / 1M", "$1.10 / 1M", "List input stays higher on o4-mini at any cache rate"],
+      ["Output Token Price", "$0.42 / 1M", "$4.40 / 1M", "450-token answers still use the higher o4-mini output rate"],
+      ["Monthly Bill at 200K req/day", "$2,746.80 / mo", "$18,810 / mo", "DeepSeek R1 saves 85.40% on the locked scenario"],
+      ["Prompt Shape", "1,500 in / 450 out", "1,500 in / 450 out", "40% cache hit is already inside both monthly totals"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "200,000 requests per day, 1,500 input tokens and 450 output tokens, 40% prompt cache hit, using the work-order monthly totals.",
+    "highlights": [
+      "DeepSeek R1 list rates are $0.28/1M input and $0.42/1M output, and the locked monthly total is $2,746.80.",
+      "OpenAI o4-mini list rates are $1.10/1M input and $4.40/1M output, and the locked monthly total is $18,810.",
+      "The work order records 85.40% savings for DeepSeek R1 on this 200,000-request shape."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Keep the 200k batch on DeepSeek R1",
+      "audience": "Offline reasoning jobs at six-figure daily volume",
+      "reason": "The locked bill is $2,746.80/mo. o4-mini on the same 1,500/450 shape with a 40% cache hit is $18,810/mo, 85.40% more, at $1.10/1M input and $4.40/1M output.",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "Sample o4-mini instead of flooding it",
+      "audience": "Eval owners comparing reasoning quality",
+      "reason": "A full-lane o4-mini invoice is $18,810/mo. Run it on a measured sample. Promote it only if the quality gap is worth leaving the $2,746.80 R1 bill.",
+      "providerId": "openai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does dropping to 450 output tokens make o4-mini competitive?",
+      "answer": "Not on this work order. Even with 450 output tokens, a 40% cache hit, and 1,500 input tokens, o4-mini is $18,810/mo and DeepSeek R1 is $2,746.80/mo."
+    },
+    {
+      "question": "Can the 85.40% figure be reused at 50,000 requests?",
+      "answer": "No. 85.40%, $2,746.80, and $18,810 belong to 200,000 requests/day. Another volume has its own monthly totals. The list rates to reuse are $0.28, $0.42, $1.10, and $4.40 per million tokens."
+    }
+  ]
+}

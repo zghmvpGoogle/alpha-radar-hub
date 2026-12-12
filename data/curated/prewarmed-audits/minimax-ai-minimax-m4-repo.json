@@ -1,0 +1,50 @@
+{
+  "slug": "minimax-ai-minimax-m4-repo",
+  "kind": "github-repo",
+  "target": "MiniMax-AI/MiniMax-M4",
+  "title": "MiniMax-AI/MiniMax-M4 介绍页仓库预热审计",
+  "updatedAt": "2026-12-12",
+  "overallScore": 24,
+  "grade": "F",
+  "summary": "MiniMax-AI/MiniMax-M4 在已发布雷达中为 1,252 Stars、日均 201.9 Stars，标签为 ★ 1,252 · 201.9/day。顶层只有 README.md、docs/、figures/ 三项。测试、源码目录、CI、Dockerfile 和构建清单都没有，isLikelyDocsOrListOnly 为真。防套壳风险记 9/10，结论 wrapper-warning。日增星不能当成可部署项目。",
+  "highlights": [
+    "防套壳风险 9/10（wrapper-warning）：顶层 3 项，只有介绍页、文档和图片",
+    "雷达锁定数：1,252 Stars，日均 201.9，标签 ★ 1,252 · 201.9/day",
+    "没有权重、训练代码或可启动的推理服务，调用应走托管 API"
+  ],
+  "recommendedProviderId": "openrouter",
+  "auditPayload": {
+    "repo": "MiniMax-AI/MiniMax-M4",
+    "sourceUrl": "https://github.com/MiniMax-AI/MiniMax-M4",
+    "overallScore": 24,
+    "wrapperRiskScore": 9,
+    "verdictTag": "wrapper-warning",
+    "stats": {
+      "stars": 1252,
+      "starsPerDay": 201.9,
+      "label": "★ 1,252 · 201.9/day"
+    },
+    "signals": {
+      "hasSourceDir": false,
+      "hasTests": false,
+      "hasBuildManifest": false,
+      "hasCiWorkflow": false,
+      "hasDockerfile": false,
+      "isDocsOnly": true,
+      "primaryLanguage": "docs",
+      "license": "unspecified",
+      "topLevelFilesCount": 3,
+      "topLevelSample": ["README.md", "docs/", "figures/"]
+    }
+  },
+  "remediationTemplates": {
+    "doNotDeploy": "This tree has no weights and no inference server. Call a hosted model endpoint instead of cloning the intro page into a GPU pod.",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "MiniMax-M4",
+      "codeRepository": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "description": "Model introduction repository with README, docs, and figures only. Not a deployable inference tree."
+    }
+  }
+}

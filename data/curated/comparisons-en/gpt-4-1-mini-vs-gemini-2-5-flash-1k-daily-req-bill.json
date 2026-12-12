@@ -1,0 +1,96 @@
+{
+  "slug": "gpt-4-1-mini-vs-gemini-2-5-flash-1k-daily-req-bill",
+  "lang": "en",
+  "title": "GPT-4.1 mini vs Gemini 2.5 Flash at 1,000 Requests per Day",
+  "subtitle": "A 20% cache model of 1,500 input and 500 output tokens on two budget routing APIs",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "summary": "At 1,000 requests per day with 1,500 input tokens, 500 output tokens, and a 20% prompt cache hit, GPT-4.1 mini is $39.30/mo and Gemini 2.5 Flash is $48.57/mo. The locked savings figure is 19.09%. List rates are $0.40/1M input and $1.60/1M output on GPT-4.1 mini versus $0.30/1M input and $2.50/1M output on Gemini 2.5 Flash. Flash wins the input rate. mini wins this particular bill because the answer is 500 tokens.",
+  "verdict": "On this 1,000-request shape, GPT-4.1 mini is the lower invoice at $39.30/mo versus $48.57/mo for Gemini 2.5 Flash, 19.09% on the locked scenario. Do not generalize that to prompt-heavy traffic. Flash input is $0.30/1M against mini at $0.40/1M, while Flash output is $2.50/1M against $1.60/1M. A shorter answer can erase the $9 gap. A 500-token answer does not.",
+  "takeaways": [
+    "This lane is 1,000 requests/day, 1,500 input tokens, 500 output tokens, and a 20% cache hit.",
+    "GPT-4.1 mini is $39.30/mo at $0.40/1M and $1.60/1M. Gemini 2.5 Flash is $48.57/mo at $0.30/1M and $2.50/1M.",
+    "Locked savings are 19.09% for mini. Flash is cheaper on input, and mini is cheaper once 500 output tokens are included."
+  ],
+  "primaryProviders": ["openai", "google"],
+  "verifiedMetrics": [
+    {
+      "key": "gpt_4_1_mini_input_1m",
+      "label": "GPT-4.1 mini Input Rate",
+      "value": 0.4,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1-mini",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt_4_1_mini_output_1m",
+      "label": "GPT-4.1 mini Output Rate",
+      "value": 1.6,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1-mini",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gemini_2_5_flash_input_1m",
+      "label": "Gemini 2.5 Flash Input Rate",
+      "value": 0.3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gemini_2_5_flash_output_1m",
+      "label": "Gemini 2.5 Flash Output Rate",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["Metric", "GPT-4.1 mini", "Gemini 2.5 Flash", "Cost Delta"],
+    "rows": [
+      ["Input Token Price", "$0.40 / 1M", "$0.30 / 1M", "Flash list input is the lower of the two rates"],
+      ["Output Token Price", "$1.60 / 1M", "$2.50 / 1M", "mini list output is lower, which matters at 500 tokens"],
+      ["Monthly Bill at 1K req/day", "$39.30 / mo", "$48.57 / mo", "GPT-4.1 mini saves 19.09% on the locked scenario"],
+      ["Prompt Shape", "1,500 in / 500 out", "1,500 in / 500 out", "20% cache hit is already inside both monthly totals"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "1,000 requests per day, 1,500 input tokens and 500 output tokens, 20% prompt cache hit, using the work-order monthly totals.",
+    "highlights": [
+      "GPT-4.1 mini list rates are $0.40/1M input and $1.60/1M output, and the locked monthly total is $39.30.",
+      "Gemini 2.5 Flash list rates are $0.30/1M input and $2.50/1M output, and the locked monthly total is $48.57.",
+      "The work order records 19.09% savings for GPT-4.1 mini on this 1,000-request shape."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Use mini when answers stay near 500 tokens",
+      "audience": "Low-volume assistants with medium completions",
+      "reason": "The locked bill is $39.30/mo at $0.40/1M input and $1.60/1M output, 19.09% under Flash for 1,500 input tokens, 500 output tokens, and a 20% cache hit.",
+      "providerId": "openai"
+    },
+    {
+      "title": "Re-check Flash when prompts dwarf answers",
+      "audience": "Retrieval flows with short completions",
+      "reason": "Flash input is $0.30/1M against mini at $0.40/1M, but Flash output is $2.50/1M. If answers shrink well below 500 tokens, recompute before keeping the $48.57 total as the loser.",
+      "providerId": "google"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why does the cheaper input rate lose this page?",
+      "answer": "Flash input is $0.30/1M and mini input is $0.40/1M. The scenario also bills 500 output tokens at $2.50/1M versus $1.60/1M. The locked result is $48.57 for Flash and $39.30 for mini."
+    },
+    {
+      "question": "Is 19.09% stable if the cache hit rises?",
+      "answer": "No. 19.09%, $39.30, and $48.57 belong to a 20% cache hit. A higher hit reduces input cost, where Flash is already cheaper, so the monthly ranking can move. Output rates stay $1.60 and $2.50 per million."
+    }
+  ]
+}

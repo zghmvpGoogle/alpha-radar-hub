@@ -1,11 +1,11 @@
 {
   "meta": {
     "schemaVersion": "1.0.0",
-    "fetchedAt": "2026-12-11T12:33:44.332Z",
+    "fetchedAt": "2026-12-12T02:03:52.105Z",
     "source": "BerriAI/litellm",
     "sourceUrl": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
-    "sourceEtag": "W/1ef01a5fcb819c4c2a9937ff703e0f7ceec4ffdf49c9f6bcd9c7f4b305775fc9",
-    "totalRawModels": 7496,
+    "sourceEtag": "W/3e00a626cef6ae855f3ae863b30e8cfbf1b157dbf1e3bbf2f4e297299f2a5a8e",
+    "totalRawModels": 7500,
     "selectedCount": 23
   },
   "models": [

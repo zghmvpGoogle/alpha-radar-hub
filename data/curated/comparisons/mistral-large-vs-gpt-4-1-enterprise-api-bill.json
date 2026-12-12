@@ -1,0 +1,89 @@
+{
+  "slug": "mistral-large-vs-gpt-4-1-enterprise-api-bill",
+  "title": "Mistral Large 与 GPT-4.1 企业多语言 API 账单对比",
+  "subtitle": "每天 2.5 万次、2500 进 600 出、30% 缓存命中下的月成本差",
+  "category": "llm-vs-llm",
+  "updatedAt": "2026-12-12",
+  "summary": "快照单价：Mistral Large 输入 0.7 USD/1M、输出 2.1 USD/1M；GPT-4.1 输入 2 USD/1M、输出 8 USD/1M。工单场景为每天 25,000 次请求、2500 输入与 600 输出 token、30% 缓存命中。派生月账单是 Mistral Large 1903.12 美元、GPT-4.1 为 6506.25 美元，Large 相对节省 70.75%。输入和输出两侧 GPT-4.1 都更高。",
+  "verdict": "多语言和企业文本的默认账单应先落在 Mistral Large。同一场景月成本 1903.12 美元，GPT-4.1 为 6506.25 美元，节省 70.75%。列表价是输入 0.7 对 2、输出 2.1 对 8。只有评测或合同要求必须走 GPT-4.1 时，才把 6506.25 美元留给那一部分流量，而不是整条每天 2.5 万次的请求。",
+  "primaryProviders": ["mistral", "openai"],
+  "verifiedMetrics": [
+    {
+      "key": "mistral_large_input_1m",
+      "label": "Mistral Large 输入单价",
+      "value": 0.7,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "mistral-large",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "mistral_large_output_1m",
+      "label": "Mistral Large 输出单价",
+      "value": 2.1,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "mistral-large",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gpt41_input_1m",
+      "label": "GPT-4.1 输入单价",
+      "value": 2,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt41_output_1m",
+      "label": "GPT-4.1 输出单价",
+      "value": 8,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "Mistral Large", "GPT-4.1", "差异与结论"],
+    "rows": [
+      ["输入单价", "0.7 USD/1M", "2 USD/1M", "GPT-4.1 列表输入更高"],
+      ["输出单价", "2.1 USD/1M", "8 USD/1M", "GPT-4.1 列表输出更高"],
+      ["场景月账单", "1903.12 USD/mo", "6506.25 USD/mo", "每天 2.5 万次、30% 缓存命中下 Large 省 70.75%"],
+      ["场景形状", "2500 进 / 600 出", "2500 进 / 600 出", "企业文档长度，差价来自列表价"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "每天 25,000 次请求，2500 输入 token 与 600 输出 token，30% 缓存命中，对照两条企业模型列表单价的派生月账单。",
+    "highlights": [
+      "Mistral Large 在该场景的派生月账单是 1903.12 美元，输入 0.7 USD/1M，输出 2.1 USD/1M。",
+      "GPT-4.1 的派生月账单是 6506.25 美元，输入 2 USD/1M，输出 8 USD/1M。",
+      "同一形状下 Large 相对节省 70.75%，输入和输出两侧都更低。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "企业文本默认走 Large",
+      "audience": "每天两万次以上的文档与客服",
+      "reason": "25,000 次每天、2500 进 600 出、30% 缓存命中的派生月账单是 1903.12 美元。相对 GPT-4.1 的 6506.25 美元节省 70.75%。",
+      "providerId": "mistral"
+    },
+    {
+      "title": "GPT-4.1 只覆盖合同指定流量",
+      "audience": "必须留在 OpenAI 的合规子集",
+      "reason": "GPT-4.1 输入 2 USD/1M、输出 8 USD/1M。整条流量都走它会到 6506.25 美元每月。把范围限制在合同或评测指定的请求上，才能留下 70.75% 的差价。",
+      "providerId": "openai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "30% 缓存命中会不会改掉谁更便宜？",
+      "answer": "工单在 30% 缓存命中下仍是 Large 1903.12 美元、GPT-4.1 为 6506.25 美元。缓存只影响输入。输出仍按 2.1 与 8 计，所以命中率变化不会单独反转这两侧都更高的列表价。"
+    },
+    {
+      "question": "节省 70.75% 对应的绝对金额是多少？",
+      "answer": "派生月账单是 1903.12 与 6506.25 美元，百分比 70.75% 来自这组场景，不是另一条流量形状。换成长度后要用 0.7、2.1、2、8 这四组单价重算。"
+    }
+  ]
+}

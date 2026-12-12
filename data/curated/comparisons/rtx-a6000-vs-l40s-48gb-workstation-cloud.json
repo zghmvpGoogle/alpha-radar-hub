@@ -1,0 +1,111 @@
+{
+  "slug": "rtx-a6000-vs-l40s-48gb-workstation-cloud",
+  "title": "RTX A6000 48GB 与 L40S 48GB 同容量云端租金对比",
+  "subtitle": "对照 Vast.ai 按需月账单与竞价档，判断同为 48GB 时该不该为 L40S 多付 1.05 倍",
+  "category": "gpu-vs-gpu",
+  "updatedAt": "2026-12-12",
+  "summary": "当前快照里，RTX A6000 最低按需时租是 0.73 USD/hr，按 730 小时计月成本 532.9 USD/mo；L40S 最低按需时租是 0.77 USD/hr，月成本 562.1 USD/mo。派生月成本比是 1.05，两边每 GB 显存时租都是 0.02。A6000 最低竞价 0.48 USD/hr，相对按需节省 34.25%；L40S 最低竞价 0.71 USD/hr。显存容量同为 48GB 时，按需档优先看更低的 A6000 月账单。",
+  "verdict": "分界线是架构需求，不是显存容量。两边都是 48GB，L40S 按需月成本 562.1 美元，约为 A6000 月成本 532.9 美元的 1.05 倍，每 GB 时租同为 0.02。能接受 Ampere 工作站卡时，A6000 按需 0.73 USD/hr 更省；只有明确需要 L40S 的 Ada 推理路径时，才支付这 5% 的按需溢价。可中断任务看竞价：A6000 为 0.48 USD/hr，L40S 为 0.71 USD/hr。",
+  "primaryProviders": ["vastai", "runpod"],
+  "verifiedMetrics": [
+    {
+      "key": "a6000_ondemand_hourly",
+      "label": "RTX A6000 最低按需时租",
+      "value": 0.73,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-a6000-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a6000_ondemand_monthly",
+      "label": "RTX A6000 按需月成本 (730h)",
+      "value": 532.9,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-a6000-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "l40s_ondemand_hourly",
+      "label": "L40S 最低按需时租",
+      "value": 0.77,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-l40s-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "l40s_ondemand_monthly",
+      "label": "L40S 按需月成本 (730h)",
+      "value": 562.1,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-l40s-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "a6000_spot_hourly",
+      "label": "RTX A6000 最低竞价时租",
+      "value": 0.48,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "verda-rtx-a6000-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "l40s_spot_hourly",
+      "label": "L40S 最低竞价时租",
+      "value": 0.71,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-l40s-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "RTX A6000 48GB", "L40S 48GB", "差异与结论"],
+    "rows": [
+      ["最低按需时租", "0.73 USD/hr", "0.77 USD/hr", "L40S 按需月成本约为 A6000 的 1.05 倍"],
+      ["按需月成本（730 小时）", "532.9 USD/mo", "562.1 USD/mo", "满载一月 A6000 为 532.9 美元，L40S 为 562.1 美元"],
+      ["最低竞价时租", "0.48 USD/hr", "0.71 USD/hr", "A6000 竞价相对按需节省 34.25%，L40S 竞价为 0.71 USD/hr"],
+      ["每 GB 显存时租", "0.02 USD", "0.02 USD", "容量同为 48GB，单位显存时租同为 0.02"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "按 730 小时满载，对比单卡 RTX A6000 48GB 与单卡 L40S 48GB 的最低按需月账单，并对照两侧竞价时租。",
+    "highlights": [
+      "按需全月：A6000 为 532.9 USD/mo，L40S 为 562.1 USD/mo，派生月成本比为 1.05。",
+      "单位显存：两边每 GB 时租都是 0.02，多付的按需账单不是因为显存更大。",
+      "竞价档：A6000 最低竞价 0.48 USD/hr，相对按需节省 34.25%；L40S 最低竞价 0.71 USD/hr。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "同容量常驻优先租 A6000",
+      "audience": "48GB 够用的推理与工作站任务",
+      "reason": "快照最低按需是 0.73 USD/hr，月成本 532.9 美元，竞价可到 0.48 USD/hr 并节省 34.25%。显存同为 48GB、每 GB 时租同为 0.02 时，不必为 L40S 支付 1.05 倍按需月账单。",
+      "providerId": "vastai"
+    },
+    {
+      "title": "需要 Ada 推理路径再上 L40S",
+      "audience": "锁定 L40S 软件栈的团队",
+      "reason": "L40S 按需 0.77 USD/hr，月成本 562.1 美元，竞价 0.71 USD/hr。只有镜像、内核或精度路径明确绑定 L40S 时，这 1.05 倍的按需溢价才有意义。",
+      "providerId": "runpod"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "同为 48GB，L40S 是不是单位显存更贵？",
+      "answer": "按本批派生测算，A6000 与 L40S 的每 GB 显存时租都是 0.02。L40S 按需月成本 562.1 美元，约为 A6000 月成本 532.9 美元的 1.05 倍，差价不来自更大的显存。"
+    },
+    {
+      "question": "A6000 的竞价能拿来做线上推理吗？",
+      "answer": "A6000 竞价低至 0.48 USD/hr，相对按需节省 34.25%，L40S 竞价为 0.71 USD/hr。竞价可能被抢占，适合可恢复的训练和离线批处理。线上服务应留在按需档，A6000 为 0.73 USD/hr，L40S 为 0.77 USD/hr。"
+    },
+    {
+      "question": "什么时候不该只因为便宜选 A6000？",
+      "answer": "当推理镜像、量化内核或供应商模板只覆盖 L40S 时，为了 532.9 对 562.1 美元的月差去改栈，省下的钱会被适配时间吃掉。这时按 0.77 USD/hr 租 L40S 更稳。"
+    }
+  ]
+}

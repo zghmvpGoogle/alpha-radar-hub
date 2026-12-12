@@ -1,0 +1,115 @@
+{
+  "slug": "l40s-48gb-vs-a100-80gb-vram-efficiency-cards",
+  "date": "2026-12-11",
+  "title": "L40S 48GB 与 A100 80GB 推理时租 3:4 视觉套卡",
+  "subtitle": "按需月成本比 1.35，每 GB 时租仍是 0.01 美元。",
+  "theme": "editorial-slate",
+  "sourceRefs": {
+    "comparisonSlugs": ["l40s-48gb-vs-a100-80gb-vram-efficiency"],
+    "radarIds": []
+  },
+  "slides": [
+    {
+      "slideNumber": 1,
+      "kind": "cover",
+      "kicker": "ALPHA RADAR HUB · VRAM",
+      "headline": "A100 80GB 按需月账单约为 L40S 的 1.35 倍",
+      "subheadline": "0.66 对 0.89 USD/hr，容量 48GB 对 80GB",
+      "bullets": [
+        "L40S 最低按需 0.66 USD/hr，730 小时月成本 481.8 USD/mo",
+        "A100 80GB 最低按需 0.89 USD/hr，730 小时月成本 649.7 USD/mo",
+        "派生月成本比为 1.35，两边每 GB 时租同为 0.01 USD"
+      ],
+      "footerNote": "快照 · 2026-12-11"
+    },
+    {
+      "slideNumber": 2,
+      "kind": "metric-battle",
+      "kicker": "SLIDE 02 · 时租对照",
+      "headline": "按需、月账单、竞价和每 GB 单价",
+      "subheadline": "左列 L40S 48GB · 右列 A100 80GB",
+      "metricRows": [
+        {
+          "label": "最低按需时租",
+          "leftValue": "L40S 0.66 USD/hr",
+          "rightValue": "A100 0.89 USD/hr",
+          "highlight": "约 1.35 倍"
+        },
+        {
+          "label": "按需月成本",
+          "leftValue": "481.8 USD/mo",
+          "rightValue": "649.7 USD/mo",
+          "highlight": "满载一月"
+        },
+        {
+          "label": "最低竞价时租",
+          "leftValue": "L40S 0.28 USD/hr",
+          "rightValue": "A100 0.23 USD/hr",
+          "highlight": "L40S 省 57.58%"
+        },
+        {
+          "label": "每 GB 时租",
+          "leftValue": "48GB 0.01 USD",
+          "rightValue": "80GB 0.01 USD",
+          "highlight": "单价相同"
+        }
+      ],
+      "footerNote": "来源 vastai 快照"
+    },
+    {
+      "slideNumber": 3,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 03 · 容量不是同级",
+      "headline": "1.35 倍买的是 80GB，不是同容量升级",
+      "subheadline": "48GB 与 80GB 不能按同显存比较",
+      "bullets": [
+        "满载一月：L40S 为 481.8 美元，A100 80GB 为 649.7 美元",
+        "派生月成本比 1.35，对应按需 0.66 与 0.89 USD/hr",
+        "两边每 GB 时租都是 0.01 美元，溢价来自 80GB 容量",
+        "模型放得进 48GB 时，不必为 80GB 支付这 1.35 倍"
+      ],
+      "footerNote": "公开 GPU 快照"
+    },
+    {
+      "slideNumber": 4,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 04 · 竞价",
+      "headline": "L40S 竞价相对按需节省 57.58%",
+      "subheadline": "竞价 0.28 对 A100 的 0.23 USD/hr",
+      "bullets": [
+        "L40S 最低竞价 0.28 USD/hr，相对按需 0.66 节省 57.58%",
+        "A100 80GB 最低竞价 0.23 USD/hr",
+        "可恢复的推理和离线批处理可以走竞价",
+        "在线服务留在按需：L40S 0.66，A100 0.89 USD/hr"
+      ],
+      "footerNote": "竞价节省 57.58%"
+    },
+    {
+      "slideNumber": 5,
+      "kind": "verdict-cta",
+      "kicker": "SLIDE 05 · 选型",
+      "headline": "48GB 够用就留在 L40S 的 481.8 美元",
+      "subheadline": "不够再付 A100 的 649.7 美元",
+      "bullets": [
+        "放得进 48GB：L40S 按需月成本 481.8 USD/mo",
+        "必须 80GB：A100 按需月成本 649.7 USD/mo，比 1.35",
+        "可中断任务：L40S 竞价 0.28，A100 竞价 0.23 USD/hr",
+        "对照页：alpha.19970128.xyz/compare/l40s-48gb-vs-a100-80gb-vram-efficiency/"
+      ],
+      "footerNote": "Alpha Radar Hub"
+    }
+  ],
+  "monetizationProviderId": "vastai",
+  "socialCopy": {
+    "xiaohongshuTitle": "L40S月账单约为A100的1.35倍",
+    "xiaohongshuBody": "L40S 48GB 和 A100 80GB 不是同容量对比。公开快照：L40S 最低按需 0.66 USD/hr，月成本 481.8 USD/mo；A100 80GB 最低按需 0.89 USD/hr，月成本 649.7 USD/mo，派生月成本比 1.35。两边每 GB 时租都是 0.01 美元。L40S 竞价 0.28 USD/hr，相对按需节省 57.58%；A100 竞价 0.23 USD/hr。模型进得了 48GB，就不要为 80GB 付 1.35 倍。\n\n#云算力 #L40S #A100",
+    "wechatMarkdown": "## L40S 48GB 与 A100 80GB：月成本比 1.35\n\n容量不同，所以这不是同显存替换。公开快照：L40S 按需 0.66 USD/hr，月成本 481.8 USD/mo；A100 80GB 按需 0.89 USD/hr，月成本 649.7 USD/mo。派生月成本比 1.35，每 GB 时租都是 0.01 美元。\n\n### 竞价\n\nL40S 竞价 0.28 USD/hr，相对按需节省 57.58%。A100 80GB 竞价 0.23 USD/hr。可恢复任务走竞价，在线服务留在按需档。\n\n对照页：https://alpha.19970128.xyz/compare/l40s-48gb-vs-a100-80gb-vram-efficiency/",
+    "xThread": [
+      "1/ L40S 48GB vs A100 80GB, locked snapshot: on-demand 0.66 vs 0.89 USD/hr. Monthly bills at 730 hours are 481.8 vs 649.7 USD. The ratio is 1.35.",
+      "2/ Per-GB rent is 0.01 USD on both. The premium buys 80GB, not a higher unit-memory price. If 48GB is enough, stay on the 481.8 USD month.",
+      "3/ Spot: L40S is 0.28 USD/hr, 57.58% under its 0.66 on-demand rate. A100 80GB spot is 0.23 USD/hr. Spot is for resumable work.",
+      "4/ Same numbers: https://alpha.19970128.xyz/compare/l40s-48gb-vs-a100-80gb-vram-efficiency/"
+    ],
+    "devtoMarkdown": "## L40S 48GB vs A100 80GB: Monthly Ratio 1.35\n\nThese cards do not have the same VRAM. The locked snapshot is the only source for the prices below.\n\n| Metric | L40S 48GB | A100 80GB |\n| --- | --- | --- |\n| Lowest on-demand hourly | 0.66 USD/hr | 0.89 USD/hr |\n| On-demand month (730 hours) | 481.8 USD/mo | 649.7 USD/mo |\n| Lowest spot hourly | 0.28 USD/hr | 0.23 USD/hr |\n| Rent per GB-hour | 0.01 USD | 0.01 USD |\n\nThe derived monthly ratio is 1.35. L40S spot saves 57.58% versus its on-demand rate. Stay on L40S when 48GB holds the model. Pay the 649.7 USD month when the job needs 80GB.\n\nFull comparison: https://alpha.19970128.xyz/compare/l40s-48gb-vs-a100-80gb-vram-efficiency/"
+  }
+}

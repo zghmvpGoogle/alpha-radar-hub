@@ -1,0 +1,89 @@
+{
+  "slug": "self-hosted-l40s-vs-qwen-72b-api-breakeven",
+  "title": "单卡 L40S 自建 32B 与 Qwen 2.5 72B API 回本线",
+  "subtitle": "用 562.1 美元的月租对照 1.2 美元每百万 token 的混合单价，看每天要跑多少量",
+  "category": "self-host-vs-api",
+  "updatedAt": "2026-12-12",
+  "summary": "快照里 1 张 L40S 按需时租 0.77 USD/hr，730 小时月成本 562.1 USD/mo。Qwen 2.5 72B 在 Together 的输入和输出都是 1.2 USD/1M，工单给出的混合单价也是 1.2。派生测算按 1 卡、32B 标签、42.5GB 显存需求、8 并发：月回本阈值 468.42 百万 token，日回本阈值 15.61 百万 token。放不进 42.5GB 的 72B 权重不能当成这张单卡已经托管了 72B。",
+  "verdict": "单卡 L40S 对的是一张 32B 量化服务，不是把 Qwen 2.5 72B 原样塞进 48GB。月租 562.1 美元，混合 API 单价 1.2 美元每百万 token，月用量超过 468.42 百万 token（大约每天 15.61 百万 token）之后，自建账单才低于 API。低于这条线，继续买 Together 的 Qwen 2.5 72B 更干净，也避免自建运维。",
+  "primaryProviders": ["vastai", "together"],
+  "verifiedMetrics": [
+    {
+      "key": "l40s_monthly",
+      "label": "1× L40S 按需月成本",
+      "value": 562.1,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-l40s-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "l40s_hourly",
+      "label": "1× L40S 按需时租",
+      "value": 0.77,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-l40s-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "qwen72b_input_1m",
+      "label": "Qwen 2.5 72B (Together) 输入单价",
+      "value": 1.2,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "qwen-2-5-72b-together",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "qwen72b_output_1m",
+      "label": "Qwen 2.5 72B (Together) 输出单价",
+      "value": 1.2,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "qwen-2-5-72b-together",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "1× L40S 自建", "Qwen 2.5 72B API", "差异与结论"],
+    "rows": [
+      ["按需价格", "0.77 USD/hr，562.1 USD/mo", "输入 1.2，输出 1.2 USD/1M", "自建是月租，API 按 token 计"],
+      ["工单负载", "32B 标签，42.5GB，8 并发，1 卡", "混合单价 1.2 USD/1M", "单卡装的是 32B 档，不是 72B 全量权重"],
+      ["回本阈值", "月 468.42 百万 token", "日 15.61 百万 token", "超过这条线，562.1 美元月租才低于 API"],
+      ["适用边界", "显存需求 42.5GB", "72B 托管 API", "放不进 42.5GB 就不要用这张回本表"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "1 张 L40S 按 730 小时满载，月租 562.1 美元，对照 Qwen 2.5 72B 混合单价 1.2 美元每百万 token 的回本用量。",
+    "highlights": [
+      "GPU 侧锁定价是 0.77 USD/hr 与 562.1 USD/mo，派生测算为 1 卡、42.5GB、8 并发。",
+      "API 侧输入和输出都是 1.2 USD/1M，工单混合单价同为 1.2。",
+      "回本线是每月 468.42 百万 token，约每天 15.61 百万 token。低于这条线继续用 API。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "用量过线再租单卡 L40S",
+      "audience": "能稳定跑满 32B 量化服务的团队",
+      "reason": "月租 562.1 美元对应的回本线是每月 468.42 百万 token。确认权重放进 42.5GB、并发能吃到 8 路之后，自建才比 1.2 美元每百万 token 的 API 便宜。",
+      "providerId": "vastai"
+    },
+    {
+      "title": "量不够就买 72B 托管 API",
+      "audience": "日用量低于 15.61 百万 token",
+      "reason": "Qwen 2.5 72B 输入和输出都是 1.2 USD/1M。日用量到不了 15.61 百万 token 时，562.1 美元的月租加运维会更贵，直接走 Together 更合适。",
+      "providerId": "together"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "一张 L40S 是在跑 Qwen 2.5 72B 吗？",
+      "answer": "工单写的是 32B 标签和 42.5GB 显存需求，GPU 只有 1 张。对照的 API 才是 Qwen 2.5 72B。回本表比较的是这条 32B 自建成本和 1.2 美元每百万 token 的 72B API，不是声称 48GB 装下了 72B 全量权重。"
+    },
+    {
+      "question": "每天要到多少 token 才回本？",
+      "answer": "派生日阈值为 15.61 百万 token，月阈值为 468.42 百万 token。这是相对混合单价 1.2 和月租 562.1 美元算出的用量线，不含人力、带宽和空闲时段。"
+    }
+  ]
+}

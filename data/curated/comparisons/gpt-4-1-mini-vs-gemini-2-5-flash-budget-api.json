@@ -1,0 +1,89 @@
+{
+  "slug": "gpt-4-1-mini-vs-gemini-2-5-flash-budget-api",
+  "title": "GPT-4.1 mini 与 Gemini 2.5 Flash 高并发 API 账单对比",
+  "subtitle": "按每天 8 万次、1200 进 400 出、35% 缓存命中，看哪边的月账单更低",
+  "category": "llm-vs-llm",
+  "updatedAt": "2026-12-12",
+  "summary": "快照单价：GPT-4.1 mini 输入 0.4 USD/1M、输出 1.6 USD/1M；Gemini 2.5 Flash 输入 0.3 USD/1M、输出 2.5 USD/1M。工单场景为每天 80,000 次请求、1200 输入与 400 输出 token、35% 缓存命中。派生月账单是 mini 2385.6 美元、Flash 2991.84 美元，mini 相对节省 20.26%。输入 Flash 更低，输出 mini 更低，这条输出偏长的高并发账单落在 mini 一侧。",
+  "verdict": "高并发且回答大约 400 token 时，先用 GPT-4.1 mini。同一场景月账单 2385.6 美元，Gemini 2.5 Flash 为 2991.84 美元，差 20.26%。Flash 的输入单价 0.3 低于 mini 的 0.4，但输出 2.5 高于 mini 的 1.6。如果真实流量改成极短回答、超长提示，要按这两对单价重估，不能把 20.26% 当成所有形状都成立。",
+  "primaryProviders": ["openai", "google"],
+  "verifiedMetrics": [
+    {
+      "key": "gpt41_mini_input_1m",
+      "label": "GPT-4.1 mini 输入单价",
+      "value": 0.4,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1-mini",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt41_mini_output_1m",
+      "label": "GPT-4.1 mini 输出单价",
+      "value": 1.6,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1-mini",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gemini_flash_input_1m",
+      "label": "Gemini 2.5 Flash 输入单价",
+      "value": 0.3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gemini_flash_output_1m",
+      "label": "Gemini 2.5 Flash 输出单价",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "GPT-4.1 mini", "Gemini 2.5 Flash", "差异与结论"],
+    "rows": [
+      ["输入单价", "0.4 USD/1M", "0.3 USD/1M", "Flash 列表输入更低"],
+      ["输出单价", "1.6 USD/1M", "2.5 USD/1M", "mini 列表输出更低，长回答拉开差距"],
+      ["场景月账单", "2385.6 USD/mo", "2991.84 USD/mo", "每天 8 万次、35% 缓存命中下 mini 省 20.26%"],
+      ["场景形状", "1200 进 / 400 出", "1200 进 / 400 出", "同一形状，差价来自单价而不是请求量"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "每天 80,000 次请求，1200 输入 token 与 400 输出 token，35% 缓存命中，对照两条列表单价的派生月账单。",
+    "highlights": [
+      "GPT-4.1 mini 在该场景的派生月账单是 2385.6 美元，输入 0.4 USD/1M，输出 1.6 USD/1M。",
+      "Gemini 2.5 Flash 的派生月账单是 2991.84 美元，输入 0.3 USD/1M，输出 2.5 USD/1M。",
+      "同一形状下 mini 相对节省 20.26%，输出单价差距盖过了 Flash 更低的输入单价。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "高并发文本先走 mini",
+      "audience": "每天数万次的产品流量",
+      "reason": "80,000 次每天、400 token 回答的派生月账单是 2385.6 美元，比 Flash 的 2991.84 美元低 20.26%。输出单价 1.6 对 2.5，是这条账单的主因。",
+      "providerId": "openai"
+    },
+    {
+      "title": "提示极长再评估 Flash",
+      "audience": "输入远长于回答的检索流",
+      "reason": "Flash 输入 0.3 USD/1M，低于 mini 的 0.4。若回答明显短于本场景的 400 token，而提示远长于 1200 token，应单独重算，不要直接套用 20.26%。",
+      "providerId": "google"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "为什么输入更便宜的 Flash 月账单反而更高？",
+      "answer": "因为这条场景有 400 个输出 token。Flash 输出 2.5 USD/1M，mini 输出 1.6 USD/1M。派生结果是 Flash 2991.84 美元、mini 2385.6 美元，输出侧把输入侧的优势抵消了。"
+    },
+    {
+      "question": "35% 缓存命中变了，结论还成立吗？",
+      "answer": "20.26% 只对应工单里的 35% 缓存命中。缓存只影响输入计费，输出仍按 1.6 与 2.5 计。缓存命中下降时，两边输入都会变贵，需要用 0.4 与 0.3 重算输入，不能沿用 2385.6 与 2991.84。"
+    }
+  ]
+}

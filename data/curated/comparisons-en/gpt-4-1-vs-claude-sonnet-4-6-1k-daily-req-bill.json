@@ -1,0 +1,96 @@
+{
+  "slug": "gpt-4-1-vs-claude-sonnet-4-6-1k-daily-req-bill",
+  "lang": "en",
+  "title": "GPT-4.1 vs Claude Sonnet 4.6 at 1,000 Coding Requests per Day",
+  "subtitle": "1,500 input tokens, 500 output tokens, and a 20% cache hit between two premium coding APIs",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "summary": "At 1,000 requests per day with 1,500 input tokens, 500 output tokens, and a 20% prompt cache hit, GPT-4.1 is $196.50/mo and Claude Sonnet 4.6 is $335.70/mo. The locked savings figure is 41.47%. List rates are $2/1M input and $8/1M output on GPT-4.1 versus $3/1M input and $15/1M output on Sonnet 4.6. This pair is a premium-to-premium gap, not a discount-model comparison.",
+  "verdict": "Between these two premium APIs, GPT-4.1 is the lower bill at $196.50/mo against $335.70/mo for Claude Sonnet 4.6, 41.47% on the locked 1,000-request scenario. Input is $2 versus $3 and output is $8 versus $15. Choose Sonnet when the coding eval needs it. Choose GPT-4.1 when both models clear the same bar, because the output rate alone is enough to move a small lane.",
+  "takeaways": [
+    "This lane is 1,000 requests/day, 1,500 input tokens, 500 output tokens, and a 20% cache hit.",
+    "GPT-4.1 is $196.50/mo at $2/1M and $8/1M. Claude Sonnet 4.6 is $335.70/mo at $3/1M and $15/1M.",
+    "Locked savings for GPT-4.1 are 41.47%. Both models are premium-priced, and the gap is smaller than a discount-versus-frontier comparison."
+  ],
+  "primaryProviders": ["openai", "anthropic"],
+  "verifiedMetrics": [
+    {
+      "key": "gpt_4_1_input_1m",
+      "label": "GPT-4.1 Input Rate",
+      "value": 2,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt_4_1_output_1m",
+      "label": "GPT-4.1 Output Rate",
+      "value": 8,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_input_1m",
+      "label": "Claude Sonnet 4.6 Input Rate",
+      "value": 3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_output_1m",
+      "label": "Claude Sonnet 4.6 Output Rate",
+      "value": 15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["Metric", "GPT-4.1", "Claude Sonnet 4.6", "Cost Delta"],
+    "rows": [
+      ["Input Token Price", "$2.00 / 1M", "$3.00 / 1M", "Sonnet list input is $1/1M above GPT-4.1"],
+      ["Output Token Price", "$8.00 / 1M", "$15.00 / 1M", "500-token completions cost more on the Sonnet output rate"],
+      ["Monthly Bill at 1K req/day", "$196.50 / mo", "$335.70 / mo", "GPT-4.1 saves 41.47% on the locked scenario"],
+      ["Prompt Shape", "1,500 in / 500 out", "1,500 in / 500 out", "20% cache hit is already inside both monthly totals"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "1,000 requests per day, 1,500 input tokens and 500 output tokens, 20% prompt cache hit, using the work-order monthly totals.",
+    "highlights": [
+      "GPT-4.1 list rates are $2/1M input and $8/1M output, and the locked monthly total is $196.50.",
+      "Claude Sonnet 4.6 list rates are $3/1M input and $15/1M output, and the locked monthly total is $335.70.",
+      "The work order records 41.47% savings for GPT-4.1 on this 1,000-request shape."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default matched coding traffic to GPT-4.1",
+      "audience": "Teams whose eval accepts both models",
+      "reason": "The locked bill is $196.50/mo at $2/1M input and $8/1M output, 41.47% under Sonnet on this 1,500/500 shape with a 20% cache hit.",
+      "providerId": "openai"
+    },
+    {
+      "title": "Pay Sonnet 4.6 where the eval requires it",
+      "audience": "Repositories that only pass on Claude",
+      "reason": "Sonnet at $3/1M input and $15/1M output is $335.70/mo for the full lane. That premium is rational only on the subset GPT-4.1 does not clear.",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is 41.47% enough to switch an existing Claude workflow?",
+      "answer": "The locked invoices are $196.50 and $335.70 per month at 1,000 requests/day. The dollar gap is real, and it is also smaller than a discount-model comparison. Switch the calls where quality already matches, and keep Sonnet where it does not."
+    },
+    {
+      "question": "Does the 20% cache hit favor one model?",
+      "answer": "The work order applies the same 20% cache hit to both totals. Cache reduces input billing. Output remains $8/1M on GPT-4.1 and $15/1M on Sonnet 4.6 for every 500-token completion."
+    }
+  ]
+}

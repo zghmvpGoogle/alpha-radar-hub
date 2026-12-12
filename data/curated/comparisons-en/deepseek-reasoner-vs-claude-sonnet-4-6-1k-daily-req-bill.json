@@ -1,0 +1,96 @@
+{
+  "slug": "deepseek-reasoner-vs-claude-sonnet-4-6-1k-daily-req-bill",
+  "lang": "en",
+  "title": "DeepSeek R1 vs Claude Sonnet 4.6 at 1,000 Requests per Day",
+  "subtitle": "A small production lane with 1,500 input tokens, 500 output tokens, and a 20% cache hit",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "summary": "At 1,000 requests per day with 1,500 input tokens, 500 output tokens, and a 20% prompt cache hit, DeepSeek R1 (Reasoner) is $16.63/mo and Claude Sonnet 4.6 is $335.70/mo. The locked savings figure is 95.05%. List rates are $0.28/1M input and $0.42/1M output on DeepSeek R1 versus $3/1M input and $15/1M output on Sonnet 4.6. Low volume does not remove the rate gap. It only shrinks both invoices.",
+  "verdict": "Even a 1,000-request day should default to DeepSeek R1 if the task fits that model. The locked bill is $16.63/mo against $335.70/mo on Claude Sonnet 4.6, 95.05% less. Sonnet input is $3/1M and output is $15/1M, against $0.28 and $0.42. Spend the Sonnet budget on the calls that need that model. Do not pay $335.70 to carry a lane this small.",
+  "takeaways": [
+    "This lane is 1,000 requests/day, 1,500 input tokens, 500 output tokens, and a 20% cache hit.",
+    "DeepSeek R1 is $16.63/mo at $0.28/1M and $0.42/1M. Claude Sonnet 4.6 is $335.70/mo at $3/1M and $15/1M.",
+    "Locked savings are 95.05%. The percentage stays large because the list rates, not the request count, set the ratio."
+  ],
+  "primaryProviders": ["deepseek", "anthropic"],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_reasoner_input_1m",
+      "label": "DeepSeek R1 (Reasoner) Input Rate",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-reasoner",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_reasoner_output_1m",
+      "label": "DeepSeek R1 (Reasoner) Output Rate",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-reasoner",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_input_1m",
+      "label": "Claude Sonnet 4.6 Input Rate",
+      "value": 3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_output_1m",
+      "label": "Claude Sonnet 4.6 Output Rate",
+      "value": 15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["Metric", "DeepSeek R1 (Reasoner)", "Claude Sonnet 4.6", "Cost Delta"],
+    "rows": [
+      ["Input Token Price", "$0.28 / 1M", "$3.00 / 1M", "Sonnet list input is far above the R1 list rate"],
+      ["Output Token Price", "$0.42 / 1M", "$15.00 / 1M", "500-token answers use a much higher Sonnet output rate"],
+      ["Monthly Bill at 1K req/day", "$16.63 / mo", "$335.70 / mo", "DeepSeek R1 saves 95.05% on the locked scenario"],
+      ["Prompt Shape", "1,500 in / 500 out", "1,500 in / 500 out", "20% cache hit is already inside both monthly totals"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "1,000 requests per day, 1,500 input tokens and 500 output tokens, 20% prompt cache hit, using the work-order monthly totals.",
+    "highlights": [
+      "DeepSeek R1 list rates are $0.28/1M input and $0.42/1M output, and the locked monthly total is $16.63.",
+      "Claude Sonnet 4.6 list rates are $3/1M input and $15/1M output, and the locked monthly total is $335.70.",
+      "The work order records 95.05% savings for DeepSeek R1 on this 1,000-request shape."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Start the 1k lane on DeepSeek R1",
+      "audience": "Early production agents under 1,000 calls a day",
+      "reason": "The locked bill is $16.63/mo at $0.28/1M input and $0.42/1M output. Sonnet 4.6 on the same 1,500/500 shape with a 20% cache hit is $335.70/mo.",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "Reserve Sonnet 4.6 for the hard slice",
+      "audience": "Teams that still need Claude on selected turns",
+      "reason": "Sonnet at $3/1M input and $15/1M output is $335.70/mo when it owns every call. Keep it on the subset that fails R1, so the 95.05% gap stays on the rest of the lane.",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is $16.63 low enough to ignore routing?",
+      "answer": "The dollar gap is $335.70 versus $16.63, and the locked savings are 95.05%. Low volume makes both bills small in absolute terms. It does not make the Sonnet list rate of $15/1M output cheap."
+    },
+    {
+      "question": "Why is the cache hit only 20% on this page?",
+      "answer": "The work order fixes this 1,000-request scenario at a 20% cache hit, 1,500 input tokens, and 500 output tokens. A higher hit rate needs a new input calculation. Output remains $0.42/1M versus $15/1M."
+    }
+  ]
+}

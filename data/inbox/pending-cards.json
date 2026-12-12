@@ -1,14 +1,14 @@
 {
   "meta": {
-    "generatedAt": "2026-12-11T12:34:04.328Z",
-    "gpuSnapshotFetchedAt": "2026-12-11T12:33:51.693501Z",
-    "llmSnapshotFetchedAt": "2026-12-11T12:33:44.332Z",
-    "latestRadarDate": "2026-12-10",
-    "scannedRadarIssueCount": 3,
-    "scannedComparisonCount": 13,
-    "existingCardDeckCount": 6,
-    "totalCandidates": 29,
-    "pendingCount": 22,
+    "generatedAt": "2026-12-12T02:04:08.043Z",
+    "gpuSnapshotFetchedAt": "2026-12-12T02:04:07.706547Z",
+    "llmSnapshotFetchedAt": "2026-12-12T02:03:52.105Z",
+    "latestRadarDate": "2026-12-11",
+    "scannedRadarIssueCount": 4,
+    "scannedComparisonCount": 15,
+    "existingCardDeckCount": 7,
+    "totalCandidates": 34,
+    "pendingCount": 26,
     "allowedThemes": [
       "cyber-emerald",
       "midnight-amber",
@@ -53,26 +53,44 @@
   },
   "items": [
     {
-      "slug": "a100-80gb-vs-h100-80gb-training-roi-cards",
-      "targetFile": "data/curated/cards/a100-80gb-vs-h100-80gb-training-roi-cards.json",
+      "slug": "a100-40gb-vs-a100-80gb-cloud-pricing-cards",
+      "targetFile": "data/curated/cards/a100-40gb-vs-a100-80gb-cloud-pricing-cards.json",
       "status": "pending",
-      "date": "2026-12-09",
+      "date": "2026-12-11",
       "kind": "comparison-deck",
       "suggestedTheme": "cyber-emerald",
-      "suggestedTitle": "A100 80GB 与 H100 80GB 同显存云训练月账单对｜3:4 视觉速查卡",
+      "suggestedTitle": "A100 40GB 与 A100 80GB 云端按需月账单和竞价｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
-          "a100-80gb-vs-h100-80gb-training-roi"
+          "a100-40gb-vs-a100-80gb-cloud-pricing"
         ],
         "radarIds": []
       },
       "lockedFacts": {
-        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/a100-80gb-vs-h100-80gb-training-roi/",
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/a100-40gb-vs-a100-80gb-cloud-pricing/",
         "verifiedMetrics": [
+          {
+            "key": "a100_40gb_ondemand_hourly",
+            "label": "A100 40GB 最低按需时租",
+            "value": 0.48,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-40gb-on-demand",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "a100_40gb_ondemand_monthly",
+            "label": "A100 40GB 按需月成本 (730h)",
+            "value": 350.4,
+            "unit": "USD/mo",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-40gb-on-demand",
+            "field": "monthlyPriceUsd"
+          },
           {
             "key": "a100_80gb_ondemand_hourly",
             "label": "A100 80GB 最低按需时租",
-            "value": 0.54,
+            "value": 0.89,
             "unit": "USD/hr",
             "snapshotSource": "gpu",
             "snapshotRefId": "vastai-a100-80gb-on-demand",
@@ -81,78 +99,60 @@
           {
             "key": "a100_80gb_ondemand_monthly",
             "label": "A100 80GB 按需月成本 (730h)",
-            "value": 394.2,
+            "value": 649.7,
             "unit": "USD/mo",
             "snapshotSource": "gpu",
             "snapshotRefId": "vastai-a100-80gb-on-demand",
             "field": "monthlyPriceUsd"
           },
           {
-            "key": "h100_ondemand_hourly",
-            "label": "H100 80GB 最低按需时租",
-            "value": 2.51,
+            "key": "a100_40gb_spot_hourly",
+            "label": "A100 40GB 最低竞价时租",
+            "value": 0.46,
             "unit": "USD/hr",
             "snapshotSource": "gpu",
-            "snapshotRefId": "vastai-h100-80gb-on-demand",
+            "snapshotRefId": "vastai-a100-40gb-spot",
             "field": "hourlyPriceUsd"
-          },
-          {
-            "key": "h100_ondemand_monthly",
-            "label": "H100 80GB 按需月成本 (730h)",
-            "value": 1832.3,
-            "unit": "USD/mo",
-            "snapshotSource": "gpu",
-            "snapshotRefId": "vastai-h100-80gb-on-demand",
-            "field": "monthlyPriceUsd"
           },
           {
             "key": "a100_80gb_spot_hourly",
             "label": "A100 80GB 最低竞价时租",
-            "value": 0.49,
+            "value": 0.23,
             "unit": "USD/hr",
             "snapshotSource": "gpu",
             "snapshotRefId": "vastai-a100-80gb-spot",
-            "field": "hourlyPriceUsd"
-          },
-          {
-            "key": "h100_spot_hourly",
-            "label": "H100 80GB 最低竞价时租",
-            "value": 1.09,
-            "unit": "USD/hr",
-            "snapshotSource": "gpu",
-            "snapshotRefId": "gcp-h100-80gb-spot",
             "field": "hourlyPriceUsd"
           }
         ],
         "comparisonRows": [
           [
             "最低按需时租",
-            "0.54 USD/hr（Vast.ai）",
-            "2.51 USD/hr（Vast.ai）",
-            "派生月成本比为 4.65，溢价买的是吞吐"
+            "0.48 USD/hr",
+            "0.89 USD/hr",
+            "派生月成本比为 1.85，不是简单的两倍"
           ],
           [
             "按需月成本（730 小时）",
-            "394.2 USD/mo",
-            "1832.3 USD/mo",
-            "两边都是 80GB，容量没有增加"
+            "350.4 USD/mo",
+            "649.7 USD/mo",
+            "满载一月分别为 350.4 与 649.7 美元"
           ],
           [
             "最低竞价时租",
-            "0.49 USD/hr（Vast.ai）",
-            "1.09 USD/hr（Google Cloud）",
-            "A100 竞价相对自身按需节省 9.26%"
+            "0.46 USD/hr",
+            "0.23 USD/hr",
+            "40GB 竞价相对按需节省 4.17%，80GB 竞价更低"
           ],
           [
-            "每 GB 显存时租",
-            "0.01 USD",
-            "0.03 USD",
-            "派生单位租金，两边都按 80GB 计算"
+            "显存与每 GB 时租",
+            "40GB，0.01 USD",
+            "80GB，0.01 USD",
+            "两边每 GB 时租同为 0.01，溢价来自容量"
           ]
         ],
         "primaryProviders": [
           "vastai",
-          "gcp"
+          "runpod"
         ]
       },
       "suggestedMonetizationProviderId": "vastai",
@@ -190,7 +190,7 @@
       "status": "pending",
       "date": "2026-12-10",
       "kind": "comparison-deck",
-      "suggestedTheme": "midnight-amber",
+      "suggestedTheme": "editorial-slate",
       "suggestedTitle": "Claude Haiku 4.5 与 GPT-4o mini 的｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -304,7 +304,7 @@
       "status": "pending",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "cyber-emerald",
+      "suggestedTheme": "midnight-amber",
       "suggestedTitle": "DeepSeek R1 vs OpenAI o4-mini 深度｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -418,7 +418,7 @@
       "status": "pending",
       "date": "2026-12-09",
       "kind": "comparison-deck",
-      "suggestedTheme": "editorial-slate",
+      "suggestedTheme": "cyber-emerald",
       "suggestedTitle": "GPT-4.1 与 Claude Sonnet 4.6 编程 A｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -527,12 +527,144 @@
       ]
     },
     {
+      "slug": "l40s-48gb-vs-a100-80gb-vram-efficiency-cards",
+      "targetFile": "data/curated/cards/l40s-48gb-vs-a100-80gb-vram-efficiency-cards.json",
+      "status": "pending",
+      "date": "2026-12-11",
+      "kind": "comparison-deck",
+      "suggestedTheme": "editorial-slate",
+      "suggestedTitle": "L40S 48GB 与 A100 80GB 云端推理时租和显存溢｜3:4 视觉速查卡",
+      "sourceRefs": {
+        "comparisonSlugs": [
+          "l40s-48gb-vs-a100-80gb-vram-efficiency"
+        ],
+        "radarIds": []
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/l40s-48gb-vs-a100-80gb-vram-efficiency/",
+        "verifiedMetrics": [
+          {
+            "key": "l40s_ondemand_hourly",
+            "label": "L40S 最低按需时租",
+            "value": 0.66,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-l40s-on-demand",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "l40s_ondemand_monthly",
+            "label": "L40S 按需月成本 (730h)",
+            "value": 481.8,
+            "unit": "USD/mo",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-l40s-on-demand",
+            "field": "monthlyPriceUsd"
+          },
+          {
+            "key": "a100_80gb_ondemand_hourly",
+            "label": "A100 80GB 最低按需时租",
+            "value": 0.89,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-80gb-on-demand",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "a100_80gb_ondemand_monthly",
+            "label": "A100 80GB 按需月成本 (730h)",
+            "value": 649.7,
+            "unit": "USD/mo",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-80gb-on-demand",
+            "field": "monthlyPriceUsd"
+          },
+          {
+            "key": "l40s_spot_hourly",
+            "label": "L40S 最低竞价时租",
+            "value": 0.28,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-l40s-spot",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "a100_80gb_spot_hourly",
+            "label": "A100 80GB 最低竞价时租",
+            "value": 0.23,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-80gb-spot",
+            "field": "hourlyPriceUsd"
+          }
+        ],
+        "comparisonRows": [
+          [
+            "最低按需时租",
+            "0.66 USD/hr",
+            "0.89 USD/hr",
+            "派生月成本比为 1.35，容量并不相同"
+          ],
+          [
+            "按需月成本（730 小时）",
+            "481.8 USD/mo",
+            "649.7 USD/mo",
+            "满载一月分别为 481.8 与 649.7 美元"
+          ],
+          [
+            "最低竞价时租",
+            "0.28 USD/hr",
+            "0.23 USD/hr",
+            "L40S 竞价相对按需节省 57.58%"
+          ],
+          [
+            "显存与每 GB 时租",
+            "48GB，0.01 USD",
+            "80GB，0.01 USD",
+            "两边每 GB 时租同为 0.01，溢价来自 80GB"
+          ]
+        ],
+        "primaryProviders": [
+          "vastai",
+          "runpod"
+        ]
+      },
+      "suggestedMonetizationProviderId": "vastai",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
       "slug": "rtx-3090-vs-l40s-inference-budget-guide-cards",
       "targetFile": "data/curated/cards/rtx-3090-vs-l40s-inference-budget-guide-cards.json",
       "status": "pending",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "midnight-amber",
+      "suggestedTheme": "cyber-emerald",
       "suggestedTitle": "RTX 3090 24GB vs L40S 48GB 中小模型推｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -664,7 +796,7 @@
       "status": "pending",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "editorial-slate",
+      "suggestedTheme": "midnight-amber",
       "suggestedTitle": "70B 大模型自建 GPU 推理 vs 商用 API 回本阈值测｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -784,7 +916,7 @@
       "status": "pending",
       "date": "2026-12-10",
       "kind": "comparison-deck",
-      "suggestedTheme": "cyber-emerald",
+      "suggestedTheme": "editorial-slate",
       "suggestedTitle": "单卡 RTX 4090 自建 14B 与 DeepSeek V3｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -893,12 +1025,239 @@
       ]
     },
     {
+      "slug": "radar-briefing-2026-12-11-cards",
+      "targetFile": "data/curated/cards/radar-briefing-2026-12-11-cards.json",
+      "status": "pending",
+      "date": "2026-12-11",
+      "kind": "radar-hybrid-deck",
+      "suggestedTheme": "editorial-slate",
+      "suggestedTitle": "2026-12-11 硬核开源黑马与防套壳速览套卡",
+      "sourceRefs": {
+        "comparisonSlugs": [],
+        "radarIds": [
+          "gh-misakago-langcore-live2d-studio",
+          "gh-skuza-oss-vodka",
+          "gh-51bodila-all-uncensored-ai",
+          "gh-ritonchain-awesome-claude-trading"
+        ]
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/radar/",
+        "radarEntries": [
+          {
+            "id": "gh-misakago-langcore-live2d-studio",
+            "title": "Misakago/langcore-live2d-studio — 带测试的零 SDK WebGL2 Live2D 工作室",
+            "sourceUrl": "https://github.com/Misakago/langcore-live2d-studio",
+            "verdictTag": "hardcore-alpha",
+            "wrapperRiskScore": 2,
+            "verifiedStatsLabel": "★ 2,355 · 1177.5/day"
+          },
+          {
+            "id": "gh-skuza-oss-vodka",
+            "title": "skuza-oss/vodka — Windows 上的 D3D12 Xbox Series 兼容层",
+            "sourceUrl": "https://github.com/skuza-oss/vodka",
+            "verdictTag": "hardcore-alpha",
+            "wrapperRiskScore": 3,
+            "verifiedStatsLabel": "★ 2,389 · 519.3/day"
+          },
+          {
+            "id": "gh-51bodila-all-uncensored-ai",
+            "title": "51bodila/all-uncensored-ai — 按本机显存安装 Ollama 模型的 Python 工具",
+            "sourceUrl": "https://github.com/51bodila/all-uncensored-ai",
+            "verdictTag": "practical-tool",
+            "wrapperRiskScore": 4,
+            "verifiedStatsLabel": "★ 3,282 · 3282/day"
+          },
+          {
+            "id": "gh-ritonchain-awesome-claude-trading",
+            "title": "RitOnchain/awesome-claude-trading — 带回测目录的 Claude 交易资源库",
+            "sourceUrl": "https://github.com/RitOnchain/awesome-claude-trading",
+            "verdictTag": "watch-only",
+            "wrapperRiskScore": 6,
+            "verifiedStatsLabel": "★ 4,288 · 1383.2/day"
+          }
+        ],
+        "snapshotAnchors": {
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.97,
+          "a100SpotUsd": 0.44,
+          "deepseekInputPer1M": 0.28,
+          "deepseekOutputPer1M": 0.42,
+          "gpt4oInputPer1M": 2.5,
+          "gpt4oOutputPer1M": 10
+        }
+      },
+      "suggestedMonetizationProviderId": "openrouter",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
+      "slug": "radar-misakago-langcore-live2d-studio-cards",
+      "targetFile": "data/curated/cards/radar-misakago-langcore-live2d-studio-cards.json",
+      "status": "pending",
+      "date": "2026-12-11",
+      "kind": "radar-spotlight-deck",
+      "suggestedTheme": "midnight-amber",
+      "suggestedTitle": "Misakago/langcore-live2d-stu 防套壳源码拆解套卡",
+      "sourceRefs": {
+        "comparisonSlugs": [],
+        "radarIds": [
+          "gh-misakago-langcore-live2d-studio"
+        ]
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/radar/",
+        "radarEntries": [
+          {
+            "id": "gh-misakago-langcore-live2d-studio",
+            "title": "Misakago/langcore-live2d-studio — 带测试的零 SDK WebGL2 Live2D 工作室",
+            "sourceUrl": "https://github.com/Misakago/langcore-live2d-studio",
+            "verdictTag": "hardcore-alpha",
+            "wrapperRiskScore": 2,
+            "verifiedStatsLabel": "★ 2,355 · 1177.5/day",
+            "oneLinePitch": "零 SDK 的 WebGL2 Live2D 工作室，顶层同时有 package.json、src/ 和 tests/。"
+          }
+        ],
+        "snapshotAnchors": {
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.97,
+          "a100SpotUsd": 0.44,
+          "deepseekInputPer1M": 0.28,
+          "deepseekOutputPer1M": 0.42,
+          "gpt4oInputPer1M": 2.5,
+          "gpt4oOutputPer1M": 10
+        }
+      },
+      "suggestedMonetizationProviderId": "openrouter",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
+      "slug": "radar-skuza-oss-vodka-cards",
+      "targetFile": "data/curated/cards/radar-skuza-oss-vodka-cards.json",
+      "status": "pending",
+      "date": "2026-12-11",
+      "kind": "radar-spotlight-deck",
+      "suggestedTheme": "editorial-slate",
+      "suggestedTitle": "skuza-oss/vodka — Windows 上的 防套壳源码拆解套卡",
+      "sourceRefs": {
+        "comparisonSlugs": [],
+        "radarIds": [
+          "gh-skuza-oss-vodka"
+        ]
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/radar/",
+        "radarEntries": [
+          {
+            "id": "gh-skuza-oss-vodka",
+            "title": "skuza-oss/vodka — Windows 上的 D3D12 Xbox Series 兼容层",
+            "sourceUrl": "https://github.com/skuza-oss/vodka",
+            "verdictTag": "hardcore-alpha",
+            "wrapperRiskScore": 3,
+            "verifiedStatsLabel": "★ 2,389 · 519.3/day",
+            "oneLinePitch": "Windows 上的 D3D12 Xbox Series 兼容层，Cargo workspace、着色器和启动器都在树里。"
+          }
+        ],
+        "snapshotAnchors": {
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.97,
+          "a100SpotUsd": 0.44,
+          "deepseekInputPer1M": 0.28,
+          "deepseekOutputPer1M": 0.42,
+          "gpt4oInputPer1M": 2.5,
+          "gpt4oOutputPer1M": 10
+        }
+      },
+      "suggestedMonetizationProviderId": "runpod",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
       "slug": "radar-briefing-2026-12-10-cards",
       "targetFile": "data/curated/cards/radar-briefing-2026-12-10-cards.json",
       "status": "pending",
       "date": "2026-12-10",
       "kind": "radar-hybrid-deck",
-      "suggestedTheme": "editorial-slate",
+      "suggestedTheme": "cyber-emerald",
       "suggestedTitle": "2026-12-10 硬核开源黑马与防套壳速览套卡",
       "sourceRefs": {
         "comparisonSlugs": [],
@@ -946,10 +1305,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 0.89,
-          "a100SpotUsd": 0.23,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.97,
+          "a100SpotUsd": 0.44,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1013,10 +1372,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 0.89,
-          "a100SpotUsd": 0.23,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.97,
+          "a100SpotUsd": 0.44,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1080,10 +1439,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 0.89,
-          "a100SpotUsd": 0.23,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.97,
+          "a100SpotUsd": 0.44,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1147,10 +1506,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 0.89,
-          "a100SpotUsd": 0.23,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.97,
+          "a100SpotUsd": 0.44,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1192,7 +1551,7 @@
       "status": "pending",
       "date": "2026-12-09",
       "kind": "radar-hybrid-deck",
-      "suggestedTheme": "cyber-emerald",
+      "suggestedTheme": "midnight-amber",
       "suggestedTitle": "2026-12-09 硬核开源黑马与防套壳速览套卡",
       "sourceRefs": {
         "comparisonSlugs": [],
@@ -1240,10 +1599,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 0.89,
-          "a100SpotUsd": 0.23,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.97,
+          "a100SpotUsd": 0.44,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1307,10 +1666,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 0.89,
-          "a100SpotUsd": 0.23,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.97,
+          "a100SpotUsd": 0.44,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1374,10 +1733,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 0.89,
-          "a100SpotUsd": 0.23,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.97,
+          "a100SpotUsd": 0.44,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1441,10 +1800,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 0.89,
-          "a100SpotUsd": 0.23,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.97,
+          "a100SpotUsd": 0.44,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1508,10 +1867,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 0.89,
-          "a100SpotUsd": 0.23,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.97,
+          "a100SpotUsd": 0.44,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1575,10 +1934,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 0.89,
-          "a100SpotUsd": 0.23,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.97,
+          "a100SpotUsd": 0.44,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1642,10 +2001,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 0.89,
-          "a100SpotUsd": 0.23,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.97,
+          "a100SpotUsd": 0.44,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1709,10 +2068,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 0.89,
-          "a100SpotUsd": 0.23,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.97,
+          "a100SpotUsd": 0.44,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1776,10 +2135,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 0.89,
-          "a100SpotUsd": 0.23,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.97,
+          "a100SpotUsd": 0.44,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1843,10 +2202,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 0.89,
-          "a100SpotUsd": 0.23,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.97,
+          "a100SpotUsd": 0.44,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1910,10 +2269,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 0.89,
-          "a100SpotUsd": 0.23,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.97,
+          "a100SpotUsd": 0.44,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1950,12 +2309,144 @@
       ]
     },
     {
+      "slug": "a100-80gb-vs-h100-80gb-training-roi-cards",
+      "targetFile": "data/curated/cards/a100-80gb-vs-h100-80gb-training-roi-cards.json",
+      "status": "curated",
+      "date": "2026-12-09",
+      "kind": "comparison-deck",
+      "suggestedTheme": "midnight-amber",
+      "suggestedTitle": "A100 80GB 与 H100 80GB 同显存云训练月账单对｜3:4 视觉速查卡",
+      "sourceRefs": {
+        "comparisonSlugs": [
+          "a100-80gb-vs-h100-80gb-training-roi"
+        ],
+        "radarIds": []
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/a100-80gb-vs-h100-80gb-training-roi/",
+        "verifiedMetrics": [
+          {
+            "key": "a100_80gb_ondemand_hourly",
+            "label": "A100 80GB 最低按需时租",
+            "value": 0.54,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-80gb-on-demand",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "a100_80gb_ondemand_monthly",
+            "label": "A100 80GB 按需月成本 (730h)",
+            "value": 394.2,
+            "unit": "USD/mo",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-80gb-on-demand",
+            "field": "monthlyPriceUsd"
+          },
+          {
+            "key": "h100_ondemand_hourly",
+            "label": "H100 80GB 最低按需时租",
+            "value": 2.51,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-h100-80gb-on-demand",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "h100_ondemand_monthly",
+            "label": "H100 80GB 按需月成本 (730h)",
+            "value": 1832.3,
+            "unit": "USD/mo",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-h100-80gb-on-demand",
+            "field": "monthlyPriceUsd"
+          },
+          {
+            "key": "a100_80gb_spot_hourly",
+            "label": "A100 80GB 最低竞价时租",
+            "value": 0.49,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-80gb-spot",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "h100_spot_hourly",
+            "label": "H100 80GB 最低竞价时租",
+            "value": 1.09,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "gcp-h100-80gb-spot",
+            "field": "hourlyPriceUsd"
+          }
+        ],
+        "comparisonRows": [
+          [
+            "最低按需时租",
+            "0.54 USD/hr（Vast.ai）",
+            "2.51 USD/hr（Vast.ai）",
+            "派生月成本比为 4.65，溢价买的是吞吐"
+          ],
+          [
+            "按需月成本（730 小时）",
+            "394.2 USD/mo",
+            "1832.3 USD/mo",
+            "两边都是 80GB，容量没有增加"
+          ],
+          [
+            "最低竞价时租",
+            "0.49 USD/hr（Vast.ai）",
+            "1.09 USD/hr（Google Cloud）",
+            "A100 竞价相对自身按需节省 9.26%"
+          ],
+          [
+            "每 GB 显存时租",
+            "0.01 USD",
+            "0.03 USD",
+            "派生单位租金，两边都按 80GB 计算"
+          ]
+        ],
+        "primaryProviders": [
+          "vastai",
+          "gcp"
+        ]
+      },
+      "suggestedMonetizationProviderId": "vastai",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
       "slug": "claude-sonnet-vs-gemini-flash-production-bill-cards",
       "targetFile": "data/curated/cards/claude-sonnet-vs-gemini-flash-production-bill-cards.json",
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "editorial-slate",
+      "suggestedTheme": "cyber-emerald",
       "suggestedTitle": "Claude Sonnet 4.6 与 Gemini 2.5 F｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -2069,7 +2560,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "midnight-amber",
+      "suggestedTheme": "editorial-slate",
       "suggestedTitle": "DeepSeek V3 vs OpenAI GPT-4o API｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -2189,7 +2680,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "cyber-emerald",
+      "suggestedTheme": "midnight-amber",
       "suggestedTitle": "H100 80GB vs H200 141GB 旗舰云算力按需价｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -2321,7 +2812,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "editorial-slate",
+      "suggestedTheme": "midnight-amber",
       "suggestedTitle": "RTX 3090 vs RTX 4090 24GB 云算力时租与｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -2453,7 +2944,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "cyber-emerald",
+      "suggestedTheme": "editorial-slate",
       "suggestedTitle": "RTX 4090 vs A100 80GB 云算力按需与竞价成本｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -2598,7 +3089,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "midnight-amber",
+      "suggestedTheme": "cyber-emerald",
       "suggestedTitle": "RTX 4090 24GB vs L40S 48GB 生产推理云｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -2730,7 +3221,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "radar-hybrid-deck",
-      "suggestedTheme": "midnight-amber",
+      "suggestedTheme": "editorial-slate",
       "suggestedTitle": "2026-12-07 硬核开源黑马与防套壳速览套卡",
       "sourceRefs": {
         "comparisonSlugs": [],
@@ -2778,10 +3269,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.34,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 0.89,
-          "a100SpotUsd": 0.23,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.97,
+          "a100SpotUsd": 0.44,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,

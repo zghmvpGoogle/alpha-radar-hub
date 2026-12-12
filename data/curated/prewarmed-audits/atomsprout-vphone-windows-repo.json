@@ -1,0 +1,61 @@
+{
+  "slug": "atomsprout-vphone-windows-repo",
+  "kind": "github-repo",
+  "target": "atomsprout/vphone-windows",
+  "title": "atomsprout/vphone-windows QEMU 窗口仓库预热审计",
+  "updatedAt": "2026-12-12",
+  "overallScore": 74,
+  "grade": "B",
+  "summary": "atomsprout/vphone-windows 在已发布雷达中为 1,701 Stars、日均 386.6 Stars，标签为 ★ 1,701 · 386.6/day。仓库自述是在 x86-64 Windows 上用 QEMU 模拟整台 iPhone，画面经 Vulkan 画进窗口。顶层 18 项能看到 app/、build/、tools/ 与 .github/，但没有测试目录，构建清单数组为空。防套壳风险记 4/10，结论 practical-tool。",
+  "highlights": [
+    "防套壳风险 4/10（practical-tool）：有源码目录和 CI，没有测试目录，也没有被识别的构建清单",
+    "雷达锁定数：1,701 Stars，日均 386.6，标签 ★ 1,701 · 386.6/day",
+    "语言 Swift，协议未标注；渲染路径按仓库自述走 Vulkan，而不是一份空 README"
+  ],
+  "recommendedProviderId": "runpod",
+  "auditPayload": {
+    "repo": "atomsprout/vphone-windows",
+    "sourceUrl": "https://github.com/atomsprout/vphone-windows",
+    "overallScore": 74,
+    "wrapperRiskScore": 4,
+    "verdictTag": "practical-tool",
+    "stats": {
+      "stars": 1701,
+      "starsPerDay": 386.6,
+      "label": "★ 1,701 · 386.6/day"
+    },
+    "signals": {
+      "hasSourceDir": true,
+      "hasTests": false,
+      "hasBuildManifest": false,
+      "hasCiWorkflow": true,
+      "hasDockerfile": false,
+      "isDocsOnly": false,
+      "primaryLanguage": "Swift",
+      "license": "unspecified",
+      "topLevelFilesCount": 18,
+      "topLevelSample": [
+        "app/",
+        "build/",
+        "tools/",
+        "external/",
+        "vphone-linux/",
+        "installer/",
+        "experiments/",
+        ".gitmodules",
+        ".github/"
+      ]
+    }
+  },
+  "remediationTemplates": {
+    "gpuNote": "The project readme describes Vulkan rendering of a QEMU iPhone guest on x86-64 Windows. Compare that path on a rented GPU only after the local tree builds.",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "vphone-windows",
+      "codeRepository": "https://github.com/atomsprout/vphone-windows",
+      "programmingLanguage": "Swift",
+      "description": "QEMU-based iPhone guest on x86-64 Windows with the display path drawn through Vulkan."
+    }
+  }
+}

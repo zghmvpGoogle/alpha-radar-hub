@@ -1,0 +1,89 @@
+{
+  "slug": "grok-4-3-vs-gpt-4o-long-context-cost",
+  "title": "Grok 4.3 与 GPT-4o 长上下文 API 月账单对比",
+  "subtitle": "每天 1.5 万次、3000 进 700 出、35% 缓存命中下谁的长文账单更低",
+  "category": "llm-vs-llm",
+  "updatedAt": "2026-12-12",
+  "summary": "快照单价：Grok 4.3 输入 1.25 USD/1M、输出 2.5 USD/1M；GPT-4o 输入 2.5 USD/1M、输出 10 USD/1M。工单场景为每天 15,000 次请求、3000 输入与 700 输出 token、35% 缓存命中。派生月账单是 Grok 4.3 为 1978.88 美元、GPT-4o 为 5934.38 美元，Grok 相对节省 66.65%。长提示和较长回答两边都计费，GPT-4o 的输出单价高出更多。",
+  "verdict": "长上下文文本默认先走 Grok 4.3。同一场景月账单 1978.88 美元，GPT-4o 为 5934.38 美元，节省 66.65%。列表价是输入 1.25 对 2.5、输出 2.5 对 10。GPT-4o 仍适合必须处理图像或已经锁在 OpenAI 合同里的调用，不应承载整条每天 1.5 万次、每次 700 token 回答的文本流量。",
+  "primaryProviders": ["xai", "openai"],
+  "verifiedMetrics": [
+    {
+      "key": "grok43_input_1m",
+      "label": "Grok 4.3 输入单价",
+      "value": 1.25,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "grok-4-3",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "grok43_output_1m",
+      "label": "Grok 4.3 输出单价",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "grok-4-3",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gpt4o_input_1m",
+      "label": "GPT-4o 输入单价",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt4o_output_1m",
+      "label": "GPT-4o 输出单价",
+      "value": 10,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "Grok 4.3", "GPT-4o", "差异与结论"],
+    "rows": [
+      ["输入单价", "1.25 USD/1M", "2.5 USD/1M", "GPT-4o 列表输入是 Grok 的 2 倍"],
+      ["输出单价", "2.5 USD/1M", "10 USD/1M", "GPT-4o 列表输出是 Grok 的 4 倍"],
+      ["场景月账单", "1978.88 USD/mo", "5934.38 USD/mo", "每天 1.5 万次、35% 缓存命中下 Grok 省 66.65%"],
+      ["场景形状", "3000 进 / 700 出", "3000 进 / 700 出", "长提示加较长回答，输出价差被放大"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "每天 15,000 次请求，3000 输入 token 与 700 输出 token，35% 缓存命中，对照 Grok 4.3 与 GPT-4o 列表单价的派生月账单。",
+    "highlights": [
+      "Grok 4.3 在该场景的派生月账单是 1978.88 美元，输入 1.25 USD/1M，输出 2.5 USD/1M。",
+      "GPT-4o 的派生月账单是 5934.38 美元，输入 2.5 USD/1M，输出 10 USD/1M。",
+      "同一形状下 Grok 相对节省 66.65%，输出 2.5 对 10 拉大了长回答的账单差。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "长文本文默认走 Grok 4.3",
+      "audience": "每天上万次的长上下文应用",
+      "reason": "15,000 次每天、3000 进 700 出、35% 缓存命中的派生月账单是 1978.88 美元。相对 GPT-4o 的 5934.38 美元节省 66.65%。",
+      "providerId": "xai"
+    },
+    {
+      "title": "GPT-4o 留给图像与合同流量",
+      "audience": "必须使用 GPT-4o 的多模态调用",
+      "reason": "GPT-4o 输入 2.5 USD/1M、输出 10 USD/1M。整条文本流量都走它会到 5934.38 美元每月。把范围限制在图像输入或合同指定请求，文本主路径留在 1.25 与 2.5 的价上。",
+      "providerId": "openai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "35% 缓存命中后，长提示还贵吗？",
+      "answer": "工单已经把 35% 缓存算进月账单：Grok 1978.88 美元，GPT-4o 5934.38 美元。缓存降的是输入。每次仍有 700 个输出 token，输出按 2.5 与 10 计，所以长回答继续拉大差额。"
+    },
+    {
+      "question": "能不能把 66.65% 用到别的上下文长度？",
+      "answer": "不能直接套。66.65% 只属于 3000 进、700 出、每天 15,000 次、35% 缓存命中。换形状后用输入 1.25 对 2.5、输出 2.5 对 10 重新计算。"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "slug": "a100-40gb-vs-a100-80gb-cloud-pricing-cards",
+  "date": "2026-12-11",
+  "title": "A100 40GB 与 80GB 按需月账单 3:4 视觉套卡",
+  "subtitle": "同一代卡，月成本比是 1.85，每 GB 时租仍是 0.01 美元。",
+  "theme": "cyber-emerald",
+  "sourceRefs": {
+    "comparisonSlugs": ["a100-40gb-vs-a100-80gb-cloud-pricing"],
+    "radarIds": []
+  },
+  "slides": [
+    {
+      "slideNumber": 1,
+      "kind": "cover",
+      "kicker": "ALPHA RADAR HUB · GPU BILL",
+      "headline": "A100 80GB 月账单约为 40GB 的 1.85 倍",
+      "subheadline": "按需 0.48 对 0.89 USD/hr，容量翻倍但不是两倍价",
+      "bullets": [
+        "A100 40GB 最低按需 0.48 USD/hr，730 小时月成本 350.4 USD/mo",
+        "A100 80GB 最低按需 0.89 USD/hr，730 小时月成本 649.7 USD/mo",
+        "派生月成本比为 1.85，两边每 GB 时租同为 0.01 USD"
+      ],
+      "footerNote": "快照 · 2026-12-11"
+    },
+    {
+      "slideNumber": 2,
+      "kind": "metric-battle",
+      "kicker": "SLIDE 02 · 按需与竞价",
+      "headline": "时租、月账单和竞价一次看清",
+      "subheadline": "左列 40GB · 右列 80GB",
+      "metricRows": [
+        {
+          "label": "最低按需时租",
+          "leftValue": "40GB 0.48 USD/hr",
+          "rightValue": "80GB 0.89 USD/hr",
+          "highlight": "约 1.85 倍"
+        },
+        {
+          "label": "按需月成本",
+          "leftValue": "350.4 USD/mo",
+          "rightValue": "649.7 USD/mo",
+          "highlight": "满载一月"
+        },
+        {
+          "label": "最低竞价时租",
+          "leftValue": "40GB 0.46 USD/hr",
+          "rightValue": "80GB 0.23 USD/hr",
+          "highlight": "80GB 竞价更低"
+        },
+        {
+          "label": "每 GB 时租",
+          "leftValue": "40GB 0.01 USD",
+          "rightValue": "80GB 0.01 USD",
+          "highlight": "单价相同"
+        }
+      ],
+      "footerNote": "来源 vastai 快照"
+    },
+    {
+      "slideNumber": 3,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 03 · 容量溢价",
+      "headline": "多付的钱换成 80GB，不是更贵的显存",
+      "subheadline": "每 GB 时租两边都是 0.01 美元",
+      "bullets": [
+        "满载一月：40GB 为 350.4 美元，80GB 为 649.7 美元",
+        "派生月成本比 1.85，对应按需 0.48 与 0.89 USD/hr",
+        "40GB 竞价 0.46 USD/hr，相对按需只节省 4.17%",
+        "权重放得进 40GB 时，不必为 80GB 支付 1.85 倍月账单"
+      ],
+      "footerNote": "公开 GPU 快照"
+    },
+    {
+      "slideNumber": 4,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 04 · 竞价分界",
+      "headline": "80GB 竞价 0.23，低于 40GB 竞价",
+      "subheadline": "能断点续跑时，先看竞价而不是卡名",
+      "bullets": [
+        "80GB 最低竞价 0.23 USD/hr，40GB 最低竞价 0.46 USD/hr",
+        "40GB 竞价相对其按需 0.48 USD/hr 只节省 4.17%",
+        "在线服务留在按需档：40GB 0.48，80GB 0.89 USD/hr",
+        "竞价适合可恢复任务，不能接受抢占就不要下到竞价"
+      ],
+      "footerNote": "竞价同属公开快照"
+    },
+    {
+      "slideNumber": 5,
+      "kind": "verdict-cta",
+      "kicker": "SLIDE 05 · 选型",
+      "headline": "先问 40GB 够不够，再付 1.85 倍",
+      "subheadline": "数字来自同一份锁定价快照",
+      "bullets": [
+        "显存够用：优先 40GB，按需月成本 350.4 USD/mo",
+        "必须 80GB：再付 649.7 USD/mo，每 GB 时租仍是 0.01",
+        "可中断任务看竞价，80GB 竞价低至 0.23 USD/hr",
+        "对照页：alpha.19970128.xyz/compare/a100-40gb-vs-a100-80gb-cloud-pricing/"
+      ],
+      "footerNote": "Alpha Radar Hub"
+    }
+  ],
+  "monetizationProviderId": "vastai",
+  "socialCopy": {
+    "xiaohongshuTitle": "A100 80GB月账单约1.85倍",
+    "xiaohongshuBody": "A100 不要按容量想当然成两倍价。公开快照锁死：40GB 最低按需 0.48 USD/hr，730 小时月成本 350.4 USD/mo；80GB 最低按需 0.89 USD/hr，月成本 649.7 USD/mo，派生月成本比是 1.85。两边每 GB 时租都是 0.01 美元。竞价更反直觉：40GB 为 0.46 USD/hr，相对按需只省 4.17%；80GB 竞价低至 0.23 USD/hr。放得进 40GB 就不必付 1.85 倍。\n\n#云算力 #A100 #GPU租赁",
+    "wechatMarkdown": "## A100 40GB 与 80GB：月成本比 1.85，每 GB 时租相同\n\n同一代卡的分界线是显存够不够。公开快照：40GB 最低按需 0.48 USD/hr，月成本 350.4 USD/mo；80GB 最低按需 0.89 USD/hr，月成本 649.7 USD/mo。派生月成本比为 1.85，两边每 GB 时租都是 0.01 美元。\n\n### 竞价\n\n40GB 竞价 0.46 USD/hr，相对按需节省 4.17%。80GB 竞价 0.23 USD/hr，低于 40GB 竞价。可恢复任务可以看竞价；在线服务留在按需档。\n\n对照页：https://alpha.19970128.xyz/compare/a100-40gb-vs-a100-80gb-cloud-pricing/",
+    "xThread": [
+      "1/ A100 40GB vs 80GB, locked snapshot: on-demand 0.48 vs 0.89 USD/hr. At 730 hours the monthly bills are 350.4 vs 649.7 USD. The ratio is 1.85, not 2.",
+      "2/ Per-GB hourly rent is 0.01 USD on both sizes. The premium buys 80GB of capacity. If the weights fit in 40GB, do not pay the 1.85x monthly bill.",
+      "3/ Spot: 40GB is 0.46 USD/hr, only 4.17% under its 0.48 on-demand rate. 80GB spot is 0.23 USD/hr. Use spot for resumable jobs only.",
+      "4/ Same locked numbers: https://alpha.19970128.xyz/compare/a100-40gb-vs-a100-80gb-cloud-pricing/"
+    ],
+    "devtoMarkdown": "## A100 40GB vs A100 80GB: The Monthly Ratio Is 1.85\n\nSame generation, different capacity. This note uses only the locked public GPU snapshot.\n\n| Metric | A100 40GB | A100 80GB |\n| --- | --- | --- |\n| Lowest on-demand hourly | 0.48 USD/hr | 0.89 USD/hr |\n| On-demand month (730 hours) | 350.4 USD/mo | 649.7 USD/mo |\n| Lowest spot hourly | 0.46 USD/hr | 0.23 USD/hr |\n| Rent per GB-hour | 0.01 USD | 0.01 USD |\n\nThe derived monthly ratio is 1.85. The 40GB spot rate saves 4.17% versus its on-demand rate. If the job fits in 40GB, that is the bill to pay. Move to 80GB when you need the capacity, including the 0.23 USD/hr spot tier for resumable work.\n\nFull comparison: https://alpha.19970128.xyz/compare/a100-40gb-vs-a100-80gb-cloud-pricing/"
+  }
+}
