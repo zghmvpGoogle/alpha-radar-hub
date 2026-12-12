@@ -1,7 +1,7 @@
 {
   "meta": {
-    "updatedAt": "2026-12-11T12:33:51.781Z",
-    "totalIndexed": 53
+    "updatedAt": "2026-12-12T12:33:42.506Z",
+    "totalIndexed": 59
   },
   "candidates": [
     {
@@ -334,11 +334,11 @@
       "kind": "github-alpha",
       "sourceUrl": "https://github.com/RitOnchain/awesome-claude-trading",
       "verifiedStats": {
-        "primaryValue": 2472,
+        "primaryValue": 4288,
         "primaryUnit": "stars",
-        "secondaryValue": 2247.3,
+        "secondaryValue": 1383.2,
         "secondaryUnit": "stars/day",
-        "label": "★ 2,472 · 2247.3/day"
+        "label": "★ 4,288 · 1383.2/day"
       },
       "firstCapturedAt": "2026-12-09T12:33:37.600Z"
     },
@@ -438,11 +438,11 @@
       "kind": "show-hn-tool",
       "sourceUrl": "https://superspl.at/scene/5a0f9818",
       "verifiedStats": {
-        "primaryValue": 182,
+        "primaryValue": 196,
         "primaryUnit": "points",
-        "secondaryValue": 31,
+        "secondaryValue": 33,
         "secondaryUnit": "comments",
-        "label": "▲ 182 pts · 31 comments"
+        "label": "▲ 196 pts · 33 comments"
       },
       "firstCapturedAt": "2026-12-09T12:33:37.600Z"
     },
@@ -692,6 +692,84 @@
         "label": "▲ 34 pts · 13 comments"
       },
       "firstCapturedAt": "2026-12-11T12:33:51.781Z"
+    },
+    {
+      "id": "gh-anshpay-simbox",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/anshpay/simbox",
+      "verifiedStats": {
+        "primaryValue": 2548,
+        "primaryUnit": "stars",
+        "secondaryValue": 637,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,548 · 637/day"
+      },
+      "firstCapturedAt": "2026-12-12T12:33:42.506Z"
+    },
+    {
+      "id": "gh-ritonchain-awesome-free-ai-apis",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/RitOnchain/awesome-free-ai-apis",
+      "verifiedStats": {
+        "primaryValue": 2335,
+        "primaryUnit": "stars",
+        "secondaryValue": 1228.9,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,335 · 1228.9/day"
+      },
+      "firstCapturedAt": "2026-12-12T12:33:42.506Z"
+    },
+    {
+      "id": "hn-50838363-i-built-a-retro-game-console-for",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://simedw.com/2026/12/10/skiva-retro-console/",
+      "verifiedStats": {
+        "primaryValue": 285,
+        "primaryUnit": "points",
+        "secondaryValue": 66,
+        "secondaryUnit": "comments",
+        "label": "▲ 285 pts · 66 comments"
+      },
+      "firstCapturedAt": "2026-12-12T12:33:42.506Z"
+    },
+    {
+      "id": "hn-50861666-ai-era-an-open-timeline-of-arti",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://eraofai.org/",
+      "verifiedStats": {
+        "primaryValue": 70,
+        "primaryUnit": "points",
+        "secondaryValue": 23,
+        "secondaryUnit": "comments",
+        "label": "▲ 70 pts · 23 comments"
+      },
+      "firstCapturedAt": "2026-12-12T12:33:42.506Z"
+    },
+    {
+      "id": "hn-50839235-danish-public-transport-isochron",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://www.isochrone.dk/",
+      "verifiedStats": {
+        "primaryValue": 60,
+        "primaryUnit": "points",
+        "secondaryValue": 9,
+        "secondaryUnit": "comments",
+        "label": "▲ 60 pts · 9 comments"
+      },
+      "firstCapturedAt": "2026-12-12T12:33:42.506Z"
+    },
+    {
+      "id": "hn-50854266-github-unwrapped-any-github-pr",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://github-unwrapped.netlify.app",
+      "verifiedStats": {
+        "primaryValue": 57,
+        "primaryUnit": "points",
+        "secondaryValue": 34,
+        "secondaryUnit": "comments",
+        "label": "▲ 57 pts · 34 comments"
+      },
+      "firstCapturedAt": "2026-12-12T12:33:42.506Z"
     }
   ]
 }

@@ -1,0 +1,97 @@
+{
+  "slug": "rtx-4000-ada-vs-rtx-3090-entry-gpu-cloud",
+  "title": "RTX 4000 Ada 20GB 与 RTX 3090 24GB 入门云常驻对比",
+  "subtitle": "对照 Hetzner 月成本 211.7 美元与 Vast.ai 月成本 153.3 美元，看轻量推理该留在哪张卡",
+  "category": "gpu-vs-gpu",
+  "updatedAt": "2026-12-12",
+  "summary": "当前快照里，RTX 4000 Ada 最低按需时租是 0.29 USD/hr，按 730 小时计月成本 211.7 USD/mo，报价来自 Hetzner，显存 20GB。RTX 3090 最低按需时租是 0.21 USD/hr，月成本 153.3 USD/mo，报价来自 Vast.ai，显存 24GB。3090 最低竞价也是 0.21 USD/hr。派生月成本比 costRatioBToA 为 0.72，即 3090 月租是 Ada 的 0.72 倍。两边每 GB 时租都是 0.01 美元，但 sameVramComparison 为假，容量并不相同。轻量常驻若 20GB 已经够用，仍要先看 211.7 对 153.3 的月差，而不是只看卡的世代。",
+  "verdict": "分界线是显存够不够，不是 Ada 这个名字。RTX 4000 Ada 按需月成本 211.7 美元，RTX 3090 为 153.3 美元，派生倍数 0.72，而且 3090 多 4GB（24 对 20）。权重和 KV 已经放进 20GB 时，3090 的 0.21 USD/hr 更便宜，竞价档同为 0.21 USD/hr，没有额外折扣。只有工作负载明确受益于 Ada 这一代、或者必须留在 Hetzner 这台 12 vCPU、64GB 内存的 GEX44 形态上，才接受 0.29 USD/hr。每 GB 时租两边都是派生的 0.01 美元，贵的是整卡月租，不是单位显存。",
+  "primaryProviders": ["hetzner", "vastai"],
+  "verifiedMetrics": [
+    {
+      "key": "rtx4000ada_ondemand_hourly",
+      "label": "RTX 4000 Ada 最低按需时租",
+      "value": 0.29,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "hetzner-rtx-4000-ada-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "rtx4000ada_ondemand_monthly",
+      "label": "RTX 4000 Ada 按需月成本 (730h)",
+      "value": 211.7,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "hetzner-rtx-4000-ada-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "rtx3090_ondemand_hourly",
+      "label": "RTX 3090 最低按需时租",
+      "value": 0.21,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-3090-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "rtx3090_ondemand_monthly",
+      "label": "RTX 3090 按需月成本 (730h)",
+      "value": 153.3,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-3090-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "rtx3090_spot_hourly",
+      "label": "RTX 3090 最低竞价时租",
+      "value": 0.21,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-rtx-3090-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "RTX 4000 Ada", "RTX 3090", "差异与结论"],
+    "rows": [
+      ["最低按需时租", "0.29 USD/hr（Hetzner）", "0.21 USD/hr（Vast.ai）", "3090 按需更低，Ada 没有更便宜的入门价"],
+      ["按需月成本（730 小时）", "211.7 USD/mo", "153.3 USD/mo", "派生倍数 0.72，3090 月租是 Ada 的 0.72 倍"],
+      ["显存", "20GB", "24GB", "sameVramComparison 为假，3090 多 4GB"],
+      ["每 GB 时租与竞价", "0.01 USD，本工单无竞价档", "0.01 USD，竞价 0.21 USD/hr", "3090 竞价与自身按需同价"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "单卡按需满载 730 小时，对比 20GB 的 RTX 4000 Ada 与 24GB 的 RTX 3090 月账单。",
+    "highlights": [
+      "Ada 月成本 211.7 美元，3090 月成本 153.3 美元，派生 costRatioBToA 为 0.72。",
+      "两边每 GB 时租都是 0.01 美元。3090 竞价 0.21 USD/hr，与按需 0.21 USD/hr 相同，竞价没有再省一档。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "20GB 够用就选 3090",
+      "audience": "轻量常驻推理与小模型微调",
+      "reason": "Vast.ai 上 RTX 3090 按需 0.21 USD/hr，月成本 153.3 美元，显存 24GB。相对 Ada 的 211.7 美元，派生倍数是 0.72，而且多 4GB。",
+      "providerId": "vastai"
+    },
+    {
+      "title": "只有形态绑定时留 Ada",
+      "audience": "必须使用 Hetzner 这台机器的团队",
+      "reason": "RTX 4000 Ada 按需 0.29 USD/hr，月成本 211.7 美元，显存 20GB。快照这台是 12 vCPU、64GB 内存。只有工作负载绑在这台机器上，才接受比 153.3 美元更高的月租。",
+      "providerId": "hetzner"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "每 GB 时租一样，为什么月账单还差一截？",
+      "answer": "派生的每 GB 时租两边都是 0.01 美元，但整卡月租是 211.7 对 153.3 美元，倍数 0.72。Ada 只有 20GB，3090 有 24GB，sameVramComparison 为假。单位显存看起来接近，付的是整卡月租和容量差。"
+    },
+    {
+      "question": "3090 的竞价能不能再便宜？",
+      "answer": "快照里 RTX 3090 最低竞价是 0.21 USD/hr，与按需 0.21 USD/hr 相同。可中断作业不会在这组数字上再省一档。Ada 这张工单没有单独的竞价指标，按需仍是 0.29 USD/hr。"
+    }
+  ]
+}

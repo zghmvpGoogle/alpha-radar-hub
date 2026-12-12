@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-12",
+  "dailySummary": "本期 9 条待审全部留下。anshpay/simbox 顶层同时有 src/、tests/、pyproject.toml 与 Dockerfile，按带测试的编排层记 2 分；RitOnchain/awesome-free-ai-apis 没有 src/ 和 tests/，主题含 awesome-list，按套壳预警记 7 分。其余 7 条 Show HN 的 repoSignals.entryCount 都是 0，没有文件树，一律观察。星标来自同一份雷达快照，simbox 为 2548 Star、日增 637。",
+  "entries": [
+    {
+      "id": "gh-anshpay-simbox",
+      "kind": "github-alpha",
+      "title": "anshpay/simbox — Linux 上编排 Apple 模拟器与 macOS KVM 的 Python 工程",
+      "sourceUrl": "https://github.com/anshpay/simbox",
+      "verifiedStats": {
+        "primaryValue": 2548,
+        "primaryUnit": "stars",
+        "secondaryValue": 637,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,548 · 637/day"
+      },
+      "wrapperRiskScore": 2,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "Linux 上的 Apple 生态编排层，顶层同时有 src/、tests/、pyproject.toml 和 Dockerfile。",
+      "codeAuditNotes": "顶层 25 项，isLikelyDocsOrListOnly 为假。树里有 src/、tests/、pyproject.toml、Dockerfile、.github/、deploy/、docs/、render.yaml、ARCHITECTURE.md 与 NOTICE.md。repoSignals 标出 hasTests、hasSrcDir、hasCiWorkflows、hasDockerfile 均为真，构建清单是 pyproject.toml，语言 Python，协议 MIT。README 写明构建在 x86sim、reims-vgpu 与 xtool 之上，所以记 2 分编排层，不是空文档列表。",
+      "monetizationHook": {
+        "providerId": "runpod",
+        "ctaText": "去 RunPod 租 Linux GPU",
+        "reason": "README 的现场演示跑在一台 Linux 笔记本上，并提供云上一键部署。没有本地机器时，可以用按需 GPU 节点对照同一套编排，而不是改仓库。"
+      },
+      "tags": ["Python", "KVM", "iOS-Simulator", "Tests"]
+    },
+    {
+      "id": "gh-ritonchain-awesome-free-ai-apis",
+      "kind": "github-alpha",
+      "title": "RitOnchain/awesome-free-ai-apis — 免费模型 API 目录，没有可构建源码树",
+      "sourceUrl": "https://github.com/RitOnchain/awesome-free-ai-apis",
+      "verifiedStats": {
+        "primaryValue": 2335,
+        "primaryUnit": "stars",
+        "secondaryValue": 1228.9,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,335 · 1228.9/day"
+      },
+      "wrapperRiskScore": 7,
+      "verdictTag": "wrapper-warning",
+      "oneLinePitch": "手写整理的免费模型 API 目录，顶层没有 src/、tests/ 或构建清单。",
+      "codeAuditNotes": "顶层 20 项，isLikelyDocsOrListOnly 为假，但树里没有 src/，也没有 tests/。repoSignals 标出 hasTests 与 hasSrcDir 为假，hasPackageManifest 为空，hasDockerfile 为假，hasCiWorkflows 为真，语言 Python，协议未标明。可见目录是 providers/、models/、guides/、data/、scripts/、tools/、examples/、changelog/ 和多份 README。topics 含 awesome-list 与 free-llm-api。自述是 89 家免费供应商与 458 个免费模型的目录，不是可安装的推理运行时。",
+      "monetizationHook": {
+        "providerId": "openrouter",
+        "ctaText": "用 OpenRouter 做付费备用",
+        "reason": "目录里的免费额度会过期。需要稳定模型 ID 时，OpenRouter 可以作付费备用入口，不必把密钥写进这份清单仓库。"
+      },
+      "tags": ["Awesome-List", "Free-API", "LLM", "Watch"]
+    },
+    {
+      "id": "hn-50838363-i-built-a-retro-game-console-for",
+      "kind": "show-hn-tool",
+      "title": "Skiva 复古游戏机 — 用 NFC 令牌给孩子选游戏的自制主机",
+      "sourceUrl": "https://simedw.com/2026/12/10/skiva-retro-console/",
+      "verifiedStats": {
+        "primaryValue": 285,
+        "primaryUnit": "points",
+        "secondaryValue": 66,
+        "secondaryUnit": "comments",
+        "label": "▲ 285 pts · 66 comments"
+      },
+      "wrapperRiskScore": 6,
+      "verdictTag": "watch-only",
+      "oneLinePitch": "作者给孩子做的复古主机：把 NFC 令牌放到机器上登录并选游戏，快照里没有源码树。",
+      "codeAuditNotes": "Show HN 快照没有仓库文件树。repoSignals.entryCount 为 0，topLevelEntries 为空，hasTests、hasSrcDir、hasCiWorkflows、hasDockerfile 均为假，hasPackageManifest 为空，isLikelyDocsOrListOnly 为假。讨论页 285 分、66 条评论。正文只说明这是第一次 3D 打印，并用 NFC 令牌登录选游戏。没有构建清单和测试目录，不能记成可审计的开源工程。",
+      "tags": ["Show-HN", "NFC", "Retro", "3D-Print"]
+    },
+    {
+      "id": "hn-50840628-cekura-benchmarking-emotional",
+      "kind": "show-hn-tool",
+      "title": "Cekura CK-EQ — 语音智能体情绪智力基准，快照里没有源码",
+      "sourceUrl": "https://news.ycombinator.com/item?id=50840628",
+      "verifiedStats": {
+        "primaryValue": 81,
+        "primaryUnit": "points",
+        "secondaryValue": 46,
+        "secondaryUnit": "comments",
+        "label": "▲ 81 pts · 46 comments"
+      },
+      "wrapperRiskScore": 6,
+      "verdictTag": "watch-only",
+      "oneLinePitch": "商业语音基准产品的 Show HN：用真人通话评测情绪智力，快照没有仓库树。",
+      "codeAuditNotes": "Show HN 快照没有仓库文件树。repoSignals.entryCount 为 0，topLevelEntries 为空，hasTests、hasSrcDir、hasCiWorkflows 均为假，hasPackageManifest 为空。讨论 81 分、46 条评论，链接停在 news.ycombinator.com/item?id=50840628。正文描述 CK-EQ：7 个语音代理、4 个行业、20 个场景、280 通由 23 名呼叫者完成的真人对话，并由人工按情绪理解打分。没有可核对的源码树，按观察名单处理。",
+      "tags": ["Show-HN", "Voice-AI", "Benchmark"]
+    },
+    {
+      "id": "hn-50861666-ai-era-an-open-timeline-of-arti",
+      "kind": "show-hn-tool",
+      "title": "AI Era — 自称从 1700 年写起的人工智能开放时间线",
+      "sourceUrl": "https://eraofai.org/",
+      "verifiedStats": {
+        "primaryValue": 70,
+        "primaryUnit": "points",
+        "secondaryValue": 23,
+        "secondaryUnit": "comments",
+        "label": "▲ 70 pts · 23 comments"
+      },
+      "wrapperRiskScore": 6,
+      "verdictTag": "watch-only",
+      "oneLinePitch": "eraofai.org 上的人工智能开放时间线，70 分，快照里没有源码树。",
+      "codeAuditNotes": "Show HN 快照没有仓库文件树。repoSignals.entryCount 为 0，topLevelEntries 为空，hasTests、hasSrcDir、hasCiWorkflows、hasDockerfile 均为假，hasPackageManifest 为空，readmeExcerpt 为空。讨论 70 分、23 条评论，标题是从 1700 年写起的开放时间线，链接指向 eraofai.org。没有构建清单和测试目录，不能记成硬核原创。",
+      "tags": ["Show-HN", "Timeline", "AI-History"]
+    },
+    {
+      "id": "hn-50833907-ultra-wideband-pt-1-how-it-wo",
+      "kind": "show-hn-tool",
+      "title": "Ultra-wideband 上篇 — 介绍超宽带如何工作的技术文章",
+      "sourceUrl": "https://awill.co/uwb-pt1",
+      "verifiedStats": {
+        "primaryValue": 68,
+        "primaryUnit": "points",
+        "secondaryValue": 19,
+        "secondaryUnit": "comments",
+        "label": "▲ 68 pts · 19 comments"
+      },
+      "wrapperRiskScore": 6,
+      "verdictTag": "watch-only",
+      "oneLinePitch": "awill.co 上的超宽带原理上篇，68 分，快照里没有仓库文件树。",
+      "codeAuditNotes": "Show HN 快照没有仓库文件树。repoSignals.entryCount 为 0，topLevelEntries 为空，hasTests、hasSrcDir、hasCiWorkflows 均为假，hasPackageManifest 为空。readmeExcerpt 只有一句：an introduction to magical technology known as ultra-wideband。讨论 68 分、19 条评论，链接是 awill.co/uwb-pt1。这是技术文章，不是带测试目录的开源工程。",
+      "tags": ["Show-HN", "UWB", "Hardware"]
+    },
+    {
+      "id": "hn-50839235-danish-public-transport-isochron",
+      "kind": "show-hn-tool",
+      "title": "丹麦公共交通等时圈 — 浏览器内 RAPTOR，快照没有仓库树",
+      "sourceUrl": "https://www.isochrone.dk/",
+      "verifiedStats": {
+        "primaryValue": 60,
+        "primaryUnit": "points",
+        "secondaryValue": 9,
+        "secondaryUnit": "comments",
+        "label": "▲ 60 pts · 9 comments"
+      },
+      "wrapperRiskScore": 6,
+      "verdictTag": "watch-only",
+      "oneLinePitch": "丹麦公交等时圈可视化，作者称在浏览器里跑 RAPTOR，但快照没有文件树。",
+      "codeAuditNotes": "Show HN 快照没有仓库文件树。repoSignals.entryCount 为 0，topLevelEntries 为空，hasTests、hasSrcDir、hasCiWorkflows 均为假，hasPackageManifest 为空。readmeExcerpt 称这是瑞士版之后的丹麦移植，由作者几年前写的浏览器内公交路由库驱动，把一天时刻表压成紧凑表示并在本地跑 RAPTOR。讨论 60 分、9 条评论，链接是 isochrone.dk。算法描述具体，但没有可核对的构建清单和测试目录，只能观察。",
+      "monetizationHook": {
+        "providerId": "digitalocean",
+        "ctaText": "用 DigitalOcean 托管地图",
+        "reason": "页面把时刻表放在浏览器里计算。若要把同一套可视化稳定托管出去，可以用轻量云主机，而不是改这份没有文件树的快照。"
+      },
+      "tags": ["Show-HN", "Transit", "RAPTOR"]
+    },
+    {
+      "id": "hn-50854266-github-unwrapped-any-github-pr",
+      "kind": "show-hn-tool",
+      "title": "GitHub Unwrapped — 把任意主页做成动画故事且无需登录",
+      "sourceUrl": "https://github-unwrapped.netlify.app",
+      "verifiedStats": {
+        "primaryValue": 57,
+        "primaryUnit": "points",
+        "secondaryValue": 34,
+        "secondaryUnit": "comments",
+        "label": "▲ 57 pts · 34 comments"
+      },
+      "wrapperRiskScore": 6,
+      "verdictTag": "watch-only",
+      "oneLinePitch": "无需登录就把任意 GitHub 主页做成动画故事，快照里没有源码树。",
+      "codeAuditNotes": "Show HN 快照没有仓库文件树。repoSignals.entryCount 为 0，topLevelEntries 为空，hasTests、hasSrcDir、hasCiWorkflows、hasDockerfile 均为假，hasPackageManifest 为空，readmeExcerpt 为空。讨论 57 分、34 条评论，链接是 github-unwrapped.netlify.app。标题声称覆盖任意 GitHub 主页且不需要登录。没有构建清单和测试目录，不能判断它是原创渲染还是接口拼装。",
+      "tags": ["Show-HN", "GitHub", "Netlify"]
+    },
+    {
+      "id": "hn-50837739-muscle-fyi-a-3d-atlas-of-muscl",
+      "kind": "show-hn-tool",
+      "title": "Muscle.fyi — 肌肉与对应训练动作的 3D 图集",
+      "sourceUrl": "https://muscle.fyi/",
+      "verifiedStats": {
+        "primaryValue": 56,
+        "primaryUnit": "points",
+        "secondaryValue": 18,
+        "secondaryUnit": "comments",
+        "label": "▲ 56 pts · 18 comments"
+      },
+      "wrapperRiskScore": 6,
+      "verdictTag": "watch-only",
+      "oneLinePitch": "muscle.fyi 上的肌肉与训练动作 3D 图集，56 分，快照里没有源码树。",
+      "codeAuditNotes": "Show HN 快照没有仓库文件树。repoSignals.entryCount 为 0，topLevelEntries 为空，hasTests、hasSrcDir、hasCiWorkflows 均为假，hasPackageManifest 为空，readmeExcerpt 为空。讨论 56 分、18 条评论，标题是肌肉与对应训练动作的 3D 图集，链接指向 muscle.fyi。没有构建清单和测试目录，按观察名单处理。",
+      "tags": ["Show-HN", "3D", "Anatomy"]
+    }
+  ]
+}

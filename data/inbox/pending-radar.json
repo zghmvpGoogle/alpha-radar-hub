@@ -1,15 +1,16 @@
 {
   "meta": {
-    "generatedAt": "2026-12-11T12:34:04.123Z",
-    "targetDate": "2026-12-11",
-    "snapshotFetchedAt": "2026-12-11T12:33:51.781Z",
+    "generatedAt": "2026-12-12T12:33:50.476Z",
+    "targetDate": "2026-12-12",
+    "snapshotFetchedAt": "2026-12-12T12:33:42.506Z",
     "totalCandidates": 22,
-    "alreadyCuratedCount": 10,
-    "pendingCount": 12,
+    "alreadyCuratedCount": 13,
+    "pendingCount": 9,
     "existingIssueDates": [
       "2026-12-07",
       "2026-12-09",
-      "2026-12-10"
+      "2026-12-10",
+      "2026-12-11"
     ],
     "validProviderIds": [
       "anthropic",
@@ -50,15 +51,15 @@
     {
       "status": "pending",
       "lockedFields": {
-        "id": "gh-ritonchain-awesome-claude-trading",
+        "id": "gh-anshpay-simbox",
         "kind": "github-alpha",
-        "sourceUrl": "https://github.com/RitOnchain/awesome-claude-trading",
+        "sourceUrl": "https://github.com/anshpay/simbox",
         "verifiedStats": {
-          "primaryValue": 4288,
+          "primaryValue": 2548,
           "primaryUnit": "stars",
-          "secondaryValue": 1383.2,
+          "secondaryValue": 637,
           "secondaryUnit": "stars/day",
-          "label": "★ 4,288 · 1383.2/day"
+          "label": "★ 2,548 · 637/day"
         }
       },
       "suggestedMonetization": {
@@ -67,314 +68,141 @@
         "defaultCtaLabel": "通过 OpenRouter 调用"
       },
       "auditContext": {
-        "title": "RitOnchain/awesome-claude-trading",
-        "description": "Curated list of awesome Claude trading resources.",
+        "title": "anshpay/simbox",
+        "description": "Run Apple's ecosystem at near-native speed on Linux, zero-VM iOS/iPadOS/watchOS/tvOS 27.2 simulators, Mac-free SwiftUI/XCTest dev, and 316ms instant-wake macOS KVM.",
+        "language": "Python",
+        "license": "MIT",
+        "createdAt": "2026-12-08T11:49:20Z",
+        "topics": [
+          "apple",
+          "devtools",
+          "ios-simulator",
+          "kvm",
+          "linux",
+          "macos",
+          "qemu",
+          "swift"
+        ],
+        "hnDiscussionUrl": null,
+        "topLevelEntries": [
+          ".do/",
+          ".dockerignore",
+          ".editorconfig",
+          ".gitattributes",
+          ".github/",
+          ".gitignore",
+          ".mailmap",
+          ".pre-commit-config.yaml",
+          "AGENTS.md",
+          "ARCHITECTURE.md",
+          "CHANGELOG.md",
+          "COMMON_ISSUES.md",
+          "CONTRIBUTING.md",
+          "Dockerfile",
+          "LICENSE",
+          "NOTICE.md",
+          "README.md",
+          "SECURITY.md",
+          "TRADEMARK.md",
+          "deploy/",
+          "docs/",
+          "pyproject.toml",
+          "render.yaml",
+          "src/",
+          "tests/"
+        ],
+        "repoSignals": {
+          "hasTests": true,
+          "hasPackageManifest": [
+            "pyproject.toml"
+          ],
+          "hasSrcDir": true,
+          "hasCiWorkflows": true,
+          "hasDockerfile": true,
+          "entryCount": 25,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "<div align=\"center\">\n\n# simbox\n\n**The all-in-one Linux orchestrator & performance layer for Apple’s ecosystem.**\nBuilt on top of [`x86sim`](https://github.com/x86sim/x86sim), [`reims-vgpu`](https://github.com/steelbrain/reims-vgpu), and [`xtool`](https://github.com/xtool-org/xtool) — unifying unmodified ARM64 **iOS, iPadOS, watchOS, tvOS & visionOS 27.2** simulators (zero macOS VM), full **Mac-free SwiftUI / XCTest / React Native / Flutter** builds, and **instant-wake macOS 26 & 27 KVM** behind one open-source CLI.\n\n[![CI](https://github.com/anshpay/simbox/actions/workflows/ci.yml/badge.svg)](https://github.com/anshpay/simbox/actions/workflows/ci.yml)\n[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-18181b?style=flat)](https://www.python.org/downloads/)\n[![License: MIT](https://img.shields.io/badge/license-MIT-2952ff?style=flat)](https://github.com/anshpay/simbox/blob/main/LICENSE)\n[![Linux](https://img.shields.io/badge/platform-Linux%20x86__64%20%7C%20ARM64-2c2c2e?style=flat)](#hardware-portability)\n\n</div>\n\n> **Before you download simbox**\n>\n> Apple restricts Xcode and SDK use to Apple hardware running macOS and prohibits running macOS on non-Apple hosts. These limits apply even to local testing. Violations can put your app and your team's Apple Developer Program membership at risk, including app rejection or removal, certificate revocation and membership termination. [Read the risks and Apple terms](https://github.com/anshpay/simbox/blob/main/NOTICE.md#apple-licensing-risks).\n\n<div align=\"center\">\n<p>\n  <a href=\"#live-demos\">Live Demos</a> ·\n  <a href=\"#benchmarks\">Benchmarks</a> ·\n  <a href=\"#quickstart\">Quickstart</a> ·\n  <a href=\"#architecture\">Architecture</a> ·\n  <a href=\"#mac-free-apple-dev-loop-simbox-dev--simbox-turbo\">Mac-Free Dev Loop</a> ·\n  <a href=\"#hardware-portability\">Hardware Support</a> ·\n  <a href=\"#one-click-cloud-deploy\">Cloud Deploy</a> ·\n  <a href=\"https://github.com/anshpay/simbox/blob/main/docs/MULTI_PLATFORM_NATIVE_SPEED.md\">Full Matrix</a>\n</p>\n\n<br />\n\n<table>\n  <tr>\n    <td align=\"center\" width=\"33%\"><img src=\"https://raw.githubusercontent.com/anshpay/simbox/main/docs/assets/boot-collapse.png\" alt=\"simbox Boot Time Collapse\" width=\"100%\" /></td>\n    <td align=\"center\" width=\"33%\"><img src=\"https://raw.githubusercontent.com/anshpay/simbox/main/docs/assets/benchmark-matrix.png\" alt=\"simbox Multi-Platform Benchmarks\" width=\"100%\" /></td>\n    <td align=\"center\" width=\"33%\"><img src=\"https://raw.githubusercontent.com/anshpay/simbox/main/docs/assets/memory-footprint.png\" alt=\"simbox Zero-VM Memory Footprint\" width=\"100%\" /></td>\n  </tr>\n</table>\n\n</div>\n\n---\n\n## Live Demos\n\nEvery clip below was captured live at 1080p60 on a single `x86_64` Linux laptop (AMD Ryzen 7 5800H · Radeon Vega `RADV` · `/dev/udmabuf`):\n\n<table>\n  <tr>\n    <td align=\"center\" width=\"50%\">\n      <img src=\"https://raw.githubusercontent.com/anshpay/simbox/main/docs/assets/demos/iphone-duo.gif\" alt=\"Foldable iPhone Duo on Linux\" width=\"100%",
+        "dataSource": "github_api_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "gh-ritonchain-awesome-free-ai-apis",
+        "kind": "github-alpha",
+        "sourceUrl": "https://github.com/RitOnchain/awesome-free-ai-apis",
+        "verifiedStats": {
+          "primaryValue": 2335,
+          "primaryUnit": "stars",
+          "secondaryValue": 1228.9,
+          "secondaryUnit": "stars/day",
+          "label": "★ 2,335 · 1228.9/day"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "RitOnchain/awesome-free-ai-apis",
+        "description": "Curated factory of every free AI API : 89 verified providers, 458 free models & upto 200,000 free requests a month.",
         "language": "Python",
         "license": "Unspecified",
-        "createdAt": "2026-12-08T10:52:45Z",
+        "createdAt": "2026-12-10T15:21:20Z",
         "topics": [
-          "algorithmic-trading",
-          "claude"
+          "awesome-list",
+          "free-llm-api"
         ],
         "hnDiscussionUrl": null,
         "topLevelEntries": [
           ".claude/",
           ".github/",
           ".gitignore",
+          "CHANGELOG.md",
           "CLAUDE.md",
           "CONTRIBUTING.md",
           "DISCLAIMER.md",
           "LICENSE",
-          "README.ja.md",
           "README.md",
-          "README.zh-CN.md",
+          "README.template.md",
           "assets/",
-          "backtesting/",
-          "claude/",
-          "code/",
-          "foundations/",
-          "glossary.md",
-          "interview-prep/",
-          "ja/",
-          "learn/",
-          "learning-map/",
-          "onchain/",
-          "risk/",
-          "strategies/",
-          "tools/",
-          "zh-CN/"
-        ],
-        "repoSignals": {
-          "hasTests": false,
-          "hasPackageManifest": [],
-          "hasSrcDir": false,
-          "hasCiWorkflows": true,
-          "hasDockerfile": false,
-          "entryCount": 25,
-          "isLikelyDocsOrListOnly": false
-        },
-        "readmeExcerpt": "<div align=\"center\">\n\n**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)\n\n<a href=\"https://github.com/RitOnchain/awesome-claude-trading\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/banner-dark.png\">\n    <img alt=\"Awesome Claude Trading: learn quant trading from zero, with Claude as your tutor, coder and risk manager\" src=\"assets/banner-light.png\" width=\"100%\">\n  </picture>\n</a>\n\n<br/>\n\n[![Awesome](https://awesome.re/badge-flat2.svg)](https://github.com/RitOnchain/awesome-claude-trading)\n[![Stars](https://img.shields.io/github/stars/RitOnchain/awesome-claude-trading?style=flat-square&logo=github&color=D97757)](https://github.com/RitOnchain/awesome-claude-trading/stargazers)\n[![Strategies](https://img.shields.io/badge/strategies-44-D97757?style=flat-square)](strategies/README.md)\n[![Backtests](https://img.shields.io/badge/runnable_backtests-13-D97757?style=flat-square&logo=python&logoColor=white)](code/README.md)\n[![Prompts](https://img.shields.io/badge/Claude_prompts-100-D97757?style=flat-square&logo=claude&logoColor=white)](claude/prompts.md)\n[![License](https://img.shields.io/badge/license-MIT_%2B_CC_BY_4.0-1F1E1D?style=flat-square)](LICENSE)\n\n[![Follow @RitOnchain](https://img.shields.io/badge/Follow-@RitOnchain-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/intent/follow?screen_name=RitOnchain)\n[![Learn the maths](https://img.shields.io/badge/Learn_the_maths-hft.md-1f7a5a?style=for-the-badge)](https://hft.md)\n[![Claude Code tools](https://img.shields.io/badge/Claude_Code_tools-quants.md-2b4c7e?style=for-the-badge)](https://quants.md)\n\n**[🗺️ Learning map](learning-map/README.md)** &nbsp;·&nbsp;\n**[📈 Strategies](strategies/README.md)** &nbsp;·&nbsp;\n**[🧪 Code](code/README.md)** &nbsp;·&nbsp;\n**[🤖 Claude](claude/README.md)** &nbsp;·&nbsp;\n**[🧯 Backtesting](backtesting/README.md)** &nbsp;·&nbsp;\n**[🪙 On-chain](onchain/README.md)** &nbsp;·&nbsp;\n**[🎯 Interviews](interview-prep/README.md)**\n\n<sub>⭐ If this helps you, star the repo so others can find it, and follow <a href=\"https://x.com/RitOnchain\">@RitOnchain</a> for a new free resource almost every day.</sub>\n\n</div>\n\n---\n\n## ⚡ What is this?\n\nA free, open-source **course + toolkit** that takes you from “what is a Sharpe ratio?” to designing, testing and safely running systematic trading strategies, **inside GitHub**, with **Claude** one click away on every page.\n\n- 🗺️ **A learning map** with 7 stages, a 30-day plan and checkpoints so you always know what to learn next\n- 📈 **44 strategies** from published research, rewritten in plain English: idea → why → rules → how it fails → original paper\n- 🧪 **13 runnable Python backtests** with no look-ahead, real costs and a hold-out (they even run offline)\n- 🤖 **Claude for trading**: prompts, workflows, Claude Code setup, MCP servers, skills, agents and guardrails\n- 🧯 **Honest backtesting and risk**: the stuff that keeps you from fooling yourself and blowing up\n- 🪙 **On-chain & crypto",
-        "dataSource": "github_api_live"
-      }
-    },
-    {
-      "status": "pending",
-      "lockedFields": {
-        "id": "gh-51bodila-all-uncensored-ai",
-        "kind": "github-alpha",
-        "sourceUrl": "https://github.com/51bodila/all-uncensored-ai",
-        "verifiedStats": {
-          "primaryValue": 3282,
-          "primaryUnit": "stars",
-          "secondaryValue": 3282,
-          "secondaryUnit": "stars/day",
-          "label": "★ 3,282 · 3282/day"
-        }
-      },
-      "suggestedMonetization": {
-        "providerId": "runpod",
-        "providerName": "RunPod",
-        "defaultCtaLabel": "前往 RunPod 租用"
-      },
-      "auditContext": {
-        "title": "51bodila/all-uncensored-ai",
-        "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
-        "language": "Python",
-        "license": "MIT",
-        "createdAt": "2026-12-10T16:25:28Z",
-        "topics": [
-          "abliterated",
-          "cli",
-          "gguf",
-          "llm",
-          "local-ai",
-          "local-llm",
-          "offline-ai",
-          "ollama"
-        ],
-        "hnDiscussionUrl": null,
-        "topLevelEntries": [
-          ".gitattributes",
-          ".github/",
-          ".gitignore",
-          "AGENTS.md",
-          "CLAUDE.md",
-          "GEMINI.md",
-          "GROKBOT.md",
-          "LICENSE",
-          "PHONE.md",
-          "README.md",
-          "assets/",
+          "changelog/",
           "data/",
-          "install.ps1",
-          "install.sh",
+          "examples/",
+          "guides/",
+          "local/",
+          "models/",
+          "providers/",
           "scripts/",
-          "tests/",
-          "uai.py",
-          "uai/"
-        ],
-        "repoSignals": {
-          "hasTests": true,
-          "hasPackageManifest": [],
-          "hasSrcDir": false,
-          "hasCiWorkflows": true,
-          "hasDockerfile": false,
-          "entryCount": 18,
-          "isLikelyDocsOrListOnly": false
-        },
-        "readmeExcerpt": "<p align=\"center\">\n  <img alt=\"all-uncensored-ai: three pixel-censored logos marked Uncensored above the wordmark. The strongest uncensored AI your computer can run. Local. Free. One command.\" src=\"assets/hero.png\" width=\"100%\">\n</p>\n\n<p align=\"center\">\n  <b>Your own uncensored AI on your computer or your phone. Free, offline and private: no account, no limits, no refusals.</b><br>\n  One command checks your device, picks the best of hundreds of ranked models (uncensored builds next to the makers' originals), installs and tunes it. On a phone you get the exact file and 4 steps, and every model is on <a href=\"https://0xcodila.com/uncensored-ai/\">0xcodila.com/uncensored-ai</a>.\n</p>\n\n<p align=\"center\">\n  <a href=\"LICENSE\"><img alt=\"License: MIT\" src=\"https://img.shields.io/badge/license-MIT-111111?style=flat-square\"></a>\n  <img alt=\"Computers: Windows, macOS, Linux\" src=\"https://img.shields.io/badge/computer-Windows%20%7C%20macOS%20%7C%20Linux-111111?style=flat-square\">\n  <a href=\"PHONE.md\"><img alt=\"Phones: iPhone and Android\" src=\"https://img.shields.io/badge/phone-iPhone%20%7C%20Android-111111?style=flat-square\"></a>\n  <a href=\"https://x.com/0xCodila\"><img alt=\"Follow @0xCodila\" src=\"https://img.shields.io/badge/Follow-%400xCodila-111111?style=flat-square&logo=x&logoColor=white\"></a>\n</p>\n\nCloud AIs refuse or hedge on plenty of harmless questions, and every chat goes to their servers. Choosing a local uncensored model yourself means comparing over 100 models and their quants against your VRAM, and then Ollama's 4K default context (on cards under 24 GB) makes long chats forget how they started. uai does the choosing and the setup:\n\n- It reads your GPU, RAM and free disk, then picks the strongest uncensored model that fits, or tells you if the one you chose fits.\n- It installs Ollama and the model, then builds `my-ai` with a context sized to your free memory (8K to 64K).\n- It tests the speed, and `uai test` asks 20 harmless questions that mainstream assistants often refuse.\n\nMeasured on an RTX 3060 12 GB with Windows 11 and Ollama 0.40.21: Qwen3.5-9B-heretic-v2 Q4_K_M ran at 38.5 to 41 tokens/s with a 32K context and answered 20 of 20 in `uai test`. With the Ollama server default at 4,096, `my-ai` still loaded with 32,768 tokens. Mac, Linux and phones are not measured yet.\n\n| | uai | [Ollama](https://github.com/ollama/ollama) alone | [llmfit](https://github.com/AlexsJones/llmfit) | [Locally Uncensored](https://github.com/PurpleDoubleD/locally-uncensored) |\n|---|---|---|---|---|\n| Finds a model that fits your hardware | Yes: the best uncensored model and the best original, side by side | You choose | Yes, from hundreds of models | Marks what fits, you choose |\n| Ranks by how freely a model answers and how much it knows | Yes ([UGI and NatInt](https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard)) | No | Scores quality, speed, fit and context | Uncensored and mainstream models in one catalog |\n| Context length | 8K to 64K, sized to free memory",
-        "dataSource": "github_api_live"
-      }
-    },
-    {
-      "status": "pending",
-      "lockedFields": {
-        "id": "gh-skuza-oss-vodka",
-        "kind": "github-alpha",
-        "sourceUrl": "https://github.com/skuza-oss/vodka",
-        "verifiedStats": {
-          "primaryValue": 2389,
-          "primaryUnit": "stars",
-          "secondaryValue": 519.3,
-          "secondaryUnit": "stars/day",
-          "label": "★ 2,389 · 519.3/day"
-        }
-      },
-      "suggestedMonetization": {
-        "providerId": "openrouter",
-        "providerName": "OpenRouter",
-        "defaultCtaLabel": "通过 OpenRouter 调用"
-      },
-      "auditContext": {
-        "title": "skuza-oss/vodka",
-        "description": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
-        "language": "HLSL",
-        "license": "GPL-3.0",
-        "createdAt": "2026-12-06T21:12:44Z",
-        "topics": [],
-        "hnDiscussionUrl": null,
-        "topLevelEntries": [
-          ".cargo/",
-          ".github/",
-          ".gitignore",
-          ".larp-root",
-          "CHANGELOG.md",
-          "Cargo.lock",
-          "Cargo.toml",
-          "LICENSE",
-          "README.md",
-          "apps/",
-          "crates/",
-          "launcher/",
-          "rust-toolchain.toml",
-          "rustfmt.toml",
-          "scripts/",
-          "shaders/",
-          "third-party/"
-        ],
-        "repoSignals": {
-          "hasTests": false,
-          "hasPackageManifest": [
-            "Cargo.toml"
-          ],
-          "hasSrcDir": true,
-          "hasCiWorkflows": true,
-          "hasDockerfile": false,
-          "entryCount": 17,
-          "isLikelyDocsOrListOnly": false
-        },
-        "readmeExcerpt": "# VODKA\n\n**[💬 Join VODKA on Fluxer](https://fluxer.gg/KWtkSeP9)** · **[☕ Support on Ko-fi](https://ko-fi.com/skuza)**\n\nVODKA (by **skuza**) is a high-performance standalone Windows x64 fork of `larp`, an Xbox Series compatibility layer. It runs the title from a copy you supply and focuses on pushing rendered frame rates, VRAM stability, and effortless PC setup.\n\n**This repository and its release ZIP contain no original game files, game code, game assets, saves, caches, or proprietary SDK binaries.** Supply your own copy of the Xbox Series title. The project is independent of the game's developer and publisher. The layer uses replacement HLSL written by hand or adapted from the layer's own shader translation output. See `shaders/replace/README.md` in the source tree.\n\n## Community & support\n\n- Chat, help and news: [VODKA on Fluxer](https://fluxer.gg/KWtkSeP9)\n- Support development: [Ko-fi](https://ko-fi.com/skuza)\n- Mirror (code and releases, used by the launcher when GitHub is down): [git.gtahub.st/skuza/vodka](https://git.gtahub.st/skuza/vodka)\n\n## Requirements\n\n- **An NVIDIA GeForce RTX card.** VODKA is built and tested on NVIDIA only. AMD and Intel cards are not supported: AMD cards often crash in the driver's shader compiler. On AMD, use [LarpCity's AMD build](https://github.com/larpcity/larp/releases).\n- Windows 10 or 11 x64 and an x86-64-v3 CPU with AVX2.\n- A Direct3D 12 GPU and driver with Shader Model 6.6, Resource Binding Tier 3 for direct descriptor indexing, and support for 32-lane waves. Hardware ray tracing requires DXR. The benchmark below used an RTX 3070 and the Series S preset. Other GPUs, drivers, and the Series X preset may behave differently. [Direct3D 12 descriptor indexing requirements](https://microsoft.github.io/DirectX-Specs/d3d/HLSL_SM_6_6_DynamicResources.html#device-capability).\n- Microsoft Direct3D 12 Agility SDK 1.620.2 beside the executable. The downloader also offers DLSS, FidelityFX, Streamline, and SDL3 for the features you use.\n\n## Quick start\n\nDownload `vodka-win64.zip` and `SHA256SUMS.txt` from the same release. Compare the listed hash with the output of `Get-FileHash -Algorithm SHA256 .\\vodka-win64.zip`, then extract the ZIP to a writable folder outside your game directory.\n\n### GUI launcher\n\nKeep `vodka-launcher.exe` beside `vodka.exe` and open it. Point it to your game folder, install the verified runtimes (including NVIDIA Streamline and built-in **MFG-Unlocker** for RTX 20/30/40 DLSS Frame Generation), customize your theme in **Settings → Game & Paths** (synced live to the in-game `F9` performance HUD, `F10` menu, and Compiling Pipelines banner via `LARP_OVERLAY_THEME`), remap controls in **Settings → Keybinds**, adjust your quick graphics settings on the Play screen, and hit **Play**. Settings auto-save directly to `settings.ini` and the launcher config, and the launcher automatically checks GitHub Releases for SHA-256-verified updates. The launcher uses Microsoft Edge WebView2.\n\n### Command line\n\nOpen ",
-        "dataSource": "github_api_live"
-      }
-    },
-    {
-      "status": "pending",
-      "lockedFields": {
-        "id": "gh-misakago-langcore-live2d-studio",
-        "kind": "github-alpha",
-        "sourceUrl": "https://github.com/Misakago/langcore-live2d-studio",
-        "verifiedStats": {
-          "primaryValue": 2355,
-          "primaryUnit": "stars",
-          "secondaryValue": 1177.5,
-          "secondaryUnit": "stars/day",
-          "label": "★ 2,355 · 1177.5/day"
-        }
-      },
-      "suggestedMonetization": {
-        "providerId": "openrouter",
-        "providerName": "OpenRouter",
-        "defaultCtaLabel": "通过 OpenRouter 调用"
-      },
-      "auditContext": {
-        "title": "Misakago/langcore-live2d-studio",
-        "description": "Zero-SDK WebGL2 Live2D Studio for LangCore (47-part Nano Banana 3 rig, Physics3, local ARKit 52 privacy face tracking, 5-language desktop & mobile UI + Agent Skill)",
-        "language": "TypeScript",
-        "license": "AGPL-3.0",
-        "createdAt": "2026-12-09T12:17:22Z",
-        "topics": [
-          "2d-animation",
-          "agent-skills",
-          "ai-agent",
-          "anime",
-          "arkit",
-          "avatar",
-          "cloudflare-workers",
-          "face-tracking"
-        ],
-        "hnDiscussionUrl": null,
-        "topLevelEntries": [
-          ".agents/",
-          ".gitattributes",
-          ".github/",
-          ".gitignore",
-          "LICENSE",
-          "README.md",
-          "config/",
-          "docs/",
-          "electron/",
-          "index.html",
-          "package-lock.json",
-          "package.json",
-          "public/",
-          "scripts/",
-          "server/",
-          "src/",
-          "tests/",
-          "tsconfig.json"
-        ],
-        "repoSignals": {
-          "hasTests": true,
-          "hasPackageManifest": [
-            "package.json"
-          ],
-          "hasSrcDir": true,
-          "hasCiWorkflows": true,
-          "hasDockerfile": false,
-          "entryCount": 18,
-          "isLikelyDocsOrListOnly": false
-        },
-        "readmeExcerpt": "<div align=\"center\">\n\n<p>\n  <strong>English</strong> ·\n  <a href=\"./docs/README.zh-CN.md\">简体中文</a> ·\n  <a href=\"./docs/README.ja.md\">日本語</a> ·\n  <a href=\"./docs/README.ko.md\">한국어</a>\n</p>\n\n# LangCore Live2D Studio\n\n<p>\n  <a href=\"https://deepmind.google/models/nano-banana/nano-banana-3/\">\n    <img src=\"./docs/nano-banana.svg\" alt=\"Nano Banana 3\" width=\"64\" height=\"64\" />\n  </a>\n</p>\n\n**1 Character Sheet → 47-Part Live2D Rig with Nano Banana 3 🍌 · Zero-SDK WebGL2 · Local ARKit 52 Face Tracking**\n\n<p>\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev\"><img src=\"https://img.shields.io/badge/Live%20Demo-Try%20Now-2557D6?style=for-the-badge&logo=cloudflare&logoColor=white\" alt=\"Live Demo\" /></a>\n  <a href=\"https://github.com/Misakago/langcore-live2d-studio/stargazers\"><img src=\"https://img.shields.io/github/stars/Misakago/langcore-live2d-studio?style=for-the-badge&color=f59e0b\" alt=\"GitHub Stars\" /></a>\n  <a href=\"https://github.com/Misakago/langcore-live2d-studio/subscription\"><img src=\"https://img.shields.io/github/watchers/Misakago/langcore-live2d-studio?style=for-the-badge&color=64748b\" alt=\"Watch\" /></a>\n  <a href=\"https://github.com/Misakago/langcore-live2d-studio/issues\"><img src=\"https://img.shields.io/github/issues/Misakago/langcore-live2d-studio?style=for-the-badge\" alt=\"Issues\" /></a>\n  <a href=\"https://github.com/Misakago/langcore-live2d-studio/discussions/49\"><img src=\"https://img.shields.io/badge/Workshop-Community%20remakes-ea580c?style=for-the-badge\" alt=\"Community Workshop\" /></a>\n  <a href=\"https://github.com/Misakago/langcore-live2d-studio/discussions\"><img src=\"https://img.shields.io/badge/Discussions-Join-6366f1?style=for-the-badge&logo=github&logoColor=white\" alt=\"Discussions\" /></a>\n  <a href=\"./.github/CONTRIBUTING.md\"><img src=\"https://img.shields.io/badge/Contributing-Issue%20then%20PR-0e8a16?style=for-the-badge\" alt=\"Contributing\" /></a>\n  <a href=\"./LICENSE\"><img src=\"https://img.shields.io/badge/Code-AGPL--3.0-10b981?style=for-the-badge\" alt=\"AGPL-3.0 License\" /></a>\n  <a href=\"./docs/ASSETS_LICENSE.md\"><img src=\"https://img.shields.io/badge/Assets-CC%20BY--NC--ND%204.0-f59e0b?style=for-the-badge\" alt=\"Assets CC BY-NC-ND 4.0\" /></a>\n  <a href=\"./.agents/skills/nb3-live2d-studio/SKILL.md\"><img src=\"https://img.shields.io/badge/Agent%20Skill-Included-7c3aed?style=for-the-badge\" alt=\"Agent Skill\" /></a>\n  <a href=\"https://www.bilibili.com/video/BV1vgCez2Ekv/\"><img src=\"https://img.shields.io/badge/Bilibili-Demo-00A1D6?style=for-the-badge&logo=bilibili&logoColor=white\" alt=\"Bilibili Demo\" /></a>\n  <a href=\"https://x.com/misakagogogo/status/2130546112713179347\"><img src=\"https://img.shields.io/badge/X-Showcase-111827?style=for-the-badge&logo=x&logoColor=white\" alt=\"X Showcase\" /></a>\n  <a href=\"https://qm.qq.com/q/y1q9qcWsQa\"><img src=\"https://img.shields.io/badge/QQ%E7%BE%A4-1137322972-12B7F5?style=for-the-badge\" alt=\"QQ group 1137322972\" /></a>\n  <a href=\"https://discord.gg/8xuhXXWG8\"><img src=\"https://i",
-        "dataSource": "github_api_live"
-      }
-    },
-    {
-      "status": "pending",
-      "lockedFields": {
-        "id": "gh-qwenlm-qwen-svg",
-        "kind": "github-alpha",
-        "sourceUrl": "https://github.com/QwenLM/Qwen-SVG",
-        "verifiedStats": {
-          "primaryValue": 2251,
-          "primaryUnit": "stars",
-          "secondaryValue": 776.2,
-          "secondaryUnit": "stars/day",
-          "label": "★ 2,251 · 776.2/day"
-        }
-      },
-      "suggestedMonetization": {
-        "providerId": "deepseek",
-        "providerName": "DeepSeek",
-        "defaultCtaLabel": "前往 DeepSeek API"
-      },
-      "auditContext": {
-        "title": "QwenLM/Qwen-SVG",
-        "description": "",
-        "language": "Unknown",
-        "license": "Unspecified",
-        "createdAt": "2026-12-08T14:10:15Z",
-        "topics": [],
-        "hnDiscussionUrl": null,
-        "topLevelEntries": [
-          "Qwen-SVG-tech-report.pdf",
-          "README.md",
-          "README.zh-CN.md"
+          "tools/"
         ],
         "repoSignals": {
           "hasTests": false,
           "hasPackageManifest": [],
           "hasSrcDir": false,
-          "hasCiWorkflows": false,
+          "hasCiWorkflows": true,
           "hasDockerfile": false,
-          "entryCount": 3,
-          "isLikelyDocsOrListOnly": true
+          "entryCount": 20,
+          "isLikelyDocsOrListOnly": false
         },
-        "readmeExcerpt": "<p align=\"center\">\n  <a href=\"https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/master/2b21ec2-20261209T183415Z/assets/Qwen-SVG-Banner-Loop_EN.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828377255&amp;Signature=8Os8fZjfJVq01hdLgLO%2B2NO0YVw%3D\"><img src=\"https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/master/2b21ec2-20261209T183415Z/github-previews/Qwen-SVG-Banner-Loop_EN.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828377255&amp;Signature=OU%2FsqzDNPJYhS62lrtP5a3%2BTJos%3D\" alt=\"Qwen-SVG generates visuals, language, and audio through a shared code representation\"></a>\n</p>\n\n\n<p align=\"center\">\n  📖 <a href=\"README.zh-CN.md\">Chinese</a> &nbsp;|&nbsp;\n  🌐 <a href=\"README.md\">English</a>\n</p>\n\n<p align=\"center\">\n  🏠 <a href=\"https://qwen.ai/blog?id=qwen-svg&show-html=home\">Homepage</a> &nbsp;|&nbsp;\n  📝 <a href=\"https://qwen.ai/blog?id=qwen-svg\">Blog</a> &nbsp;|&nbsp;\n  📄 <a href=\"https://arxiv.org/abs/2612.15631\">Paper</a>\n</p>\n\n## Overview\n\n**A central challenge in multimodal intelligence is semantic alignment across modalities.** Language conveys explicit meaning through symbols, vision records changes in space and time as pixels, and audio captures acoustic dynamics as waveforms. Visual and audio signals are typically mapped into latent spaces to extract meaning, but these representations often remain implicit and difficult to interpret.\nTo bridge this semantic gap at its root, we need an explicit, unified, and interpretable representation. This motivates our proposal:\n\n**Qwen-SVG generates vision, language, and audio using a shared representation written entirely in code.**\n\n- **Vision | Drawing with code 🎨** — Images and videos use `<path>` to draw shapes, `<linearGradient>` to depict light and shadow, and `<animateTransform>` to set objects in motion.\n- **Language | Writing with code ✍️** — `<text>` lays out multilingual text, while `<path>` traces letterforms and calligraphic strokes.\n- **Audio | Synthesizing sound with code 🎵** — `<cosine>` stores quantized cosine coefficients, and `<band>` represents low-level noise. A JavaScript decoder uses both to reconstruct speech, sound effects, and music.\n\n## One code file for visuals, text, and sound\n\n[![The generated code appears on the left. On the right, three panels show the character’s movements, the Chinese subtitles, and the reconstructed speech waveform.](https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/github/previews/fa222ed-20261209T103039Z/tea-scene.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&Expires=1828347212&Signature=%2FIf%2BKJagmLShe9mH5IXEDmw4bIM%3D)](https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/blog/ae59879-20261208T181805Z/assets/tea-scene.gif?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&Expires=1828347212&Signature=bxklzLtdYkQ%2BJFMTKBP7fDsEbjE%3D)\n\nThe tea scene uses **CodeImage for appearance, CodeVideo for motion, CodeLanguage for subtitles, and CodeAudio for sound**.\nCo",
+        "readmeExcerpt": "<div align=\"center\">\n\n<a href=\"https://github.com/RitOnchain/awesome-free-ai-apis\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/banner-dark.png\">\n    <img alt=\"Awesome Free AI APIs: every free LLM API key worth having, verified, with Claude Code setups\" src=\"assets/banner-light.png\" width=\"100%\">\n  </picture>\n</a>\n\n<br/>\n\n[![Awesome](https://awesome.re/badge-flat2.svg)](https://github.com/RitOnchain/awesome-free-ai-apis)\n[![Stars](https://img.shields.io/github/stars/RitOnchain/awesome-free-ai-apis?style=flat-square&logo=github&color=D97757)](https://github.com/RitOnchain/awesome-free-ai-apis/stargazers)\n[![Providers](https://img.shields.io/badge/free_providers-89-D97757?style=flat-square)](providers/README.md)\n[![Models](https://img.shields.io/badge/free_models-458-D97757?style=flat-square)](models/README.md)\n[![No card](https://img.shields.io/badge/no_credit_card-82-D97757?style=flat-square)](providers/no-card.md)\n[![Verified](https://img.shields.io/badge/last_verified-2026--12--10-1f7a5a?style=flat-square)](changelog/free-tier-changes.md)\n[![Checks](https://img.shields.io/github/actions/workflow/status/RitOnchain/awesome-free-ai-apis/checks.yml?branch=main&style=flat-square&label=checks&logo=github)](https://github.com/RitOnchain/awesome-free-ai-apis/actions/workflows/checks.yml)\n[![License](https://img.shields.io/badge/license-MIT_%2B_CC_BY_4.0-1F1E1D?style=flat-square)](LICENSE)\n\n[![Follow @RitOnchain](https://img.shields.io/badge/Follow-@RitOnchain-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/intent/follow?screen_name=RitOnchain)\n[![Learn the maths](https://img.shields.io/badge/Learn_the_maths-hft.md-1f7a5a?style=for-the-badge)](https://hft.md)\n[![Claude Code tools](https://img.shields.io/badge/Claude_Code_tools-quants.md-2b4c7e?style=for-the-badge)](https://quants.md)\n\n**[🔑 Providers](providers/README.md)** &nbsp;·&nbsp;\n**[🧠 Models](models/README.md)** &nbsp;·&nbsp;\n**[🤖 Claude Code](guides/claude-code-with-free-models.md)** &nbsp;·&nbsp;\n**[🚀 Quickstart](guides/quickstart.md)** &nbsp;·&nbsp;\n**[🔁 Failover](guides/failover-and-rate-limits.md)** &nbsp;·&nbsp;\n**[💻 Local](local/README.md)** &nbsp;·&nbsp;\n**[🪦 Graveyard](changelog/graveyard.md)**\n\n<sub>⭐ If this saves you money, star the repo so others can find it, and follow <a href=\"https://x.com/RitOnchain\">@RitOnchain</a> for new free AI APIs almost every day.</sub><br/><br/><a href=\"https://oneclickaeo.ai\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/sponsors/oneclickaeo-supported-dark.png\"><img alt=\"Supported by OneClick AEO\" src=\"assets/sponsors/oneclickaeo-supported-light.png\" width=\"100%\"></picture></a>\n\n</div>\n\n---\n\n## ⚡ What is this?\n\nThe most complete, **hand-verified** list of AI APIs you can use **for free**, plus everything you need to actually use them: base URLs, model IDs, real limits, copy-paste code, and setups for **Claude Code**, Cursor, Codex and every major framework.\n\n- 🔑 **89 provide",
         "dataSource": "github_api_live"
       }
     },
     {
       "status": "pending",
       "lockedFields": {
-        "id": "hn-50807506-gaussian-splat-of-a-blue-morpho",
+        "id": "hn-50838363-i-built-a-retro-game-console-for",
         "kind": "show-hn-tool",
-        "sourceUrl": "https://superspl.at/scene/5a0f9818",
+        "sourceUrl": "https://simedw.com/2026/12/10/skiva-retro-console/",
         "verifiedStats": {
-          "primaryValue": 196,
+          "primaryValue": 285,
           "primaryUnit": "points",
-          "secondaryValue": 33,
+          "secondaryValue": 66,
           "secondaryUnit": "comments",
-          "label": "▲ 196 pts · 33 comments"
+          "label": "▲ 285 pts · 66 comments"
         }
       },
       "suggestedMonetization": {
@@ -383,15 +211,15 @@
         "defaultCtaLabel": "通过 OpenRouter 调用"
       },
       "auditContext": {
-        "title": "Gaussian Splat of a Blue Morpho Didius",
-        "description": "Setup: https://x.com/DanyBittel/status/2097631968401777102 Morpho Achilles: https://superspl.at/scene/f51d32be Morpho Rhetenor: Helena: https://superspl.at/scene/e9214ff8 Morpho Telemachus: https://superspl.at/scene/f01c6926 Morpho Peleides: https://superspl.at/scene/baaae044",
+        "title": "I built a retro game console for my kids",
+        "description": "Hi, built a retro game console where my kids can place NFC tokens onto the console to \"login\" and pick games. My first time 3D printing, a very cool experience.",
         "language": "Web / Tool",
         "license": "Web / Proprietary or OSS",
-        "createdAt": "2026-12-08T12:47:49Z",
+        "createdAt": "2026-12-10T14:04:33Z",
         "topics": [
           "show-hn"
         ],
-        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50807506",
+        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50838363",
         "topLevelEntries": [],
         "repoSignals": {
           "hasTests": false,
@@ -402,7 +230,7 @@
           "entryCount": 0,
           "isLikelyDocsOrListOnly": false
         },
-        "readmeExcerpt": "Setup: https://x.com/DanyBittel/status/2097631968401777102 Morpho Achilles: https://superspl.at/scene/f51d32be Morpho Rhetenor: Helena: https://superspl.at/scene/e9214ff8 Morpho Telemachus: https://superspl.at/scene/f01c6926 Morpho Peleides: https://superspl.at/scene/baaae044",
+        "readmeExcerpt": "Hi, built a retro game console where my kids can place NFC tokens onto the console to \"login\" and pick games. My first time 3D printing, a very cool experience.",
         "dataSource": "hn_algolia_live"
       }
     },
@@ -413,11 +241,11 @@
         "kind": "show-hn-tool",
         "sourceUrl": "https://news.ycombinator.com/item?id=50840628",
         "verifiedStats": {
-          "primaryValue": 77,
+          "primaryValue": 81,
           "primaryUnit": "points",
-          "secondaryValue": 41,
+          "secondaryValue": 46,
           "secondaryUnit": "comments",
-          "label": "▲ 77 pts · 41 comments"
+          "label": "▲ 81 pts · 46 comments"
         }
       },
       "suggestedMonetization": {
@@ -452,15 +280,15 @@
     {
       "status": "pending",
       "lockedFields": {
-        "id": "hn-50848651-underlay-arch-linux-full-screen",
+        "id": "hn-50861666-ai-era-an-open-timeline-of-arti",
         "kind": "show-hn-tool",
-        "sourceUrl": "https://seg6.space/underlay/",
+        "sourceUrl": "https://eraofai.org/",
         "verifiedStats": {
-          "primaryValue": 75,
+          "primaryValue": 70,
           "primaryUnit": "points",
-          "secondaryValue": 38,
+          "secondaryValue": 23,
           "secondaryUnit": "comments",
-          "label": "▲ 75 pts · 38 comments"
+          "label": "▲ 70 pts · 23 comments"
         }
       },
       "suggestedMonetization": {
@@ -469,15 +297,15 @@
         "defaultCtaLabel": "通过 OpenRouter 调用"
       },
       "auditContext": {
-        "title": "Underlay, Arch Linux full screen on a Mac without dual booting",
-        "description": "Show HN: Underlay, Arch Linux full screen on a Mac without dual booting",
+        "title": "AI Era: an open timeline of artificial intelligence since 1700",
+        "description": "Show HN: AI Era: an open timeline of artificial intelligence since 1700",
         "language": "Web / Tool",
         "license": "Web / Proprietary or OSS",
-        "createdAt": "2026-12-11T04:39:47Z",
+        "createdAt": "2026-12-12T01:34:36Z",
         "topics": [
           "show-hn"
         ],
-        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50848651",
+        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50861666",
         "topLevelEntries": [],
         "repoSignals": {
           "hasTests": false,
@@ -499,11 +327,11 @@
         "kind": "show-hn-tool",
         "sourceUrl": "https://awill.co/uwb-pt1",
         "verifiedStats": {
-          "primaryValue": 66,
+          "primaryValue": 68,
           "primaryUnit": "points",
           "secondaryValue": 19,
           "secondaryUnit": "comments",
-          "label": "▲ 66 pts · 19 comments"
+          "label": "▲ 68 pts · 19 comments"
         }
       },
       "suggestedMonetization": {
@@ -538,15 +366,101 @@
     {
       "status": "pending",
       "lockedFields": {
+        "id": "hn-50839235-danish-public-transport-isochron",
+        "kind": "show-hn-tool",
+        "sourceUrl": "https://www.isochrone.dk/",
+        "verifiedStats": {
+          "primaryValue": 60,
+          "primaryUnit": "points",
+          "secondaryValue": 9,
+          "secondaryUnit": "comments",
+          "label": "▲ 60 pts · 9 comments"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "digitalocean",
+        "providerName": "DigitalOcean",
+        "defaultCtaLabel": "前往 DigitalOcean GPU"
+      },
+      "auditContext": {
+        "title": "Danish public transport isochrones computed in the browser",
+        "description": "After the Swiss version, thought it would be relevant to port for other countries, starting with the danish version. It's powered by an open-source in-browser transit routing lib that I wrote a few years ago. Essentially ships a compact representation of a day worth of timetable ",
+        "language": "Web / Tool",
+        "license": "Web / Proprietary or OSS",
+        "createdAt": "2026-12-10T15:10:29Z",
+        "topics": [
+          "show-hn"
+        ],
+        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50839235",
+        "topLevelEntries": [],
+        "repoSignals": {
+          "hasTests": false,
+          "hasPackageManifest": [],
+          "hasSrcDir": false,
+          "hasCiWorkflows": false,
+          "hasDockerfile": false,
+          "entryCount": 0,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "After the Swiss version, thought it would be relevant to port for other countries, starting with the danish version. It's powered by an open-source in-browser transit routing lib that I wrote a few years ago. Essentially ships a compact representation of a day worth of timetable data and runs the Raptor algorithm locally, which enables more interesting viz that if you had to ping a server every time.",
+        "dataSource": "hn_algolia_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "hn-50854266-github-unwrapped-any-github-pr",
+        "kind": "show-hn-tool",
+        "sourceUrl": "https://github-unwrapped.netlify.app",
+        "verifiedStats": {
+          "primaryValue": 57,
+          "primaryUnit": "points",
+          "secondaryValue": 34,
+          "secondaryUnit": "comments",
+          "label": "▲ 57 pts · 34 comments"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "GitHub Unwrapped – any GitHub profile as an animated story, no login",
+        "description": "Show HN: GitHub Unwrapped – any GitHub profile as an animated story, no login",
+        "language": "Web / Tool",
+        "license": "Web / Proprietary or OSS",
+        "createdAt": "2026-12-11T15:19:34Z",
+        "topics": [
+          "show-hn"
+        ],
+        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50854266",
+        "topLevelEntries": [],
+        "repoSignals": {
+          "hasTests": false,
+          "hasPackageManifest": [],
+          "hasSrcDir": false,
+          "hasCiWorkflows": false,
+          "hasDockerfile": false,
+          "entryCount": 0,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "",
+        "dataSource": "hn_algolia_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
         "id": "hn-50837739-muscle-fyi-a-3d-atlas-of-muscl",
         "kind": "show-hn-tool",
         "sourceUrl": "https://muscle.fyi/",
         "verifiedStats": {
-          "primaryValue": 47,
+          "primaryValue": 56,
           "primaryUnit": "points",
-          "secondaryValue": 16,
+          "secondaryValue": 18,
           "secondaryUnit": "comments",
-          "label": "▲ 47 pts · 16 comments"
+          "label": "▲ 56 pts · 18 comments"
         }
       },
       "suggestedMonetization": {
@@ -575,92 +489,6 @@
           "isLikelyDocsOrListOnly": false
         },
         "readmeExcerpt": "",
-        "dataSource": "hn_algolia_live"
-      }
-    },
-    {
-      "status": "pending",
-      "lockedFields": {
-        "id": "hn-50829555-nearauth-your-phone-being-next",
-        "kind": "show-hn-tool",
-        "sourceUrl": "https://nearauth.ai/continuous-authentication",
-        "verifiedStats": {
-          "primaryValue": 40,
-          "primaryUnit": "points",
-          "secondaryValue": 51,
-          "secondaryUnit": "comments",
-          "label": "▲ 40 pts · 51 comments"
-        }
-      },
-      "suggestedMonetization": {
-        "providerId": "openrouter",
-        "providerName": "OpenRouter",
-        "defaultCtaLabel": "通过 OpenRouter 调用"
-      },
-      "auditContext": {
-        "title": "NearAuth – Your phone being next to your laptop is the second factor",
-        "description": "Show HN: NearAuth – Your phone being next to your laptop is the second factor",
-        "language": "Web / Tool",
-        "license": "Web / Proprietary or OSS",
-        "createdAt": "2026-12-09T21:57:34Z",
-        "topics": [
-          "show-hn"
-        ],
-        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50829555",
-        "topLevelEntries": [],
-        "repoSignals": {
-          "hasTests": false,
-          "hasPackageManifest": [],
-          "hasSrcDir": false,
-          "hasCiWorkflows": false,
-          "hasDockerfile": false,
-          "entryCount": 0,
-          "isLikelyDocsOrListOnly": false
-        },
-        "readmeExcerpt": "",
-        "dataSource": "hn_algolia_live"
-      }
-    },
-    {
-      "status": "pending",
-      "lockedFields": {
-        "id": "hn-50831784-canaryfile-post-quantum-e2ee-fi",
-        "kind": "show-hn-tool",
-        "sourceUrl": "https://canaryfile.com",
-        "verifiedStats": {
-          "primaryValue": 34,
-          "primaryUnit": "points",
-          "secondaryValue": 13,
-          "secondaryUnit": "comments",
-          "label": "▲ 34 pts · 13 comments"
-        }
-      },
-      "suggestedMonetization": {
-        "providerId": "openrouter",
-        "providerName": "OpenRouter",
-        "defaultCtaLabel": "通过 OpenRouter 调用"
-      },
-      "auditContext": {
-        "title": "Canaryfile. Post-quantum E2EE file sending",
-        "description": "For the curious and the paranoid. Encrypted on your device with AES-256-GCM. Hybrid ML-KEM + X25519 protects the file key.",
-        "language": "Web / Tool",
-        "license": "Web / Proprietary or OSS",
-        "createdAt": "2026-12-10T00:56:54Z",
-        "topics": [
-          "show-hn"
-        ],
-        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50831784",
-        "topLevelEntries": [],
-        "repoSignals": {
-          "hasTests": false,
-          "hasPackageManifest": [],
-          "hasSrcDir": false,
-          "hasCiWorkflows": false,
-          "hasDockerfile": false,
-          "entryCount": 0,
-          "isLikelyDocsOrListOnly": false
-        },
-        "readmeExcerpt": "For the curious and the paranoid. Encrypted on your device with AES-256-GCM. Hybrid ML-KEM + X25519 protects the file key.",
         "dataSource": "hn_algolia_live"
       }
     }

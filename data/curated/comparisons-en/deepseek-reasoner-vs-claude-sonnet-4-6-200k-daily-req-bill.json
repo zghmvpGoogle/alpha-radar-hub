@@ -1,0 +1,95 @@
+{
+  "slug": "deepseek-reasoner-vs-claude-sonnet-4-6-200k-daily-req-bill",
+  "lang": "en",
+  "title": "DeepSeek Reasoner vs Claude Sonnet 4.6 at 200k Requests per Day",
+  "subtitle": "Snapshot bill for 200,000 daily requests at 1,500 input and 450 output tokens with a 40% cache hit",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "summary": "On the locked litellm snapshot, DeepSeek R1 (Reasoner) is $0.28 per 1M input tokens and $0.42 per 1M output tokens. Claude Sonnet 4.6 is $3 per 1M input tokens and $15 per 1M output tokens. The work order scenario is 200,000 requests per day, 1,500 input tokens, 450 output tokens, and a 40% cache hit. Derived monthly totals are $2,746.80 on DeepSeek Reasoner and $57,780 on Claude Sonnet 4.6, a 95.25% gap. At this volume the output rate, $0.42 versus $15, dominates the invoice.",
+  "verdict": "Route the default 200,000-request path to DeepSeek Reasoner at $2,746.80 per month. Keep Claude Sonnet 4.6, $57,780 in the same scenario, for calls that must stay on the Anthropic tool surface, a contractual eval harness, or a quality gate you have already measured. The 95.25% gap is the derived savings of Reasoner versus Sonnet under a 40% cache hit. It does not change the list rates: input stays $0.28 versus $3, and output stays $0.42 versus $15. Raise Sonnet's share only when a scored sample shows the cheaper trace fails the task.",
+  "takeaways": [
+    "At 200,000 requests per day with 1,500 input tokens, 450 output tokens, and a 40% cache hit, DeepSeek Reasoner totals $2,746.80 per month and Claude Sonnet 4.6 totals $57,780 (95.25% lower on Reasoner).",
+    "List output is $0.42 per 1M tokens on DeepSeek Reasoner versus $15 per 1M on Claude Sonnet 4.6, which is the rate that 450 output tokens hit on every request.",
+    "List input is $0.28 per 1M on DeepSeek Reasoner versus $3 per 1M on Claude Sonnet 4.6. The 40% cache hit is already inside the derived monthly totals."
+  ],
+  "primaryProviders": ["deepseek", "anthropic"],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_reasoner_input_1m",
+      "label": "DeepSeek R1 (Reasoner) Input Rate",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-reasoner",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_reasoner_output_1m",
+      "label": "DeepSeek R1 (Reasoner) Output Rate",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-reasoner",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_input_1m",
+      "label": "Claude Sonnet 4.6 Input Rate",
+      "value": 3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_output_1m",
+      "label": "Claude Sonnet 4.6 Output Rate",
+      "value": 15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["Dimension", "DeepSeek Reasoner", "Claude Sonnet 4.6", "What changes the bill"],
+    "rows": [
+      ["Input list rate", "$0.28 / 1M", "$3 / 1M", "Sonnet input is the higher list price on 1,500 tokens"],
+      ["Output list rate", "$0.42 / 1M", "$15 / 1M", "450 output tokens land on this pair every request"],
+      ["Derived monthly bill", "$2,746.80", "$57,780", "95.25% lower on Reasoner in this scenario"],
+      ["Scenario", "200,000 req/day", "200,000 req/day", "1,500 in / 450 out, 40% cache hit, same on both"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "200,000 requests per day, 1,500 input tokens and 450 output tokens, with a 40% cache hit already applied in the derived totals.",
+    "highlights": [
+      "DeepSeek Reasoner lands at $2,746.80 per month. Claude Sonnet 4.6 lands at $57,780. The derived savings figure is 95.25%.",
+      "The list rates behind that gap are $0.28 and $0.42 per 1M tokens versus $3 and $15 per 1M tokens. Output, not the cache-hit label, is the expensive term."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default the bulk path to Reasoner",
+      "audience": "High-volume reasoning batches",
+      "reason": "At 200,000 requests per day the derived Reasoner bill is $2,746.80, against $57,780 on Sonnet 4.6. That is the 95.25% gap on unchanged list rates of $0.42 versus $15 per 1M output tokens.",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "Keep Sonnet behind a quality gate",
+      "audience": "Teams with a scored Anthropic eval",
+      "reason": "Claude Sonnet 4.6 stays at $3 input and $15 output per 1M tokens. Use it when a measured sample fails on Reasoner. Do not send the unfiltered 200,000-request stream through the $57,780 path.",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the 40% cache hit erase the output gap?",
+      "answer": "No. The derived totals already include that 40% cache hit, and they are still $2,746.80 versus $57,780. The list output rates remain $0.42 per 1M on Reasoner and $15 per 1M on Sonnet 4.6, and every request still emits 450 output tokens."
+    },
+    {
+      "question": "When is the $57,780 Sonnet bill the right default?",
+      "answer": "When the product requirement is the Anthropic surface itself, or a scored sample shows Reasoner misses the task. The list rates do not change with volume: input is $3 versus $0.28, output is $15 versus $0.42. Volume only multiplies that gap to the 95.25% monthly difference."
+    }
+  ]
+}

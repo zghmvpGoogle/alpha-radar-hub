@@ -1,0 +1,99 @@
+{
+  "slug": "episode-2026-12-12",
+  "date": "2026-12-12",
+  "episodeNumber": 5,
+  "title": "第五期：simbox 的测试目录，以及一份免费 API 清单",
+  "subtitle": "九条雷达里谁有 src 和 tests，再加上今天快照里的显卡时租和模型单价",
+  "summary": "第五期把 9 条待审全部留下。simbox 2548 星、日增 637，顶层有 src、tests 和 pyproject.toml，防套壳 2 分。awesome-free-ai-apis 2335 星、日增 1228.9，没有 src 和 tests，7 分预警。三条 Show HN 的 entryCount 都是 0，一律 6 分观察。同一份快照里 H200 141GB 按需 3.59 美元每小时，RTX 3090 按需 0.21，DeepSeek V3 输出 0.42 美元每百万 token。",
+  "featuredRadarIds": [
+    "gh-anshpay-simbox",
+    "gh-ritonchain-awesome-free-ai-apis",
+    "hn-50838363-i-built-a-retro-game-console-for",
+    "hn-50840628-cekura-benchmarking-emotional",
+    "hn-50861666-ai-era-an-open-timeline-of-arti"
+  ],
+  "monetizationProviderIds": [
+    "openrouter",
+    "runpod",
+    "deepseek",
+    "vastai"
+  ],
+  "dialogue": [
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "欢迎收听第五期。今天九条待审全部留下，星标和点数都来自同一份雷达快照。simbox 是 2548 星，日增 637。awesome-free-ai-apis 是 2335 星，日增 1228.9。后面三条 Show HN 没有文件树，我放到中段，先把两个仓库的顶层目录说清楚。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "simbox 我给 2 分，硬核档。顶层 25 项，src 目录、tests 目录、pyproject.toml、Dockerfile 和 GitHub 工作流都在，语言 Python，协议 MIT。isLikelyDocsOrListOnly 为假。README 写明它构建在 x86sim、reims-vgpu 和 xtool 之上，所以是带测试的编排层，不是 1 分的纯底层，也不是空文档。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "免费 API 那份我给 7 分，套壳预警。顶层 20 项，没有 src，没有 tests，构建清单是空的，只有持续集成。看得见的是 providers、models、guides、data、scripts 和 tools。主题里写着 awesome-list。自述是 89 家免费供应商和 458 个免费模型的目录，不是能安装的推理运行时。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "这种目录的用法是查免费额度，不是把密钥写进仓库。免费档会过期。需要稳定模型号时，OpenRouter 可以做付费备用入口。今天快照里 DeepSeek V4 Flash 走 OpenRouter 是输入 0.09 美元、输出 0.18 美元每百万 token，缓存读 0.018。这是价目，不是那份清单自己的承诺。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "三条 Show HN 都是 6 分观察。复古游戏机 285 分、66 条评论，正文是 NFC 令牌加第一次 3D 打印。Cekura 的 CK-EQ 是 81 分、46 条评论，正文写 7 个语音代理、280 通真人对话。AI Era 是 70 分、23 条评论，标题说从 1700 年写起的开放时间线。三条的 entryCount 都是 0。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "没有文件树就不能记成硬核原创。复古主机可能是一件真的自制硬件，CK-EQ 可能真的做了人工打分，时间线可能真的有条目。但 repoSignals 里 hasTests、hasSrcDir 都是假，hasPackageManifest 是空的。我们只审计快照里看得到的树，不把落地页文案升格成源码。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "价格也锁在今天的快照里。H200 141GB 按需最低 3.59 美元每小时，在 RunPod，竞价最低 1.72，在 AWS。H100 80GB 按需最低 2.69，也在 RunPod，竞价最低 1.09，在 Google Cloud。单卡 H200 月成本是 2620.7 美元。对照 DeepSeek R1 的输入 0.28、输出 0.42，派生回本线是每天 272.99 百万 token。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "所以 141GB 放得下，不等于已经回本。工单把权重需求记成 118GB，模型档记成 70B，并发 16，卡数 1，混合单价 0.32 美元每百万 token，月回本量 8189.69 百万 token。流量没贴近每天 272.99 百万 token 之前，默认走 API。DeepSeek V3 Chat 在同一份快照里也是输入 0.28、输出 0.42，缓存读 0.028。名字不同，这组列表价相同。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "入门卡更要看整卡月租。RTX 3090 按需 0.21 美元每小时，月成本 153.3 美元，24GB，在 Vast.ai，竞价也是 0.21。RTX 4000 Ada 按需 0.29，月成本 211.7，20GB，在 Hetzner。派生倍数 0.72，每 GB 时租两边都是 0.01 美元。显存并不相同，便宜的是 3090 这张整卡。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "再往上，RTX 4090 按需最低 0.33，竞价 0.28，都在 Vast.ai，24GB。L40S 48GB 按需最低 0.79，在 TensorDock，竞价最低 0.52，在 Vast.ai。A100 80GB 按需最低 1.1，竞价 0.57，都在 Vast.ai。单位显存接近，不代表该从 3090 跳到 A100。先看任务放不放得进 24GB。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "高 QPS 的模型账单分开记。Claude Haiku 4.5 输入 1 美元、输出 5 美元每百万 token。GPT-4o mini 是 0.15 和 0.6。缓存读是 0.1 对 0.075。派生月账单 5502 对 756，节省 86.26%。mini 的列表输入价是 Haiku 的 15%。每次 250 个输出 token 都打在 5 对 0.6 上，30% 缓存命中填不平这个差。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "大批量推理再看两条派生账单。20 万请求每天、1500 进 450 出、40% 缓存命中时，DeepSeek Reasoner 是 2746.8 美元一个月，Claude Sonnet 4.6 是 57780，差 95.25%。Sonnet 的列表价是输入 3、输出 15。1 万请求每天、1500 进 500 出、30% 缓存命中时，GPT-4.1 是 1897.5，Sonnet 是 3235.5，差 41.35%。GPT-4.1 列表价是输入 2、输出 8。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "今天的分界可以收成三句。有 src、tests 和构建清单，simbox 记 2 分。只有目录没有源码树，免费 API 清单记 7 分。entryCount 为 0 的 Show HN 记 6 分，包括 285 分的复古主机、81 分的语音基准和 70 分的时间线。星标和点数都不代替文件树。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "算力也是同一套纪律。H200 的 3.59 美元每小时要等到每天 272.99 百万 token 再考虑 RunPod 满月。在那之前用 DeepSeek 的 0.28 和 0.42。入门常驻先看 Vast.ai 上 0.21 美元的 3090，而不是 211.7 美元的 Ada。免费清单过期时，再去 OpenRouter 找备用模型号。"
+    }
+  ],
+  "audio": {
+    "url": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/podcast-audio/episode-2026-12-12.mp3",
+    "bytes": 2600581,
+    "durationSeconds": 433,
+    "format": "audio/mpeg"
+  }
+}

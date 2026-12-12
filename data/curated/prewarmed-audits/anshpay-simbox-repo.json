@@ -1,0 +1,111 @@
+{
+  "slug": "anshpay-simbox-repo",
+  "kind": "github-repo",
+  "target": "anshpay/simbox",
+  "title": "anshpay/simbox 仓库防套壳预热审计",
+  "updatedAt": "2026-12-12",
+  "overallScore": 100,
+  "grade": "A+",
+  "summary": "anshpay/simbox 的 GitHub API 审计时间是 2026-12-12T12:34:40.933Z：2549 Stars（日均 632.27 Stars/天）、230 Forks、13 个开放 Issue，仓库年龄 4 天，最近推送 2026-12-12T12:16:39Z。主语言 Python，协议 MIT，顶层 25 项。hasSourceDir、hasTests、hasBuildManifest、hasCiWorkflow、hasLicense 均为真，isDocsOnly 为假。防套壳风险 1/10（hardcore-alpha），综合分 100（A+）。仓库自述：在 Linux 上以接近原生的速度运行 Apple 生态，包含零虚拟机的 iOS/iPadOS/watchOS/tvOS 27.2 模拟器、无 Mac 的 SwiftUI/XCTest 开发，以及 316ms 即时唤醒的 macOS KVM。工单推荐供应商为 RunPod。同一次审计挂上的 GPU 锚点是 Vast.ai RTX 3090 on-demand 0.21 USD/hr（153.3 USD/mo）、Vast.ai RTX 3090 spot 0.21 USD/hr（153.3 USD/mo）、TensorDock RTX 3090 on-demand 0.22 USD/hr（160.6 USD/mo）。这些显卡价格是网关默认锚点，不是 simbox 写明的硬件要求。",
+  "highlights": [
+    "防套壳风险 1/10（hardcore-alpha）：综合分 100，等级 A+，主语言 Python，协议 MIT，顶层 25 项",
+    "GitHub API 实时快照：2549 Stars，日均 632.27，Forks 230，开放 Issue 13，年龄 4 天",
+    "信号：hasSourceDir、hasTests、hasBuildManifest、hasCiWorkflow、hasLicense 为真，isDocsOnly 为假",
+    "可选 GPU 锚点：Vast.ai RTX 3090 按需与竞价均为 0.21 美元/时（153.3 美元/月）；TensorDock 按需 0.22 美元/时（160.6 美元/月）"
+  ],
+  "recommendedProviderId": "runpod",
+  "auditPayload": {
+    "repo": "anshpay/simbox",
+    "sourceUrl": "https://github.com/anshpay/simbox",
+    "description": "Run Apple's ecosystem at near-native speed on Linux, zero-VM iOS/iPadOS/watchOS/tvOS 27.2 simulators, Mac-free SwiftUI/XCTest dev, and 316ms instant-wake macOS KVM.",
+    "auditedAt": "2026-12-12T12:34:40.933Z",
+    "overallScore": 100,
+    "wrapperRiskScore": 1,
+    "verdictTag": "hardcore-alpha",
+    "stats": {
+      "stars": 2549,
+      "forks": 230,
+      "openIssues": 13,
+      "ageDays": 4,
+      "starsPerDay": 632.27,
+      "pushedAt": "2026-12-12T12:16:39Z"
+    },
+    "signals": {
+      "hasSourceDir": true,
+      "hasTests": true,
+      "hasBuildManifest": true,
+      "hasCiWorkflow": true,
+      "hasLicense": true,
+      "isDocsOnly": false,
+      "primaryLanguage": "Python",
+      "license": "MIT",
+      "topLevelFilesCount": 25,
+      "topLevelSample": [
+        ".do",
+        ".dockerignore",
+        ".editorconfig",
+        ".gitattributes",
+        ".github",
+        ".gitignore",
+        ".mailmap",
+        ".pre-commit-config.yaml",
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "CHANGELOG.md",
+        "COMMON_ISSUES.md",
+        "CONTRIBUTING.md",
+        "Dockerfile",
+        "LICENSE",
+        "NOTICE.md",
+        "README.md",
+        "SECURITY.md",
+        "TRADEMARK.md",
+        "deploy"
+      ]
+    },
+    "gpuRecommendations": [
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.21,
+        "monthlyPriceUsd": 153.3,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.21,
+        "monthlyPriceUsd": 153.3,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "tensordock",
+        "providerName": "TensorDock",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.22,
+        "monthlyPriceUsd": 160.6,
+        "outboundUrl": "https://marketplace.tensordock.com/"
+      }
+    ]
+  },
+  "remediationTemplates": {
+    "deployHint": "Clone https://github.com/anshpay/simbox and follow pyproject.toml plus the src/ and tests/ tree. Read NOTICE.md before any Apple simulator or macOS KVM step.",
+    "recommendedGpu": "Gateway anchor only: Vast.ai RTX 3090 at 0.21 USD/hr (153.3 USD/mo). This is not a simbox hardware requirement.",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "simbox",
+      "codeRepository": "https://github.com/anshpay/simbox",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT"
+    }
+  }
+}

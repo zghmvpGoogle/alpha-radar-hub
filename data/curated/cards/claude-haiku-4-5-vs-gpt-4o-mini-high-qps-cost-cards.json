@@ -1,0 +1,113 @@
+{
+  "slug": "claude-haiku-4-5-vs-gpt-4o-mini-high-qps-cost-cards",
+  "date": "2026-12-12",
+  "title": "Claude Haiku 4.5 与 GPT-4o mini 高 QPS 账单套卡",
+  "subtitle": "对照输入 1 对 0.15、输出 5 对 0.6，以及派生月账单 5502 对 756 美元。",
+  "theme": "editorial-slate",
+  "sourceRefs": {
+    "comparisonSlugs": ["claude-haiku-4-5-vs-gpt-4o-mini-high-qps-cost"],
+    "radarIds": []
+  },
+  "slides": [
+    {
+      "slideNumber": 1,
+      "kind": "cover",
+      "kicker": "ALPHA RADAR HUB · HIGH QPS",
+      "headline": "Haiku 月账单 5502，mini 为 756",
+      "subheadline": "同一基准下 mini 一侧节省 86.26%",
+      "bullets": [
+        "Claude Haiku 4.5 输入 1 USD/1M，输出 5 USD/1M",
+        "GPT-4o mini 输入 0.15 USD/1M，输出 0.6 USD/1M",
+        "派生月账单 5502 对 756 美元，节省 86.26%"
+      ],
+      "footerNote": "公开快照价"
+    },
+    {
+      "slideNumber": 2,
+      "kind": "metric-battle",
+      "kicker": "SLIDE 02 · 单价对撞",
+      "headline": "输入、输出、缓存和月账单一次看清",
+      "subheadline": "左列 Haiku 4.5 · 右列 GPT-4o mini",
+      "metricRows": [
+        {
+          "label": "输入单价",
+          "leftValue": "$1 / 1M",
+          "rightValue": "$0.15 / 1M",
+          "highlight": "mini 为 15%"
+        },
+        {
+          "label": "输出单价",
+          "leftValue": "$5 / 1M",
+          "rightValue": "$0.6 / 1M",
+          "highlight": "250 Token 打在这组"
+        },
+        {
+          "label": "缓存读取",
+          "leftValue": "$0.1 / 1M",
+          "rightValue": "$0.075 / 1M",
+          "highlight": "30% 命中"
+        },
+        {
+          "label": "派生月账单",
+          "leftValue": "$5502",
+          "rightValue": "$756",
+          "highlight": "省 86.26%"
+        }
+      ],
+      "footerNote": "1 对 0.15 USD/1M"
+    },
+    {
+      "slideNumber": 3,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 03 · 月账单拆解",
+      "headline": "多付的钱主要来自 5 美元的输出单价",
+      "subheadline": "每次 250 个输出 Token 都打在这组单价上",
+      "bullets": [
+        "派生月账单：Haiku 4.5 为 5502 美元，GPT-4o mini 为 756 美元",
+        "工单给出的节省比例是 86.26%，对应同一条高 QPS 测算",
+        "输出单价 5 对 0.6 USD/1M，输入单价 1 对 0.15 USD/1M",
+        "缓存读取 0.1 对 0.075 USD/1M，30% 命中缩小不了输出差"
+      ],
+      "footerNote": "月差 86.26%"
+    },
+    {
+      "slideNumber": 4,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 04 · 选型分界",
+      "headline": "质量闸门留 Haiku，其余流量走 mini",
+      "subheadline": "先分清哪些调用必须用 5 USD/1M 的输出",
+      "bullets": [
+        "必须使用 Haiku 4.5 质量的调用，才接受 5502 美元这一档",
+        "mini 的列表输入价是 Haiku 的 15%，输出是 0.6 对 5",
+        "高 QPS 默认走 756 美元的 mini 账单，失败样本再升级"
+      ],
+      "footerNote": "先分流量再升级"
+    },
+    {
+      "slideNumber": 5,
+      "kind": "verdict-cta",
+      "kicker": "SLIDE 05 · 行动",
+      "headline": "把高 QPS 默认账单压到 756 美元",
+      "subheadline": "5502 美元只留给已经证明必须用 Haiku 的份额",
+      "bullets": [
+        "对照页锁定输入 1 对 0.15、输出 5 对 0.6 USD/1M",
+        "派生月账单 5502 对 756，节省 86.26%",
+        "缓存 0.1 对 0.075，不改变输出单价这条分界"
+      ],
+      "footerNote": "alpha.19970128.xyz/compare/claude-haiku-4-5-vs-gpt-4o-mini-high-qps-cost/"
+    }
+  ],
+  "monetizationProviderId": "anthropic",
+  "socialCopy": {
+    "xiaohongshuTitle": "Haiku对mini月省86.26%",
+    "xiaohongshuBody": "高 QPS 同一条测算里，Claude Haiku 4.5 输入 1 美元、输出 5 美元每百万 Token，GPT-4o mini 是 0.15 对 0.6。派生月账单 5502 对 756，节省 86.26%。缓存读取 0.1 对 0.075，30% 命中也填不平 5 美元的输出差。每次 250 个输出 Token 都打在这组单价上。",
+    "wechatMarkdown": "高 QPS 账单不要只看模型名字。锁定价是：Claude Haiku 4.5 输入 1 USD/1M、输出 5 USD/1M，GPT-4o mini 输入 0.15 USD/1M、输出 0.6 USD/1M。缓存读取是 0.1 对 0.075 USD/1M。工单派生月账单为 5502 对 756 美元，节省 86.26%。mini 的列表输入价是 Haiku 的 15%，每次 250 个输出 Token 都打在 5 对 0.6 这组单价上，30% 缓存命中缩小不了这个输出差。默认流量走 756 美元，只有已经证明必须用 Haiku 质量的份额才接受 5502 美元。",
+    "xThread": [
+      "高 QPS 对照：Claude Haiku 4.5 月账单 5502 美元，GPT-4o mini 是 756 美元，派生节省 86.26%。",
+      "列表价：Haiku 输入 1、输出 5 USD/1M。mini 输入 0.15、输出 0.6 USD/1M。mini 输入价是 Haiku 的 15%。",
+      "缓存读取 0.1 对 0.075 USD/1M。30% 命中填不平输出差。每次 250 个输出 Token 都打在 5 对 0.6 上。",
+      "分界很具体：默认流量留在 756 美元的 mini。5502 美元只留给已经证明必须用 Haiku 4.5 的那一截。"
+    ],
+    "devtoMarkdown": "High-QPS bill, using only the locked comparison rows. Claude Haiku 4.5 lists at $1 per 1M input tokens and $5 per 1M output tokens. GPT-4o mini lists at $0.15 and $0.60. Cache reads are $0.10 versus $0.075 per 1M. The derived monthly totals are $5,502 versus $756, a 86.26% gap. The mini input list price is 15% of Haiku. Each request's 250 output tokens land on the $5 versus $0.60 pair, and a 30% cache hit does not close that output gap. Keep the default stream on the $756 bill. Move a slice to the $5,502 Haiku bill only after a scored sample says the cheaper model misses the task."
+  }
+}

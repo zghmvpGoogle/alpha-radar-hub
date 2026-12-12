@@ -1,14 +1,14 @@
 {
   "meta": {
-    "generatedAt": "2026-12-12T02:04:08.043Z",
-    "gpuSnapshotFetchedAt": "2026-12-12T02:04:07.706547Z",
-    "llmSnapshotFetchedAt": "2026-12-12T02:03:52.105Z",
+    "generatedAt": "2026-12-12T12:33:50.784Z",
+    "gpuSnapshotFetchedAt": "2026-12-12T12:33:42.391730Z",
+    "llmSnapshotFetchedAt": "2026-12-12T12:33:35.382Z",
     "latestRadarDate": "2026-12-11",
     "scannedRadarIssueCount": 4,
-    "scannedComparisonCount": 15,
-    "existingCardDeckCount": 7,
-    "totalCandidates": 34,
-    "pendingCount": 26,
+    "scannedComparisonCount": 23,
+    "existingCardDeckCount": 10,
+    "totalCandidates": 42,
+    "pendingCount": 31,
     "allowedThemes": [
       "cyber-emerald",
       "midnight-amber",
@@ -52,138 +52,6 @@
     ]
   },
   "items": [
-    {
-      "slug": "a100-40gb-vs-a100-80gb-cloud-pricing-cards",
-      "targetFile": "data/curated/cards/a100-40gb-vs-a100-80gb-cloud-pricing-cards.json",
-      "status": "pending",
-      "date": "2026-12-11",
-      "kind": "comparison-deck",
-      "suggestedTheme": "cyber-emerald",
-      "suggestedTitle": "A100 40GB 与 A100 80GB 云端按需月账单和竞价｜3:4 视觉速查卡",
-      "sourceRefs": {
-        "comparisonSlugs": [
-          "a100-40gb-vs-a100-80gb-cloud-pricing"
-        ],
-        "radarIds": []
-      },
-      "lockedFacts": {
-        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/a100-40gb-vs-a100-80gb-cloud-pricing/",
-        "verifiedMetrics": [
-          {
-            "key": "a100_40gb_ondemand_hourly",
-            "label": "A100 40GB 最低按需时租",
-            "value": 0.48,
-            "unit": "USD/hr",
-            "snapshotSource": "gpu",
-            "snapshotRefId": "vastai-a100-40gb-on-demand",
-            "field": "hourlyPriceUsd"
-          },
-          {
-            "key": "a100_40gb_ondemand_monthly",
-            "label": "A100 40GB 按需月成本 (730h)",
-            "value": 350.4,
-            "unit": "USD/mo",
-            "snapshotSource": "gpu",
-            "snapshotRefId": "vastai-a100-40gb-on-demand",
-            "field": "monthlyPriceUsd"
-          },
-          {
-            "key": "a100_80gb_ondemand_hourly",
-            "label": "A100 80GB 最低按需时租",
-            "value": 0.89,
-            "unit": "USD/hr",
-            "snapshotSource": "gpu",
-            "snapshotRefId": "vastai-a100-80gb-on-demand",
-            "field": "hourlyPriceUsd"
-          },
-          {
-            "key": "a100_80gb_ondemand_monthly",
-            "label": "A100 80GB 按需月成本 (730h)",
-            "value": 649.7,
-            "unit": "USD/mo",
-            "snapshotSource": "gpu",
-            "snapshotRefId": "vastai-a100-80gb-on-demand",
-            "field": "monthlyPriceUsd"
-          },
-          {
-            "key": "a100_40gb_spot_hourly",
-            "label": "A100 40GB 最低竞价时租",
-            "value": 0.46,
-            "unit": "USD/hr",
-            "snapshotSource": "gpu",
-            "snapshotRefId": "vastai-a100-40gb-spot",
-            "field": "hourlyPriceUsd"
-          },
-          {
-            "key": "a100_80gb_spot_hourly",
-            "label": "A100 80GB 最低竞价时租",
-            "value": 0.23,
-            "unit": "USD/hr",
-            "snapshotSource": "gpu",
-            "snapshotRefId": "vastai-a100-80gb-spot",
-            "field": "hourlyPriceUsd"
-          }
-        ],
-        "comparisonRows": [
-          [
-            "最低按需时租",
-            "0.48 USD/hr",
-            "0.89 USD/hr",
-            "派生月成本比为 1.85，不是简单的两倍"
-          ],
-          [
-            "按需月成本（730 小时）",
-            "350.4 USD/mo",
-            "649.7 USD/mo",
-            "满载一月分别为 350.4 与 649.7 美元"
-          ],
-          [
-            "最低竞价时租",
-            "0.46 USD/hr",
-            "0.23 USD/hr",
-            "40GB 竞价相对按需节省 4.17%，80GB 竞价更低"
-          ],
-          [
-            "显存与每 GB 时租",
-            "40GB，0.01 USD",
-            "80GB，0.01 USD",
-            "两边每 GB 时租同为 0.01，溢价来自容量"
-          ]
-        ],
-        "primaryProviders": [
-          "vastai",
-          "runpod"
-        ]
-      },
-      "suggestedMonetizationProviderId": "vastai",
-      "allowedProviderIds": [
-        "anthropic",
-        "appsumo",
-        "aws",
-        "azure",
-        "crusoe",
-        "deepseek",
-        "digitalocean",
-        "fireworks",
-        "gcp",
-        "google",
-        "groq",
-        "hetzner",
-        "lambdalabs",
-        "mistral",
-        "nebius",
-        "oci",
-        "openai",
-        "openrouter",
-        "runpod",
-        "tensordock",
-        "together",
-        "vastai",
-        "verda",
-        "vultr",
-        "xai"
-      ]
-    },
     {
       "slug": "claude-haiku-4-5-vs-gpt-4o-mini-high-qps-cost-cards",
       "targetFile": "data/curated/cards/claude-haiku-4-5-vs-gpt-4o-mini-high-qps-cost-cards.json",
@@ -413,6 +281,348 @@
       ]
     },
     {
+      "slug": "deepseek-v4-flash-vs-gpt-4-1-nano-ultra-low-cost-cards",
+      "targetFile": "data/curated/cards/deepseek-v4-flash-vs-gpt-4-1-nano-ultra-low-cost-cards.json",
+      "status": "pending",
+      "date": "2026-12-12",
+      "kind": "comparison-deck",
+      "suggestedTheme": "editorial-slate",
+      "suggestedTitle": "DeepSeek V4 Flash 与 GPT-4.1 nano｜3:4 视觉速查卡",
+      "sourceRefs": {
+        "comparisonSlugs": [
+          "deepseek-v4-flash-vs-gpt-4-1-nano-ultra-low-cost"
+        ],
+        "radarIds": []
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/deepseek-v4-flash-vs-gpt-4-1-nano-ultra-low-cost/",
+        "verifiedMetrics": [
+          {
+            "key": "deepseek_v4_flash_input_1m",
+            "label": "DeepSeek V4 Flash (OpenRouter) 输入单价",
+            "value": 0.09,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "openrouter-deepseek-v4-flash",
+            "field": "inputPer1M"
+          },
+          {
+            "key": "deepseek_v4_flash_output_1m",
+            "label": "DeepSeek V4 Flash (OpenRouter) 输出单价",
+            "value": 0.18,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "openrouter-deepseek-v4-flash",
+            "field": "outputPer1M"
+          },
+          {
+            "key": "gpt41_nano_input_1m",
+            "label": "GPT-4.1 nano 输入单价",
+            "value": 0.1,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gpt-4.1-nano",
+            "field": "inputPer1M"
+          },
+          {
+            "key": "gpt41_nano_output_1m",
+            "label": "GPT-4.1 nano 输出单价",
+            "value": 0.4,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gpt-4.1-nano",
+            "field": "outputPer1M"
+          }
+        ],
+        "comparisonRows": [
+          [
+            "输入单价",
+            "0.09 USD/1M",
+            "0.1 USD/1M",
+            "列表输入接近，Flash 略低"
+          ],
+          [
+            "输出单价",
+            "0.18 USD/1M",
+            "0.4 USD/1M",
+            "nano 输出单价更高，短回答也会累积"
+          ],
+          [
+            "场景月账单",
+            "777.6 USD/mo",
+            "1230 USD/mo",
+            "每天 20 万次、20% 缓存命中下 Flash 省 36.78%"
+          ],
+          [
+            "场景形状",
+            "1000 进 / 300 出",
+            "1000 进 / 300 出",
+            "批处理形状，差价来自列表价"
+          ]
+        ],
+        "primaryProviders": [
+          "openrouter",
+          "openai"
+        ]
+      },
+      "suggestedMonetizationProviderId": "openrouter",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
+      "slug": "gemini-2-5-pro-vs-claude-opus-4-6-frontier-api-cards",
+      "targetFile": "data/curated/cards/gemini-2-5-pro-vs-claude-opus-4-6-frontier-api-cards.json",
+      "status": "pending",
+      "date": "2026-12-12",
+      "kind": "comparison-deck",
+      "suggestedTheme": "midnight-amber",
+      "suggestedTitle": "Gemini 2.5 Pro 与 Claude Opus 4.6｜3:4 视觉速查卡",
+      "sourceRefs": {
+        "comparisonSlugs": [
+          "gemini-2-5-pro-vs-claude-opus-4-6-frontier-api"
+        ],
+        "radarIds": []
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/gemini-2-5-pro-vs-claude-opus-4-6-frontier-api/",
+        "verifiedMetrics": [
+          {
+            "key": "gemini_pro_input_1m",
+            "label": "Gemini 2.5 Pro 输入单价",
+            "value": 1.25,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gemini-2.5-pro",
+            "field": "inputPer1M"
+          },
+          {
+            "key": "gemini_pro_output_1m",
+            "label": "Gemini 2.5 Pro 输出单价",
+            "value": 10,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gemini-2.5-pro",
+            "field": "outputPer1M"
+          },
+          {
+            "key": "claude_opus_input_1m",
+            "label": "Claude Opus 4.6 输入单价",
+            "value": 5,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "claude-opus-4-6",
+            "field": "inputPer1M"
+          },
+          {
+            "key": "claude_opus_output_1m",
+            "label": "Claude Opus 4.6 输出单价",
+            "value": 25,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "claude-opus-4-6",
+            "field": "outputPer1M"
+          }
+        ],
+        "comparisonRows": [
+          [
+            "输入单价",
+            "1.25 USD/1M",
+            "5 USD/1M",
+            "Opus 列表输入是 Pro 的 4 倍"
+          ],
+          [
+            "输出单价",
+            "10 USD/1M",
+            "25 USD/1M",
+            "Opus 列表输出是 Pro 的 2.5 倍"
+          ],
+          [
+            "场景月账单",
+            "2400 USD/mo",
+            "6900 USD/mo",
+            "每天 5,000 次、40% 缓存命中下 Pro 省 65.22%"
+          ],
+          [
+            "场景形状",
+            "5000 进 / 1200 出",
+            "5000 进 / 1200 出",
+            "长提示加长回答，两边都按旗舰价计"
+          ]
+        ],
+        "primaryProviders": [
+          "google",
+          "anthropic"
+        ]
+      },
+      "suggestedMonetizationProviderId": "google",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
+      "slug": "gpt-4-1-mini-vs-gemini-2-5-flash-budget-api-cards",
+      "targetFile": "data/curated/cards/gpt-4-1-mini-vs-gemini-2-5-flash-budget-api-cards.json",
+      "status": "pending",
+      "date": "2026-12-12",
+      "kind": "comparison-deck",
+      "suggestedTheme": "editorial-slate",
+      "suggestedTitle": "GPT-4.1 mini 与 Gemini 2.5 Flash ｜3:4 视觉速查卡",
+      "sourceRefs": {
+        "comparisonSlugs": [
+          "gpt-4-1-mini-vs-gemini-2-5-flash-budget-api"
+        ],
+        "radarIds": []
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/gpt-4-1-mini-vs-gemini-2-5-flash-budget-api/",
+        "verifiedMetrics": [
+          {
+            "key": "gpt41_mini_input_1m",
+            "label": "GPT-4.1 mini 输入单价",
+            "value": 0.4,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gpt-4.1-mini",
+            "field": "inputPer1M"
+          },
+          {
+            "key": "gpt41_mini_output_1m",
+            "label": "GPT-4.1 mini 输出单价",
+            "value": 1.6,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gpt-4.1-mini",
+            "field": "outputPer1M"
+          },
+          {
+            "key": "gemini_flash_input_1m",
+            "label": "Gemini 2.5 Flash 输入单价",
+            "value": 0.3,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gemini-2.5-flash",
+            "field": "inputPer1M"
+          },
+          {
+            "key": "gemini_flash_output_1m",
+            "label": "Gemini 2.5 Flash 输出单价",
+            "value": 2.5,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gemini-2.5-flash",
+            "field": "outputPer1M"
+          }
+        ],
+        "comparisonRows": [
+          [
+            "输入单价",
+            "0.4 USD/1M",
+            "0.3 USD/1M",
+            "Flash 列表输入更低"
+          ],
+          [
+            "输出单价",
+            "1.6 USD/1M",
+            "2.5 USD/1M",
+            "mini 列表输出更低，长回答拉开差距"
+          ],
+          [
+            "场景月账单",
+            "2385.6 USD/mo",
+            "2991.84 USD/mo",
+            "每天 8 万次、35% 缓存命中下 mini 省 20.26%"
+          ],
+          [
+            "场景形状",
+            "1200 进 / 400 出",
+            "1200 进 / 400 出",
+            "同一形状，差价来自单价而不是请求量"
+          ]
+        ],
+        "primaryProviders": [
+          "openai",
+          "google"
+        ]
+      },
+      "suggestedMonetizationProviderId": "openai",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
       "slug": "gpt-4-1-vs-claude-sonnet-4-6-coding-bill-cards",
       "targetFile": "data/curated/cards/gpt-4-1-vs-claude-sonnet-4-6-coding-bill-cards.json",
       "status": "pending",
@@ -527,109 +737,91 @@
       ]
     },
     {
-      "slug": "l40s-48gb-vs-a100-80gb-vram-efficiency-cards",
-      "targetFile": "data/curated/cards/l40s-48gb-vs-a100-80gb-vram-efficiency-cards.json",
+      "slug": "grok-4-3-vs-gpt-4o-long-context-cost-cards",
+      "targetFile": "data/curated/cards/grok-4-3-vs-gpt-4o-long-context-cost-cards.json",
       "status": "pending",
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "kind": "comparison-deck",
-      "suggestedTheme": "editorial-slate",
-      "suggestedTitle": "L40S 48GB 与 A100 80GB 云端推理时租和显存溢｜3:4 视觉速查卡",
+      "suggestedTheme": "midnight-amber",
+      "suggestedTitle": "Grok 4.3 与 GPT-4o 长上下文 API 月账单对比｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
-          "l40s-48gb-vs-a100-80gb-vram-efficiency"
+          "grok-4-3-vs-gpt-4o-long-context-cost"
         ],
         "radarIds": []
       },
       "lockedFacts": {
-        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/l40s-48gb-vs-a100-80gb-vram-efficiency/",
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/grok-4-3-vs-gpt-4o-long-context-cost/",
         "verifiedMetrics": [
           {
-            "key": "l40s_ondemand_hourly",
-            "label": "L40S 最低按需时租",
-            "value": 0.66,
-            "unit": "USD/hr",
-            "snapshotSource": "gpu",
-            "snapshotRefId": "vastai-l40s-on-demand",
-            "field": "hourlyPriceUsd"
+            "key": "grok43_input_1m",
+            "label": "Grok 4.3 输入单价",
+            "value": 1.25,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "grok-4-3",
+            "field": "inputPer1M"
           },
           {
-            "key": "l40s_ondemand_monthly",
-            "label": "L40S 按需月成本 (730h)",
-            "value": 481.8,
-            "unit": "USD/mo",
-            "snapshotSource": "gpu",
-            "snapshotRefId": "vastai-l40s-on-demand",
-            "field": "monthlyPriceUsd"
+            "key": "grok43_output_1m",
+            "label": "Grok 4.3 输出单价",
+            "value": 2.5,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "grok-4-3",
+            "field": "outputPer1M"
           },
           {
-            "key": "a100_80gb_ondemand_hourly",
-            "label": "A100 80GB 最低按需时租",
-            "value": 0.89,
-            "unit": "USD/hr",
-            "snapshotSource": "gpu",
-            "snapshotRefId": "vastai-a100-80gb-on-demand",
-            "field": "hourlyPriceUsd"
+            "key": "gpt4o_input_1m",
+            "label": "GPT-4o 输入单价",
+            "value": 2.5,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gpt-4o",
+            "field": "inputPer1M"
           },
           {
-            "key": "a100_80gb_ondemand_monthly",
-            "label": "A100 80GB 按需月成本 (730h)",
-            "value": 649.7,
-            "unit": "USD/mo",
-            "snapshotSource": "gpu",
-            "snapshotRefId": "vastai-a100-80gb-on-demand",
-            "field": "monthlyPriceUsd"
-          },
-          {
-            "key": "l40s_spot_hourly",
-            "label": "L40S 最低竞价时租",
-            "value": 0.28,
-            "unit": "USD/hr",
-            "snapshotSource": "gpu",
-            "snapshotRefId": "vastai-l40s-spot",
-            "field": "hourlyPriceUsd"
-          },
-          {
-            "key": "a100_80gb_spot_hourly",
-            "label": "A100 80GB 最低竞价时租",
-            "value": 0.23,
-            "unit": "USD/hr",
-            "snapshotSource": "gpu",
-            "snapshotRefId": "vastai-a100-80gb-spot",
-            "field": "hourlyPriceUsd"
+            "key": "gpt4o_output_1m",
+            "label": "GPT-4o 输出单价",
+            "value": 10,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gpt-4o",
+            "field": "outputPer1M"
           }
         ],
         "comparisonRows": [
           [
-            "最低按需时租",
-            "0.66 USD/hr",
-            "0.89 USD/hr",
-            "派生月成本比为 1.35，容量并不相同"
+            "输入单价",
+            "1.25 USD/1M",
+            "2.5 USD/1M",
+            "GPT-4o 列表输入是 Grok 的 2 倍"
           ],
           [
-            "按需月成本（730 小时）",
-            "481.8 USD/mo",
-            "649.7 USD/mo",
-            "满载一月分别为 481.8 与 649.7 美元"
+            "输出单价",
+            "2.5 USD/1M",
+            "10 USD/1M",
+            "GPT-4o 列表输出是 Grok 的 4 倍"
           ],
           [
-            "最低竞价时租",
-            "0.28 USD/hr",
-            "0.23 USD/hr",
-            "L40S 竞价相对按需节省 57.58%"
+            "场景月账单",
+            "1978.88 USD/mo",
+            "5934.38 USD/mo",
+            "每天 1.5 万次、35% 缓存命中下 Grok 省 66.65%"
           ],
           [
-            "显存与每 GB 时租",
-            "48GB，0.01 USD",
-            "80GB，0.01 USD",
-            "两边每 GB 时租同为 0.01，溢价来自 80GB"
+            "场景形状",
+            "3000 进 / 700 出",
+            "3000 进 / 700 出",
+            "长提示加较长回答，输出价差被放大"
           ]
         ],
         "primaryProviders": [
-          "vastai",
-          "runpod"
+          "xai",
+          "openai"
         ]
       },
-      "suggestedMonetizationProviderId": "vastai",
+      "suggestedMonetizationProviderId": "xai",
       "allowedProviderIds": [
         "anthropic",
         "appsumo",
@@ -659,44 +851,158 @@
       ]
     },
     {
-      "slug": "rtx-3090-vs-l40s-inference-budget-guide-cards",
-      "targetFile": "data/curated/cards/rtx-3090-vs-l40s-inference-budget-guide-cards.json",
+      "slug": "mistral-large-vs-gpt-4-1-enterprise-api-bill-cards",
+      "targetFile": "data/curated/cards/mistral-large-vs-gpt-4-1-enterprise-api-bill-cards.json",
       "status": "pending",
-      "date": "2026-12-07",
+      "date": "2026-12-12",
       "kind": "comparison-deck",
-      "suggestedTheme": "cyber-emerald",
-      "suggestedTitle": "RTX 3090 24GB vs L40S 48GB 中小模型推｜3:4 视觉速查卡",
+      "suggestedTheme": "midnight-amber",
+      "suggestedTitle": "Mistral Large 与 GPT-4.1 企业多语言 AP｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
-          "rtx-3090-vs-l40s-inference-budget-guide"
+          "mistral-large-vs-gpt-4-1-enterprise-api-bill"
         ],
         "radarIds": []
       },
       "lockedFacts": {
-        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/rtx-3090-vs-l40s-inference-budget-guide/",
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/mistral-large-vs-gpt-4-1-enterprise-api-bill/",
         "verifiedMetrics": [
           {
-            "key": "rtx3090_ondemand_hourly",
-            "label": "RTX 3090 最低按需时租",
-            "value": 0.21,
+            "key": "mistral_large_input_1m",
+            "label": "Mistral Large 输入单价",
+            "value": 0.7,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "mistral-large",
+            "field": "inputPer1M"
+          },
+          {
+            "key": "mistral_large_output_1m",
+            "label": "Mistral Large 输出单价",
+            "value": 2.1,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "mistral-large",
+            "field": "outputPer1M"
+          },
+          {
+            "key": "gpt41_input_1m",
+            "label": "GPT-4.1 输入单价",
+            "value": 2,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gpt-4.1",
+            "field": "inputPer1M"
+          },
+          {
+            "key": "gpt41_output_1m",
+            "label": "GPT-4.1 输出单价",
+            "value": 8,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gpt-4.1",
+            "field": "outputPer1M"
+          }
+        ],
+        "comparisonRows": [
+          [
+            "输入单价",
+            "0.7 USD/1M",
+            "2 USD/1M",
+            "GPT-4.1 列表输入更高"
+          ],
+          [
+            "输出单价",
+            "2.1 USD/1M",
+            "8 USD/1M",
+            "GPT-4.1 列表输出更高"
+          ],
+          [
+            "场景月账单",
+            "1903.12 USD/mo",
+            "6506.25 USD/mo",
+            "每天 2.5 万次、30% 缓存命中下 Large 省 70.75%"
+          ],
+          [
+            "场景形状",
+            "2500 进 / 600 出",
+            "2500 进 / 600 出",
+            "企业文档长度，差价来自列表价"
+          ]
+        ],
+        "primaryProviders": [
+          "mistral",
+          "openai"
+        ]
+      },
+      "suggestedMonetizationProviderId": "mistral",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
+      "slug": "rtx-a6000-vs-l40s-48gb-workstation-cloud-cards",
+      "targetFile": "data/curated/cards/rtx-a6000-vs-l40s-48gb-workstation-cloud-cards.json",
+      "status": "pending",
+      "date": "2026-12-12",
+      "kind": "comparison-deck",
+      "suggestedTheme": "cyber-emerald",
+      "suggestedTitle": "RTX A6000 48GB 与 L40S 48GB 同容量云端｜3:4 视觉速查卡",
+      "sourceRefs": {
+        "comparisonSlugs": [
+          "rtx-a6000-vs-l40s-48gb-workstation-cloud"
+        ],
+        "radarIds": []
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/rtx-a6000-vs-l40s-48gb-workstation-cloud/",
+        "verifiedMetrics": [
+          {
+            "key": "a6000_ondemand_hourly",
+            "label": "RTX A6000 最低按需时租",
+            "value": 0.73,
             "unit": "USD/hr",
             "snapshotSource": "gpu",
-            "snapshotRefId": "vastai-rtx-3090-on-demand",
+            "snapshotRefId": "vastai-rtx-a6000-on-demand",
             "field": "hourlyPriceUsd"
           },
           {
-            "key": "rtx3090_ondemand_monthly",
-            "label": "RTX 3090 按需月成本 (730h)",
-            "value": 153.3,
+            "key": "a6000_ondemand_monthly",
+            "label": "RTX A6000 按需月成本 (730h)",
+            "value": 532.9,
             "unit": "USD/mo",
             "snapshotSource": "gpu",
-            "snapshotRefId": "vastai-rtx-3090-on-demand",
+            "snapshotRefId": "vastai-rtx-a6000-on-demand",
             "field": "monthlyPriceUsd"
           },
           {
             "key": "l40s_ondemand_hourly",
             "label": "L40S 最低按需时租",
-            "value": 0.49,
+            "value": 0.77,
             "unit": "USD/hr",
             "snapshotSource": "gpu",
             "snapshotRefId": "vastai-l40s-on-demand",
@@ -705,25 +1011,25 @@
           {
             "key": "l40s_ondemand_monthly",
             "label": "L40S 按需月成本 (730h)",
-            "value": 357.7,
+            "value": 562.1,
             "unit": "USD/mo",
             "snapshotSource": "gpu",
             "snapshotRefId": "vastai-l40s-on-demand",
             "field": "monthlyPriceUsd"
           },
           {
-            "key": "rtx3090_spot_hourly",
-            "label": "RTX 3090 最低竞价时租",
-            "value": 0.21,
+            "key": "a6000_spot_hourly",
+            "label": "RTX A6000 最低竞价时租",
+            "value": 0.48,
             "unit": "USD/hr",
             "snapshotSource": "gpu",
-            "snapshotRefId": "vastai-rtx-3090-spot",
+            "snapshotRefId": "verda-rtx-a6000-spot",
             "field": "hourlyPriceUsd"
           },
           {
             "key": "l40s_spot_hourly",
             "label": "L40S 最低竞价时租",
-            "value": 0.45,
+            "value": 0.71,
             "unit": "USD/hr",
             "snapshotSource": "gpu",
             "snapshotRefId": "vastai-l40s-spot",
@@ -733,27 +1039,27 @@
         "comparisonRows": [
           [
             "最低按需时租",
-            "0.21 USD/hr",
-            "0.49 USD/hr",
-            "L40S 按需时租更高，月成本约为 3090 的 2.33 倍"
+            "0.73 USD/hr",
+            "0.77 USD/hr",
+            "L40S 按需月成本约为 A6000 的 1.05 倍"
           ],
           [
             "按需月成本（730 小时）",
-            "153.3 USD/mo",
-            "357.7 USD/mo",
-            "满载一月 3090 为 153.3 美元，L40S 为 357.7 美元"
+            "532.9 USD/mo",
+            "562.1 USD/mo",
+            "满载一月 A6000 为 532.9 美元，L40S 为 562.1 美元"
           ],
           [
             "最低竞价时租",
-            "0.21 USD/hr",
-            "0.45 USD/hr",
-            "3090 竞价节省为 0，L40S 竞价为 0.45 USD/hr"
+            "0.48 USD/hr",
+            "0.71 USD/hr",
+            "A6000 竞价相对按需节省 34.25%，L40S 竞价为 0.71 USD/hr"
           ],
           [
             "每 GB 显存时租",
-            "0.01 USD",
-            "0.01 USD",
-            "两边单位显存时租同为 0.01，溢价来自 48GB 容量"
+            "0.02 USD",
+            "0.02 USD",
+            "容量同为 48GB，单位显存时租同为 0.02"
           ]
         ],
         "primaryProviders": [
@@ -911,12 +1217,240 @@
       ]
     },
     {
+      "slug": "self-hosted-h100-vs-claude-sonnet-api-breakeven-cards",
+      "targetFile": "data/curated/cards/self-hosted-h100-vs-claude-sonnet-api-breakeven-cards.json",
+      "status": "pending",
+      "date": "2026-12-12",
+      "kind": "comparison-deck",
+      "suggestedTheme": "editorial-slate",
+      "suggestedTitle": "单卡 H100 80GB 私有化与 Claude Sonnet ｜3:4 视觉速查卡",
+      "sourceRefs": {
+        "comparisonSlugs": [
+          "self-hosted-h100-vs-claude-sonnet-api-breakeven"
+        ],
+        "radarIds": []
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/self-hosted-h100-vs-claude-sonnet-api-breakeven/",
+        "verifiedMetrics": [
+          {
+            "key": "h100_monthly",
+            "label": "1× H100 80GB 按需月成本",
+            "value": 1854.2,
+            "unit": "USD/mo",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-h100-80gb-on-demand",
+            "field": "monthlyPriceUsd"
+          },
+          {
+            "key": "h100_hourly",
+            "label": "1× H100 80GB 按需时租",
+            "value": 2.54,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-h100-80gb-on-demand",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "claude_sonnet_input_1m",
+            "label": "Claude Sonnet 4.6 输入单价",
+            "value": 3,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "claude-sonnet-4-6",
+            "field": "inputPer1M"
+          },
+          {
+            "key": "claude_sonnet_output_1m",
+            "label": "Claude Sonnet 4.6 输出单价",
+            "value": 15,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "claude-sonnet-4-6",
+            "field": "outputPer1M"
+          }
+        ],
+        "comparisonRows": [
+          [
+            "按需价格",
+            "2.54 USD/hr，1854.2 USD/mo",
+            "输入 3，输出 15 USD/1M",
+            "自建是月租，API 按 token 计"
+          ],
+          [
+            "工单负载",
+            "70B 标签，68GB，8 并发，1 卡",
+            "混合单价 6 USD/1M",
+            "质量并不等价，只比较这组成本"
+          ],
+          [
+            "回本阈值",
+            "月 309.03 百万 token",
+            "日 10.3 百万 token",
+            "超过这条线，1854.2 美元月租才低于 API"
+          ],
+          [
+            "显存边界",
+            "需求 68GB，卡为 80GB",
+            "无显存占用",
+            "放不进 68GB 的权重不要套用这张表"
+          ]
+        ],
+        "primaryProviders": [
+          "vastai",
+          "anthropic"
+        ]
+      },
+      "suggestedMonetizationProviderId": "vastai",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
+      "slug": "self-hosted-l40s-vs-qwen-72b-api-breakeven-cards",
+      "targetFile": "data/curated/cards/self-hosted-l40s-vs-qwen-72b-api-breakeven-cards.json",
+      "status": "pending",
+      "date": "2026-12-12",
+      "kind": "comparison-deck",
+      "suggestedTheme": "cyber-emerald",
+      "suggestedTitle": "单卡 L40S 自建 32B 与 Qwen 2.5 72B AP｜3:4 视觉速查卡",
+      "sourceRefs": {
+        "comparisonSlugs": [
+          "self-hosted-l40s-vs-qwen-72b-api-breakeven"
+        ],
+        "radarIds": []
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/self-hosted-l40s-vs-qwen-72b-api-breakeven/",
+        "verifiedMetrics": [
+          {
+            "key": "l40s_monthly",
+            "label": "1× L40S 按需月成本",
+            "value": 562.1,
+            "unit": "USD/mo",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-l40s-on-demand",
+            "field": "monthlyPriceUsd"
+          },
+          {
+            "key": "l40s_hourly",
+            "label": "1× L40S 按需时租",
+            "value": 0.77,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-l40s-on-demand",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "qwen72b_input_1m",
+            "label": "Qwen 2.5 72B (Together) 输入单价",
+            "value": 1.2,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "qwen-2-5-72b-together",
+            "field": "inputPer1M"
+          },
+          {
+            "key": "qwen72b_output_1m",
+            "label": "Qwen 2.5 72B (Together) 输出单价",
+            "value": 1.2,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "qwen-2-5-72b-together",
+            "field": "outputPer1M"
+          }
+        ],
+        "comparisonRows": [
+          [
+            "按需价格",
+            "0.77 USD/hr，562.1 USD/mo",
+            "输入 1.2，输出 1.2 USD/1M",
+            "自建是月租，API 按 token 计"
+          ],
+          [
+            "工单负载",
+            "32B 标签，42.5GB，8 并发，1 卡",
+            "混合单价 1.2 USD/1M",
+            "单卡装的是 32B 档，不是 72B 全量权重"
+          ],
+          [
+            "回本阈值",
+            "月 468.42 百万 token",
+            "日 15.61 百万 token",
+            "超过这条线，562.1 美元月租才低于 API"
+          ],
+          [
+            "适用边界",
+            "显存需求 42.5GB",
+            "72B 托管 API",
+            "放不进 42.5GB 就不要用这张回本表"
+          ]
+        ],
+        "primaryProviders": [
+          "vastai",
+          "together"
+        ]
+      },
+      "suggestedMonetizationProviderId": "vastai",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
       "slug": "self-hosted-rtx-4090-vs-deepseek-v3-api-breakeven-cards",
       "targetFile": "data/curated/cards/self-hosted-rtx-4090-vs-deepseek-v3-api-breakeven-cards.json",
       "status": "pending",
       "date": "2026-12-10",
       "kind": "comparison-deck",
-      "suggestedTheme": "editorial-slate",
+      "suggestedTheme": "midnight-amber",
       "suggestedTitle": "单卡 RTX 4090 自建 14B 与 DeepSeek V3｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -1078,10 +1612,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
-          "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.97,
-          "a100SpotUsd": 0.44,
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.28,
+          "a100OnDemandUsd": 1.1,
+          "a100SpotUsd": 0.57,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1145,10 +1679,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
-          "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.97,
-          "a100SpotUsd": 0.44,
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.28,
+          "a100OnDemandUsd": 1.1,
+          "a100SpotUsd": 0.57,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1212,10 +1746,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
-          "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.97,
-          "a100SpotUsd": 0.44,
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.28,
+          "a100OnDemandUsd": 1.1,
+          "a100SpotUsd": 0.57,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1305,10 +1839,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
-          "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.97,
-          "a100SpotUsd": 0.44,
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.28,
+          "a100OnDemandUsd": 1.1,
+          "a100SpotUsd": 0.57,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1372,10 +1906,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
-          "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.97,
-          "a100SpotUsd": 0.44,
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.28,
+          "a100OnDemandUsd": 1.1,
+          "a100SpotUsd": 0.57,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1439,10 +1973,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
-          "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.97,
-          "a100SpotUsd": 0.44,
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.28,
+          "a100OnDemandUsd": 1.1,
+          "a100SpotUsd": 0.57,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1506,10 +2040,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
-          "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.97,
-          "a100SpotUsd": 0.44,
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.28,
+          "a100OnDemandUsd": 1.1,
+          "a100SpotUsd": 0.57,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1599,10 +2133,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
-          "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.97,
-          "a100SpotUsd": 0.44,
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.28,
+          "a100OnDemandUsd": 1.1,
+          "a100SpotUsd": 0.57,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1666,10 +2200,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
-          "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.97,
-          "a100SpotUsd": 0.44,
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.28,
+          "a100OnDemandUsd": 1.1,
+          "a100SpotUsd": 0.57,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1733,10 +2267,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
-          "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.97,
-          "a100SpotUsd": 0.44,
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.28,
+          "a100OnDemandUsd": 1.1,
+          "a100SpotUsd": 0.57,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1800,10 +2334,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
-          "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.97,
-          "a100SpotUsd": 0.44,
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.28,
+          "a100OnDemandUsd": 1.1,
+          "a100SpotUsd": 0.57,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1867,10 +2401,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
-          "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.97,
-          "a100SpotUsd": 0.44,
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.28,
+          "a100OnDemandUsd": 1.1,
+          "a100SpotUsd": 0.57,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1934,10 +2468,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
-          "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.97,
-          "a100SpotUsd": 0.44,
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.28,
+          "a100OnDemandUsd": 1.1,
+          "a100SpotUsd": 0.57,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -2001,10 +2535,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
-          "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.97,
-          "a100SpotUsd": 0.44,
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.28,
+          "a100OnDemandUsd": 1.1,
+          "a100SpotUsd": 0.57,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -2068,10 +2602,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
-          "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.97,
-          "a100SpotUsd": 0.44,
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.28,
+          "a100OnDemandUsd": 1.1,
+          "a100SpotUsd": 0.57,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -2135,10 +2669,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
-          "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.97,
-          "a100SpotUsd": 0.44,
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.28,
+          "a100OnDemandUsd": 1.1,
+          "a100SpotUsd": 0.57,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -2202,10 +2736,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
-          "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.97,
-          "a100SpotUsd": 0.44,
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.28,
+          "a100OnDemandUsd": 1.1,
+          "a100SpotUsd": 0.57,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -2269,15 +2803,147 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
-          "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.97,
-          "a100SpotUsd": 0.44,
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.28,
+          "a100OnDemandUsd": 1.1,
+          "a100SpotUsd": 0.57,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
           "gpt4oOutputPer1M": 10
         }
+      },
+      "suggestedMonetizationProviderId": "vastai",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
+      "slug": "a100-40gb-vs-a100-80gb-cloud-pricing-cards",
+      "targetFile": "data/curated/cards/a100-40gb-vs-a100-80gb-cloud-pricing-cards.json",
+      "status": "curated",
+      "date": "2026-12-11",
+      "kind": "comparison-deck",
+      "suggestedTheme": "cyber-emerald",
+      "suggestedTitle": "A100 40GB 与 A100 80GB 云端按需月账单和竞价｜3:4 视觉速查卡",
+      "sourceRefs": {
+        "comparisonSlugs": [
+          "a100-40gb-vs-a100-80gb-cloud-pricing"
+        ],
+        "radarIds": []
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/a100-40gb-vs-a100-80gb-cloud-pricing/",
+        "verifiedMetrics": [
+          {
+            "key": "a100_40gb_ondemand_hourly",
+            "label": "A100 40GB 最低按需时租",
+            "value": 0.48,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-40gb-on-demand",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "a100_40gb_ondemand_monthly",
+            "label": "A100 40GB 按需月成本 (730h)",
+            "value": 350.4,
+            "unit": "USD/mo",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-40gb-on-demand",
+            "field": "monthlyPriceUsd"
+          },
+          {
+            "key": "a100_80gb_ondemand_hourly",
+            "label": "A100 80GB 最低按需时租",
+            "value": 0.89,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-80gb-on-demand",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "a100_80gb_ondemand_monthly",
+            "label": "A100 80GB 按需月成本 (730h)",
+            "value": 649.7,
+            "unit": "USD/mo",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-80gb-on-demand",
+            "field": "monthlyPriceUsd"
+          },
+          {
+            "key": "a100_40gb_spot_hourly",
+            "label": "A100 40GB 最低竞价时租",
+            "value": 0.46,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-40gb-spot",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "a100_80gb_spot_hourly",
+            "label": "A100 80GB 最低竞价时租",
+            "value": 0.23,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-80gb-spot",
+            "field": "hourlyPriceUsd"
+          }
+        ],
+        "comparisonRows": [
+          [
+            "最低按需时租",
+            "0.48 USD/hr",
+            "0.89 USD/hr",
+            "派生月成本比为 1.85，不是简单的两倍"
+          ],
+          [
+            "按需月成本（730 小时）",
+            "350.4 USD/mo",
+            "649.7 USD/mo",
+            "满载一月分别为 350.4 与 649.7 美元"
+          ],
+          [
+            "最低竞价时租",
+            "0.46 USD/hr",
+            "0.23 USD/hr",
+            "40GB 竞价相对按需节省 4.17%，80GB 竞价更低"
+          ],
+          [
+            "显存与每 GB 时租",
+            "40GB，0.01 USD",
+            "80GB，0.01 USD",
+            "两边每 GB 时租同为 0.01，溢价来自容量"
+          ]
+        ],
+        "primaryProviders": [
+          "vastai",
+          "runpod"
+        ]
       },
       "suggestedMonetizationProviderId": "vastai",
       "allowedProviderIds": [
@@ -2560,7 +3226,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "editorial-slate",
+      "suggestedTheme": "cyber-emerald",
       "suggestedTitle": "DeepSeek V3 vs OpenAI GPT-4o API｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -2680,7 +3346,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "midnight-amber",
+      "suggestedTheme": "editorial-slate",
       "suggestedTitle": "H100 80GB vs H200 141GB 旗舰云算力按需价｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -2807,12 +3473,276 @@
       ]
     },
     {
+      "slug": "l40s-48gb-vs-a100-80gb-vram-efficiency-cards",
+      "targetFile": "data/curated/cards/l40s-48gb-vs-a100-80gb-vram-efficiency-cards.json",
+      "status": "curated",
+      "date": "2026-12-11",
+      "kind": "comparison-deck",
+      "suggestedTheme": "cyber-emerald",
+      "suggestedTitle": "L40S 48GB 与 A100 80GB 云端推理时租和显存溢｜3:4 视觉速查卡",
+      "sourceRefs": {
+        "comparisonSlugs": [
+          "l40s-48gb-vs-a100-80gb-vram-efficiency"
+        ],
+        "radarIds": []
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/l40s-48gb-vs-a100-80gb-vram-efficiency/",
+        "verifiedMetrics": [
+          {
+            "key": "l40s_ondemand_hourly",
+            "label": "L40S 最低按需时租",
+            "value": 0.66,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-l40s-on-demand",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "l40s_ondemand_monthly",
+            "label": "L40S 按需月成本 (730h)",
+            "value": 481.8,
+            "unit": "USD/mo",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-l40s-on-demand",
+            "field": "monthlyPriceUsd"
+          },
+          {
+            "key": "a100_80gb_ondemand_hourly",
+            "label": "A100 80GB 最低按需时租",
+            "value": 0.89,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-80gb-on-demand",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "a100_80gb_ondemand_monthly",
+            "label": "A100 80GB 按需月成本 (730h)",
+            "value": 649.7,
+            "unit": "USD/mo",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-80gb-on-demand",
+            "field": "monthlyPriceUsd"
+          },
+          {
+            "key": "l40s_spot_hourly",
+            "label": "L40S 最低竞价时租",
+            "value": 0.28,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-l40s-spot",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "a100_80gb_spot_hourly",
+            "label": "A100 80GB 最低竞价时租",
+            "value": 0.23,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-a100-80gb-spot",
+            "field": "hourlyPriceUsd"
+          }
+        ],
+        "comparisonRows": [
+          [
+            "最低按需时租",
+            "0.66 USD/hr",
+            "0.89 USD/hr",
+            "派生月成本比为 1.35，容量并不相同"
+          ],
+          [
+            "按需月成本（730 小时）",
+            "481.8 USD/mo",
+            "649.7 USD/mo",
+            "满载一月分别为 481.8 与 649.7 美元"
+          ],
+          [
+            "最低竞价时租",
+            "0.28 USD/hr",
+            "0.23 USD/hr",
+            "L40S 竞价相对按需节省 57.58%"
+          ],
+          [
+            "显存与每 GB 时租",
+            "48GB，0.01 USD",
+            "80GB，0.01 USD",
+            "两边每 GB 时租同为 0.01，溢价来自 80GB"
+          ]
+        ],
+        "primaryProviders": [
+          "vastai",
+          "runpod"
+        ]
+      },
+      "suggestedMonetizationProviderId": "vastai",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
+      "slug": "rtx-3090-vs-l40s-inference-budget-guide-cards",
+      "targetFile": "data/curated/cards/rtx-3090-vs-l40s-inference-budget-guide-cards.json",
+      "status": "curated",
+      "date": "2026-12-07",
+      "kind": "comparison-deck",
+      "suggestedTheme": "editorial-slate",
+      "suggestedTitle": "RTX 3090 24GB vs L40S 48GB 中小模型推｜3:4 视觉速查卡",
+      "sourceRefs": {
+        "comparisonSlugs": [
+          "rtx-3090-vs-l40s-inference-budget-guide"
+        ],
+        "radarIds": []
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/rtx-3090-vs-l40s-inference-budget-guide/",
+        "verifiedMetrics": [
+          {
+            "key": "rtx3090_ondemand_hourly",
+            "label": "RTX 3090 最低按需时租",
+            "value": 0.21,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-rtx-3090-on-demand",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "rtx3090_ondemand_monthly",
+            "label": "RTX 3090 按需月成本 (730h)",
+            "value": 153.3,
+            "unit": "USD/mo",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-rtx-3090-on-demand",
+            "field": "monthlyPriceUsd"
+          },
+          {
+            "key": "l40s_ondemand_hourly",
+            "label": "L40S 最低按需时租",
+            "value": 0.49,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-l40s-on-demand",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "l40s_ondemand_monthly",
+            "label": "L40S 按需月成本 (730h)",
+            "value": 357.7,
+            "unit": "USD/mo",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-l40s-on-demand",
+            "field": "monthlyPriceUsd"
+          },
+          {
+            "key": "rtx3090_spot_hourly",
+            "label": "RTX 3090 最低竞价时租",
+            "value": 0.21,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-rtx-3090-spot",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "l40s_spot_hourly",
+            "label": "L40S 最低竞价时租",
+            "value": 0.45,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-l40s-spot",
+            "field": "hourlyPriceUsd"
+          }
+        ],
+        "comparisonRows": [
+          [
+            "最低按需时租",
+            "0.21 USD/hr",
+            "0.49 USD/hr",
+            "L40S 按需时租更高，月成本约为 3090 的 2.33 倍"
+          ],
+          [
+            "按需月成本（730 小时）",
+            "153.3 USD/mo",
+            "357.7 USD/mo",
+            "满载一月 3090 为 153.3 美元，L40S 为 357.7 美元"
+          ],
+          [
+            "最低竞价时租",
+            "0.21 USD/hr",
+            "0.45 USD/hr",
+            "3090 竞价节省为 0，L40S 竞价为 0.45 USD/hr"
+          ],
+          [
+            "每 GB 显存时租",
+            "0.01 USD",
+            "0.01 USD",
+            "两边单位显存时租同为 0.01，溢价来自 48GB 容量"
+          ]
+        ],
+        "primaryProviders": [
+          "vastai",
+          "runpod"
+        ]
+      },
+      "suggestedMonetizationProviderId": "vastai",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
       "slug": "rtx-3090-vs-rtx-4090-cloud-gpu-value-cards",
       "targetFile": "data/curated/cards/rtx-3090-vs-rtx-4090-cloud-gpu-value-cards.json",
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "midnight-amber",
+      "suggestedTheme": "cyber-emerald",
       "suggestedTitle": "RTX 3090 vs RTX 4090 24GB 云算力时租与｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -2944,7 +3874,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "editorial-slate",
+      "suggestedTheme": "midnight-amber",
       "suggestedTitle": "RTX 4090 vs A100 80GB 云算力按需与竞价成本｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -3089,7 +4019,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "cyber-emerald",
+      "suggestedTheme": "editorial-slate",
       "suggestedTitle": "RTX 4090 24GB vs L40S 48GB 生产推理云｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -3269,10 +4199,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.38,
-          "rtx4090SpotUsd": 0.31,
-          "a100OnDemandUsd": 0.97,
-          "a100SpotUsd": 0.44,
+          "rtx4090OnDemandUsd": 0.33,
+          "rtx4090SpotUsd": 0.28,
+          "a100OnDemandUsd": 1.1,
+          "a100SpotUsd": 0.57,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,

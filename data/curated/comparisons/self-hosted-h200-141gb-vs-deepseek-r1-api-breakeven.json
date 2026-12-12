@@ -1,0 +1,88 @@
+{
+  "slug": "self-hosted-h200-141gb-vs-deepseek-r1-api-breakeven",
+  "title": "单卡 H200 141GB 私有化与 DeepSeek R1 API 回本线",
+  "subtitle": "对照 RunPod 按需月成本 2620.7 美元与混合单价 0.32 美元，看 70B 档何时越过 API",
+  "category": "self-host-vs-api",
+  "updatedAt": "2026-12-12",
+  "summary": "当前工单锁定的快照里，1 张 H200 141GB 在 RunPod 的按需时租是 3.59 USD/hr，按 730 小时计月成本 2620.7 USD/mo。DeepSeek R1（Reasoner）输入单价 0.28 USD/1M，输出单价 0.42 USD/1M。派生测算把模型档记为 70B，并发 16，显存需求 118GB，卡数 1，因此集群时租就是这张卡的 3.59 美元，月成本 2620.7 美元。混合 API 单价 0.32 USD/1M。回本线是每月 8189.69 百万 Token，折合每天 272.99 百万 Token。在到达这条线之前，API 账单低于这张卡的月租。",
+  "verdict": "分界线是每天 272.99 百万 Token，不是卡名。单卡 H200 141GB 的按需月成本锁在 2620.7 美元，混合 API 单价锁在 0.32 USD/1M，派生回本量是每月 8189.69 百万 Token。权重需要 118GB、一张 141GB 卡放得下时，仍要先看流量有没有贴近每天 272.99 百万 Token。没有贴近之前，默认走 DeepSeek R1 的 0.28 与 0.42 美元单价。只有私有化约束和这个吞吐同时成立，才把主路径换成 RunPod 上 3.59 USD/hr 的 H200。",
+  "primaryProviders": ["runpod", "deepseek"],
+  "verifiedMetrics": [
+    {
+      "key": "h200_monthly",
+      "label": "1× H200 141GB 按需月成本",
+      "value": 2620.7,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "runpod-h200-141gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "h200_hourly",
+      "label": "1× H200 141GB 按需时租",
+      "value": 3.59,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "runpod-h200-141gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "deepseek_r1_input_1m",
+      "label": "DeepSeek R1 (Reasoner) 输入单价",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-reasoner",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_r1_output_1m",
+      "label": "DeepSeek R1 (Reasoner) 输出单价",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-reasoner",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "1× H200 141GB", "DeepSeek R1 API", "差异与结论"],
+    "rows": [
+      ["按需时租 / 令牌单价", "3.59 USD/hr（RunPod）", "输入 0.28、输出 0.42 USD/1M", "混合 API 单价为派生的 0.32 USD/1M"],
+      ["月成本或回本量", "2620.7 USD/mo", "每月 8189.69 百万 Token 才打平", "日回本量是 272.99 百万 Token"],
+      ["容量假设", "141GB 卡，派生显存需求 118GB", "不占本地显存", "模型档记为 70B，并发 16，卡数 1"],
+      ["默认路径", "流量贴近回本线再租满月", "未贴近前回本线就走 API", "集群时租等于单卡 3.59 美元"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "单卡 H200 141GB 按需满载 730 小时，对照 70B 档、并发 16、混合单价 0.32 USD/1M 的 API 回本线。",
+    "highlights": [
+      "RunPod 上 1× H200 141GB 时租 3.59 USD/hr，月成本 2620.7 USD/mo，派生集群成本与单卡相同。",
+      "混合单价 0.32 USD/1M 对应输入 0.28 与输出 0.42。回本线为每月 8189.69 百万 Token，每天 272.99 百万 Token。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "未到回本线就走 API",
+      "audience": "日流量远低于 272.99 百万 Token 的团队",
+      "reason": "DeepSeek R1 输入 0.28 USD/1M、输出 0.42 USD/1M，混合单价 0.32。在每天 272.99 百万 Token 之前，API 账单低于 2620.7 美元的月租。",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "贴近回本线再租 H200",
+      "audience": "需要 118GB 权重常驻的私有化推理",
+      "reason": "一张 H200 141GB 的按需价是 3.59 USD/hr，月成本 2620.7 美元。只有流量贴近每天 272.99 百万 Token，且必须把 70B 档放在自有卡上时，才把主路径换成 RunPod。",
+      "providerId": "runpod"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "为什么回本线高到每天 272.99 百万 Token？",
+      "answer": "月租锁在 2620.7 美元，混合单价锁在 0.32 USD/1M。派生结果是每月 8189.69 百万 Token 才打平，再除到每天就是 272.99 百万 Token。单价越低，打平同一张月租所需的 Token 越多。"
+    },
+    {
+      "question": "118GB 的权重需求意味着必须上 H200 吗？",
+      "answer": "工单把显存需求记为 118GB，卡数记为 1，对应的快照卡是 141GB 的 H200，时租 3.59 USD/hr。放得下不等于已经回本。流量没有贴近每天 272.99 百万 Token 时，仍应留在 0.28 与 0.42 美元的 API 单价上。"
+    }
+  ]
+}

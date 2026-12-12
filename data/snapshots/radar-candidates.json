@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": "2.0.0",
-    "fetchedAt": "2026-12-11T12:33:51.781Z",
+    "fetchedAt": "2026-12-12T12:33:42.506Z",
     "githubWindowDays": 7,
     "githubMinStars": 25,
     "hnWindowHours": 72,
@@ -10,7 +10,7 @@
       "github": {
         "status": "ok",
         "count": 14,
-        "query": "created:>=2026-12-04 stars:>=25",
+        "query": "created:>=2026-12-05 stars:>=25",
         "error": null
       },
       "hackerNews": {
@@ -36,18 +36,18 @@
       "topics": [],
       "createdAt": "2026-12-05T11:09:19Z",
       "verifiedStats": {
-        "primaryValue": 15875,
+        "primaryValue": 16320,
         "primaryUnit": "stars",
-        "secondaryValue": 2602.5,
+        "secondaryValue": 2298.6,
         "secondaryUnit": "stars/day",
-        "label": "★ 15,875 · 2602.5/day"
+        "label": "★ 16,320 · 2298.6/day"
       },
       "extraMetrics": {
-        "stars": 15875,
-        "forks": 2520,
-        "openIssues": 1606,
-        "ageDays": 6.1,
-        "starsPerDay": 2602.5
+        "stars": 16320,
+        "forks": 2587,
+        "openIssues": 1428,
+        "ageDays": 7.1,
+        "starsPerDay": 2298.6
       },
       "topLevelEntries": [
         ".cargo/",
@@ -61,6 +61,7 @@
         "CONTRIBUTING.md",
         "Cargo.lock",
         "Cargo.toml",
+        "GEMINI.md",
         "LICENSE",
         "README.md",
         "SECURITY.md",
@@ -87,10 +88,10 @@
         "hasSrcDir": true,
         "hasCiWorkflows": true,
         "hasDockerfile": false,
-        "entryCount": 28,
+        "entryCount": 29,
         "isLikelyDocsOrListOnly": false
       },
-      "readmeExcerpt": "# LarpCity (`larp`)\n\n[![CI](https://github.com/larpcity/larp/actions/workflows/ci.yml/badge.svg)](https://github.com/larpcity/larp/actions/workflows/ci.yml)\n[![Latest Release](https://img.shields.io/github/v/release/larpcity/larp?label=latest%20stable)](https://github.com/larpcity/larp/releases/latest)\n[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)\n\n**LarpCity** is a modified version of [VIctory](https://github.com/Marvisak/VIctory), a\ncompatibility layer that runs an Xbox Series title natively on Windows from\nfiles the user supplies. LarpCity is its own project: it is not CNF's original `larp` (\"CNF-Larp\", the base it started from, see [Credits](#credits-contributors--license)) and not one of the other forks (`larp-amd`, `VIda-LARP`, `larp-amd-linux`, Darner, ...). A current LarpCity build shows `LarpCity vX.Y.Z` after the game's title in the window's title bar (LarpCity releases before v1.2.4 showed `larp NN fps` with no version; a build you compile yourself shows `LarpCity dev`) and writes a `LarpCity ... larp build vX.Y.Z` line to its log at start. The program and its files keep their names: `larp.exe`, the `Larp\\` folder, `settings.ini` and every `LARP_*` variable.\n\n**This repository contains no game files, code or assets.** You need your own\ncopy of the game. It is not affiliated with or endorsed by the game's\ndeveloper or publisher.\n\n> **Questions, Saves & Setup Help:** Use **[GitHub Discussions (Q&A)](https://github.com/larpcity/larp/discussions)** or join **[Fluxer](https://fluxer.gg/AIsq2bg7)** (keep **GitHub Issues** for bug reports with `zip-logs`).\n>\n> **Want to Help Review or Contribute?** Read **[CONTRIBUTING.md](CONTRIBUTING.md)** and check the **[Maintainer & Triage Call (#909)](https://github.com/larpcity/larp/discussions/909)**.\n>\n> **Radicle P2P Mirror (backup if GitHub is unavailable):** **`rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn`** — browse on **[app.radicle.xyz](https://app.radicle.xyz/nodes/iris.radicle.xyz/rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn)** or clone directly via `rad clone rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn` / `git clone https://iris.radicle.xyz/z2nvNqdyYH5xcH1zYiBKDdUS7C2cn.git`.\n\n---\n\n## Documentation Hub\n\n| Guide | What It Covers |\n|---|---|\n| **[Releases — Which One Do I Download?](docs/releases.md)** | Stable vs AMD channels, FULL vs UPDATE zips, updating without recompiling shaders, verifying SHA-256 |\n| **[Setup, Quick Start & Save Migration](docs/setup-and-quickstart.md)** | Required `Larp\\` folder structure, `nv-profile`, VRAM presets (`series-s` vs `series-x`), laptop iGPU fix, save transfers, AmericasLauncher, larp Launcher, [MFG Unlocker + Streamline](docs/setup-and-quickstart.md#6-mfg-unlocker-and-streamline-dlss-frame-generation) |\n| **[Troubleshooting, Exit Codes & Crash Offsets](docs/troubleshooting-and-crashes.md)** | Instant fixes for `-2005270523`, `-1073741819` (AMD), `-1073740791` (`WaterTarget`), `-2147483645` (`+0x3e42541`, `+0x247af2d`, etc.) |",
+      "readmeExcerpt": "# LarpCity (`larp`)\n\n[![CI](https://github.com/larpcity/larp/actions/workflows/ci.yml/badge.svg)](https://github.com/larpcity/larp/actions/workflows/ci.yml)\n[![Latest Release](https://img.shields.io/github/v/release/larpcity/larp?label=latest%20stable)](https://github.com/larpcity/larp/releases/latest)\n[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)\n\n**LarpCity** is a modified version of VIctory, a\ncompatibility layer that runs an Xbox Series title natively on Windows from\nfiles the user supplies. LarpCity is its own project: it is not CNF's original `larp` (\"CNF-Larp\", the base it started from, see [Credits](#credits-contributors--license)) and not one of the other forks (`larp-amd`, `VIda-LARP`, `larp-amd-linux`, Darner, ...). A current LarpCity build shows `LarpCity vX.Y.Z` after the game's title in the window's title bar (LarpCity releases before v1.2.4 showed `larp NN fps` with no version; a build you compile yourself shows `LarpCity dev`) and writes a `LarpCity ... larp build vX.Y.Z` line to its log at start. The program and its files keep their names: `larp.exe`, the `Larp\\` folder, `settings.ini` and every `LARP_*` variable.\n\n**This repository contains no game files, code or assets.** You need your own\ncopy of the game. It is not affiliated with or endorsed by the game's\ndeveloper or publisher.\n\n> **Questions, Saves & Setup Help:** Use **[GitHub Discussions (Q&A)](https://github.com/larpcity/larp/discussions)** or join **[Fluxer](https://fluxer.gg/AIsq2bg7)** (keep **GitHub Issues** for bug reports with `zip-logs`).\n>\n> **Want to Help Review or Contribute?** Read **[CONTRIBUTING.md](CONTRIBUTING.md)** and check the **[Maintainer & Triage Call (#909)](https://github.com/larpcity/larp/discussions/909)**.\n>\n> **Radicle P2P Mirror (backup if GitHub is unavailable):** **`rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn`** — browse on **[app.radicle.xyz](https://app.radicle.xyz/nodes/iris.radicle.xyz/rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn)** or clone directly via `rad clone rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn` / `git clone https://iris.radicle.xyz/z2nvNqdyYH5xcH1zYiBKDdUS7C2cn.git`.\n\n---\n\n## Documentation Hub\n\n| Guide | What It Covers |\n|---|---|\n| **[Releases — Which One Do I Download?](docs/releases.md)** | Stable vs AMD channels, FULL vs UPDATE zips, updating without recompiling shaders, verifying SHA-256 |\n| **[Setup, Quick Start & Save Migration](docs/setup-and-quickstart.md)** | Required `Larp\\` folder structure, `nv-profile`, VRAM presets (`series-s` vs `series-x`), laptop iGPU fix, save transfers, AmericasLauncher, larp Launcher, [MFG Unlocker + Streamline](docs/setup-and-quickstart.md#6-mfg-unlocker-and-streamline-dlss-frame-generation) |\n| **[Troubleshooting, Exit Codes & Crash Offsets](docs/troubleshooting-and-crashes.md)** | Instant fixes for `-2005270523`, `-1073741819` (AMD), `-1073740791` (`WaterTarget`), `-2147483645` (`+0x3e42541`, `+0x247af2d`, etc.) |\n| **[Controls, Mouse & Keyboard, DualS",
       "dataSource": "github_api_live"
     },
     {
@@ -108,18 +109,18 @@
       ],
       "createdAt": "2026-12-09T12:52:57Z",
       "verifiedStats": {
-        "primaryValue": 6701,
+        "primaryValue": 9223,
         "primaryUnit": "stars",
-        "secondaryValue": 3350.5,
+        "secondaryValue": 3074.3,
         "secondaryUnit": "stars/day",
-        "label": "★ 6,701 · 3350.5/day"
+        "label": "★ 9,223 · 3074.3/day"
       },
       "extraMetrics": {
-        "stars": 6701,
-        "forks": 737,
-        "openIssues": 136,
-        "ageDays": 2,
-        "starsPerDay": 3350.5
+        "stars": 9223,
+        "forks": 979,
+        "openIssues": 320,
+        "ageDays": 3,
+        "starsPerDay": 3074.3
       },
       "topLevelEntries": [
         ".dockerignore",
@@ -182,18 +183,18 @@
       ],
       "createdAt": "2026-12-06T05:12:35Z",
       "verifiedStats": {
-        "primaryValue": 6077,
+        "primaryValue": 6369,
         "primaryUnit": "stars",
-        "secondaryValue": 1146.6,
+        "secondaryValue": 1011,
         "secondaryUnit": "stars/day",
-        "label": "★ 6,077 · 1146.6/day"
+        "label": "★ 6,369 · 1011/day"
       },
       "extraMetrics": {
-        "stars": 6077,
-        "forks": 564,
-        "openIssues": 16,
-        "ageDays": 5.3,
-        "starsPerDay": 1146.6
+        "stars": 6369,
+        "forks": 594,
+        "openIssues": 24,
+        "ageDays": 6.3,
+        "starsPerDay": 1011
       },
       "topLevelEntries": [
         ".gitattributes",
@@ -234,6 +235,128 @@
       "dataSource": "github_api_live"
     },
     {
+      "id": "gh-51bodila-all-uncensored-ai",
+      "kind": "github-alpha",
+      "title": "51bodila/all-uncensored-ai",
+      "sourceUrl": "https://github.com/51bodila/all-uncensored-ai",
+      "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+      "language": "Python",
+      "license": "MIT",
+      "topics": [
+        "abliterated",
+        "cli",
+        "gguf",
+        "llm",
+        "local-ai",
+        "local-llm",
+        "offline-ai",
+        "ollama"
+      ],
+      "createdAt": "2026-12-10T16:25:28Z",
+      "verifiedStats": {
+        "primaryValue": 5463,
+        "primaryUnit": "stars",
+        "secondaryValue": 3035,
+        "secondaryUnit": "stars/day",
+        "label": "★ 5,463 · 3035/day"
+      },
+      "extraMetrics": {
+        "stars": 5463,
+        "forks": 552,
+        "openIssues": 38,
+        "ageDays": 1.8,
+        "starsPerDay": 3035
+      },
+      "topLevelEntries": [
+        ".gitattributes",
+        ".github/",
+        ".gitignore",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GEMINI.md",
+        "GROKBOT.md",
+        "LICENSE",
+        "PHONE.md",
+        "README.md",
+        "assets/",
+        "data/",
+        "install.ps1",
+        "install.sh",
+        "scripts/",
+        "tests/",
+        "uai.py",
+        "uai/"
+      ],
+      "repoSignals": {
+        "hasTests": true,
+        "hasPackageManifest": [],
+        "hasSrcDir": false,
+        "hasCiWorkflows": true,
+        "hasDockerfile": false,
+        "entryCount": 18,
+        "isLikelyDocsOrListOnly": false
+      },
+      "readmeExcerpt": "<p align=\"center\">\n  <img alt=\"all-uncensored-ai: three pixel-censored logos marked Uncensored above the wordmark. The strongest uncensored AI your computer can run. Local. Free. One command.\" src=\"assets/hero.png\" width=\"100%\">\n</p>\n\n<p align=\"center\">\n  <b>Your own uncensored AI on your computer or your phone. Free, offline and private: no account, no limits, no refusals.</b><br>\n  One command checks your device, picks the best of hundreds of ranked models (uncensored builds next to the makers' originals), installs and tunes it. On a phone you get the exact file and 4 steps, and every model is on <a href=\"https://0xcodila.com/uncensored-ai/\">0xcodila.com/uncensored-ai</a>.\n</p>\n\n<p align=\"center\">\n  <a href=\"LICENSE\"><img alt=\"License: MIT\" src=\"https://img.shields.io/badge/license-MIT-111111?style=flat-square\"></a>\n  <img alt=\"Computers: Windows, macOS, Linux\" src=\"https://img.shields.io/badge/computer-Windows%20%7C%20macOS%20%7C%20Linux-111111?style=flat-square\">\n  <a href=\"PHONE.md\"><img alt=\"Phones: iPhone and Android\" src=\"https://img.shields.io/badge/phone-iPhone%20%7C%20Android-111111?style=flat-square\"></a>\n  <a href=\"https://x.com/0xCodila\"><img alt=\"Follow @0xCodila\" src=\"https://img.shields.io/badge/Follow-%400xCodila-111111?style=flat-square&logo=x&logoColor=white\"></a>\n</p>\n\nCloud AIs refuse or hedge on plenty of harmless questions, and every chat goes to their servers. Choosing a local uncensored model yourself means comparing over 100 models and their quants against your VRAM, and then Ollama's 4K default context (on cards under 24 GB) makes long chats forget how they started. uai does the choosing and the setup:\n\n- It reads your GPU, RAM and free disk, then picks the strongest uncensored model that fits, or tells you if the one you chose fits.\n- It installs Ollama and the model, then builds `my-ai` with a context sized to your free memory (8K to 64K).\n- It tests the speed, and `uai test` asks 20 harmless questions that mainstream assistants often refuse.\n\nMeasured on an RTX 3060 12 GB with Windows 11 and Ollama 0.40.21: Qwen3.5-9B-heretic-v2 Q4_K_M ran at 38.5 to 41 tokens/s with a 32K context and answered 20 of 20 in `uai test`. With the Ollama server default at 4,096, `my-ai` still loaded with 32,768 tokens. Mac, Linux and phones are not measured yet.\n\n| | uai | [Ollama](https://github.com/ollama/ollama) alone | [llmfit](https://github.com/AlexsJones/llmfit) | [Locally Uncensored](https://github.com/PurpleDoubleD/locally-uncensored) |\n|---|---|---|---|---|\n| Finds a model that fits your hardware | Yes: the best uncensored model and the best original, side by side | You choose | Yes, from hundreds of models | Marks what fits, you choose |\n| Ranks by how freely a model answers and how much it knows | Yes ([UGI and NatInt](https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard)) | No | Scores quality, speed, fit and context | Uncensored and mainstream models in one catalog |\n| Context length | 8K to 64K, sized to free memory",
+      "dataSource": "github_api_live"
+    },
+    {
+      "id": "gh-skuza-oss-vodka",
+      "kind": "github-alpha",
+      "title": "skuza-oss/vodka",
+      "sourceUrl": "https://github.com/skuza-oss/vodka",
+      "description": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
+      "language": "HLSL",
+      "license": "GPL-3.0",
+      "topics": [],
+      "createdAt": "2026-12-06T21:12:44Z",
+      "verifiedStats": {
+        "primaryValue": 4492,
+        "primaryUnit": "stars",
+        "secondaryValue": 802.1,
+        "secondaryUnit": "stars/day",
+        "label": "★ 4,492 · 802.1/day"
+      },
+      "extraMetrics": {
+        "stars": 4492,
+        "forks": 437,
+        "openIssues": 653,
+        "ageDays": 5.6,
+        "starsPerDay": 802.1
+      },
+      "topLevelEntries": [
+        ".cargo/",
+        ".github/",
+        ".gitignore",
+        ".larp-root",
+        "CHANGELOG.md",
+        "Cargo.lock",
+        "Cargo.toml",
+        "LICENSE",
+        "README.md",
+        "apps/",
+        "crates/",
+        "launcher/",
+        "rust-toolchain.toml",
+        "rustfmt.toml",
+        "scripts/",
+        "shaders/",
+        "third-party/"
+      ],
+      "repoSignals": {
+        "hasTests": false,
+        "hasPackageManifest": [
+          "Cargo.toml"
+        ],
+        "hasSrcDir": true,
+        "hasCiWorkflows": true,
+        "hasDockerfile": false,
+        "entryCount": 17,
+        "isLikelyDocsOrListOnly": false
+      },
+      "readmeExcerpt": "# VODKA\n\n**[💬 Join VODKA on Fluxer](https://fluxer.gg/KWtkSeP9)** · **[☕ Support on Ko-fi](https://ko-fi.com/skuza)**\n\nVODKA (by **skuza**) is a high-performance standalone Windows x64 fork of `larp`, an Xbox Series compatibility layer. It runs the title from a copy you supply and focuses on pushing rendered frame rates, VRAM stability, and effortless PC setup.\n\n**This repository and its release ZIP contain no original game files, game code, game assets, saves, caches, or proprietary SDK binaries.** Supply your own copy of the Xbox Series title. The project is independent of the game's developer and publisher. The layer uses replacement HLSL written by hand or adapted from the layer's own shader translation output. See `shaders/replace/README.md` in the source tree.\n\n## Community & support\n\n- Chat, help and news: [VODKA on Fluxer](https://fluxer.gg/KWtkSeP9)\n- Support development: [Ko-fi](https://ko-fi.com/skuza)\n- Mirror (code and releases, used by the launcher when GitHub is down): [git.gtahub.st/skuza/vodka](https://git.gtahub.st/skuza/vodka)\n\n## Requirements\n\n- **An NVIDIA GeForce RTX card.** VODKA is built and tested on NVIDIA only. AMD and Intel cards are not supported: AMD cards often crash in the driver's shader compiler. On AMD, use [LarpCity's AMD build](https://github.com/larpcity/larp/releases).\n- Windows 10 or 11 x64 and an x86-64-v3 CPU with AVX2.\n- A Direct3D 12 GPU and driver with Shader Model 6.6, Resource Binding Tier 3 for direct descriptor indexing, and support for 32-lane waves. Hardware ray tracing requires DXR. The benchmark below used an RTX 3070 and the Series S preset. Other GPUs, drivers, and the Series X preset may behave differently. [Direct3D 12 descriptor indexing requirements](https://microsoft.github.io/DirectX-Specs/d3d/HLSL_SM_6_6_DynamicResources.html#device-capability).\n- Microsoft Direct3D 12 Agility SDK 1.620.2 beside the executable. The downloader also offers DLSS, FidelityFX, Streamline, and SDL3 for the features you use.\n\n## Quick start\n\nFor a per-user Windows installation, download `VODKA-Setup.exe` and `SHA256SUMS.txt` from the same release. Compare the installer hash using `Get-FileHash -Algorithm SHA256 .\\VODKA-Setup.exe` before running it. Choose a dedicated VODKA folder.\n\nFor a portable installation, download `vodka-win64.zip` and `SHA256SUMS.txt` from the same release. Compare the listed hash with the output of `Get-FileHash -Algorithm SHA256 .\\vodka-win64.zip`, then extract the ZIP to a writable folder outside your game directory.\n\nTo keep launcher settings beside the executable, create an empty file named `vodka-portable.txt` next to `vodka-launcher.exe` before first launch. Existing saves and settings stay where they are.\n\nNew installations follow the Windows display language. Choose **Settings → Game & Paths → Launcher Language** to switch languages or return to **System Default**. This setting only changes the launcher. The game has its own text and subtitle setting.\n\nIf the mouse pointer sta",
+      "dataSource": "github_api_live"
+    },
+    {
       "id": "gh-ritonchain-awesome-claude-trading",
       "kind": "github-alpha",
       "title": "RitOnchain/awesome-claude-trading",
@@ -247,18 +370,18 @@
       ],
       "createdAt": "2026-12-08T10:52:45Z",
       "verifiedStats": {
-        "primaryValue": 4288,
+        "primaryValue": 4395,
         "primaryUnit": "stars",
-        "secondaryValue": 1383.2,
+        "secondaryValue": 1072,
         "secondaryUnit": "stars/day",
-        "label": "★ 4,288 · 1383.2/day"
+        "label": "★ 4,395 · 1072/day"
       },
       "extraMetrics": {
-        "stars": 4288,
-        "forks": 637,
-        "openIssues": 14,
-        "ageDays": 3.1,
-        "starsPerDay": 1383.2
+        "stars": 4395,
+        "forks": 653,
+        "openIssues": 15,
+        "ageDays": 4.1,
+        "starsPerDay": 1072
       },
       "topLevelEntries": [
         ".claude/",
@@ -300,71 +423,6 @@
       "dataSource": "github_api_live"
     },
     {
-      "id": "gh-51bodila-all-uncensored-ai",
-      "kind": "github-alpha",
-      "title": "51bodila/all-uncensored-ai",
-      "sourceUrl": "https://github.com/51bodila/all-uncensored-ai",
-      "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
-      "language": "Python",
-      "license": "MIT",
-      "topics": [
-        "abliterated",
-        "cli",
-        "gguf",
-        "llm",
-        "local-ai",
-        "local-llm",
-        "offline-ai",
-        "ollama"
-      ],
-      "createdAt": "2026-12-10T16:25:28Z",
-      "verifiedStats": {
-        "primaryValue": 3282,
-        "primaryUnit": "stars",
-        "secondaryValue": 3282,
-        "secondaryUnit": "stars/day",
-        "label": "★ 3,282 · 3282/day"
-      },
-      "extraMetrics": {
-        "stars": 3282,
-        "forks": 327,
-        "openIssues": 38,
-        "ageDays": 1,
-        "starsPerDay": 3282
-      },
-      "topLevelEntries": [
-        ".gitattributes",
-        ".github/",
-        ".gitignore",
-        "AGENTS.md",
-        "CLAUDE.md",
-        "GEMINI.md",
-        "GROKBOT.md",
-        "LICENSE",
-        "PHONE.md",
-        "README.md",
-        "assets/",
-        "data/",
-        "install.ps1",
-        "install.sh",
-        "scripts/",
-        "tests/",
-        "uai.py",
-        "uai/"
-      ],
-      "repoSignals": {
-        "hasTests": true,
-        "hasPackageManifest": [],
-        "hasSrcDir": false,
-        "hasCiWorkflows": true,
-        "hasDockerfile": false,
-        "entryCount": 18,
-        "isLikelyDocsOrListOnly": false
-      },
-      "readmeExcerpt": "<p align=\"center\">\n  <img alt=\"all-uncensored-ai: three pixel-censored logos marked Uncensored above the wordmark. The strongest uncensored AI your computer can run. Local. Free. One command.\" src=\"assets/hero.png\" width=\"100%\">\n</p>\n\n<p align=\"center\">\n  <b>Your own uncensored AI on your computer or your phone. Free, offline and private: no account, no limits, no refusals.</b><br>\n  One command checks your device, picks the best of hundreds of ranked models (uncensored builds next to the makers' originals), installs and tunes it. On a phone you get the exact file and 4 steps, and every model is on <a href=\"https://0xcodila.com/uncensored-ai/\">0xcodila.com/uncensored-ai</a>.\n</p>\n\n<p align=\"center\">\n  <a href=\"LICENSE\"><img alt=\"License: MIT\" src=\"https://img.shields.io/badge/license-MIT-111111?style=flat-square\"></a>\n  <img alt=\"Computers: Windows, macOS, Linux\" src=\"https://img.shields.io/badge/computer-Windows%20%7C%20macOS%20%7C%20Linux-111111?style=flat-square\">\n  <a href=\"PHONE.md\"><img alt=\"Phones: iPhone and Android\" src=\"https://img.shields.io/badge/phone-iPhone%20%7C%20Android-111111?style=flat-square\"></a>\n  <a href=\"https://x.com/0xCodila\"><img alt=\"Follow @0xCodila\" src=\"https://img.shields.io/badge/Follow-%400xCodila-111111?style=flat-square&logo=x&logoColor=white\"></a>\n</p>\n\nCloud AIs refuse or hedge on plenty of harmless questions, and every chat goes to their servers. Choosing a local uncensored model yourself means comparing over 100 models and their quants against your VRAM, and then Ollama's 4K default context (on cards under 24 GB) makes long chats forget how they started. uai does the choosing and the setup:\n\n- It reads your GPU, RAM and free disk, then picks the strongest uncensored model that fits, or tells you if the one you chose fits.\n- It installs Ollama and the model, then builds `my-ai` with a context sized to your free memory (8K to 64K).\n- It tests the speed, and `uai test` asks 20 harmless questions that mainstream assistants often refuse.\n\nMeasured on an RTX 3060 12 GB with Windows 11 and Ollama 0.40.21: Qwen3.5-9B-heretic-v2 Q4_K_M ran at 38.5 to 41 tokens/s with a 32K context and answered 20 of 20 in `uai test`. With the Ollama server default at 4,096, `my-ai` still loaded with 32,768 tokens. Mac, Linux and phones are not measured yet.\n\n| | uai | [Ollama](https://github.com/ollama/ollama) alone | [llmfit](https://github.com/AlexsJones/llmfit) | [Locally Uncensored](https://github.com/PurpleDoubleD/locally-uncensored) |\n|---|---|---|---|---|\n| Finds a model that fits your hardware | Yes: the best uncensored model and the best original, side by side | You choose | Yes, from hundreds of models | Marks what fits, you choose |\n| Ranks by how freely a model answers and how much it knows | Yes ([UGI and NatInt](https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard)) | No | Scores quality, speed, fit and context | Uncensored and mainstream models in one catalog |\n| Context length | 8K to 64K, sized to free memory",
-      "dataSource": "github_api_live"
-    },
-    {
       "id": "gh-51bodila-quant-trading-math",
       "kind": "github-alpha",
       "title": "51bodila/quant-trading-math",
@@ -382,18 +440,18 @@
       ],
       "createdAt": "2026-12-09T22:03:13Z",
       "verifiedStats": {
-        "primaryValue": 3156,
+        "primaryValue": 3586,
         "primaryUnit": "stars",
-        "secondaryValue": 1972.5,
+        "secondaryValue": 1379.2,
         "secondaryUnit": "stars/day",
-        "label": "★ 3,156 · 1972.5/day"
+        "label": "★ 3,586 · 1379.2/day"
       },
       "extraMetrics": {
-        "stars": 3156,
-        "forks": 720,
-        "openIssues": 3,
-        "ageDays": 1.6,
-        "starsPerDay": 1972.5
+        "stars": 3586,
+        "forks": 806,
+        "openIssues": 5,
+        "ageDays": 2.6,
+        "starsPerDay": 1379.2
       },
       "topLevelEntries": [
         ".github/",
@@ -442,18 +500,18 @@
       ],
       "createdAt": "2026-12-05T14:06:06Z",
       "verifiedStats": {
-        "primaryValue": 3137,
+        "primaryValue": 3474,
         "primaryUnit": "stars",
-        "secondaryValue": 531.7,
+        "secondaryValue": 503.5,
         "secondaryUnit": "stars/day",
-        "label": "★ 3,137 · 531.7/day"
+        "label": "★ 3,474 · 503.5/day"
       },
       "extraMetrics": {
-        "stars": 3137,
-        "forks": 1581,
-        "openIssues": 4,
-        "ageDays": 5.9,
-        "starsPerDay": 531.7
+        "stars": 3474,
+        "forks": 1805,
+        "openIssues": 11,
+        "ageDays": 6.9,
+        "starsPerDay": 503.5
       },
       "topLevelEntries": [
         ".github/",
@@ -488,7 +546,7 @@
         "entryCount": 19,
         "isLikelyDocsOrListOnly": false
       },
-      "readmeExcerpt": "<div align=\"center\">\n  <br>\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/covex-logo-dark.svg\">\n    <img alt=\"covex\" src=\"docs/assets/covex-logo-light.svg\" height=\"58\">\n  </picture>\n  <p>Open-source LLM inference engine for AWS Trainium, built on <a href=\"https://docs.vllm.ai/\">vLLM</a>.</p>\n  <p>\n    <a href=\"#get-started\">Get Started</a> &nbsp;·&nbsp;\n    <a href=\"#benchmarks\">Benchmarks</a> &nbsp;·&nbsp;\n    <a href=\"#architecture\">Architecture</a> &nbsp;·&nbsp;\n    <a href=\"#documentation\">Documentation</a>\n  </p>\n  <br>\n</div>\n\nCovex Neuron optimizes per-user token delivery on AWS Trainium as concurrency increases. Today it serves [Amazon Ergo](contrib/models/ergo/README.md), a 1.1T-parameter mixture-of-experts model with 512K context, on a single `trn2.48xlarge` Trainium2 instance.\n\n## Benchmarks\n\nAmazon Ergo AgentX P90 tokens/sec/user across `C1–C32` (`C8` means eight concurrent users), measured for one hour per concurrency level on one `trn2.48xlarge` (16 Trainium2 chips, `TP=64, DCP=8`, BF16 KV cache, 512K context).\n\n| Release | C1 | C4 | C8 | C16 | C24 | C32 |\n|---|---:|---:|---:|---:|---:|---:|\n| [Dec 5–6, 2026 baseline](benchmarks/results/2026-12-05-ergo-agentx-baseline.md) (`buckets 1, 8, 16, 32`) | 14.0 | 11.5 | 4.34 | 0.97 | 0.57 | 0.46 |\n| [Decode buckets 2, 4](benchmarks/results/2026-12-10-ergo-decode-buckets.md) *(preliminary)* | **19.9** (+42%) | **12.8** (+11%) | — | — | — | — |\n\nPreliminary: `Decode buckets 2, 4` was measured against the Dec 5–6 baseline on a separate `trn2.48xlarge` instance (with 1 profiling error at `C1` and `C4`, pending same-instance A/B validation); dashes denote concurrencies not rerun. Sources: [C1–C16 baseline](benchmarks/results/2026-12-05-ergo-agentx-baseline.md) · [C24–C32 baseline](benchmarks/results/2026-12-06-ergo-agentx-c24-c32.md) · [Decode buckets 2, 4](benchmarks/results/2026-12-10-ergo-decode-buckets.md) · [scoring script](benchmarks/agentx/score.py) · [all benchmarks](benchmarks/README.md)\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/ergo-agentx-curve-dark.svg\">\n  <img alt=\"Amazon Ergo AgentX P90 tokens per second per user from C1 to C32\" src=\"docs/assets/ergo-agentx-curve-light.svg\" width=\"100%\">\n</picture>\n\n## Architecture\n\nCovex Neuron combines vLLM continuous batching, hybrid sliding-window and global KV-cache context parallelism (DCP), and custom NKI MoE and attention kernels atop the AWS Neuron runtime.\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/trainium-stack-dark.svg\">\n  <img alt=\"AWS Trainium software stack highlighting covex-neuron\" src=\"docs/assets/trainium-stack-light.svg\" width=\"100%\">\n</picture>\n\n## Get Started\n\n### 1. Install\n\nRun on an AWS Neuron DLAMI environment (see the [Trainium Setup Guide](docs/getting-started/setup-guide.md) for SDK prerequisites and instance setup):\n\n```bash\ngit clone https://github.com/Covex-Code/covex-neuron.git\ncd covex-neuron\npip install --ext",
+      "readmeExcerpt": "<div align=\"center\">\n  <br>\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/covex-logo-dark.svg\">\n    <img alt=\"covexcode\" src=\"docs/assets/covex-logo-light.svg\" height=\"58\">\n  </picture>\n  <p>Open-source LLM inference engine for AWS Trainium, built on <a href=\"https://docs.vllm.ai/\">vLLM</a>.</p>\n  <p>\n    <a href=\"#get-started\">Get Started</a> &nbsp;·&nbsp;\n    <a href=\"#benchmarks\">Benchmarks</a> &nbsp;·&nbsp;\n    <a href=\"#architecture\">Architecture</a> &nbsp;·&nbsp;\n    <a href=\"#documentation\">Documentation</a>\n  </p>\n  <br>\n</div>\n\nCovex Neuron optimizes per-user token delivery on AWS Trainium as concurrency increases. Today it serves [Amazon Ergo](contrib/models/ergo/README.md), a 1.1T-parameter mixture-of-experts model with 512K context, on a single `trn2.48xlarge` Trainium2 instance.\n\n## Benchmarks\n\nAmazon Ergo AgentX P90 tokens/sec/user across `C1–C32` (`C8` means eight concurrent users), measured for one hour per concurrency level on one `trn2.48xlarge` (16 Trainium2 chips, `TP=64, DCP=8`, BF16 KV cache, 512K context).\n\n| Release | C1 | C4 | C8 | C16 | C24 | C32 |\n|---|---:|---:|---:|---:|---:|---:|\n| [Dec 5–6, 2026 baseline](benchmarks/results/2026-12-05-ergo-agentx-baseline.md) (`buckets 1, 8, 16, 32`) | 14.0 | 11.5 | 4.34 | 0.97 | 0.57 | 0.46 |\n| [Decode buckets 2, 4](benchmarks/results/2026-12-10-ergo-decode-buckets.md) *(preliminary)* | **19.9** (+42%) | **12.8** (+11%) | — | — | — | — |\n\nPreliminary: `Decode buckets 2, 4` was measured against the Dec 5–6 baseline on a separate `trn2.48xlarge` instance (with 1 profiling error at `C1` and `C4`, pending same-instance A/B validation); dashes denote concurrencies not rerun. Sources: [C1–C16 baseline](benchmarks/results/2026-12-05-ergo-agentx-baseline.md) · [C24–C32 baseline](benchmarks/results/2026-12-06-ergo-agentx-c24-c32.md) · [Decode buckets 2, 4](benchmarks/results/2026-12-10-ergo-decode-buckets.md) · [scoring script](benchmarks/agentx/score.py) · [all benchmarks](benchmarks/README.md)\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/ergo-agentx-curve-dark.svg\">\n  <img alt=\"Amazon Ergo AgentX P90 tokens per second per user from C1 to C32\" src=\"docs/assets/ergo-agentx-curve-light.svg\" width=\"100%\">\n</picture>\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/ergo-agentx-frontier-dark.svg\">\n  <img alt=\"Amazon Ergo AgentX throughput frontier, tokens per rental dollar, and P90 time to first token across C1 to C32\" src=\"docs/assets/ergo-agentx-frontier-light.svg\" width=\"100%\">\n</picture>\n\n## Architecture\n\nCovex Neuron combines vLLM continuous batching, hybrid sliding-window and global KV-cache context parallelism (DCP), and custom NKI MoE and attention kernels atop the AWS Neuron runtime.\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/trainium-stack-dark.svg\">\n  <img alt=\"AWS Trainium software stack highlighting covex-neuron\" src=\"docs/assets/trainium-stack-light.s",
       "dataSource": "github_api_live"
     },
     {
@@ -502,18 +560,18 @@
       "topics": [],
       "createdAt": "2026-12-05T06:13:39Z",
       "verifiedStats": {
-        "primaryValue": 2957,
+        "primaryValue": 3041,
         "primaryUnit": "stars",
-        "secondaryValue": 469.4,
+        "secondaryValue": 416.6,
         "secondaryUnit": "stars/day",
-        "label": "★ 2,957 · 469.4/day"
+        "label": "★ 3,041 · 416.6/day"
       },
       "extraMetrics": {
-        "stars": 2957,
-        "forks": 299,
+        "stars": 3041,
+        "forks": 306,
         "openIssues": 20,
-        "ageDays": 6.3,
-        "starsPerDay": 469.4
+        "ageDays": 7.3,
+        "starsPerDay": 416.6
       },
       "topLevelEntries": [
         ".clang-format",
@@ -544,35 +602,101 @@
       "dataSource": "github_api_live"
     },
     {
-      "id": "gh-xikhar-pixelcore",
+      "id": "gh-misakago-langcore-live2d-studio",
       "kind": "github-alpha",
-      "title": "xikhar/pixelcore",
-      "sourceUrl": "https://github.com/xikhar/pixelcore",
-      "description": "An Agent Skill for making pixel art games and animations",
-      "language": "JavaScript",
-      "license": "MIT",
-      "topics": [],
-      "createdAt": "2026-12-04T00:52:37Z",
+      "title": "Misakago/langcore-live2d-studio",
+      "sourceUrl": "https://github.com/Misakago/langcore-live2d-studio",
+      "description": "Zero-SDK WebGL2 Live2D Studio for LangCore (47-part Nano Banana 3 rig, Physics3, local ARKit 52 privacy face tracking, 5-language desktop & mobile UI + Agent Skill)",
+      "language": "TypeScript",
+      "license": "AGPL-3.0",
+      "topics": [
+        "2d-animation",
+        "agent-skills",
+        "ai-agent",
+        "anime",
+        "arkit",
+        "avatar",
+        "cloudflare-workers",
+        "face-tracking"
+      ],
+      "createdAt": "2026-12-09T12:17:22Z",
       "verifiedStats": {
-        "primaryValue": 2499,
+        "primaryValue": 2803,
         "primaryUnit": "stars",
-        "secondaryValue": 333.2,
+        "secondaryValue": 934.3,
         "secondaryUnit": "stars/day",
-        "label": "★ 2,499 · 333.2/day"
+        "label": "★ 2,803 · 934.3/day"
       },
       "extraMetrics": {
-        "stars": 2499,
-        "forks": 201,
-        "openIssues": 5,
-        "ageDays": 7.5,
-        "starsPerDay": 333.2
+        "stars": 2803,
+        "forks": 316,
+        "openIssues": 38,
+        "ageDays": 3,
+        "starsPerDay": 934.3
       },
       "topLevelEntries": [
+        ".agents/",
+        ".gitattributes",
+        ".github/",
         ".gitignore",
-        "CHANGELOG.md",
         "LICENSE",
         "README.md",
-        "skills/"
+        "artwork/",
+        "config/",
+        "docs/",
+        "electron/",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public/",
+        "scripts/",
+        "server/",
+        "src/",
+        "tests/",
+        "tsconfig.json"
+      ],
+      "repoSignals": {
+        "hasTests": true,
+        "hasPackageManifest": [
+          "package.json"
+        ],
+        "hasSrcDir": true,
+        "hasCiWorkflows": true,
+        "hasDockerfile": false,
+        "entryCount": 19,
+        "isLikelyDocsOrListOnly": false
+      },
+      "readmeExcerpt": "<div align=\"center\">\n\n<p>\n  <strong>简体中文</strong> ·\n  <a href=\"./docs/README.en.md\">English</a> ·\n  <a href=\"./docs/README.ja.md\">日本語</a> ·\n  <a href=\"./docs/README.ko.md\">한국어</a>\n</p>\n\n# 语核酱 Live2D Studio\n\n转头、眨眼、微笑，浏览器里的语核酱会跟着你动。她由一张设定图拆成 47 个图层。\n\n**[▶ 打开工作台](https://langcore-live2d-studio.togetherconsider.workers.dev/)**　·　[选择角色](#角色胶囊)　·　[AI 娘合集](#ai-娘合集)　·　[快速开始](#快速开始)　·　[Discord](https://discord.gg/8xuhXXWG8)\n\n**[点击加入 QQ 交流群 · 1137322972](https://qm.qq.com/q/y1q9qcWsQa)**　·　**[微信好友 · 支持 Live2D 和闪卡有偿定制](./docs/wechat-contact.jpg)**\n\n<p align=\"center\">\n  <a href=\"https://mp.weixin.qq.com/s/B-A4C9KAOdot0ZRJD1IBAA\"><img src=\"./docs/wechat-feature.jpg\" alt=\"语核科技官方公众号专访\" width=\"48%\" /></a>\n  <a href=\"https://qm.qq.com/q/y1q9qcWsQa\"><img src=\"./docs/qq-group.png\" alt=\"QQ群 langcore-live2d-studio交流群 二维码，群号 1137322972\" width=\"24.85%\" /></a>\n  <a href=\"./docs/wechat-contact.jpg\"><img src=\"./docs/wechat-contact.jpg\" alt=\"绿蚁的微信好友码，支持 Live2D 和闪卡有偿定制\" width=\"25.1%\" /></a>\n</p>\n\n用微信扫码添加「绿蚁」。手机可点开好友码保存原图，再从微信「扫一扫」的相册中选取。\n\n</div>\n\n<a name=\"studio-preview-desktop--mobile\"></a>\n\n## 实机预览（桌面端 & 移动端）\n\n<p align=\"center\">\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev/?char=langcore&amp;mode=demo\"><img src=\"./docs/studio-desktop.gif\" alt=\"桌面端工作台 · 语核酱 · 角色选择、表情切换与线框预览\" width=\"76%\" /></a>\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev/?char=sori&amp;mode=demo\"><img src=\"./docs/studio-mobile.gif\" alt=\"移动端工作台 · 索莉 · 表情抽屉\" width=\"22%\" /></a>\n</p>\n\n桌面端点左上角头像选角色，试试眨眼，再按 **W** 查看线框。手机端点底部的「表情」，可以边切换口型边看效果。\n\n高清截图 · [桌面端工作台](./docs/studio-desktop.png)　/　[移动端工作台](./docs/studio-mobile.png)\n\n### 语核酱 · 城市全息闪卡\n\n<p align=\"center\">\n  <a href=\"https://raw.githubusercontent.com/Misakago/langcore-live2d-studio/main/docs/yuhe-city.mp4\"><img src=\"./docs/yuhe-city.webp\" alt=\"语核酱随鼠标转头，闪卡倾斜时泛起彩光，点击后她眨了眨眼\" width=\"360\" /></a><br />\n  <a href=\"https://raw.githubusercontent.com/Misakago/langcore-live2d-studio/main/docs/yuhe-city.mp4\">▶ 观看完整演示（12 秒 · MP4）</a>\n</p>\n\n<details>\n<summary>桌宠模式 · 鼠标跟随</summary>\n\n<p align=\"center\">\n  <a href=\"./docs/desktop-pet-preview.png\"><img src=\"./docs/desktop-pet-preview.png\" alt=\"桌宠模式 · Windows 无边框透明浮窗，支持鼠标穿透和等比缩放\" width=\"71.3%\" /></a>\n  <a href=\"./docs/desktop-pet.gif\"><img src=\"./docs/desktop-pet.gif\" alt=\"鼠标跟随 · 模拟指针输入\" width=\"26.7%\" /></a>\n</p>\n\n桌宠模式 · Windows 无边框透明浮窗，支持鼠标穿透和等比缩放 · 鼠标跟随 · 模拟指针输入\n\n</details>\n\n<a name=\"character-gallery\"></a>\n\n## 角色胶囊\n\n点击动图，在 Studio 中试玩对应角色。 [作者署名与素材来源](./public/characters/CREDITS.md) · [CC BY-NC-ND 4.0](./docs/ASSETS_LICENSE.md)\n\n<p align=\"center\">\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev/?char=langcore\"><img src=\"./docs/capsules/langcore.gif\" alt=\"语核酱\" width=\"18.8%\" /></a>\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev/?char=dafeiyu\"><img src=\"./docs/capsules/dafeiyu.gif\" alt=\"大肥鱼\" width=\"18.8%\" /></a>\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev/?char=idunn\"><img src=\"./docs/capsules/idunn.gif\" a",
+      "dataSource": "github_api_live"
+    },
+    {
+      "id": "gh-qwenlm-qwen-svg",
+      "kind": "github-alpha",
+      "title": "QwenLM/Qwen-SVG",
+      "sourceUrl": "https://github.com/QwenLM/Qwen-SVG",
+      "description": "",
+      "language": "Unknown",
+      "license": "Unspecified",
+      "topics": [],
+      "createdAt": "2026-12-08T14:10:15Z",
+      "verifiedStats": {
+        "primaryValue": 2791,
+        "primaryUnit": "stars",
+        "secondaryValue": 715.6,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,791 · 715.6/day"
+      },
+      "extraMetrics": {
+        "stars": 2791,
+        "forks": 101,
+        "openIssues": 5,
+        "ageDays": 3.9,
+        "starsPerDay": 715.6
+      },
+      "topLevelEntries": [
+        "Qwen-SVG-tech-report.pdf",
+        "README.md",
+        "README.zh-CN.md"
       ],
       "repoSignals": {
         "hasTests": false,
@@ -580,10 +704,10 @@
         "hasSrcDir": false,
         "hasCiWorkflows": false,
         "hasDockerfile": false,
-        "entryCount": 5,
-        "isLikelyDocsOrListOnly": false
+        "entryCount": 3,
+        "isLikelyDocsOrListOnly": true
       },
-      "readmeExcerpt": "# pixelcore\n\nAn Agent Skill for making lit, layered, living pixel art: games, films and seamless loops, stills, posters, UI\nscreens and animated characters, for any subject, from whatever you bring (words alone, a photo, a painting, pixel\nart, a rough sketch, a screenshot of your own game, a clip), at any frame size and aspect. Nothing is drawn from\nsprite sheets. Every frame is composed from a small set of general primitives: depth planes; surfaces with a shape,\na form and a material; light operators (key, fill, lamps, cast and contact shadow, haze, reflection, gloss, light\nthrough, bloom); and motion operators for any painted shape. A bundled zero-dependency WebGL2 engine computes the\nlight, so it is never painted in, and snaps the lit frame to a deliberate palette. The skill teaches the method and\nships the engine plus headless tools for planning from a reference, capturing, recording and checking the work. The\nsubject, palette, layout and size always come from your prompt.\n\n<p>\n  <img src=\"skills/pixelcore/assets/gallery/made-with-engine/glasshouse-afternoon-loop.gif\" alt=\"A glasshouse in afternoon sun, 6 second loop\" width=\"42%\">\n  <img src=\"skills/pixelcore/assets/gallery/made-with-engine/clocktower-interior-dusk-loop.gif\" alt=\"A clock tower interior at dusk, 6 second loop\" width=\"56%\">\n</p>\n<sub><b>Made with the engine</b>: each was made by one agent from a short brief, using only the shipped engine and scripts (6 s seamless loops).</sub>\n\n## Install\n\n```sh\nnpx skills add xikhar/pixelcore            # into the current project\nnpx skills add xikhar/pixelcore -g         # for your user, every project\nnpx skills add xikhar/pixelcore -a claude-code\n```\n\nManual install: copy the folder `skills/pixelcore/` to `~/.claude/skills/pixelcore/` (Claude Code) or to your\nagent's skills folder (for example `.agents/skills/pixelcore/`).\n\nUpgrading: install it again the same way, or replace that folder. A project made with an earlier version holds its\nown copy of the engine and keeps it until you replace the project's `engine/` folder. What changed, what to check\nwhen upgrading and the known limits: [CHANGELOG.md](CHANGELOG.md).\n\n## What you get\n\n| part | where | what |\n|---|---|---|\n| guidance | `SKILL.md`, `references/*.md` | what a frame is made of (planes, shapes, forms, materials, light operators, motion operators) and how to choose each by a thing's properties; one method from any input to a plan, a blockout and region checks; how to animate any shape; the look's laws with their reasons; a clocked process with look rounds; formats, figures, sound, measurable checks; worked examples, fenced as examples |\n| engine | `assets/engine/` | 146 plain ES modules, WebGL2 + Web Audio, no dependencies. Primitives: a layer stack with depth, parallax and haze per plane; one `paintSurface(shape, form, material)` for any surface on any plane (tilted planes with their own coordinates, round and relief forms, patterns that foreshorten and drop out when small); recipes",
+      "readmeExcerpt": "<p align=\"center\">\n  <a href=\"https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/master/2b21ec2-20261209T183415Z/assets/Qwen-SVG-Banner-Loop_EN.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828377255&amp;Signature=8Os8fZjfJVq01hdLgLO%2B2NO0YVw%3D\"><img src=\"https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/master/2b21ec2-20261209T183415Z/github-previews/Qwen-SVG-Banner-Loop_EN.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828377255&amp;Signature=OU%2FsqzDNPJYhS62lrtP5a3%2BTJos%3D\" alt=\"Qwen-SVG generates visuals, language, and audio through a shared code representation\"></a>\n</p>\n\n\n<p align=\"center\">\n  📖 <a href=\"README.zh-CN.md\">Chinese</a> &nbsp;|&nbsp;\n  🌐 <a href=\"README.md\">English</a>\n</p>\n\n<p align=\"center\">\n  🏠 <a href=\"https://qwen.ai/blog?id=qwen-svg&show-html=home\">Homepage</a> &nbsp;|&nbsp;\n  📝 <a href=\"https://qwen.ai/blog?id=qwen-svg\">Blog</a> &nbsp;|&nbsp;\n  📄 <a href=\"https://arxiv.org/abs/2612.15631\">Paper</a>\n</p>\n\n## Overview\n\n**A central challenge in multimodal intelligence is semantic alignment across modalities.** Language conveys explicit meaning through symbols, vision records changes in space and time as pixels, and audio captures acoustic dynamics as waveforms. Visual and audio signals are typically mapped into latent spaces to extract meaning, but these representations often remain implicit and difficult to interpret.\nTo bridge this semantic gap at its root, we need an explicit, unified, and interpretable representation. This motivates our proposal:\n\n**Qwen-SVG generates vision, language, and audio using a shared representation written entirely in code.**\n\n- **Vision | Drawing with code 🎨** — Images and videos use `<path>` to draw shapes, `<linearGradient>` to depict light and shadow, and `<animateTransform>` to set objects in motion.\n- **Language | Writing with code ✍️** — `<text>` lays out multilingual text, while `<path>` traces letterforms and calligraphic strokes.\n- **Audio | Synthesizing sound with code 🎵** — `<cosine>` stores quantized cosine coefficients, and `<band>` represents low-level noise. A JavaScript decoder uses both to reconstruct speech, sound effects, and music.\n\n## One code file for visuals, text, and sound\n\n[![The generated code appears on the left. On the right, three panels show the character’s movements, the Chinese subtitles, and the reconstructed speech waveform.](https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/github/previews/fa222ed-20261209T103039Z/tea-scene.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&Expires=1828347212&Signature=%2FIf%2BKJagmLShe9mH5IXEDmw4bIM%3D)](https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/blog/ae59879-20261208T181805Z/assets/tea-scene.gif?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&Expires=1828347212&Signature=bxklzLtdYkQ%2BJFMTKBP7fDsEbjE%3D)\n\nThe tea scene uses **CodeImage for appearance, CodeVideo for motion, CodeLanguage for subtitles, and CodeAudio for sound**.\nCo",
       "dataSource": "github_api_live"
     },
     {
@@ -597,18 +721,18 @@
       "topics": [],
       "createdAt": "2026-12-07T06:58:03Z",
       "verifiedStats": {
-        "primaryValue": 2399,
+        "primaryValue": 2599,
         "primaryUnit": "stars",
-        "secondaryValue": 571.2,
+        "secondaryValue": 499.8,
         "secondaryUnit": "stars/day",
-        "label": "★ 2,399 · 571.2/day"
+        "label": "★ 2,599 · 499.8/day"
       },
       "extraMetrics": {
-        "stars": 2399,
-        "forks": 286,
-        "openIssues": 19,
-        "ageDays": 4.2,
-        "starsPerDay": 571.2
+        "stars": 2599,
+        "forks": 320,
+        "openIssues": 28,
+        "ageDays": 5.2,
+        "starsPerDay": 499.8
       },
       "topLevelEntries": [
         ".cargo/",
@@ -653,254 +777,165 @@
       "dataSource": "github_api_live"
     },
     {
-      "id": "gh-skuza-oss-vodka",
+      "id": "gh-anshpay-simbox",
       "kind": "github-alpha",
-      "title": "skuza-oss/vodka",
-      "sourceUrl": "https://github.com/skuza-oss/vodka",
-      "description": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
-      "language": "HLSL",
-      "license": "GPL-3.0",
-      "topics": [],
-      "createdAt": "2026-12-06T21:12:44Z",
-      "verifiedStats": {
-        "primaryValue": 2389,
-        "primaryUnit": "stars",
-        "secondaryValue": 519.3,
-        "secondaryUnit": "stars/day",
-        "label": "★ 2,389 · 519.3/day"
-      },
-      "extraMetrics": {
-        "stars": 2389,
-        "forks": 193,
-        "openIssues": 270,
-        "ageDays": 4.6,
-        "starsPerDay": 519.3
-      },
-      "topLevelEntries": [
-        ".cargo/",
-        ".github/",
-        ".gitignore",
-        ".larp-root",
-        "CHANGELOG.md",
-        "Cargo.lock",
-        "Cargo.toml",
-        "LICENSE",
-        "README.md",
-        "apps/",
-        "crates/",
-        "launcher/",
-        "rust-toolchain.toml",
-        "rustfmt.toml",
-        "scripts/",
-        "shaders/",
-        "third-party/"
-      ],
-      "repoSignals": {
-        "hasTests": false,
-        "hasPackageManifest": [
-          "Cargo.toml"
-        ],
-        "hasSrcDir": true,
-        "hasCiWorkflows": true,
-        "hasDockerfile": false,
-        "entryCount": 17,
-        "isLikelyDocsOrListOnly": false
-      },
-      "readmeExcerpt": "# VODKA\n\n**[💬 Join VODKA on Fluxer](https://fluxer.gg/KWtkSeP9)** · **[☕ Support on Ko-fi](https://ko-fi.com/skuza)**\n\nVODKA (by **skuza**) is a high-performance standalone Windows x64 fork of `larp`, an Xbox Series compatibility layer. It runs the title from a copy you supply and focuses on pushing rendered frame rates, VRAM stability, and effortless PC setup.\n\n**This repository and its release ZIP contain no original game files, game code, game assets, saves, caches, or proprietary SDK binaries.** Supply your own copy of the Xbox Series title. The project is independent of the game's developer and publisher. The layer uses replacement HLSL written by hand or adapted from the layer's own shader translation output. See `shaders/replace/README.md` in the source tree.\n\n## Community & support\n\n- Chat, help and news: [VODKA on Fluxer](https://fluxer.gg/KWtkSeP9)\n- Support development: [Ko-fi](https://ko-fi.com/skuza)\n- Mirror (code and releases, used by the launcher when GitHub is down): [git.gtahub.st/skuza/vodka](https://git.gtahub.st/skuza/vodka)\n\n## Requirements\n\n- **An NVIDIA GeForce RTX card.** VODKA is built and tested on NVIDIA only. AMD and Intel cards are not supported: AMD cards often crash in the driver's shader compiler. On AMD, use [LarpCity's AMD build](https://github.com/larpcity/larp/releases).\n- Windows 10 or 11 x64 and an x86-64-v3 CPU with AVX2.\n- A Direct3D 12 GPU and driver with Shader Model 6.6, Resource Binding Tier 3 for direct descriptor indexing, and support for 32-lane waves. Hardware ray tracing requires DXR. The benchmark below used an RTX 3070 and the Series S preset. Other GPUs, drivers, and the Series X preset may behave differently. [Direct3D 12 descriptor indexing requirements](https://microsoft.github.io/DirectX-Specs/d3d/HLSL_SM_6_6_DynamicResources.html#device-capability).\n- Microsoft Direct3D 12 Agility SDK 1.620.2 beside the executable. The downloader also offers DLSS, FidelityFX, Streamline, and SDL3 for the features you use.\n\n## Quick start\n\nDownload `vodka-win64.zip` and `SHA256SUMS.txt` from the same release. Compare the listed hash with the output of `Get-FileHash -Algorithm SHA256 .\\vodka-win64.zip`, then extract the ZIP to a writable folder outside your game directory.\n\n### GUI launcher\n\nKeep `vodka-launcher.exe` beside `vodka.exe` and open it. Point it to your game folder, install the verified runtimes (including NVIDIA Streamline and built-in **MFG-Unlocker** for RTX 20/30/40 DLSS Frame Generation), customize your theme in **Settings → Game & Paths** (synced live to the in-game `F9` performance HUD, `F10` menu, and Compiling Pipelines banner via `LARP_OVERLAY_THEME`), remap controls in **Settings → Keybinds**, adjust your quick graphics settings on the Play screen, and hit **Play**. Settings auto-save directly to `settings.ini` and the launcher config, and the launcher automatically checks GitHub Releases for SHA-256-verified updates. The launcher uses Microsoft Edge WebView2.\n\n### Command line\n\nOpen ",
-      "dataSource": "github_api_live"
-    },
-    {
-      "id": "gh-misakago-langcore-live2d-studio",
-      "kind": "github-alpha",
-      "title": "Misakago/langcore-live2d-studio",
-      "sourceUrl": "https://github.com/Misakago/langcore-live2d-studio",
-      "description": "Zero-SDK WebGL2 Live2D Studio for LangCore (47-part Nano Banana 3 rig, Physics3, local ARKit 52 privacy face tracking, 5-language desktop & mobile UI + Agent Skill)",
-      "language": "TypeScript",
-      "license": "AGPL-3.0",
+      "title": "anshpay/simbox",
+      "sourceUrl": "https://github.com/anshpay/simbox",
+      "description": "Run Apple's ecosystem at near-native speed on Linux, zero-VM iOS/iPadOS/watchOS/tvOS 27.2 simulators, Mac-free SwiftUI/XCTest dev, and 316ms instant-wake macOS KVM.",
+      "language": "Python",
+      "license": "MIT",
       "topics": [
-        "2d-animation",
-        "agent-skills",
-        "ai-agent",
-        "anime",
-        "arkit",
-        "avatar",
-        "cloudflare-workers",
-        "face-tracking"
+        "apple",
+        "devtools",
+        "ios-simulator",
+        "kvm",
+        "linux",
+        "macos",
+        "qemu",
+        "swift"
       ],
-      "createdAt": "2026-12-09T12:17:22Z",
+      "createdAt": "2026-12-08T11:49:20Z",
       "verifiedStats": {
-        "primaryValue": 2355,
+        "primaryValue": 2548,
         "primaryUnit": "stars",
-        "secondaryValue": 1177.5,
+        "secondaryValue": 637,
         "secondaryUnit": "stars/day",
-        "label": "★ 2,355 · 1177.5/day"
+        "label": "★ 2,548 · 637/day"
       },
       "extraMetrics": {
-        "stars": 2355,
-        "forks": 242,
-        "openIssues": 42,
-        "ageDays": 2,
-        "starsPerDay": 1177.5
+        "stars": 2548,
+        "forks": 230,
+        "openIssues": 13,
+        "ageDays": 4,
+        "starsPerDay": 637
       },
       "topLevelEntries": [
-        ".agents/",
+        ".do/",
+        ".dockerignore",
+        ".editorconfig",
         ".gitattributes",
         ".github/",
         ".gitignore",
+        ".mailmap",
+        ".pre-commit-config.yaml",
+        "AGENTS.md",
+        "ARCHITECTURE.md",
+        "CHANGELOG.md",
+        "COMMON_ISSUES.md",
+        "CONTRIBUTING.md",
+        "Dockerfile",
         "LICENSE",
+        "NOTICE.md",
         "README.md",
-        "config/",
+        "SECURITY.md",
+        "TRADEMARK.md",
+        "deploy/",
         "docs/",
-        "electron/",
-        "index.html",
-        "package-lock.json",
-        "package.json",
-        "public/",
-        "scripts/",
-        "server/",
+        "pyproject.toml",
+        "render.yaml",
         "src/",
-        "tests/",
-        "tsconfig.json"
+        "tests/"
       ],
       "repoSignals": {
         "hasTests": true,
         "hasPackageManifest": [
-          "package.json"
+          "pyproject.toml"
         ],
         "hasSrcDir": true,
         "hasCiWorkflows": true,
-        "hasDockerfile": false,
-        "entryCount": 18,
+        "hasDockerfile": true,
+        "entryCount": 25,
         "isLikelyDocsOrListOnly": false
       },
-      "readmeExcerpt": "<div align=\"center\">\n\n<p>\n  <strong>English</strong> ·\n  <a href=\"./docs/README.zh-CN.md\">简体中文</a> ·\n  <a href=\"./docs/README.ja.md\">日本語</a> ·\n  <a href=\"./docs/README.ko.md\">한국어</a>\n</p>\n\n# LangCore Live2D Studio\n\n<p>\n  <a href=\"https://deepmind.google/models/nano-banana/nano-banana-3/\">\n    <img src=\"./docs/nano-banana.svg\" alt=\"Nano Banana 3\" width=\"64\" height=\"64\" />\n  </a>\n</p>\n\n**1 Character Sheet → 47-Part Live2D Rig with Nano Banana 3 🍌 · Zero-SDK WebGL2 · Local ARKit 52 Face Tracking**\n\n<p>\n  <a href=\"https://langcore-live2d-studio.togetherconsider.workers.dev\"><img src=\"https://img.shields.io/badge/Live%20Demo-Try%20Now-2557D6?style=for-the-badge&logo=cloudflare&logoColor=white\" alt=\"Live Demo\" /></a>\n  <a href=\"https://github.com/Misakago/langcore-live2d-studio/stargazers\"><img src=\"https://img.shields.io/github/stars/Misakago/langcore-live2d-studio?style=for-the-badge&color=f59e0b\" alt=\"GitHub Stars\" /></a>\n  <a href=\"https://github.com/Misakago/langcore-live2d-studio/subscription\"><img src=\"https://img.shields.io/github/watchers/Misakago/langcore-live2d-studio?style=for-the-badge&color=64748b\" alt=\"Watch\" /></a>\n  <a href=\"https://github.com/Misakago/langcore-live2d-studio/issues\"><img src=\"https://img.shields.io/github/issues/Misakago/langcore-live2d-studio?style=for-the-badge\" alt=\"Issues\" /></a>\n  <a href=\"https://github.com/Misakago/langcore-live2d-studio/discussions/49\"><img src=\"https://img.shields.io/badge/Workshop-Community%20remakes-ea580c?style=for-the-badge\" alt=\"Community Workshop\" /></a>\n  <a href=\"https://github.com/Misakago/langcore-live2d-studio/discussions\"><img src=\"https://img.shields.io/badge/Discussions-Join-6366f1?style=for-the-badge&logo=github&logoColor=white\" alt=\"Discussions\" /></a>\n  <a href=\"./.github/CONTRIBUTING.md\"><img src=\"https://img.shields.io/badge/Contributing-Issue%20then%20PR-0e8a16?style=for-the-badge\" alt=\"Contributing\" /></a>\n  <a href=\"./LICENSE\"><img src=\"https://img.shields.io/badge/Code-AGPL--3.0-10b981?style=for-the-badge\" alt=\"AGPL-3.0 License\" /></a>\n  <a href=\"./docs/ASSETS_LICENSE.md\"><img src=\"https://img.shields.io/badge/Assets-CC%20BY--NC--ND%204.0-f59e0b?style=for-the-badge\" alt=\"Assets CC BY-NC-ND 4.0\" /></a>\n  <a href=\"./.agents/skills/nb3-live2d-studio/SKILL.md\"><img src=\"https://img.shields.io/badge/Agent%20Skill-Included-7c3aed?style=for-the-badge\" alt=\"Agent Skill\" /></a>\n  <a href=\"https://www.bilibili.com/video/BV1vgCez2Ekv/\"><img src=\"https://img.shields.io/badge/Bilibili-Demo-00A1D6?style=for-the-badge&logo=bilibili&logoColor=white\" alt=\"Bilibili Demo\" /></a>\n  <a href=\"https://x.com/misakagogogo/status/2130546112713179347\"><img src=\"https://img.shields.io/badge/X-Showcase-111827?style=for-the-badge&logo=x&logoColor=white\" alt=\"X Showcase\" /></a>\n  <a href=\"https://qm.qq.com/q/y1q9qcWsQa\"><img src=\"https://img.shields.io/badge/QQ%E7%BE%A4-1137322972-12B7F5?style=for-the-badge\" alt=\"QQ group 1137322972\" /></a>\n  <a href=\"https://discord.gg/8xuhXXWG8\"><img src=\"https://i",
+      "readmeExcerpt": "<div align=\"center\">\n\n# simbox\n\n**The all-in-one Linux orchestrator & performance layer for Apple’s ecosystem.**\nBuilt on top of [`x86sim`](https://github.com/x86sim/x86sim), [`reims-vgpu`](https://github.com/steelbrain/reims-vgpu), and [`xtool`](https://github.com/xtool-org/xtool) — unifying unmodified ARM64 **iOS, iPadOS, watchOS, tvOS & visionOS 27.2** simulators (zero macOS VM), full **Mac-free SwiftUI / XCTest / React Native / Flutter** builds, and **instant-wake macOS 26 & 27 KVM** behind one open-source CLI.\n\n[![CI](https://github.com/anshpay/simbox/actions/workflows/ci.yml/badge.svg)](https://github.com/anshpay/simbox/actions/workflows/ci.yml)\n[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-18181b?style=flat)](https://www.python.org/downloads/)\n[![License: MIT](https://img.shields.io/badge/license-MIT-2952ff?style=flat)](https://github.com/anshpay/simbox/blob/main/LICENSE)\n[![Linux](https://img.shields.io/badge/platform-Linux%20x86__64%20%7C%20ARM64-2c2c2e?style=flat)](#hardware-portability)\n\n</div>\n\n> **Before you download simbox**\n>\n> Apple restricts Xcode and SDK use to Apple hardware running macOS and prohibits running macOS on non-Apple hosts. These limits apply even to local testing. Violations can put your app and your team's Apple Developer Program membership at risk, including app rejection or removal, certificate revocation and membership termination. [Read the risks and Apple terms](https://github.com/anshpay/simbox/blob/main/NOTICE.md#apple-licensing-risks).\n\n<div align=\"center\">\n<p>\n  <a href=\"#live-demos\">Live Demos</a> ·\n  <a href=\"#benchmarks\">Benchmarks</a> ·\n  <a href=\"#quickstart\">Quickstart</a> ·\n  <a href=\"#architecture\">Architecture</a> ·\n  <a href=\"#mac-free-apple-dev-loop-simbox-dev--simbox-turbo\">Mac-Free Dev Loop</a> ·\n  <a href=\"#hardware-portability\">Hardware Support</a> ·\n  <a href=\"#one-click-cloud-deploy\">Cloud Deploy</a> ·\n  <a href=\"https://github.com/anshpay/simbox/blob/main/docs/MULTI_PLATFORM_NATIVE_SPEED.md\">Full Matrix</a>\n</p>\n\n<br />\n\n<table>\n  <tr>\n    <td align=\"center\" width=\"33%\"><img src=\"https://raw.githubusercontent.com/anshpay/simbox/main/docs/assets/boot-collapse.png\" alt=\"simbox Boot Time Collapse\" width=\"100%\" /></td>\n    <td align=\"center\" width=\"33%\"><img src=\"https://raw.githubusercontent.com/anshpay/simbox/main/docs/assets/benchmark-matrix.png\" alt=\"simbox Multi-Platform Benchmarks\" width=\"100%\" /></td>\n    <td align=\"center\" width=\"33%\"><img src=\"https://raw.githubusercontent.com/anshpay/simbox/main/docs/assets/memory-footprint.png\" alt=\"simbox Zero-VM Memory Footprint\" width=\"100%\" /></td>\n  </tr>\n</table>\n\n</div>\n\n---\n\n## Live Demos\n\nEvery clip below was captured live at 1080p60 on a single `x86_64` Linux laptop (AMD Ryzen 7 5800H · Radeon Vega `RADV` · `/dev/udmabuf`):\n\n<table>\n  <tr>\n    <td align=\"center\" width=\"50%\">\n      <img src=\"https://raw.githubusercontent.com/anshpay/simbox/main/docs/assets/demos/iphone-duo.gif\" alt=\"Foldable iPhone Duo on Linux\" width=\"100%",
       "dataSource": "github_api_live"
     },
     {
-      "id": "gh-qwenlm-qwen-svg",
+      "id": "gh-ritonchain-awesome-free-ai-apis",
       "kind": "github-alpha",
-      "title": "QwenLM/Qwen-SVG",
-      "sourceUrl": "https://github.com/QwenLM/Qwen-SVG",
-      "description": "",
-      "language": "Unknown",
+      "title": "RitOnchain/awesome-free-ai-apis",
+      "sourceUrl": "https://github.com/RitOnchain/awesome-free-ai-apis",
+      "description": "Curated factory of every free AI API : 89 verified providers, 458 free models & upto 200,000 free requests a month.",
+      "language": "Python",
       "license": "Unspecified",
-      "topics": [],
-      "createdAt": "2026-12-08T14:10:15Z",
+      "topics": [
+        "awesome-list",
+        "free-llm-api"
+      ],
+      "createdAt": "2026-12-10T15:21:20Z",
       "verifiedStats": {
-        "primaryValue": 2251,
+        "primaryValue": 2335,
         "primaryUnit": "stars",
-        "secondaryValue": 776.2,
+        "secondaryValue": 1228.9,
         "secondaryUnit": "stars/day",
-        "label": "★ 2,251 · 776.2/day"
+        "label": "★ 2,335 · 1228.9/day"
       },
       "extraMetrics": {
-        "stars": 2251,
-        "forks": 74,
-        "openIssues": 3,
-        "ageDays": 2.9,
-        "starsPerDay": 776.2
+        "stars": 2335,
+        "forks": 279,
+        "openIssues": 8,
+        "ageDays": 1.9,
+        "starsPerDay": 1228.9
       },
       "topLevelEntries": [
-        "Qwen-SVG-tech-report.pdf",
+        ".claude/",
+        ".github/",
+        ".gitignore",
+        "CHANGELOG.md",
+        "CLAUDE.md",
+        "CONTRIBUTING.md",
+        "DISCLAIMER.md",
+        "LICENSE",
         "README.md",
-        "README.zh-CN.md"
+        "README.template.md",
+        "assets/",
+        "changelog/",
+        "data/",
+        "examples/",
+        "guides/",
+        "local/",
+        "models/",
+        "providers/",
+        "scripts/",
+        "tools/"
       ],
       "repoSignals": {
         "hasTests": false,
         "hasPackageManifest": [],
         "hasSrcDir": false,
-        "hasCiWorkflows": false,
-        "hasDockerfile": false,
-        "entryCount": 3,
-        "isLikelyDocsOrListOnly": true
-      },
-      "readmeExcerpt": "<p align=\"center\">\n  <a href=\"https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/master/2b21ec2-20261209T183415Z/assets/Qwen-SVG-Banner-Loop_EN.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828377255&amp;Signature=8Os8fZjfJVq01hdLgLO%2B2NO0YVw%3D\"><img src=\"https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/master/2b21ec2-20261209T183415Z/github-previews/Qwen-SVG-Banner-Loop_EN.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&amp;Expires=1828377255&amp;Signature=OU%2FsqzDNPJYhS62lrtP5a3%2BTJos%3D\" alt=\"Qwen-SVG generates visuals, language, and audio through a shared code representation\"></a>\n</p>\n\n\n<p align=\"center\">\n  📖 <a href=\"README.zh-CN.md\">Chinese</a> &nbsp;|&nbsp;\n  🌐 <a href=\"README.md\">English</a>\n</p>\n\n<p align=\"center\">\n  🏠 <a href=\"https://qwen.ai/blog?id=qwen-svg&show-html=home\">Homepage</a> &nbsp;|&nbsp;\n  📝 <a href=\"https://qwen.ai/blog?id=qwen-svg\">Blog</a> &nbsp;|&nbsp;\n  📄 <a href=\"https://arxiv.org/abs/2612.15631\">Paper</a>\n</p>\n\n## Overview\n\n**A central challenge in multimodal intelligence is semantic alignment across modalities.** Language conveys explicit meaning through symbols, vision records changes in space and time as pixels, and audio captures acoustic dynamics as waveforms. Visual and audio signals are typically mapped into latent spaces to extract meaning, but these representations often remain implicit and difficult to interpret.\nTo bridge this semantic gap at its root, we need an explicit, unified, and interpretable representation. This motivates our proposal:\n\n**Qwen-SVG generates vision, language, and audio using a shared representation written entirely in code.**\n\n- **Vision | Drawing with code 🎨** — Images and videos use `<path>` to draw shapes, `<linearGradient>` to depict light and shadow, and `<animateTransform>` to set objects in motion.\n- **Language | Writing with code ✍️** — `<text>` lays out multilingual text, while `<path>` traces letterforms and calligraphic strokes.\n- **Audio | Synthesizing sound with code 🎵** — `<cosine>` stores quantized cosine coefficients, and `<band>` represents low-level noise. A JavaScript decoder uses both to reconstruct speech, sound effects, and music.\n\n## One code file for visuals, text, and sound\n\n[![The generated code appears on the left. On the right, three panels show the character’s movements, the Chinese subtitles, and the reconstructed speech waveform.](https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/github/previews/fa222ed-20261209T103039Z/tea-scene.webp?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&Expires=1828347212&Signature=%2FIf%2BKJagmLShe9mH5IXEDmw4bIM%3D)](https://ofasys-vgen-shanghai.oss-cn-shanghai.aliyuncs.com/qwen-svg/blog/ae59879-20261208T181805Z/assets/tea-scene.gif?OSSAccessKeyId=LTAI5t8TikiJXmb33ncSnHJz&Expires=1828347212&Signature=bxklzLtdYkQ%2BJFMTKBP7fDsEbjE%3D)\n\nThe tea scene uses **CodeImage for appearance, CodeVideo for motion, CodeLanguage for subtitles, and CodeAudio for sound**.\nCo",
-      "dataSource": "github_api_live"
-    },
-    {
-      "id": "gh-qwinkletee-fastsh",
-      "kind": "github-alpha",
-      "title": "QwinkleTee/fastsh",
-      "sourceUrl": "https://github.com/QwinkleTee/fastsh",
-      "description": "Fast native Windows 10/11 command runner, smart web distiller, and MCP server in a standalone Rust .exe",
-      "language": "Rust",
-      "license": "MIT",
-      "topics": [],
-      "createdAt": "2026-12-06T10:15:16Z",
-      "verifiedStats": {
-        "primaryValue": 1948,
-        "primaryUnit": "stars",
-        "secondaryValue": 382,
-        "secondaryUnit": "stars/day",
-        "label": "★ 1,948 · 382/day"
-      },
-      "extraMetrics": {
-        "stars": 1948,
-        "forks": 120,
-        "openIssues": 33,
-        "ageDays": 5.1,
-        "starsPerDay": 382
-      },
-      "topLevelEntries": [
-        ".cargo/",
-        ".github/",
-        ".gitignore",
-        "AGENTS.md",
-        "BENCHMARKS.md",
-        "CLAUDE.md",
-        "CONTRIBUTING.md",
-        "Cargo.lock",
-        "Cargo.toml",
-        "LICENSE",
-        "README.md",
-        "SECURITY.md",
-        "assets/",
-        "build.rs",
-        "docs/",
-        "llms.txt",
-        "rust-toolchain.toml",
-        "scripts/",
-        "src/"
-      ],
-      "repoSignals": {
-        "hasTests": false,
-        "hasPackageManifest": [
-          "Cargo.toml"
-        ],
-        "hasSrcDir": true,
         "hasCiWorkflows": true,
         "hasDockerfile": false,
-        "entryCount": 19,
+        "entryCount": 20,
         "isLikelyDocsOrListOnly": false
       },
-      "readmeExcerpt": "# fastsh\n\n**Run AI coding agents on Windows at Linux speed — in one standalone `.exe`.**\n\n---\n\n## Why AI Agents Are Slow on Windows\n\nAI coding agents are significantly slower on Windows than on Linux for two direct technical reasons:\n\n1. **Every command starts a new shell process.** Each tool call launches a new PowerShell or Git Bash process from scratch. OS process creation, Windows Defender scanning, and shell startup add **~150 ms+** of delay before any command executes, repeated for every single command.\n2. **Agents keep waiting after a command finishes.** Even when a command completes in milliseconds, if a spawned background process leaves stdout or stderr open, the agent does not receive an EOF signal. It waits until the shell hits its maximum timeout and closes (`25–60 s`).\n\n## How `fastsh` Fixes These Problems\n\nInstead of spawning a new Windows shell for every tool call, your AI agent sends its commands to a single already-running program: **`fastsh`**. Because `fastsh` stays open from the start, per-command shell startup is eliminated completely, and the agent is notified the instant each command finishes with its output ready — eliminating `25–60 s` pipe-hang stalls and seconds of repeated startup delay per task.\n\n- **59 built-in commands provided:** Common developer tools (`rg`, `fd`, `awk`, `jq`, `sed`, `diff`, `outline`, `slice`, `date`, `hostname`, `whoami`, `printenv`, `time`, `fetch`, …) execute directly inside `fastsh` with a live-invalidated **64 MB RAM cache** — zero child processes spawned. For example, `outline --match 'fn run_' src` lists matching Rust function declarations with their paths and line numbers.\n- **Instant command/tool completion:** As soon as a command exits, `fastsh` returns its output to the agent immediately. If an external command leaves background child pipes open, `fastsh` closes those handles after **150 ms** instead of waiting out a `25–60 s` timeout.\n- **Parallel batch execution:** Agents can send **10–15 independent commands in a single `run_batch` call**, returning all results together instead of spawning a shell per command and avoiding extra LLM round-trips.\n- **Lower cost per task with `smart_digest`:** Suppose an agent only needs Chapter 6 of a research paper. Stock web fetches pull the entire page, exceed the inline cutoff (`10 KB` in Antigravity), write to a temp output file, and force the agent to read through it across multiple follow-up calls. `fastsh` returns a compact structural map under `8.8 KB` inline so the agent reads the exact section it needs directly.\n\n![Antigravity and Claude Code side-by-side comparison with fastsh](docs/showcase.gif)\n\n*Recorded side-by-side runs of the same 22-check Windows 11 benchmark, sped up to ~10 s: Antigravity drops from 61.5 s to 28.7 s wall time (38.0 s → 2.0 s tools), and the Claude Code app drops from 32.7 s to 19.6 s wall time (12.5 s → 0.72 s tools).*\n\n---\n\n## It's.. Really Really Fast. Take a look at the benchmarks.\n\n### 1. Command & Microprocess",
+      "readmeExcerpt": "<div align=\"center\">\n\n<a href=\"https://github.com/RitOnchain/awesome-free-ai-apis\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/banner-dark.png\">\n    <img alt=\"Awesome Free AI APIs: every free LLM API key worth having, verified, with Claude Code setups\" src=\"assets/banner-light.png\" width=\"100%\">\n  </picture>\n</a>\n\n<br/>\n\n[![Awesome](https://awesome.re/badge-flat2.svg)](https://github.com/RitOnchain/awesome-free-ai-apis)\n[![Stars](https://img.shields.io/github/stars/RitOnchain/awesome-free-ai-apis?style=flat-square&logo=github&color=D97757)](https://github.com/RitOnchain/awesome-free-ai-apis/stargazers)\n[![Providers](https://img.shields.io/badge/free_providers-89-D97757?style=flat-square)](providers/README.md)\n[![Models](https://img.shields.io/badge/free_models-458-D97757?style=flat-square)](models/README.md)\n[![No card](https://img.shields.io/badge/no_credit_card-82-D97757?style=flat-square)](providers/no-card.md)\n[![Verified](https://img.shields.io/badge/last_verified-2026--12--10-1f7a5a?style=flat-square)](changelog/free-tier-changes.md)\n[![Checks](https://img.shields.io/github/actions/workflow/status/RitOnchain/awesome-free-ai-apis/checks.yml?branch=main&style=flat-square&label=checks&logo=github)](https://github.com/RitOnchain/awesome-free-ai-apis/actions/workflows/checks.yml)\n[![License](https://img.shields.io/badge/license-MIT_%2B_CC_BY_4.0-1F1E1D?style=flat-square)](LICENSE)\n\n[![Follow @RitOnchain](https://img.shields.io/badge/Follow-@RitOnchain-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/intent/follow?screen_name=RitOnchain)\n[![Learn the maths](https://img.shields.io/badge/Learn_the_maths-hft.md-1f7a5a?style=for-the-badge)](https://hft.md)\n[![Claude Code tools](https://img.shields.io/badge/Claude_Code_tools-quants.md-2b4c7e?style=for-the-badge)](https://quants.md)\n\n**[🔑 Providers](providers/README.md)** &nbsp;·&nbsp;\n**[🧠 Models](models/README.md)** &nbsp;·&nbsp;\n**[🤖 Claude Code](guides/claude-code-with-free-models.md)** &nbsp;·&nbsp;\n**[🚀 Quickstart](guides/quickstart.md)** &nbsp;·&nbsp;\n**[🔁 Failover](guides/failover-and-rate-limits.md)** &nbsp;·&nbsp;\n**[💻 Local](local/README.md)** &nbsp;·&nbsp;\n**[🪦 Graveyard](changelog/graveyard.md)**\n\n<sub>⭐ If this saves you money, star the repo so others can find it, and follow <a href=\"https://x.com/RitOnchain\">@RitOnchain</a> for new free AI APIs almost every day.</sub><br/><br/><a href=\"https://oneclickaeo.ai\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/sponsors/oneclickaeo-supported-dark.png\"><img alt=\"Supported by OneClick AEO\" src=\"assets/sponsors/oneclickaeo-supported-light.png\" width=\"100%\"></picture></a>\n\n</div>\n\n---\n\n## ⚡ What is this?\n\nThe most complete, **hand-verified** list of AI APIs you can use **for free**, plus everything you need to actually use them: base URLs, model IDs, real limits, copy-paste code, and setups for **Claude Code**, Cursor, Codex and every major framework.\n\n- 🔑 **89 provide",
       "dataSource": "github_api_live"
     },
     {
-      "id": "hn-50807506-gaussian-splat-of-a-blue-morpho",
+      "id": "hn-50838363-i-built-a-retro-game-console-for",
       "kind": "show-hn-tool",
-      "title": "Gaussian Splat of a Blue Morpho Didius",
-      "sourceUrl": "https://superspl.at/scene/5a0f9818",
-      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50807506",
-      "description": "Setup: https://x.com/DanyBittel/status/2097631968401777102 Morpho Achilles: https://superspl.at/scene/f51d32be Morpho Rhetenor: Helena: https://superspl.at/scene/e9214ff8 Morpho Telemachus: https://superspl.at/scene/f01c6926 Morpho Peleides: https://superspl.at/scene/baaae044",
+      "title": "I built a retro game console for my kids",
+      "sourceUrl": "https://simedw.com/2026/12/10/skiva-retro-console/",
+      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50838363",
+      "description": "Hi, built a retro game console where my kids can place NFC tokens onto the console to \"login\" and pick games. My first time 3D printing, a very cool experience.",
       "language": "Web / Tool",
       "license": "Web / Proprietary or OSS",
       "topics": [
         "show-hn"
       ],
-      "createdAt": "2026-12-08T12:47:49Z",
+      "createdAt": "2026-12-10T14:04:33Z",
       "verifiedStats": {
-        "primaryValue": 196,
+        "primaryValue": 285,
         "primaryUnit": "points",
-        "secondaryValue": 33,
+        "secondaryValue": 66,
         "secondaryUnit": "comments",
-        "label": "▲ 196 pts · 33 comments"
+        "label": "▲ 285 pts · 66 comments"
       },
       "extraMetrics": {
-        "points": 196,
-        "comments": 33,
-        "author": "danybittel",
-        "hnObjectId": "50807506"
+        "points": 285,
+        "comments": 66,
+        "author": "simedw",
+        "hnObjectId": "50838363"
       },
       "topLevelEntries": [],
       "repoSignals": {
@@ -912,7 +947,46 @@
         "entryCount": 0,
         "isLikelyDocsOrListOnly": false
       },
-      "readmeExcerpt": "Setup: https://x.com/DanyBittel/status/2097631968401777102 Morpho Achilles: https://superspl.at/scene/f51d32be Morpho Rhetenor: Helena: https://superspl.at/scene/e9214ff8 Morpho Telemachus: https://superspl.at/scene/f01c6926 Morpho Peleides: https://superspl.at/scene/baaae044",
+      "readmeExcerpt": "Hi, built a retro game console where my kids can place NFC tokens onto the console to \"login\" and pick games. My first time 3D printing, a very cool experience.",
+      "dataSource": "hn_algolia_live"
+    },
+    {
+      "id": "hn-50848651-underlay-arch-linux-full-screen",
+      "kind": "show-hn-tool",
+      "title": "Underlay, Arch Linux full screen on a Mac without dual booting",
+      "sourceUrl": "https://seg6.space/underlay/",
+      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50848651",
+      "description": "Show HN: Underlay, Arch Linux full screen on a Mac without dual booting",
+      "language": "Web / Tool",
+      "license": "Web / Proprietary or OSS",
+      "topics": [
+        "show-hn"
+      ],
+      "createdAt": "2026-12-11T04:39:47Z",
+      "verifiedStats": {
+        "primaryValue": 103,
+        "primaryUnit": "points",
+        "secondaryValue": 54,
+        "secondaryUnit": "comments",
+        "label": "▲ 103 pts · 54 comments"
+      },
+      "extraMetrics": {
+        "points": 103,
+        "comments": 54,
+        "author": "seg6",
+        "hnObjectId": "50848651"
+      },
+      "topLevelEntries": [],
+      "repoSignals": {
+        "hasTests": false,
+        "hasPackageManifest": [],
+        "hasSrcDir": false,
+        "hasCiWorkflows": false,
+        "hasDockerfile": false,
+        "entryCount": 0,
+        "isLikelyDocsOrListOnly": false
+      },
+      "readmeExcerpt": "",
       "dataSource": "hn_algolia_live"
     },
     {
@@ -929,15 +1003,15 @@
       ],
       "createdAt": "2026-12-10T16:47:56Z",
       "verifiedStats": {
-        "primaryValue": 77,
+        "primaryValue": 81,
         "primaryUnit": "points",
-        "secondaryValue": 41,
+        "secondaryValue": 46,
         "secondaryUnit": "comments",
-        "label": "▲ 77 pts · 41 comments"
+        "label": "▲ 81 pts · 46 comments"
       },
       "extraMetrics": {
-        "points": 77,
-        "comments": 41,
+        "points": 81,
+        "comments": 46,
         "author": "atarus",
         "hnObjectId": "50840628"
       },
@@ -955,30 +1029,30 @@
       "dataSource": "hn_algolia_live"
     },
     {
-      "id": "hn-50848651-underlay-arch-linux-full-screen",
+      "id": "hn-50861666-ai-era-an-open-timeline-of-arti",
       "kind": "show-hn-tool",
-      "title": "Underlay, Arch Linux full screen on a Mac without dual booting",
-      "sourceUrl": "https://seg6.space/underlay/",
-      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50848651",
-      "description": "Show HN: Underlay, Arch Linux full screen on a Mac without dual booting",
+      "title": "AI Era: an open timeline of artificial intelligence since 1700",
+      "sourceUrl": "https://eraofai.org/",
+      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50861666",
+      "description": "Show HN: AI Era: an open timeline of artificial intelligence since 1700",
       "language": "Web / Tool",
       "license": "Web / Proprietary or OSS",
       "topics": [
         "show-hn"
       ],
-      "createdAt": "2026-12-11T04:39:47Z",
+      "createdAt": "2026-12-12T01:34:36Z",
       "verifiedStats": {
-        "primaryValue": 75,
+        "primaryValue": 70,
         "primaryUnit": "points",
-        "secondaryValue": 38,
+        "secondaryValue": 23,
         "secondaryUnit": "comments",
-        "label": "▲ 75 pts · 38 comments"
+        "label": "▲ 70 pts · 23 comments"
       },
       "extraMetrics": {
-        "points": 75,
-        "comments": 38,
-        "author": "seg6",
-        "hnObjectId": "50848651"
+        "points": 70,
+        "comments": 23,
+        "author": "baursha",
+        "hnObjectId": "50861666"
       },
       "topLevelEntries": [],
       "repoSignals": {
@@ -1007,14 +1081,14 @@
       ],
       "createdAt": "2026-12-10T05:26:16Z",
       "verifiedStats": {
-        "primaryValue": 66,
+        "primaryValue": 68,
         "primaryUnit": "points",
         "secondaryValue": 19,
         "secondaryUnit": "comments",
-        "label": "▲ 66 pts · 19 comments"
+        "label": "▲ 68 pts · 19 comments"
       },
       "extraMetrics": {
-        "points": 66,
+        "points": 68,
         "comments": 19,
         "author": "aaronw122",
         "hnObjectId": "50833907"
@@ -1033,63 +1107,81 @@
       "dataSource": "hn_algolia_live"
     },
     {
-      "id": "hn-50807502-minimail-a-gmail-client-for-mu",
+      "id": "hn-50839235-danish-public-transport-isochron",
       "kind": "show-hn-tool",
-      "title": "Minimail – A Gmail client for multiple accounts and AI agents",
-      "sourceUrl": "https://github.com/riseandignite/minimail",
-      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50807502",
-      "description": "I have multiple Gmail accounts and got tired of Spark upselling me AI features. So I decided to build my own email client. It runs locally, uses my Claude Code subscription and connects to Claude/Codex when I need them. It's free and open source. How I use it: 1. All my Gmail acc",
-      "language": "Open-Source",
-      "license": "See GitHub",
+      "title": "Danish public transport isochrones computed in the browser",
+      "sourceUrl": "https://www.isochrone.dk/",
+      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50839235",
+      "description": "After the Swiss version, thought it would be relevant to port for other countries, starting with the danish version. It's powered by an open-source in-browser transit routing lib that I wrote a few years ago. Essentially ships a compact representation of a day worth of timetable ",
+      "language": "Web / Tool",
+      "license": "Web / Proprietary or OSS",
       "topics": [
         "show-hn"
       ],
-      "createdAt": "2026-12-08T12:47:36Z",
+      "createdAt": "2026-12-10T15:10:29Z",
       "verifiedStats": {
-        "primaryValue": 54,
+        "primaryValue": 60,
         "primaryUnit": "points",
-        "secondaryValue": 35,
+        "secondaryValue": 9,
         "secondaryUnit": "comments",
-        "label": "▲ 54 pts · 35 comments"
+        "label": "▲ 60 pts · 9 comments"
       },
       "extraMetrics": {
-        "points": 54,
-        "comments": 35,
-        "author": "nick_wolf",
-        "hnObjectId": "50807502"
+        "points": 60,
+        "comments": 9,
+        "author": "aubryio",
+        "hnObjectId": "50839235"
       },
-      "topLevelEntries": [
-        ".claude/",
-        ".gitignore",
-        "AGENTS.md",
-        "CLAUDE.md",
-        "LICENSE",
-        "README.md",
-        "SECURITY.md",
-        "bun.lock",
-        "desktop/",
-        "docs/",
-        "electrobun.config.ts",
-        "index.html",
-        "package.json",
-        "server/",
-        "shared/",
-        "src/",
-        "tests/",
-        "tsconfig.json"
-      ],
+      "topLevelEntries": [],
       "repoSignals": {
-        "hasTests": true,
-        "hasPackageManifest": [
-          "package.json"
-        ],
-        "hasSrcDir": true,
+        "hasTests": false,
+        "hasPackageManifest": [],
+        "hasSrcDir": false,
         "hasCiWorkflows": false,
         "hasDockerfile": false,
-        "entryCount": 18,
+        "entryCount": 0,
         "isLikelyDocsOrListOnly": false
       },
-      "readmeExcerpt": "# minimail\n\na minimal mail client for several gmail accounts, and a foundation for the one\nyou actually want.\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/screenshot-dark.png\">\n  <img alt=\"minimail's inbox: one list across three gmail accounts, with unread mail in bold and tags like newsletter, notification and promotion\" src=\"docs/screenshot-light.png\">\n</picture>\n\n## what it does\n\n- one keyboard-driven inbox for all your gmail accounts. `⌘ k` finds any\n  command by name, `x` selects threads to archive or snooze together, and `z`\n  undoes the last change, then the one before.\n- reply to everyone on a thread, forward with attachments, drafts that save\n  to gmail as you type, and ten seconds to undo a send.\n- snooze a thread, or have one you sent come back if nobody replies. it\n  returns while minimail is running, or the next time it starts.\n- summaries, reply drafts, tags and grammar fixes from claude, with no api key.\n- the mac app counts unread conversations in the dock and notifies you of new\n  ones, not of newsletters or receipts. this needs tagging on.\n- claude code, codex and other agents can search and read your mail, send it,\n  or leave drafts for you to check and send.\n- mail opens as plain text, and senders can't see that you opened it.\n- unsubscribe from a newsletter in one click, or open subscriptions (`⌘ k`)\n  to see every sender from the last six months and leave the ones you pick\n  at once. it remembers who you left, and flags anyone still writing after.\n- runs on your mac. no minimail server, account or analytics.\n\n## try it\n\n```bash\nbun install\n```\n\n```bash\nbun run demo\n```\n\nopen http://localhost:8787. invented mail, nothing connected.\n\n## use it\n\ntwo ways to run it on your mail. both need [bun](https://bun.sh), share\n`~/.minimail`, and should not run at the same time.\n\n**mac app.** its own window, keeps running when you close it, can start at\nlogin.\n\n```bash\nbun run app\n```\n\nbuilds `Minimail.app` into `/Applications` and opens it. run it again after\npulling changes. the first build adds `~/.hutch/bin` to your `PATH` in\n`~/.zshrc`. settings › mac app can open it in your browser instead of the\nwindow.\n\n**browser.** no build, nothing installed. runs while the terminal does.\n\n```bash\nbun start\n```\n\nopen the link it prints. the link works once; after that,\nhttp://127.0.0.1:8787 opens it until the server stops.\n\neither way, settings walks you through connecting gmail. minimail asks google\nfor one permission, `gmail.modify`.\n\nevery 10 minutes that it talked to gmail, it adds a line to\n`~/.minimail/gmail-calls.log`: how many calls, of which kinds, and about how\nmany quota units. it keeps the last 1000 lines.\n\n## claude and agents\n\n- summaries, reply drafts (`⌘ j`), grammar fixes (`⌘ ;`) and tags run through\n  `claude -p` on your mac, so there is no api key. run `claude` once to sign in.\n  a grammar fix sends only what you wrote, not the thread or a forwarded\n  message, and undo fix puts your text back.\n- settin",
+      "readmeExcerpt": "After the Swiss version, thought it would be relevant to port for other countries, starting with the danish version. It's powered by an open-source in-browser transit routing lib that I wrote a few years ago. Essentially ships a compact representation of a day worth of timetable data and runs the Raptor algorithm locally, which enables more interesting viz that if you had to ping a server every time.",
+      "dataSource": "hn_algolia_live"
+    },
+    {
+      "id": "hn-50854266-github-unwrapped-any-github-pr",
+      "kind": "show-hn-tool",
+      "title": "GitHub Unwrapped – any GitHub profile as an animated story, no login",
+      "sourceUrl": "https://github-unwrapped.netlify.app",
+      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50854266",
+      "description": "Show HN: GitHub Unwrapped – any GitHub profile as an animated story, no login",
+      "language": "Web / Tool",
+      "license": "Web / Proprietary or OSS",
+      "topics": [
+        "show-hn"
+      ],
+      "createdAt": "2026-12-11T15:19:34Z",
+      "verifiedStats": {
+        "primaryValue": 57,
+        "primaryUnit": "points",
+        "secondaryValue": 34,
+        "secondaryUnit": "comments",
+        "label": "▲ 57 pts · 34 comments"
+      },
+      "extraMetrics": {
+        "points": 57,
+        "comments": 34,
+        "author": "nikhils4",
+        "hnObjectId": "50854266"
+      },
+      "topLevelEntries": [],
+      "repoSignals": {
+        "hasTests": false,
+        "hasPackageManifest": [],
+        "hasSrcDir": false,
+        "hasCiWorkflows": false,
+        "hasDockerfile": false,
+        "entryCount": 0,
+        "isLikelyDocsOrListOnly": false
+      },
+      "readmeExcerpt": "",
       "dataSource": "hn_algolia_live"
     },
     {
@@ -1106,15 +1198,15 @@
       ],
       "createdAt": "2026-12-10T13:10:02Z",
       "verifiedStats": {
-        "primaryValue": 47,
+        "primaryValue": 56,
         "primaryUnit": "points",
-        "secondaryValue": 16,
+        "secondaryValue": 18,
         "secondaryUnit": "comments",
-        "label": "▲ 47 pts · 16 comments"
+        "label": "▲ 56 pts · 18 comments"
       },
       "extraMetrics": {
-        "points": 47,
-        "comments": 16,
+        "points": 56,
+        "comments": 18,
         "author": "kontsedal",
         "hnObjectId": "50837739"
       },
@@ -1129,84 +1221,6 @@
         "isLikelyDocsOrListOnly": false
       },
       "readmeExcerpt": "",
-      "dataSource": "hn_algolia_live"
-    },
-    {
-      "id": "hn-50829555-nearauth-your-phone-being-next",
-      "kind": "show-hn-tool",
-      "title": "NearAuth – Your phone being next to your laptop is the second factor",
-      "sourceUrl": "https://nearauth.ai/continuous-authentication",
-      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50829555",
-      "description": "Show HN: NearAuth – Your phone being next to your laptop is the second factor",
-      "language": "Web / Tool",
-      "license": "Web / Proprietary or OSS",
-      "topics": [
-        "show-hn"
-      ],
-      "createdAt": "2026-12-09T21:57:34Z",
-      "verifiedStats": {
-        "primaryValue": 40,
-        "primaryUnit": "points",
-        "secondaryValue": 51,
-        "secondaryUnit": "comments",
-        "label": "▲ 40 pts · 51 comments"
-      },
-      "extraMetrics": {
-        "points": 40,
-        "comments": 51,
-        "author": "blue2factor",
-        "hnObjectId": "50829555"
-      },
-      "topLevelEntries": [],
-      "repoSignals": {
-        "hasTests": false,
-        "hasPackageManifest": [],
-        "hasSrcDir": false,
-        "hasCiWorkflows": false,
-        "hasDockerfile": false,
-        "entryCount": 0,
-        "isLikelyDocsOrListOnly": false
-      },
-      "readmeExcerpt": "",
-      "dataSource": "hn_algolia_live"
-    },
-    {
-      "id": "hn-50831784-canaryfile-post-quantum-e2ee-fi",
-      "kind": "show-hn-tool",
-      "title": "Canaryfile. Post-quantum E2EE file sending",
-      "sourceUrl": "https://canaryfile.com",
-      "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50831784",
-      "description": "For the curious and the paranoid. Encrypted on your device with AES-256-GCM. Hybrid ML-KEM + X25519 protects the file key.",
-      "language": "Web / Tool",
-      "license": "Web / Proprietary or OSS",
-      "topics": [
-        "show-hn"
-      ],
-      "createdAt": "2026-12-10T00:56:54Z",
-      "verifiedStats": {
-        "primaryValue": 34,
-        "primaryUnit": "points",
-        "secondaryValue": 13,
-        "secondaryUnit": "comments",
-        "label": "▲ 34 pts · 13 comments"
-      },
-      "extraMetrics": {
-        "points": 34,
-        "comments": 13,
-        "author": "flood1980",
-        "hnObjectId": "50831784"
-      },
-      "topLevelEntries": [],
-      "repoSignals": {
-        "hasTests": false,
-        "hasPackageManifest": [],
-        "hasSrcDir": false,
-        "hasCiWorkflows": false,
-        "hasDockerfile": false,
-        "entryCount": 0,
-        "isLikelyDocsOrListOnly": false
-      },
-      "readmeExcerpt": "For the curious and the paranoid. Encrypted on your device with AES-256-GCM. Hybrid ML-KEM + X25519 protects the file key.",
       "dataSource": "hn_algolia_live"
     }
   ]
