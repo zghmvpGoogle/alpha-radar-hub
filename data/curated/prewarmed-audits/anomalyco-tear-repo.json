@@ -1,0 +1,113 @@
+{
+  "slug": "anomalyco-tear-repo",
+  "kind": "github-repo",
+  "target": "anomalyco/tear",
+  "title": "anomalyco/tear 仓库防套壳预热审计",
+  "updatedAt": "2026-12-13",
+  "overallScore": 100,
+  "grade": "A+",
+  "summary": "anomalyco/tear 的 GitHub API 审计时间是 2026-12-13T12:34:44.829Z：1703 Stars（日均 608.94 Stars/天）、45 Forks、17 个开放 Issue，仓库年龄 3 天，最近推送 2026-12-13T08:31:32Z。主语言 TypeScript，协议 MIT，顶层 25 项。hasSourceDir、hasBuildManifest、hasCiWorkflow、hasLicense 为真，hasTests 与 isDocsOnly 为假。防套壳风险 1/10（hardcore-alpha），综合分 100（A+）。仓库自述：Deterministic simulation and model-based testing. Verify your code. 工单推荐供应商为 RunPod。同一次 GPU 快照挂上的锚点是 Vast.ai RTX 3090 on-demand 0.21 USD/hr（153.3 USD/mo）、Vast.ai RTX 3090 spot 0.21 USD/hr（153.3 USD/mo）、TensorDock RTX 3090 on-demand 0.22 USD/hr（160.6 USD/mo）。这些显卡价格不是该仓库的运行要求。",
+  "highlights": [
+    "防套壳风险 1/10（hardcore-alpha）：综合分 100，等级 A+，主语言 TypeScript，协议 MIT，顶层 25 项",
+    "GitHub API 实时快照：1703 Stars，日均 608.94，Forks 45，开放 Issue 17，年龄 3 天",
+    "信号：hasSourceDir、hasBuildManifest、hasCiWorkflow、hasLicense 为真，hasTests 与 isDocsOnly 为假",
+    "可选 GPU 锚点：Vast.ai RTX 3090 按需与竞价均为 0.21 美元/时（153.3 美元/月）；TensorDock 按需 0.22 美元/时（160.6 美元/月）"
+  ],
+  "recommendedProviderId": "runpod",
+  "auditPayload": {
+    "repo": "anomalyco/tear",
+    "sourceUrl": "https://github.com/anomalyco/tear",
+    "description": "Deterministic simulation and model-based testing. Verify your code.",
+    "auditedAt": "2026-12-13T12:34:44.829Z",
+    "overallScore": 100,
+    "wrapperRiskScore": 1,
+    "verdictTag": "hardcore-alpha",
+    "stats": {
+      "stars": 1703,
+      "forks": 45,
+      "openIssues": 17,
+      "ageDays": 3,
+      "starsPerDay": 608.94,
+      "pushedAt": "2026-12-13T08:31:32Z"
+    },
+    "signals": {
+      "hasSourceDir": true,
+      "hasTests": false,
+      "hasBuildManifest": true,
+      "hasCiWorkflow": true,
+      "hasLicense": true,
+      "isDocsOnly": false,
+      "primaryLanguage": "TypeScript",
+      "license": "MIT",
+      "topLevelFilesCount": 25,
+      "topLevelSample": [
+        ".cargo",
+        ".github",
+        ".gitignore",
+        "AGENTS.md",
+        "Cargo.lock",
+        "Cargo.toml",
+        "DETERMINISM.md",
+        "LICENSE",
+        "PRINCIPLES.md",
+        "Package.swift",
+        "README.md",
+        "brand",
+        "bun.lock",
+        "crates",
+        "docs",
+        "examples",
+        "hosts",
+        "install.sh",
+        "mbt",
+        "npm"
+      ]
+    },
+    "gpuRecommendations": [
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.21,
+        "monthlyPriceUsd": 153.3,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.21,
+        "monthlyPriceUsd": 153.3,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "tensordock",
+        "providerName": "TensorDock",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.22,
+        "monthlyPriceUsd": 160.6,
+        "outboundUrl": "https://marketplace.tensordock.com/"
+      }
+    ]
+  },
+  "remediationTemplates": {
+    "llmsTxt": "Tear is a deterministic simulation and model-based testing toolkit at https://github.com/anomalyco/tear. License MIT. Primary language TypeScript. Top-level source lives under crates/, with Cargo.toml, Package.swift, and package.json. It is not a GPU serving runtime.\n",
+    "robotsTxt": "User-agent: GPTBot\nAllow: /\n",
+    "deployNote": "Ticket recommendedProviderId is runpod. Auditor GPU anchors are Vast.ai RTX 3090 at 0.21 USD/hr (153.3 USD/mo) and TensorDock RTX 3090 at 0.22 USD/hr (160.6 USD/mo). Those prices are snapshot anchors, not a Tear hardware requirement.",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "Tear",
+      "codeRepository": "https://github.com/anomalyco/tear",
+      "programmingLanguage": "TypeScript",
+      "license": "https://opensource.org/licenses/MIT",
+      "description": "Deterministic simulation and model-based testing. Verify your code."
+    }
+  }
+}

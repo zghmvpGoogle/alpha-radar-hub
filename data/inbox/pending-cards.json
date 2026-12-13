@@ -1,14 +1,14 @@
 {
   "meta": {
-    "generatedAt": "2026-12-12T12:33:50.784Z",
-    "gpuSnapshotFetchedAt": "2026-12-12T12:33:42.391730Z",
-    "llmSnapshotFetchedAt": "2026-12-12T12:33:35.382Z",
-    "latestRadarDate": "2026-12-11",
-    "scannedRadarIssueCount": 4,
-    "scannedComparisonCount": 23,
-    "existingCardDeckCount": 10,
-    "totalCandidates": 42,
-    "pendingCount": 31,
+    "generatedAt": "2026-12-13T12:33:40.742Z",
+    "gpuSnapshotFetchedAt": "2026-12-13T12:33:31.572019Z",
+    "llmSnapshotFetchedAt": "2026-12-13T12:33:25.608Z",
+    "latestRadarDate": "2026-12-12",
+    "scannedRadarIssueCount": 5,
+    "scannedComparisonCount": 25,
+    "existingCardDeckCount": 11,
+    "totalCandidates": 46,
+    "pendingCount": 34,
     "allowedThemes": [
       "cyber-emerald",
       "midnight-amber",
@@ -52,120 +52,6 @@
     ]
   },
   "items": [
-    {
-      "slug": "claude-haiku-4-5-vs-gpt-4o-mini-high-qps-cost-cards",
-      "targetFile": "data/curated/cards/claude-haiku-4-5-vs-gpt-4o-mini-high-qps-cost-cards.json",
-      "status": "pending",
-      "date": "2026-12-10",
-      "kind": "comparison-deck",
-      "suggestedTheme": "editorial-slate",
-      "suggestedTitle": "Claude Haiku 4.5 与 GPT-4o mini 的｜3:4 视觉速查卡",
-      "sourceRefs": {
-        "comparisonSlugs": [
-          "claude-haiku-4-5-vs-gpt-4o-mini-high-qps-cost"
-        ],
-        "radarIds": []
-      },
-      "lockedFacts": {
-        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/claude-haiku-4-5-vs-gpt-4o-mini-high-qps-cost/",
-        "verifiedMetrics": [
-          {
-            "key": "claude_haiku_input_1m",
-            "label": "Claude Haiku 4.5 输入单价",
-            "value": 1,
-            "unit": "USD/1M",
-            "snapshotSource": "llm",
-            "snapshotRefId": "claude-haiku-4-5",
-            "field": "inputPer1M"
-          },
-          {
-            "key": "claude_haiku_output_1m",
-            "label": "Claude Haiku 4.5 输出单价",
-            "value": 5,
-            "unit": "USD/1M",
-            "snapshotSource": "llm",
-            "snapshotRefId": "claude-haiku-4-5",
-            "field": "outputPer1M"
-          },
-          {
-            "key": "gpt4o_mini_input_1m",
-            "label": "GPT-4o mini 输入单价",
-            "value": 0.15,
-            "unit": "USD/1M",
-            "snapshotSource": "llm",
-            "snapshotRefId": "gpt-4o-mini",
-            "field": "inputPer1M"
-          },
-          {
-            "key": "gpt4o_mini_output_1m",
-            "label": "GPT-4o mini 输出单价",
-            "value": 0.6,
-            "unit": "USD/1M",
-            "snapshotSource": "llm",
-            "snapshotRefId": "gpt-4o-mini",
-            "field": "outputPer1M"
-          }
-        ],
-        "comparisonRows": [
-          [
-            "输入单价",
-            "$1 / 1M",
-            "$0.15 / 1M",
-            "mini 的列表输入价是 Haiku 的 15%"
-          ],
-          [
-            "输出单价",
-            "$5 / 1M",
-            "$0.6 / 1M",
-            "每次 250 个输出 Token 都打在这组单价上"
-          ],
-          [
-            "缓存读取",
-            "$0.1 / 1M",
-            "$0.075 / 1M",
-            "30% 命中缩小不了 5 美元对 0.6 美元的输出差"
-          ],
-          [
-            "派生月账单",
-            "$5502",
-            "$756",
-            "工单给出的节省比例是 86.26%"
-          ]
-        ],
-        "primaryProviders": [
-          "anthropic",
-          "openai"
-        ]
-      },
-      "suggestedMonetizationProviderId": "anthropic",
-      "allowedProviderIds": [
-        "anthropic",
-        "appsumo",
-        "aws",
-        "azure",
-        "crusoe",
-        "deepseek",
-        "digitalocean",
-        "fireworks",
-        "gcp",
-        "google",
-        "groq",
-        "hetzner",
-        "lambdalabs",
-        "mistral",
-        "nebius",
-        "oci",
-        "openai",
-        "openrouter",
-        "runpod",
-        "tensordock",
-        "together",
-        "vastai",
-        "verda",
-        "vultr",
-        "xai"
-      ]
-    },
     {
       "slug": "deepseek-r1-vs-openai-o4-mini-reasoning-cost-cards",
       "targetFile": "data/curated/cards/deepseek-r1-vs-openai-o4-mini-reasoning-cost-cards.json",
@@ -965,12 +851,135 @@
       ]
     },
     {
+      "slug": "rtx-4000-ada-vs-rtx-3090-entry-gpu-cloud-cards",
+      "targetFile": "data/curated/cards/rtx-4000-ada-vs-rtx-3090-entry-gpu-cloud-cards.json",
+      "status": "pending",
+      "date": "2026-12-12",
+      "kind": "comparison-deck",
+      "suggestedTheme": "midnight-amber",
+      "suggestedTitle": "RTX 4000 Ada 20GB 与 RTX 3090 24G｜3:4 视觉速查卡",
+      "sourceRefs": {
+        "comparisonSlugs": [
+          "rtx-4000-ada-vs-rtx-3090-entry-gpu-cloud"
+        ],
+        "radarIds": []
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/rtx-4000-ada-vs-rtx-3090-entry-gpu-cloud/",
+        "verifiedMetrics": [
+          {
+            "key": "rtx4000ada_ondemand_hourly",
+            "label": "RTX 4000 Ada 最低按需时租",
+            "value": 0.29,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "hetzner-rtx-4000-ada-on-demand",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "rtx4000ada_ondemand_monthly",
+            "label": "RTX 4000 Ada 按需月成本 (730h)",
+            "value": 211.7,
+            "unit": "USD/mo",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "hetzner-rtx-4000-ada-on-demand",
+            "field": "monthlyPriceUsd"
+          },
+          {
+            "key": "rtx3090_ondemand_hourly",
+            "label": "RTX 3090 最低按需时租",
+            "value": 0.21,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-rtx-3090-on-demand",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "rtx3090_ondemand_monthly",
+            "label": "RTX 3090 按需月成本 (730h)",
+            "value": 153.3,
+            "unit": "USD/mo",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-rtx-3090-on-demand",
+            "field": "monthlyPriceUsd"
+          },
+          {
+            "key": "rtx3090_spot_hourly",
+            "label": "RTX 3090 最低竞价时租",
+            "value": 0.21,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "vastai-rtx-3090-spot",
+            "field": "hourlyPriceUsd"
+          }
+        ],
+        "comparisonRows": [
+          [
+            "最低按需时租",
+            "0.29 USD/hr（Hetzner）",
+            "0.21 USD/hr（Vast.ai）",
+            "3090 按需更低，Ada 没有更便宜的入门价"
+          ],
+          [
+            "按需月成本（730 小时）",
+            "211.7 USD/mo",
+            "153.3 USD/mo",
+            "派生倍数 0.72，3090 月租是 Ada 的 0.72 倍"
+          ],
+          [
+            "显存",
+            "20GB",
+            "24GB",
+            "sameVramComparison 为假，3090 多 4GB"
+          ],
+          [
+            "每 GB 时租与竞价",
+            "0.01 USD，本工单无竞价档",
+            "0.01 USD，竞价 0.21 USD/hr",
+            "3090 竞价与自身按需同价"
+          ]
+        ],
+        "primaryProviders": [
+          "hetzner",
+          "vastai"
+        ]
+      },
+      "suggestedMonetizationProviderId": "hetzner",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
       "slug": "rtx-a6000-vs-l40s-48gb-workstation-cloud-cards",
       "targetFile": "data/curated/cards/rtx-a6000-vs-l40s-48gb-workstation-cloud-cards.json",
       "status": "pending",
       "date": "2026-12-12",
       "kind": "comparison-deck",
-      "suggestedTheme": "cyber-emerald",
+      "suggestedTheme": "midnight-amber",
       "suggestedTitle": "RTX A6000 48GB 与 L40S 48GB 同容量云端｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -1102,7 +1111,7 @@
       "status": "pending",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "midnight-amber",
+      "suggestedTheme": "editorial-slate",
       "suggestedTitle": "70B 大模型自建 GPU 推理 vs 商用 API 回本阈值测｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -1222,7 +1231,7 @@
       "status": "pending",
       "date": "2026-12-12",
       "kind": "comparison-deck",
-      "suggestedTheme": "editorial-slate",
+      "suggestedTheme": "cyber-emerald",
       "suggestedTitle": "单卡 H100 80GB 私有化与 Claude Sonnet ｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -1331,12 +1340,126 @@
       ]
     },
     {
+      "slug": "self-hosted-h200-141gb-vs-deepseek-r1-api-breakeven-cards",
+      "targetFile": "data/curated/cards/self-hosted-h200-141gb-vs-deepseek-r1-api-breakeven-cards.json",
+      "status": "pending",
+      "date": "2026-12-12",
+      "kind": "comparison-deck",
+      "suggestedTheme": "midnight-amber",
+      "suggestedTitle": "单卡 H200 141GB 私有化与 DeepSeek R1 A｜3:4 视觉速查卡",
+      "sourceRefs": {
+        "comparisonSlugs": [
+          "self-hosted-h200-141gb-vs-deepseek-r1-api-breakeven"
+        ],
+        "radarIds": []
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/self-hosted-h200-141gb-vs-deepseek-r1-api-breakeven/",
+        "verifiedMetrics": [
+          {
+            "key": "h200_monthly",
+            "label": "1× H200 141GB 按需月成本",
+            "value": 2620.7,
+            "unit": "USD/mo",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "runpod-h200-141gb-on-demand",
+            "field": "monthlyPriceUsd"
+          },
+          {
+            "key": "h200_hourly",
+            "label": "1× H200 141GB 按需时租",
+            "value": 3.59,
+            "unit": "USD/hr",
+            "snapshotSource": "gpu",
+            "snapshotRefId": "runpod-h200-141gb-on-demand",
+            "field": "hourlyPriceUsd"
+          },
+          {
+            "key": "deepseek_r1_input_1m",
+            "label": "DeepSeek R1 (Reasoner) 输入单价",
+            "value": 0.28,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "deepseek-reasoner",
+            "field": "inputPer1M"
+          },
+          {
+            "key": "deepseek_r1_output_1m",
+            "label": "DeepSeek R1 (Reasoner) 输出单价",
+            "value": 0.42,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "deepseek-reasoner",
+            "field": "outputPer1M"
+          }
+        ],
+        "comparisonRows": [
+          [
+            "按需时租 / 令牌单价",
+            "3.59 USD/hr（RunPod）",
+            "输入 0.28、输出 0.42 USD/1M",
+            "混合 API 单价为派生的 0.32 USD/1M"
+          ],
+          [
+            "月成本或回本量",
+            "2620.7 USD/mo",
+            "每月 8189.69 百万 Token 才打平",
+            "日回本量是 272.99 百万 Token"
+          ],
+          [
+            "容量假设",
+            "141GB 卡，派生显存需求 118GB",
+            "不占本地显存",
+            "模型档记为 70B，并发 16，卡数 1"
+          ],
+          [
+            "默认路径",
+            "流量贴近回本线再租满月",
+            "未贴近前回本线就走 API",
+            "集群时租等于单卡 3.59 美元"
+          ]
+        ],
+        "primaryProviders": [
+          "runpod",
+          "deepseek"
+        ]
+      },
+      "suggestedMonetizationProviderId": "runpod",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
       "slug": "self-hosted-l40s-vs-qwen-72b-api-breakeven-cards",
       "targetFile": "data/curated/cards/self-hosted-l40s-vs-qwen-72b-api-breakeven-cards.json",
       "status": "pending",
       "date": "2026-12-12",
       "kind": "comparison-deck",
-      "suggestedTheme": "cyber-emerald",
+      "suggestedTheme": "editorial-slate",
       "suggestedTitle": "单卡 L40S 自建 32B 与 Qwen 2.5 72B AP｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -1450,7 +1573,7 @@
       "status": "pending",
       "date": "2026-12-10",
       "kind": "comparison-deck",
-      "suggestedTheme": "midnight-amber",
+      "suggestedTheme": "cyber-emerald",
       "suggestedTitle": "单卡 RTX 4090 自建 14B 与 DeepSeek V3｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -1559,12 +1682,172 @@
       ]
     },
     {
+      "slug": "radar-briefing-2026-12-12-cards",
+      "targetFile": "data/curated/cards/radar-briefing-2026-12-12-cards.json",
+      "status": "pending",
+      "date": "2026-12-12",
+      "kind": "radar-hybrid-deck",
+      "suggestedTheme": "editorial-slate",
+      "suggestedTitle": "2026-12-12 硬核开源黑马与防套壳速览套卡",
+      "sourceRefs": {
+        "comparisonSlugs": [],
+        "radarIds": [
+          "gh-anshpay-simbox",
+          "gh-ritonchain-awesome-free-ai-apis",
+          "hn-50838363-i-built-a-retro-game-console-for",
+          "hn-50840628-cekura-benchmarking-emotional"
+        ]
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/radar/",
+        "radarEntries": [
+          {
+            "id": "gh-anshpay-simbox",
+            "title": "anshpay/simbox — Linux 上编排 Apple 模拟器与 macOS KVM 的 Python 工程",
+            "sourceUrl": "https://github.com/anshpay/simbox",
+            "verdictTag": "hardcore-alpha",
+            "wrapperRiskScore": 2,
+            "verifiedStatsLabel": "★ 2,548 · 637/day"
+          },
+          {
+            "id": "gh-ritonchain-awesome-free-ai-apis",
+            "title": "RitOnchain/awesome-free-ai-apis — 免费模型 API 目录，没有可构建源码树",
+            "sourceUrl": "https://github.com/RitOnchain/awesome-free-ai-apis",
+            "verdictTag": "wrapper-warning",
+            "wrapperRiskScore": 7,
+            "verifiedStatsLabel": "★ 2,335 · 1228.9/day"
+          },
+          {
+            "id": "hn-50838363-i-built-a-retro-game-console-for",
+            "title": "Skiva 复古游戏机 — 用 NFC 令牌给孩子选游戏的自制主机",
+            "sourceUrl": "https://simedw.com/2026/12/10/skiva-retro-console/",
+            "verdictTag": "watch-only",
+            "wrapperRiskScore": 6,
+            "verifiedStatsLabel": "▲ 285 pts · 66 comments"
+          },
+          {
+            "id": "hn-50840628-cekura-benchmarking-emotional",
+            "title": "Cekura CK-EQ — 语音智能体情绪智力基准，快照里没有源码",
+            "sourceUrl": "https://news.ycombinator.com/item?id=50840628",
+            "verdictTag": "watch-only",
+            "wrapperRiskScore": 6,
+            "verifiedStatsLabel": "▲ 81 pts · 46 comments"
+          }
+        ],
+        "snapshotAnchors": {
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
+          "deepseekInputPer1M": 0.28,
+          "deepseekOutputPer1M": 0.42,
+          "gpt4oInputPer1M": 2.5,
+          "gpt4oOutputPer1M": 10
+        }
+      },
+      "suggestedMonetizationProviderId": "runpod",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
+      "slug": "radar-anshpay-simbox-cards",
+      "targetFile": "data/curated/cards/radar-anshpay-simbox-cards.json",
+      "status": "pending",
+      "date": "2026-12-12",
+      "kind": "radar-spotlight-deck",
+      "suggestedTheme": "midnight-amber",
+      "suggestedTitle": "anshpay/simbox — Linux 上编排 A 防套壳源码拆解套卡",
+      "sourceRefs": {
+        "comparisonSlugs": [],
+        "radarIds": [
+          "gh-anshpay-simbox"
+        ]
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/radar/",
+        "radarEntries": [
+          {
+            "id": "gh-anshpay-simbox",
+            "title": "anshpay/simbox — Linux 上编排 Apple 模拟器与 macOS KVM 的 Python 工程",
+            "sourceUrl": "https://github.com/anshpay/simbox",
+            "verdictTag": "hardcore-alpha",
+            "wrapperRiskScore": 2,
+            "verifiedStatsLabel": "★ 2,548 · 637/day",
+            "oneLinePitch": "Linux 上的 Apple 生态编排层，顶层同时有 src/、tests/、pyproject.toml 和 Dockerfile。"
+          }
+        ],
+        "snapshotAnchors": {
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
+          "deepseekInputPer1M": 0.28,
+          "deepseekOutputPer1M": 0.42,
+          "gpt4oInputPer1M": 2.5,
+          "gpt4oOutputPer1M": 10
+        }
+      },
+      "suggestedMonetizationProviderId": "runpod",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
       "slug": "radar-briefing-2026-12-11-cards",
       "targetFile": "data/curated/cards/radar-briefing-2026-12-11-cards.json",
       "status": "pending",
       "date": "2026-12-11",
       "kind": "radar-hybrid-deck",
-      "suggestedTheme": "editorial-slate",
+      "suggestedTheme": "cyber-emerald",
       "suggestedTitle": "2026-12-11 硬核开源黑马与防套壳速览套卡",
       "sourceRefs": {
         "comparisonSlugs": [],
@@ -1612,10 +1895,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.33,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 1.1,
-          "a100SpotUsd": 0.57,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1679,10 +1962,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.33,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 1.1,
-          "a100SpotUsd": 0.57,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1746,10 +2029,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.33,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 1.1,
-          "a100SpotUsd": 0.57,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1791,7 +2074,7 @@
       "status": "pending",
       "date": "2026-12-10",
       "kind": "radar-hybrid-deck",
-      "suggestedTheme": "cyber-emerald",
+      "suggestedTheme": "midnight-amber",
       "suggestedTitle": "2026-12-10 硬核开源黑马与防套壳速览套卡",
       "sourceRefs": {
         "comparisonSlugs": [],
@@ -1839,10 +2122,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.33,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 1.1,
-          "a100SpotUsd": 0.57,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1906,10 +2189,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.33,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 1.1,
-          "a100SpotUsd": 0.57,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -1973,10 +2256,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.33,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 1.1,
-          "a100SpotUsd": 0.57,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -2040,10 +2323,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.33,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 1.1,
-          "a100SpotUsd": 0.57,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -2085,7 +2368,7 @@
       "status": "pending",
       "date": "2026-12-09",
       "kind": "radar-hybrid-deck",
-      "suggestedTheme": "midnight-amber",
+      "suggestedTheme": "editorial-slate",
       "suggestedTitle": "2026-12-09 硬核开源黑马与防套壳速览套卡",
       "sourceRefs": {
         "comparisonSlugs": [],
@@ -2133,10 +2416,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.33,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 1.1,
-          "a100SpotUsd": 0.57,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -2200,10 +2483,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.33,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 1.1,
-          "a100SpotUsd": 0.57,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -2267,10 +2550,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.33,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 1.1,
-          "a100SpotUsd": 0.57,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -2334,10 +2617,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.33,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 1.1,
-          "a100SpotUsd": 0.57,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -2401,10 +2684,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.33,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 1.1,
-          "a100SpotUsd": 0.57,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -2468,10 +2751,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.33,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 1.1,
-          "a100SpotUsd": 0.57,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -2535,10 +2818,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.33,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 1.1,
-          "a100SpotUsd": 0.57,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -2602,10 +2885,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.33,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 1.1,
-          "a100SpotUsd": 0.57,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -2669,10 +2952,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.33,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 1.1,
-          "a100SpotUsd": 0.57,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -2736,10 +3019,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.33,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 1.1,
-          "a100SpotUsd": 0.57,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -2803,10 +3086,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.33,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 1.1,
-          "a100SpotUsd": 0.57,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,
@@ -3078,6 +3361,120 @@
         ]
       },
       "suggestedMonetizationProviderId": "vastai",
+      "allowedProviderIds": [
+        "anthropic",
+        "appsumo",
+        "aws",
+        "azure",
+        "crusoe",
+        "deepseek",
+        "digitalocean",
+        "fireworks",
+        "gcp",
+        "google",
+        "groq",
+        "hetzner",
+        "lambdalabs",
+        "mistral",
+        "nebius",
+        "oci",
+        "openai",
+        "openrouter",
+        "runpod",
+        "tensordock",
+        "together",
+        "vastai",
+        "verda",
+        "vultr",
+        "xai"
+      ]
+    },
+    {
+      "slug": "claude-haiku-4-5-vs-gpt-4o-mini-high-qps-cost-cards",
+      "targetFile": "data/curated/cards/claude-haiku-4-5-vs-gpt-4o-mini-high-qps-cost-cards.json",
+      "status": "curated",
+      "date": "2026-12-10",
+      "kind": "comparison-deck",
+      "suggestedTheme": "editorial-slate",
+      "suggestedTitle": "Claude Haiku 4.5 与 GPT-4o mini 的｜3:4 视觉速查卡",
+      "sourceRefs": {
+        "comparisonSlugs": [
+          "claude-haiku-4-5-vs-gpt-4o-mini-high-qps-cost"
+        ],
+        "radarIds": []
+      },
+      "lockedFacts": {
+        "canonicalSourceUrl": "https://alpha.19970128.xyz/compare/claude-haiku-4-5-vs-gpt-4o-mini-high-qps-cost/",
+        "verifiedMetrics": [
+          {
+            "key": "claude_haiku_input_1m",
+            "label": "Claude Haiku 4.5 输入单价",
+            "value": 1,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "claude-haiku-4-5",
+            "field": "inputPer1M"
+          },
+          {
+            "key": "claude_haiku_output_1m",
+            "label": "Claude Haiku 4.5 输出单价",
+            "value": 5,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "claude-haiku-4-5",
+            "field": "outputPer1M"
+          },
+          {
+            "key": "gpt4o_mini_input_1m",
+            "label": "GPT-4o mini 输入单价",
+            "value": 0.15,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gpt-4o-mini",
+            "field": "inputPer1M"
+          },
+          {
+            "key": "gpt4o_mini_output_1m",
+            "label": "GPT-4o mini 输出单价",
+            "value": 0.6,
+            "unit": "USD/1M",
+            "snapshotSource": "llm",
+            "snapshotRefId": "gpt-4o-mini",
+            "field": "outputPer1M"
+          }
+        ],
+        "comparisonRows": [
+          [
+            "输入单价",
+            "$1 / 1M",
+            "$0.15 / 1M",
+            "mini 的列表输入价是 Haiku 的 15%"
+          ],
+          [
+            "输出单价",
+            "$5 / 1M",
+            "$0.6 / 1M",
+            "每次 250 个输出 Token 都打在这组单价上"
+          ],
+          [
+            "缓存读取",
+            "$0.1 / 1M",
+            "$0.075 / 1M",
+            "30% 命中缩小不了 5 美元对 0.6 美元的输出差"
+          ],
+          [
+            "派生月账单",
+            "$5502",
+            "$756",
+            "工单给出的节省比例是 86.26%"
+          ]
+        ],
+        "primaryProviders": [
+          "anthropic",
+          "openai"
+        ]
+      },
+      "suggestedMonetizationProviderId": "anthropic",
       "allowedProviderIds": [
         "anthropic",
         "appsumo",
@@ -3874,7 +4271,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "midnight-amber",
+      "suggestedTheme": "editorial-slate",
       "suggestedTitle": "RTX 4090 vs A100 80GB 云算力按需与竞价成本｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -4019,7 +4416,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "comparison-deck",
-      "suggestedTheme": "editorial-slate",
+      "suggestedTheme": "cyber-emerald",
       "suggestedTitle": "RTX 4090 24GB vs L40S 48GB 生产推理云｜3:4 视觉速查卡",
       "sourceRefs": {
         "comparisonSlugs": [
@@ -4151,7 +4548,7 @@
       "status": "curated",
       "date": "2026-12-07",
       "kind": "radar-hybrid-deck",
-      "suggestedTheme": "editorial-slate",
+      "suggestedTheme": "cyber-emerald",
       "suggestedTitle": "2026-12-07 硬核开源黑马与防套壳速览套卡",
       "sourceRefs": {
         "comparisonSlugs": [],
@@ -4199,10 +4596,10 @@
           }
         ],
         "snapshotAnchors": {
-          "rtx4090OnDemandUsd": 0.33,
-          "rtx4090SpotUsd": 0.28,
-          "a100OnDemandUsd": 1.1,
-          "a100SpotUsd": 0.57,
+          "rtx4090OnDemandUsd": 0.38,
+          "rtx4090SpotUsd": 0.31,
+          "a100OnDemandUsd": 0.57,
+          "a100SpotUsd": 0.5,
           "deepseekInputPer1M": 0.28,
           "deepseekOutputPer1M": 0.42,
           "gpt4oInputPer1M": 2.5,

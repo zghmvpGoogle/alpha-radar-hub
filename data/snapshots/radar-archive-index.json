@@ -1,7 +1,7 @@
 {
   "meta": {
-    "updatedAt": "2026-12-12T12:33:42.506Z",
-    "totalIndexed": 59
+    "updatedAt": "2026-12-13T12:33:31.665Z",
+    "totalIndexed": 65
   },
   "candidates": [
     {
@@ -568,11 +568,11 @@
       "kind": "show-hn-tool",
       "sourceUrl": "https://awill.co/uwb-pt1",
       "verifiedStats": {
-        "primaryValue": 42,
+        "primaryValue": 68,
         "primaryUnit": "points",
-        "secondaryValue": 16,
+        "secondaryValue": 19,
         "secondaryUnit": "comments",
-        "label": "▲ 42 pts · 16 comments"
+        "label": "▲ 68 pts · 19 comments"
       },
       "firstCapturedAt": "2026-12-10T12:33:58.596Z"
     },
@@ -646,11 +646,11 @@
       "kind": "show-hn-tool",
       "sourceUrl": "https://news.ycombinator.com/item?id=50840628",
       "verifiedStats": {
-        "primaryValue": 77,
+        "primaryValue": 81,
         "primaryUnit": "points",
-        "secondaryValue": 41,
+        "secondaryValue": 46,
         "secondaryUnit": "comments",
-        "label": "▲ 77 pts · 41 comments"
+        "label": "▲ 81 pts · 46 comments"
       },
       "firstCapturedAt": "2026-12-11T12:33:51.781Z"
     },
@@ -672,11 +672,11 @@
       "kind": "show-hn-tool",
       "sourceUrl": "https://muscle.fyi/",
       "verifiedStats": {
-        "primaryValue": 47,
+        "primaryValue": 56,
         "primaryUnit": "points",
-        "secondaryValue": 16,
+        "secondaryValue": 18,
         "secondaryUnit": "comments",
-        "label": "▲ 47 pts · 16 comments"
+        "label": "▲ 56 pts · 18 comments"
       },
       "firstCapturedAt": "2026-12-11T12:33:51.781Z"
     },
@@ -770,6 +770,84 @@
         "label": "▲ 57 pts · 34 comments"
       },
       "firstCapturedAt": "2026-12-12T12:33:42.506Z"
+    },
+    {
+      "id": "gh-anomalyco-tear",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/anomalyco/tear",
+      "verifiedStats": {
+        "primaryValue": 1703,
+        "primaryUnit": "stars",
+        "secondaryValue": 608.2,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,703 · 608.2/day"
+      },
+      "firstCapturedAt": "2026-12-13T12:33:31.665Z"
+    },
+    {
+      "id": "hn-50864434-building-a-peer-to-peer-interne",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://github.com/plainprince/pwb",
+      "verifiedStats": {
+        "primaryValue": 229,
+        "primaryUnit": "points",
+        "secondaryValue": 137,
+        "secondaryUnit": "comments",
+        "label": "▲ 229 pts · 137 comments"
+      },
+      "firstCapturedAt": "2026-12-13T12:33:31.665Z"
+    },
+    {
+      "id": "hn-50865101-no-slop-ui",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://no-slop-ui.dev/",
+      "verifiedStats": {
+        "primaryValue": 180,
+        "primaryUnit": "points",
+        "secondaryValue": 123,
+        "secondaryUnit": "comments",
+        "label": "▲ 180 pts · 123 comments"
+      },
+      "firstCapturedAt": "2026-12-13T12:33:31.665Z"
+    },
+    {
+      "id": "hn-50868134-fixing-ikea-s-locked-air-monitor",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://github.com/tuct/alpstuga-esphome",
+      "verifiedStats": {
+        "primaryValue": 106,
+        "primaryUnit": "points",
+        "secondaryValue": 43,
+        "secondaryUnit": "comments",
+        "label": "▲ 106 pts · 43 comments"
+      },
+      "firstCapturedAt": "2026-12-13T12:33:31.665Z"
+    },
+    {
+      "id": "hn-50863119-turning-an-old-ipad-into-an-alwa",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://hzqtc.github.io/2026/11/turn-an-old-ipad-into-a-wall-dashboard-with-glance.html",
+      "verifiedStats": {
+        "primaryValue": 98,
+        "primaryUnit": "points",
+        "secondaryValue": 50,
+        "secondaryUnit": "comments",
+        "label": "▲ 98 pts · 50 comments"
+      },
+      "firstCapturedAt": "2026-12-13T12:33:31.665Z"
+    },
+    {
+      "id": "hn-50865651-egron-an-open-source-macos-fire",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://github.com/Azzurriii/egron",
+      "verifiedStats": {
+        "primaryValue": 93,
+        "primaryUnit": "points",
+        "secondaryValue": 36,
+        "secondaryUnit": "comments",
+        "label": "▲ 93 pts · 36 comments"
+      },
+      "firstCapturedAt": "2026-12-13T12:33:31.665Z"
     }
   ]
 }

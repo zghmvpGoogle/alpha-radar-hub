@@ -1,14 +1,15 @@
 {
   "meta": {
     "module": "module-6-prewarmed-audits",
-    "generatedAt": "2026-12-12T12:33:50.886Z",
-    "date": "2026-12-12",
-    "radarSnapshotFetchedAt": "2026-12-12T12:33:42.506Z",
-    "totalCandidates": 40,
-    "pendingCount": 23,
-    "doneCount": 19,
+    "generatedAt": "2026-12-13T12:33:40.815Z",
+    "date": "2026-12-13",
+    "radarSnapshotFetchedAt": "2026-12-13T12:33:31.665Z",
+    "totalCandidates": 39,
+    "pendingCount": 25,
+    "doneCount": 20,
     "existingSlugs": [
       "alpha-radar-hub-seo-geo",
+      "anshpay-simbox-repo",
       "atomsprout-vphone-windows-repo",
       "deepseek-com-seo-geo",
       "docs-anthropic-com-seo-geo",
@@ -64,24 +65,6 @@
   },
   "items": [
     {
-      "slug": "51bodila-all-uncensored-ai-repo",
-      "kind": "github-repo",
-      "target": "51bodila/all-uncensored-ai",
-      "suggestedTitle": "51bodila/all-uncensored-ai 高星开源项目防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "radar-candidates",
-      "radarCandidateId": "gh-51bodila-all-uncensored-ai",
-      "stars": 5463,
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/51bodila-all-uncensored-ai-repo.json",
-      "lockedFields": {
-        "slug": "51bodila-all-uncensored-ai-repo",
-        "kind": "github-repo",
-        "target": "51bodila/all-uncensored-ai"
-      }
-    },
-    {
       "slug": "skuza-oss-vodka-repo",
       "kind": "github-repo",
       "target": "skuza-oss/vodka",
@@ -89,7 +72,7 @@
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
       "radarCandidateId": "gh-skuza-oss-vodka",
-      "stars": 4492,
+      "stars": 6945,
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/skuza-oss-vodka-repo.json",
@@ -100,6 +83,24 @@
       }
     },
     {
+      "slug": "51bodila-all-uncensored-ai-repo",
+      "kind": "github-repo",
+      "target": "51bodila/all-uncensored-ai",
+      "suggestedTitle": "51bodila/all-uncensored-ai 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-51bodila-all-uncensored-ai",
+      "stars": 6048,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/51bodila-all-uncensored-ai-repo.json",
+      "lockedFields": {
+        "slug": "51bodila-all-uncensored-ai-repo",
+        "kind": "github-repo",
+        "target": "51bodila/all-uncensored-ai"
+      }
+    },
+    {
       "slug": "51bodila-quant-trading-math-repo",
       "kind": "github-repo",
       "target": "51bodila/quant-trading-math",
@@ -107,7 +108,7 @@
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
       "radarCandidateId": "gh-51bodila-quant-trading-math",
-      "stars": 3586,
+      "stars": 3704,
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/51bodila-quant-trading-math-repo.json",
@@ -118,60 +119,6 @@
       }
     },
     {
-      "slug": "covex-code-covex-neuron-repo",
-      "kind": "github-repo",
-      "target": "Covex-Code/covex-neuron",
-      "suggestedTitle": "Covex-Code/covex-neuron 高星开源项目防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "radar-candidates",
-      "radarCandidateId": "gh-covex-code-covex-neuron",
-      "stars": 3474,
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/covex-code-covex-neuron-repo.json",
-      "lockedFields": {
-        "slug": "covex-code-covex-neuron-repo",
-        "kind": "github-repo",
-        "target": "Covex-Code/covex-neuron"
-      }
-    },
-    {
-      "slug": "minimax-ai-mflashkv-repo",
-      "kind": "github-repo",
-      "target": "MiniMax-AI/MFlashKV",
-      "suggestedTitle": "MiniMax-AI/MFlashKV 高星开源项目防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "radar-candidates",
-      "radarCandidateId": "gh-minimax-ai-mflashkv",
-      "stars": 3041,
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/minimax-ai-mflashkv-repo.json",
-      "lockedFields": {
-        "slug": "minimax-ai-mflashkv-repo",
-        "kind": "github-repo",
-        "target": "MiniMax-AI/MFlashKV"
-      }
-    },
-    {
-      "slug": "misakago-langcore-live2d-studio-repo",
-      "kind": "github-repo",
-      "target": "Misakago/langcore-live2d-studio",
-      "suggestedTitle": "Misakago/langcore-live2d-studio 高星开源项目防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "radar-candidates",
-      "radarCandidateId": "gh-misakago-langcore-live2d-studio",
-      "stars": 2803,
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/misakago-langcore-live2d-studio-repo.json",
-      "lockedFields": {
-        "slug": "misakago-langcore-live2d-studio-repo",
-        "kind": "github-repo",
-        "target": "Misakago/langcore-live2d-studio"
-      }
-    },
-    {
       "slug": "qwenlm-qwen-svg-repo",
       "kind": "github-repo",
       "target": "QwenLM/Qwen-SVG",
@@ -179,7 +126,7 @@
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
       "radarCandidateId": "gh-qwenlm-qwen-svg",
-      "stars": 2791,
+      "stars": 3024,
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/qwenlm-qwen-svg-repo.json",
@@ -190,6 +137,24 @@
       }
     },
     {
+      "slug": "misakago-langcore-live2d-studio-repo",
+      "kind": "github-repo",
+      "target": "Misakago/langcore-live2d-studio",
+      "suggestedTitle": "Misakago/langcore-live2d-studio 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-misakago-langcore-live2d-studio",
+      "stars": 3021,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/misakago-langcore-live2d-studio-repo.json",
+      "lockedFields": {
+        "slug": "misakago-langcore-live2d-studio-repo",
+        "kind": "github-repo",
+        "target": "Misakago/langcore-live2d-studio"
+      }
+    },
+    {
       "slug": "sai2fast-zword-repo",
       "kind": "github-repo",
       "target": "sai2fast/zword",
@@ -197,7 +162,7 @@
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
       "radarCandidateId": "gh-sai2fast-zword",
-      "stars": 2599,
+      "stars": 2731,
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/sai2fast-zword-repo.json",
@@ -208,24 +173,6 @@
       }
     },
     {
-      "slug": "anshpay-simbox-repo",
-      "kind": "github-repo",
-      "target": "anshpay/simbox",
-      "suggestedTitle": "anshpay/simbox 高星开源项目防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "radar-candidates",
-      "radarCandidateId": "gh-anshpay-simbox",
-      "stars": 2548,
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/anshpay-simbox-repo.json",
-      "lockedFields": {
-        "slug": "anshpay-simbox-repo",
-        "kind": "github-repo",
-        "target": "anshpay/simbox"
-      }
-    },
-    {
       "slug": "ritonchain-awesome-free-ai-apis-repo",
       "kind": "github-repo",
       "target": "RitOnchain/awesome-free-ai-apis",
@@ -233,7 +180,7 @@
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
       "radarCandidateId": "gh-ritonchain-awesome-free-ai-apis",
-      "stars": 2335,
+      "stars": 2648,
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/ritonchain-awesome-free-ai-apis-repo.json",
@@ -241,6 +188,42 @@
         "slug": "ritonchain-awesome-free-ai-apis-repo",
         "kind": "github-repo",
         "target": "RitOnchain/awesome-free-ai-apis"
+      }
+    },
+    {
+      "slug": "qwinkletee-fastsh-repo",
+      "kind": "github-repo",
+      "target": "QwinkleTee/fastsh",
+      "suggestedTitle": "QwinkleTee/fastsh 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-qwinkletee-fastsh",
+      "stars": 2098,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/qwinkletee-fastsh-repo.json",
+      "lockedFields": {
+        "slug": "qwinkletee-fastsh-repo",
+        "kind": "github-repo",
+        "target": "QwinkleTee/fastsh"
+      }
+    },
+    {
+      "slug": "anomalyco-tear-repo",
+      "kind": "github-repo",
+      "target": "anomalyco/tear",
+      "suggestedTitle": "anomalyco/tear 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-anomalyco-tear",
+      "stars": 1703,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/anomalyco-tear-repo.json",
+      "lockedFields": {
+        "slug": "anomalyco-tear-repo",
+        "kind": "github-repo",
+        "target": "anomalyco/tear"
       }
     },
     {
@@ -261,6 +244,41 @@
       }
     },
     {
+      "slug": "plainprince-pwb-repo",
+      "kind": "github-repo",
+      "target": "plainprince/pwb",
+      "suggestedTitle": "plainprince/pwb 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "hn-50864434-building-a-peer-to-peer-interne",
+      "stars": 229,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/plainprince-pwb-repo.json",
+      "lockedFields": {
+        "slug": "plainprince-pwb-repo",
+        "kind": "github-repo",
+        "target": "plainprince/pwb"
+      }
+    },
+    {
+      "slug": "no-slop-ui-dev-seo-geo",
+      "kind": "seo-geo",
+      "target": "https://no-slop-ui.dev/",
+      "suggestedTitle": "No Slop UI 官网 AI-SEO 与 GEO 预热体检",
+      "recommendedProviderId": "openrouter",
+      "source": "radar-candidates",
+      "radarCandidateId": "hn-50865101-no-slop-ui",
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/no-slop-ui-dev-seo-geo.json",
+      "lockedFields": {
+        "slug": "no-slop-ui-dev-seo-geo",
+        "kind": "seo-geo",
+        "target": "https://no-slop-ui.dev/"
+      }
+    },
+    {
       "slug": "seg6-space-underlay-seo-geo",
       "kind": "seo-geo",
       "target": "https://seg6.space/underlay/",
@@ -275,6 +293,41 @@
         "slug": "seg6-space-underlay-seo-geo",
         "kind": "seo-geo",
         "target": "https://seg6.space/underlay/"
+      }
+    },
+    {
+      "slug": "tuct-alpstuga-esphome-repo",
+      "kind": "github-repo",
+      "target": "tuct/alpstuga-esphome",
+      "suggestedTitle": "tuct/alpstuga-esphome 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "hn-50868134-fixing-ikea-s-locked-air-monitor",
+      "stars": 106,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/tuct-alpstuga-esphome-repo.json",
+      "lockedFields": {
+        "slug": "tuct-alpstuga-esphome-repo",
+        "kind": "github-repo",
+        "target": "tuct/alpstuga-esphome"
+      }
+    },
+    {
+      "slug": "hzqtc-github-io-2026-11-seo-geo",
+      "kind": "seo-geo",
+      "target": "https://hzqtc.github.io/2026/11/turn-an-old-ipad-into-a-wall-dashboard-with-glance.html/",
+      "suggestedTitle": "Turning an old iPad into an always-on wall dashb 官网 AI-SEO 与 GEO 预热体检",
+      "recommendedProviderId": "openrouter",
+      "source": "radar-candidates",
+      "radarCandidateId": "hn-50863119-turning-an-old-ipad-into-an-alwa",
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/hzqtc-github-io-2026-11-seo-geo.json",
+      "lockedFields": {
+        "slug": "hzqtc-github-io-2026-11-seo-geo",
+        "kind": "seo-geo",
+        "target": "https://hzqtc.github.io/2026/11/turn-an-old-ipad-into-a-wall-dashboard-with-glance.html/"
       }
     },
     {
@@ -295,13 +348,30 @@
       }
     },
     {
+      "slug": "azzurriii-egron-repo",
+      "kind": "github-repo",
+      "target": "Azzurriii/egron",
+      "suggestedTitle": "Azzurriii/egron 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "hn-50865651-egron-an-open-source-macos-fire",
+      "stars": 93,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/azzurriii-egron-repo.json",
+      "lockedFields": {
+        "slug": "azzurriii-egron-repo",
+        "kind": "github-repo",
+        "target": "Azzurriii/egron"
+      }
+    },
+    {
       "slug": "awill-co-uwb-pt1-seo-geo",
       "kind": "seo-geo",
       "target": "https://awill.co/uwb-pt1/",
-      "suggestedTitle": "Ultra-wideband pt. 1 – how it works 官网 AI-SEO 与 GEO 预热体检",
+      "suggestedTitle": "Ultra-wideband 上篇 — 介绍超宽带如何工作的技术文章 官网 AI-SEO 与 GEO 预热体检",
       "recommendedProviderId": "openrouter",
-      "source": "radar-candidates",
-      "radarCandidateId": "hn-50833907-ultra-wideband-pt-1-how-it-wo",
+      "source": "curated-radar",
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/awill-co-uwb-pt1-seo-geo.json",
@@ -315,10 +385,9 @@
       "slug": "isochrone-dk-seo-geo",
       "kind": "seo-geo",
       "target": "https://www.isochrone.dk/",
-      "suggestedTitle": "Danish public transport isochrones computed in t 官网 AI-SEO 与 GEO 预热体检",
-      "recommendedProviderId": "openrouter",
-      "source": "radar-candidates",
-      "radarCandidateId": "hn-50839235-danish-public-transport-isochron",
+      "suggestedTitle": "丹麦公共交通等时圈 — 浏览器内 RAPTOR，快照没有仓库树 官网 AI-SEO 与 GEO 预热体检",
+      "recommendedProviderId": "digitalocean",
+      "source": "curated-radar",
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/isochrone-dk-seo-geo.json",
@@ -332,10 +401,9 @@
       "slug": "github-unwrapped-netlify-app-seo-geo",
       "kind": "seo-geo",
       "target": "https://github-unwrapped.netlify.app/",
-      "suggestedTitle": "GitHub Unwrapped – any GitHub profile as an anim 官网 AI-SEO 与 GEO 预热体检",
+      "suggestedTitle": "GitHub Unwrapped — 把任意主页做成动画故事且无需登录 官网 AI-SEO 与 GEO 预热体检",
       "recommendedProviderId": "openrouter",
-      "source": "radar-candidates",
-      "radarCandidateId": "hn-50854266-github-unwrapped-any-github-pr",
+      "source": "curated-radar",
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/github-unwrapped-netlify-app-seo-geo.json",
@@ -349,10 +417,9 @@
       "slug": "muscle-fyi-seo-geo",
       "kind": "seo-geo",
       "target": "https://muscle.fyi/",
-      "suggestedTitle": "Muscle.fyi – a 3D atlas of muscles and the exerc 官网 AI-SEO 与 GEO 预热体检",
+      "suggestedTitle": "Muscle.fyi — 肌肉与对应训练动作的 3D 图集 官网 AI-SEO 与 GEO 预热体检",
       "recommendedProviderId": "openrouter",
-      "source": "radar-candidates",
-      "radarCandidateId": "hn-50837739-muscle-fyi-a-3d-atlas-of-muscl",
+      "source": "curated-radar",
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/muscle-fyi-seo-geo.json",
@@ -392,34 +459,6 @@
         "slug": "canaryfile-com-seo-geo",
         "kind": "seo-geo",
         "target": "https://canaryfile.com/"
-      }
-    },
-    {
-      "slug": "qwinkletee-fastsh-repo",
-      "kind": "github-repo",
-      "target": "QwinkleTee/fastsh",
-      "suggestedTitle": "QwinkleTee/fastsh 开源黑马仓库防套壳预热审计档案",
-      "recommendedProviderId": "openrouter",
-      "source": "curated-radar",
-      "radarAnchor": {
-        "id": "gh-qwinkletee-fastsh",
-        "wrapperRiskScore": 4,
-        "verdictTag": "practical-tool",
-        "verifiedStats": {
-          "primaryValue": 1783,
-          "primaryUnit": "stars",
-          "secondaryValue": 434.9,
-          "secondaryUnit": "stars/day",
-          "label": "★ 1,783 · 434.9/day"
-        }
-      },
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/qwinkletee-fastsh-repo.json",
-      "lockedFields": {
-        "slug": "qwinkletee-fastsh-repo",
-        "kind": "github-repo",
-        "target": "QwinkleTee/fastsh"
       }
     },
     {
@@ -476,34 +515,6 @@
         "slug": "liebridunin1973-meshmuse-repo",
         "kind": "github-repo",
         "target": "liebridunin1973/meshmuse"
-      }
-    },
-    {
-      "slug": "riseandignite-minimail-repo",
-      "kind": "github-repo",
-      "target": "riseandignite/minimail",
-      "suggestedTitle": "riseandignite/minimail 开源黑马仓库防套壳预热审计档案",
-      "recommendedProviderId": "openrouter",
-      "source": "curated-radar",
-      "radarAnchor": {
-        "id": "hn-50807502-minimail-a-gmail-client-for-mu",
-        "wrapperRiskScore": 3,
-        "verdictTag": "hardcore-alpha",
-        "verifiedStats": {
-          "primaryValue": 44,
-          "primaryUnit": "points",
-          "secondaryValue": 26,
-          "secondaryUnit": "comments",
-          "label": "▲ 44 pts · 26 comments"
-        }
-      },
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/riseandignite-minimail-repo.json",
-      "lockedFields": {
-        "slug": "riseandignite-minimail-repo",
-        "kind": "github-repo",
-        "target": "riseandignite/minimail"
       }
     }
   ]

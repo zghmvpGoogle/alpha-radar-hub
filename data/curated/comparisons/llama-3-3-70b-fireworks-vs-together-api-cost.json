@@ -1,0 +1,88 @@
+{
+  "slug": "llama-3-3-70b-fireworks-vs-together-api-cost",
+  "title": "Llama 3.3 70B 在 Fireworks 与 Together 的推理账单",
+  "subtitle": "同一套开源权重，对照两家托管节点的输入输出单价和日均 4 万次请求的月账单",
+  "category": "llm-vs-llm",
+  "updatedAt": "2026-12-13",
+  "summary": "当前快照里，Llama 3.3 70B 在 Fireworks 的输入和输出都是 0.9 USD/1M，在 Together 的输入和输出都是 1.04 USD/1M。工单测算场景是每天 40000 次请求、每次 1600 输入与 500 输出、缓存命中 0%。按此场景，Fireworks 月账单是 2268 美元，Together 是 2620.8 美元，Fireworks 相对节省 13.46%。两边都没有缓存读单价。模型权重相同，差额只来自托管单价。",
+  "verdict": "权重已经锁定为 Llama 3.3 70B 时，先看托管单价，不必为品牌再付 13.46%。Fireworks 输入输出都是 0.9 USD/1M，月账单 2268 美元。Together 输入输出都是 1.04 USD/1M，月账单 2620.8 美元。场景是每天 40000 次、1600 输入、500 输出、零缓存。输出占比不低，但两边输出单价和输入单价相同，所以切换供应商不会改变输入输出的成本结构，只会整体降 13.46%。延迟、区域和限流不在这份价目里，需要用自己的探针另测。",
+  "primaryProviders": ["fireworks", "together"],
+  "verifiedMetrics": [
+    {
+      "key": "fireworks_70b_input_1m",
+      "label": "Llama 3.3 70B (Fireworks) 输入单价",
+      "value": 0.9,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "llama-3-3-70b-fireworks",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "fireworks_70b_output_1m",
+      "label": "Llama 3.3 70B (Fireworks) 输出单价",
+      "value": 0.9,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "llama-3-3-70b-fireworks",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "together_70b_input_1m",
+      "label": "Llama 3.3 70B (Together) 输入单价",
+      "value": 1.04,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "llama-3-3-70b-together",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "together_70b_output_1m",
+      "label": "Llama 3.3 70B (Together) 输出单价",
+      "value": 1.04,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "llama-3-3-70b-together",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "Fireworks", "Together", "差异与结论"],
+    "rows": [
+      ["输入单价", "0.9 USD/1M", "1.04 USD/1M", "同一 Llama 3.3 70B 权重，Fireworks 输入更低"],
+      ["输出单价", "0.9 USD/1M", "1.04 USD/1M", "两边都是输入等于输出，没有输出溢价"],
+      ["派生月账单", "2268 USD/mo", "2620.8 USD/mo", "每天 40000 次、1600 入 500 出、零缓存，节省 13.46%"],
+      ["缓存读单价", "快照为空", "快照为空", "不要把别的模型的缓存折扣套到这组价上"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "每天 40000 次请求，每次 1600 个输入 token 与 500 个输出 token，缓存命中率为 0",
+    "highlights": [
+      "Fireworks 月账单 2268 美元，Together 为 2620.8 美元，同一场景下相对节省 13.46%。",
+      "两边输入单价都等于输出单价，所以 500 个输出 token 不会单独把账单结构拉开。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "默认定价走 Fireworks",
+      "audience": "已锁定 70B 权重的团队",
+      "reason": "在每天 40000 次、1600 输入、500 输出、零缓存的场景里，Fireworks 月账单是 2268 美元，比 Together 的 2620.8 美元低 13.46%。单价输入输出都是 0.9 USD/1M。",
+      "providerId": "fireworks"
+    },
+    {
+      "title": "Together 只在探针胜出时留",
+      "audience": "对区域延迟敏感的服务",
+      "reason": "Together 的 1.04 USD/1M 没有价格优势。只有自己的延迟、吞吐或区域探针明确更好时，才为这 13.46% 的差额付 2620.8 美元月账单。",
+      "providerId": "together"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "输出更贵会不会改变结论？",
+      "answer": "这组快照里不会。Fireworks 与 Together 的输出单价都等于各自的输入单价，分别是 0.9 与 1.04 USD/1M。把输出从 500 再加长，只会按同一比例放大两边账单，13.46% 的相对差距还在。"
+    },
+    {
+      "question": "可以靠缓存把 Together 打平吗？",
+      "answer": "这份快照里两家的缓存读单价都是空的，工单场景也把缓存命中设为 0%。不能假设未标价的缓存折扣。要比缓存，先等价目里出现缓存读字段再重算 2268 与 2620.8 这组账单。"
+    }
+  ]
+}

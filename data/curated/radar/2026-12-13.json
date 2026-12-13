@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-13",
+  "dailySummary": "本期 6 条待审全部留下。anomalyco/tear 顶层有 crates/、Cargo.toml、Package.swift 与 .github/，但 repoSignals.hasTests 为假，编辑分记 2。plainprince/pwb 与 Azzurriii/egron 分别有多 crate 与 Tests/，记 3 分和 2 分。IKEA 空气监测仪的 ESPHome 仓库有 decode_sen6x.py 与 esphome/，记 4 分。两条 Show HN 的 entryCount 都是 0，没有文件树，记 6 分观察。星标来自同一份雷达快照，tear 为 1703 Star、日增 608.2。",
+  "entries": [
+    {
+      "id": "gh-anomalyco-tear",
+      "kind": "github-alpha",
+      "title": "anomalyco/tear — 用确定性模拟找并发、状态和协议漏洞",
+      "sourceUrl": "https://github.com/anomalyco/tear",
+      "verifiedStats": {
+        "primaryValue": 1703,
+        "primaryUnit": "stars",
+        "secondaryValue": 608.2,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,703 · 608.2/day"
+      },
+      "wrapperRiskScore": 2,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "把并发和协议漏洞写成可重复的模型，顶层有 crates/、Cargo.toml 和持续集成。",
+      "codeAuditNotes": "顶层 25 项，isLikelyDocsOrListOnly 为假。树里有 crates/、mbt/、pbt/、runners/、hosts/、examples/、skills/、npm/、web/、docs/、brand/、install.sh、Cargo.toml、Cargo.lock、Package.swift、package.json、bun.lock、.github/、DETERMINISM.md、PRINCIPLES.md 与 AGENTS.md。repoSignals 标出 hasSrcDir、hasCiWorkflows 为真，hasPackageManifest 含 Cargo.toml、Package.swift 与 package.json，hasTests 与 hasDockerfile 为假，语言 TypeScript，协议 MIT。README 写明它用确定性模拟找并发、状态和协议漏洞。没有顶层 tests/，所以编辑分记 2，不记成纯文档。",
+      "monetizationHook": {
+        "providerId": "openrouter",
+        "ctaText": "用 OpenRouter 跑模型",
+        "reason": "README 让代理去读技能文件并写 Tear 模型。模型调用可以走 OpenRouter，不必改这个仓库。"
+      },
+      "tags": ["Rust", "TypeScript", "Model-Based-Testing", "CI"]
+    },
+    {
+      "id": "hn-50864434-building-a-peer-to-peer-interne",
+      "kind": "show-hn-tool",
+      "title": "plainprince/pwb — 用 Rust 做无中心服务器的点对点网页",
+      "sourceUrl": "https://github.com/plainprince/pwb",
+      "verifiedStats": {
+        "primaryValue": 229,
+        "primaryUnit": "points",
+        "secondaryValue": 137,
+        "secondaryUnit": "comments",
+        "label": "▲ 229 pts · 137 comments"
+      },
+      "wrapperRiskScore": 3,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "Rust 多 crate 的无服务器网页：索引、排序和域名都由节点分片完成。",
+      "codeAuditNotes": "顶层 16 项，isLikelyDocsOrListOnly 为假。树里有 Cargo.toml、Cargo.lock、pwb-core/、pwb-node/、pwb-browser/、pwb-web/、fuzz/、deploy/、docs/、.github/、CONTRIBUTING.md、LICENSE 与 NOTICE。repoSignals 标出 hasPackageManifest 为 Cargo.toml，hasCiWorkflows 为真，hasTests、hasSrcDir、hasDockerfile 为假，entryCount 为 16。README 写明没有中心服务器，索引、排序、校验和域名分配由网络分片完成，并带 .plain 与 .pwb 站点。fuzz/ 是模糊测试目录，但信号表没有把 hasTests 标成真，所以记 3 分而不是 1 分。",
+      "monetizationHook": {
+        "providerId": "digitalocean",
+        "ctaText": "去 DigitalOcean 开机",
+        "reason": "README 写网络有种子、额外节点可选。需要常驻种子或浏览节点时，可以用云主机，而不是改协议仓库。"
+      },
+      "tags": ["Rust", "P2P", "Fuzz", "Show-HN"]
+    },
+    {
+      "id": "hn-50865651-egron-an-open-source-macos-fire",
+      "kind": "show-hn-tool",
+      "title": "Azzurriii/egron — 带 Sources 与 Tests 的 macOS 防火墙",
+      "sourceUrl": "https://github.com/Azzurriii/egron",
+      "verifiedStats": {
+        "primaryValue": 93,
+        "primaryUnit": "points",
+        "secondaryValue": 36,
+        "secondaryUnit": "comments",
+        "label": "▲ 93 pts · 36 comments"
+      },
+      "wrapperRiskScore": 2,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "开源 macOS 防火墙和网络监视器，顶层同时有 Sources/、Tests/ 与 Package.swift。",
+      "codeAuditNotes": "顶层 20 项，isLikelyDocsOrListOnly 为假。树里有 Package.swift、Sources/、Tests/、Extension/、App/、Resources/、scripts/、docs/、.github/、AGENTS.md、SECURITY.md、CHANGELOG.md 与 UNINSTALL.md。repoSignals 标出 hasTests、hasSrcDir、hasCiWorkflows 均为真，hasPackageManifest 为 Package.swift，hasDockerfile 为假，entryCount 为 20。README 写明它是 macOS 的开源防火墙和网络监视器，用来查看并决定哪些连接可以出去。有测试目录和系统扩展目录，记 2 分。",
+      "tags": ["macOS", "Firewall", "Swift-Package", "Tests"]
+    },
+    {
+      "id": "hn-50868134-fixing-ikea-s-locked-air-monitor",
+      "kind": "show-hn-tool",
+      "title": "tuct/alpstuga-esphome — 往 IKEA 空气监测仪的 I2C 总线写固件",
+      "sourceUrl": "https://github.com/tuct/alpstuga-esphome",
+      "verifiedStats": {
+        "primaryValue": 106,
+        "primaryUnit": "points",
+        "secondaryValue": 43,
+        "secondaryUnit": "comments",
+        "label": "▲ 106 pts · 43 comments"
+      },
+      "wrapperRiskScore": 4,
+      "verdictTag": "practical-tool",
+      "oneLinePitch": "在 IKEA 原固件旁塞入 ESP32，经 I2C 读传感器并走 ESPHome 上网。",
+      "codeAuditNotes": "顶层 9 项，isLikelyDocsOrListOnly 为假。树里有 decode_sen6x.py、esphome/、i2c_start.txt、.github/、site/、images/、LICENSE 与 README.md。repoSignals 标出 hasCiWorkflows 为真，hasTests、hasSrcDir、hasDockerfile 为假，hasPackageManifest 为空，entryCount 为 9。README 写明用 Seeed XIAO ESP32-C3 放进机壳跑 ESPHome，宜家原固件继续运行，用来修正温度并把读数送到 Wi-Fi。这是可核对的硬件改机，但没有测试目录和包清单，记 4 分实用工具。",
+      "tags": ["ESPHome", "I2C", "ESP32", "Hardware"]
+    },
+    {
+      "id": "hn-50865101-no-slop-ui",
+      "kind": "show-hn-tool",
+      "title": "No Slop UI — 给代理改界面的技能站，快照里没有源码树",
+      "sourceUrl": "https://no-slop-ui.dev/",
+      "verifiedStats": {
+        "primaryValue": 180,
+        "primaryUnit": "points",
+        "secondaryValue": 123,
+        "secondaryUnit": "comments",
+        "label": "▲ 180 pts · 123 comments"
+      },
+      "wrapperRiskScore": 6,
+      "verdictTag": "watch-only",
+      "oneLinePitch": "作者用来约束代理界面的技能页，快照没有仓库文件树，只能看前后对比。",
+      "codeAuditNotes": "Show HN 快照没有仓库文件树。topLevelEntries 为空，repoSignals.entryCount 为 0，hasTests、hasSrcDir、hasCiWorkflows、hasDockerfile 均为假，hasPackageManifest 为空，isLikelyDocsOrListOnly 为假。讨论 180 分、123 条评论。正文说这是一个技能，并用滑块展示改前改后的界面。没有构建清单和测试目录，不能记成可审计的开源工程，记 6 分观察。",
+      "monetizationHook": {
+        "providerId": "openrouter",
+        "ctaText": "用 OpenRouter 调代理",
+        "reason": "页面本身没有可安装的运行时。真正改界面的仍是模型代理，调用可以走 OpenRouter。"
+      },
+      "tags": ["Show-HN", "UI-Skill", "Agent", "Watch"]
+    },
+    {
+      "id": "hn-50863119-turning-an-old-ipad-into-an-alwa",
+      "kind": "show-hn-tool",
+      "title": "旧 iPad 墙面仪表盘 — Glance 的博文，快照里没有仓库树",
+      "sourceUrl": "https://hzqtc.github.io/2026/11/turn-an-old-ipad-into-a-wall-dashboard-with-glance.html",
+      "verifiedStats": {
+        "primaryValue": 98,
+        "primaryUnit": "points",
+        "secondaryValue": 50,
+        "secondaryUnit": "comments",
+        "label": "▲ 98 pts · 50 comments"
+      },
+      "wrapperRiskScore": 6,
+      "verdictTag": "watch-only",
+      "oneLinePitch": "把 iOS 12 的旧 iPad 做成常亮墙面仪表盘，证据来自博文而不是文件树。",
+      "codeAuditNotes": "Show HN 快照没有仓库文件树。topLevelEntries 为空，repoSignals.entryCount 为 0，hasTests、hasSrcDir、hasCiWorkflows、hasDockerfile 均为假，hasPackageManifest 为空，isLikelyDocsOrListOnly 为假。讨论 98 分、50 条评论。正文称开源网页版 Glance 把 Preact 编译到大约 127 KB 的 ES5，并用 Safari 12 能跑的 CSS，以便在 1 GB 内存上以 PWA 常亮。这是作者对构建结果的描述，快照里没有构建清单和测试目录，记 6 分观察。",
+      "tags": ["Show-HN", "PWA", "Preact", "Watch"]
+    }
+  ]
+}

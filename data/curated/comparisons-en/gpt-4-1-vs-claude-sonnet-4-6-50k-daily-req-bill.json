@@ -1,0 +1,95 @@
+{
+  "slug": "gpt-4-1-vs-claude-sonnet-4-6-50k-daily-req-bill",
+  "lang": "en",
+  "title": "GPT-4.1 vs Claude Sonnet 4.6 at 50,000 Requests a Day",
+  "subtitle": "Snapshot input, output, and cache-read rates turned into a 30-day bill with a 35 percent cache hit",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "summary": "In the current catalog snapshot, GPT-4.1 is $2 per million input tokens and $8 per million output tokens, with cache reads at $0.50. Claude Sonnet 4.6 is $3 input and $15 output, with cache reads at $0.30. The work-order scenario is 50,000 requests a day, 2,000 input tokens and 600 output tokens each, and a 35 percent cache hit on input. Over 30 days that produces $11,625 for GPT-4.1 and $19,665 for Sonnet 4.6. GPT-4.1 saves 40.88 percent on this bill. The gap is the output rate, not the cache rate.",
+  "verdict": "Keep the default coding and chat route on GPT-4.1 when this traffic shape is real: $11,625 a month versus $19,665, a 40.88 percent gap. Sonnet's cache read is cheaper ($0.30 versus $0.50), but 600 output tokens billed at $15 instead of $8 dominate a 35 percent cache hit. Move a route to Sonnet 4.6 only after a quality eval shows the extra $8,040 a month is recovered. Do not treat the 40.88 percent figure as a quality score. It is the bill for 50,000 requests a day at 2,000 in and 600 out.",
+  "takeaways": [
+    "At 50,000 requests a day, 2,000 input and 600 output tokens, and a 35 percent cache hit, GPT-4.1 is $11,625 a month and Claude Sonnet 4.6 is $19,665.",
+    "GPT-4.1 list rates are $2 input and $8 output per million tokens. Sonnet 4.6 is $3 input and $15 output. Cache reads are $0.50 and $0.30.",
+    "The 40.88 percent savings stays with GPT-4.1 because output, not cache, sets the bill. Sonnet wins the cache-read line and still loses the month."
+  ],
+  "primaryProviders": ["openai", "anthropic"],
+  "verifiedMetrics": [
+    {
+      "key": "gpt_4_1_input_1m",
+      "label": "GPT-4.1 Input Rate",
+      "value": 2,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt_4_1_output_1m",
+      "label": "GPT-4.1 Output Rate",
+      "value": 8,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_input_1m",
+      "label": "Claude Sonnet 4.6 Input Rate",
+      "value": 3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_output_1m",
+      "label": "Claude Sonnet 4.6 Output Rate",
+      "value": 15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["Dimension", "GPT-4.1", "Claude Sonnet 4.6", "What changes the bill"],
+    "rows": [
+      ["Input rate", "$2 / 1M", "$3 / 1M", "Sonnet charges more for fresh input tokens"],
+      ["Output rate", "$8 / 1M", "$15 / 1M", "Output is the line that opens the monthly gap"],
+      ["Cache-read rate", "$0.50 / 1M", "$0.30 / 1M", "Sonnet is cheaper on cache reads and still loses the month"],
+      ["30-day bill", "$11,625", "$19,665", "50,000 req/day, 2,000 in / 600 out, 35% cache hit, GPT-4.1 saves 40.88%"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "50,000 requests each day, 2,000 input tokens and 600 output tokens, 35 percent of input served from cache, billed for 30 days",
+    "highlights": [
+      "GPT-4.1 lands at $11,625 for the month. Sonnet 4.6 lands at $19,665. The derived saving is 40.88 percent, or $8,040.",
+      "A 35 percent cache hit does not flip the result: Sonnet's $0.30 cache read beats GPT-4.1's $0.50, then the $15 output rate overtakes it."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default the volume route to GPT-4.1",
+      "audience": "High-volume product traffic",
+      "reason": "At this shape the OpenAI bill is $11,625 against $19,665. The 40.88 percent gap is large enough that a quality tie should stay on GPT-4.1.",
+      "providerId": "openai"
+    },
+    {
+      "title": "Pay for Sonnet only after an eval",
+      "audience": "Routes that fail a quality bar",
+      "reason": "Sonnet 4.6 at $3 and $15 is the more expensive list. Spend the extra $8,040 a month only when your own eval shows a gain that the cheaper route cannot hit.",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the cheaper cache read save Sonnet?",
+      "answer": "No on this scenario. Cache reads are $0.30 on Sonnet 4.6 and $0.50 on GPT-4.1, so Sonnet wins that line. With only 35 percent of input cached and 600 output tokens at $15 versus $8, the month is still $19,665 versus $11,625."
+    },
+    {
+      "question": "What if output tokens drop sharply?",
+      "answer": "The 40.88 percent figure is locked to 600 output tokens and a 35 percent cache hit. A much shorter completion shrinks the output gap, but you would be changing the scenario, not the list rates of $8 and $15 per million."
+    }
+  ]
+}

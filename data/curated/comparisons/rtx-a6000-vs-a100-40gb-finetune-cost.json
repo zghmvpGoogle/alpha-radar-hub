@@ -1,0 +1,107 @@
+{
+  "slug": "rtx-a6000-vs-a100-40gb-finetune-cost",
+  "title": "RTX A6000 48GB 与 A100 40GB 的 LoRA 微调月账单",
+  "subtitle": "对照 Verda 上 48GB 工作站卡和 Vast.ai 上 40GB 数据中心卡的按需、竞价与每 GB 时租",
+  "category": "gpu-vs-gpu",
+  "updatedAt": "2026-12-13",
+  "summary": "当前快照里，RTX A6000 48GB 最低按需时租是 0.95 USD/hr，按 730 小时计月成本 693.5 USD/mo，报价来自 Verda。A100 40GB 最低按需时租是 0.49 USD/hr，月成本 357.7 USD/mo，报价来自 Vast.ai。派生月成本比（A100 除以 A6000）是 0.52，每 GB 时租分别是 0.02 与 0.01。两边显存并不相同：48GB 对 40GB。A6000 最低竞价 0.48 USD/hr，相对其按需价节省 49.47%。A100 40GB 最低竞价 0.47 USD/hr。权重和优化器状态能放进 40GB 时，按需月账单应留在 A100。",
+  "verdict": "分界线是这多出来的 8GB 能不能换回账单差额，不是卡的名字。A6000 按需月成本 693.5 美元，A100 40GB 为 357.7 美元，差额 335.8 美元，派生倍数 0.52。每 GB 时租从 0.02 降到 0.01，但 A100 少 8GB。LoRA 和批大小已经放进 40GB 时，默认留在 Vast.ai 的 0.49 USD/hr。只有激活值、更长上下文或视觉分支确实越过 40GB，才支付 Verda 上 A6000 的 0.95 USD/hr。可中断作业看竞价：A6000 为 0.48 USD/hr，A100 为 0.47 USD/hr，竞价档几乎贴在一起，省钱主要来自 A6000 相对自己按需价的 49.47%。",
+  "primaryProviders": ["verda", "vastai"],
+  "verifiedMetrics": [
+    {
+      "key": "a6000_ondemand_hourly",
+      "label": "RTX A6000 最低按需时租",
+      "value": 0.95,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "verda-rtx-a6000-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a6000_ondemand_monthly",
+      "label": "RTX A6000 按需月成本 (730h)",
+      "value": 693.5,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "verda-rtx-a6000-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "a100_40gb_ondemand_hourly",
+      "label": "A100 40GB 最低按需时租",
+      "value": 0.49,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-40gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_40gb_ondemand_monthly",
+      "label": "A100 40GB 按需月成本 (730h)",
+      "value": 357.7,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-40gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "a6000_spot_hourly",
+      "label": "RTX A6000 最低竞价时租",
+      "value": 0.48,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "verda-rtx-a6000-spot",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "a100_40gb_spot_hourly",
+      "label": "A100 40GB 最低竞价时租",
+      "value": 0.47,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-40gb-spot",
+      "field": "hourlyPriceUsd"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["对比维度", "RTX A6000 48GB", "A100 40GB", "差异与结论"],
+    "rows": [
+      ["最低按需时租", "0.95 USD/hr", "0.49 USD/hr", "A100 按需时租更低，报价分别来自 Verda 与 Vast.ai"],
+      ["按需月成本（730 小时）", "693.5 USD/mo", "357.7 USD/mo", "派生月成本比为 0.52，差额 335.8 美元"],
+      ["显存", "48GB", "40GB", "不是同显存对比，A6000 多 8GB"],
+      ["每 GB 时租", "0.02 USD", "0.01 USD", "A100 的每 GB 时租更低，但容量更小"],
+      ["最低竞价时租", "0.48 USD/hr", "0.47 USD/hr", "A6000 竞价相对其按需价节省 49.47%"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "单卡常开 730 小时做 LoRA 微调，比较 48GB 与 40GB 是否装得下激活值",
+    "highlights": [
+      "A6000 按需月成本 693.5 美元，A100 40GB 为 357.7 美元，多付的 335.8 美元只换来 8GB。",
+      "A6000 竞价 0.48 USD/hr，相对 0.95 USD/hr 节省 49.47%；A100 竞价 0.47 USD/hr，和按需 0.49 几乎重合。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "40GB 装得下就留 A100",
+      "audience": "单卡 LoRA 微调",
+      "reason": "权重、优化器状态和目标批大小已经放进 40GB 时，Vast.ai 按需月成本是 357.7 美元，只有 A6000 693.5 美元的 0.52 倍。不要为用不到的 8GB 支付差额。",
+      "providerId": "vastai"
+    },
+    {
+      "title": "越过 40GB 再上 A6000",
+      "audience": "长上下文与视觉微调",
+      "reason": "激活值或视觉分支确实超过 40GB 时，Verda 上的 RTX A6000 提供 48GB，按需 0.95 USD/hr。先确认溢出是显存而不是批大小还能再降。",
+      "providerId": "verda"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "为什么竞价档几乎一样贵？",
+      "answer": "这份快照里 A6000 最低竞价是 0.48 USD/hr，A100 40GB 是 0.47 USD/hr。A6000 的 49.47% 节省是相对它自己的按需价 0.95 USD/hr，不是相对 A100。可中断作业如果两边都能跑，竞价不再明显偏向 A6000。"
+    },
+    {
+      "question": "每 GB 时租低是否就该选 A100？",
+      "answer": "A100 每 GB 时租是 0.01 美元，A6000 是 0.02 美元，但 A100 只有 40GB。每 GB 单价低不能弥补放不进卡的激活值。先用自己的最大批大小试 40GB，溢出再看 48GB。"
+    }
+  ]
+}

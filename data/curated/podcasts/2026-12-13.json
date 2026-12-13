@@ -1,0 +1,100 @@
+{
+  "slug": "episode-2026-12-13",
+  "date": "2026-12-13",
+  "episodeNumber": 6,
+  "title": "第六期：tear 的 crates 目录，以及两张空文件树",
+  "subtitle": "五条精选里谁有测试目录，再加上今天快照里的显卡时租和模型单价",
+  "summary": "第六期把 6 条待审全部留下，精选 5 条。tear 1703 星、日增 608.2，顶层有 crates 和 Cargo.toml，但没有 tests 目录，防套壳 2 分。pwb 229 分、137 条评论，记 3 分。egron 有 Tests 目录，记 2 分。宜家空气监测仪记 4 分。No Slop UI 的 entryCount 为 0，记 6 分。同一份快照里 H200 141GB 按需 3.59 美元每小时，DeepSeek V4 Flash 走 OpenRouter 是输入 0.09 美元、输出 0.18 美元每百万 token。",
+  "featuredRadarIds": [
+    "gh-anomalyco-tear",
+    "hn-50864434-building-a-peer-to-peer-interne",
+    "hn-50865651-egron-an-open-source-macos-fire",
+    "hn-50868134-fixing-ikea-s-locked-air-monitor",
+    "hn-50865101-no-slop-ui"
+  ],
+  "monetizationProviderIds": [
+    "openrouter",
+    "digitalocean",
+    "runpod",
+    "vastai",
+    "deepseek"
+  ],
+  "dialogue": [
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "欢迎收听第六期。今天六条待审都留下，精选五条。tear 是 1703 星，日增 608.2。后面按文件树往下说，星标和点数都来自同一份雷达快照，价格来自今天的价目快照。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "tear 我给 2 分，硬核档。顶层 25 项，有 crates 目录、mbt、pbt、runners、Cargo.toml、Package.swift、package.json 和 GitHub 工作流。语言是 TypeScript，协议 MIT。信号表里 hasTests 为假，没有顶层 tests 目录，所以不记 1 分。README 让代理去写模型找并发和协议漏洞，模型调用可以走 OpenRouter，不必改仓库。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "点对点网页 pwb 是 229 分、137 条评论，我给 3 分。构建清单是 Cargo.toml，目录有 pwb-core、pwb-node、pwb-browser、pwb-web、fuzz 和 deploy。信号表 hasSrcDir 和 hasTests 都是假，fuzz 没有被记成测试目录。README 说没有中心服务器。需要常驻种子节点时，DigitalOcean 可以开机，这不是协议本身的要求。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "egron 是 93 分、36 条评论，我给 2 分。顶层有 Package.swift、Sources、Tests、Extension 和 App，hasTests 和 hasSrcDir 都是真，也有持续集成。README 写它是 macOS 防火墙，用来看每条连接能不能出去。这是今天文件树最完整的一条 Show HN。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "宜家空气监测仪那条是 106 分、43 条评论，我给 4 分，实用工具。顶层只有 9 项，看得见 decode_sen6x.py、esphome 目录和 i2c_start.txt，有工作流，没有包清单，也没有测试目录。README 说原厂固件继续跑，ESP32 放进机壳读传感器。这是改机笔记，不是空文档，但也还不是带测试的产品仓库。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "No Slop UI 是 180 分、123 条评论，我给 6 分观察。entryCount 是 0，顶层文件是空的，没有构建清单。正文只说这是一个技能，并用滑块看改前改后。第六条旧 iPad 仪表盘也是 6 分，98 分、50 条评论，博文声称 Glance 把 Preact 编译到大约 127 KB 的 ES5。快照里同样没有仓库树，不能记成可审计工程。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "价目说今天的大卡。H200 141GB 最低按需是 3.59 美元每小时，供应商 RunPod，竞价 1.45，供应商 Nebius。H100 80GB 按需 2.25，Vast.ai，竞价 1.09，Google Cloud。A100 80GB 按需 0.57，竞价 0.5，两档都在 Vast.ai。这些是快照最低价，不是今天任何一个仓库的硬件要求。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "小一点的卡也记在同一份表上。RTX 4090 按需 0.38，TensorDock，竞价 0.31，RunPod。L40S 48GB 按需 0.79，TensorDock，竞价 0.47，Vast.ai。作业能断点续跑再看竞价。在线服务不要假设机器一直在。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "模型价目里，DeepSeek V4 Flash 走 OpenRouter 是输入 0.09 美元、输出 0.18 美元每百万 token，缓存读 0.018。DeepSeek V3 Chat 官方是输入 0.28、输出 0.42，缓存读 0.028。tear 那个技能如果要调用模型，这组价是入口，不是仓库自己的承诺。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "前沿模型不要和上面的开源价混着比。Claude Sonnet 4.6 是输入 3 美元、输出 15 美元每百万 token，缓存读 0.3。GPT-4o 是输入 2.5、输出 10，缓存读 1.25。缓存更便宜不等于月账单更低，输出单价仍会把账拉开。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "今天另外写了显卡对比。RTX A6000 48GB 在 Verda 的按需是 0.95 美元每小时，730 小时月成本 693.5 美元。A100 40GB 在 Vast.ai 是 0.49 美元每小时，月成本 357.7 美元。派生月成本比是 0.52。多出来的 8GB 才值得付差额，装得进 40GB 就留在 A100。两边竞价是 0.48 和 0.47，几乎贴在一起。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "Llama 3.3 70B 的托管价，Fireworks 输入输出都是 0.9 美元每百万 token，Together 都是 1.04。场景是每天 4 万次、1600 输入、500 输出、缓存命中为 0。月账单是 2268 对 2620.8 美元，Fireworks 相对节省 13.46%。两家快照里都没有缓存读单价，不要自己脑补折扣。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "收口就三句。有 crates 或 Tests 的，tear、pwb、egron，按硬核看。pwb 因为信号表没把 fuzz 记成测试，所以是 3 分不是 1 分。宜家那条是 4 分改机。两条没有文件树的 Show HN 停在 6 分，先看讨论，再决定要不要找上游仓库。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "如果今天就要动手，模型走 OpenRouter 上的 V4 Flash，输入 0.09、输出 0.18。种子节点看 DigitalOcean。真要 141GB 显存，RunPod 上的 H200 按需是 3.59 美元每小时。Vast.ai 上的 A100 80GB 按需是 0.57。这些数字都属于今天的快照，过一天要重拉，不要写死在脚本里。"
+    }
+  ],
+  "audio": {
+    "url": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/podcast-audio/episode-2026-12-13.mp3",
+    "bytes": 2351402,
+    "durationSeconds": 391,
+    "format": "audio/mpeg"
+  }
+}

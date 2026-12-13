@@ -1,0 +1,117 @@
+{
+  "slug": "gpt-4-1-vs-claude-sonnet-4-6-coding-bill-cards",
+  "date": "2026-12-13",
+  "title": "GPT-4.1 与 Claude Sonnet 4.6 编程月账单套卡",
+  "subtitle": "同一套每天 2 万次、4000 输入、800 输出、50% 缓存命中的锁定价，看谁把编程账单拉开。",
+  "theme": "cyber-emerald",
+  "sourceRefs": {
+    "comparisonSlugs": [
+      "gpt-4-1-vs-claude-sonnet-4-6-coding-bill"
+    ],
+    "radarIds": []
+  },
+  "slides": [
+    {
+      "slideNumber": 1,
+      "kind": "cover",
+      "kicker": "ALPHA RADAR HUB · API BILL",
+      "headline": "同一编程场景，GPT-4.1 月账单少 38.71%",
+      "subheadline": "6840 对 11160 美元，每天 2 万次",
+      "bullets": [
+        "GPT-4.1 输入 2 USD/1M，输出 8 USD/1M",
+        "Claude Sonnet 4.6 输入 3 USD/1M，输出 15 USD/1M",
+        "派生月账单 6840 对 11160 USD/mo，GPT-4.1 节省 38.71%"
+      ],
+      "footerNote": "对比页锁定价"
+    },
+    {
+      "slideNumber": 2,
+      "kind": "metric-battle",
+      "kicker": "SLIDE 02 · 单价与月账单",
+      "headline": "输入、输出和月账单一次看清",
+      "subheadline": "左列 GPT-4.1，右列 Sonnet 4.6",
+      "metricRows": [
+        {
+          "label": "输入单价",
+          "leftValue": "2 USD/1M",
+          "rightValue": "3 USD/1M",
+          "highlight": "Sonnet 更高"
+        },
+        {
+          "label": "输出单价",
+          "leftValue": "8 USD/1M",
+          "rightValue": "15 USD/1M",
+          "highlight": "差距主要在输出"
+        },
+        {
+          "label": "派生月账单",
+          "leftValue": "6840 USD/mo",
+          "rightValue": "11160 USD/mo",
+          "highlight": "省 38.71%"
+        },
+        {
+          "label": "测算场景",
+          "leftValue": "每天 20000 次",
+          "rightValue": "每天 20000 次",
+          "highlight": "50% 缓存命中"
+        }
+      ],
+      "footerNote": "4000 入 · 800 出"
+    },
+    {
+      "slideNumber": 3,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 03 · 场景锁死",
+      "headline": "账单来自同一组请求形状",
+      "subheadline": "不要把别的日调用量套进来",
+      "bullets": [
+        "两边都是每天 20000 次请求",
+        "每次 4000 个输入 token、800 个输出 token",
+        "缓存命中按 50% 计入派生月账单",
+        "结果是 6840 USD/mo 对 11160 USD/mo"
+      ],
+      "footerNote": "场景四行锁死"
+    },
+    {
+      "slideNumber": 4,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 04 · 输出拉开差额",
+      "headline": "输出单价 8 对 15，是月账单的主因",
+      "subheadline": "输入只差 1 美元，输出差 7 美元",
+      "bullets": [
+        "输入单价：GPT-4.1 为 2 USD/1M，Sonnet 4.6 为 3 USD/1M",
+        "输出单价：8 USD/1M 对 15 USD/1M",
+        "工单结论写明，输出单价是月账单拉开的主要来源",
+        "同一场景下 GPT-4.1 节省 38.71%"
+      ],
+      "footerNote": "输出差 7 USD/1M"
+    },
+    {
+      "slideNumber": 5,
+      "kind": "verdict-cta",
+      "kicker": "SLIDE 05 · 选型红线",
+      "headline": "质量持平就留在 6840 美元这侧",
+      "subheadline": "数字与已发布对比页同一套锁定价",
+      "bullets": [
+        "每天 20000 次且质量持平：留在 GPT-4.1，月账单 6840 USD/mo",
+        "只有评测盖过差额时再付 Sonnet 4.6 的 11160 USD/mo",
+        "节省比例锁死为 38.71%，不要改用别的日调用量",
+        "直达对比页：alpha.19970128.xyz/compare/gpt-4-1-vs-claude-sonnet-4-6-coding-bill/"
+      ],
+      "footerNote": "Alpha Radar Hub"
+    }
+  ],
+  "monetizationProviderId": "openai",
+  "socialCopy": {
+    "xiaohongshuTitle": "GPT编程月账单省38.71%",
+    "xiaohongshuBody": "编程路由不要按模型名字下单。已发布对比页锁死：GPT-4.1 输入 2 USD/1M、输出 8 USD/1M；Claude Sonnet 4.6 输入 3 USD/1M、输出 15 USD/1M。同一场景是每天 20000 次，每次 4000 输入、800 输出、50% 缓存命中。派生月账单是 6840 对 11160 USD/mo，GPT-4.1 节省 38.71%。差额主要来自输出单价。质量持平就留在 6840 美元这一侧。\n\n#编程API #GPT4 #Claude #模型账单 #开发者",
+    "wechatMarkdown": "## GPT-4.1 与 Claude Sonnet 4.6：编程月账单差在输出\n\n这组对比的分界线不是模型名字，而是同一请求形状下的月账单。本文只使用已发布对比页锁死的数字。\n\n### 1. 锁定价\n\n| 对比维度 | GPT-4.1 | Claude Sonnet 4.6 | 差异 |\n| --- | --- | --- | --- |\n| 输入单价 | 2 USD/1M | 3 USD/1M | Sonnet 的输入更高 |\n| 输出单价 | 8 USD/1M | 15 USD/1M | 输出是月账单拉开的主要来源 |\n| 派生月账单 | 6840 USD/mo | 11160 USD/mo | GPT-4.1 节省 38.71% |\n| 测算场景 | 每天 20000 次 | 每天 20000 次 | 每次 4000 输入、800 输出、50% 缓存命中 |\n\n### 2. 怎么选\n\n1. 质量持平时留在 GPT-4.1。月账单是 6840 美元，不是 11160 美元。\n2. 只有评测说明 Sonnet 4.6 盖过这 38.71% 的差额，再支付更高的输出单价 15 USD/1M。\n3. 不要把别的日调用量套进这张表。场景锁死为每天 20000 次。\n\n> 完整对照页：https://alpha.19970128.xyz/compare/gpt-4-1-vs-claude-sonnet-4-6-coding-bill/",
+    "xThread": [
+      "1/ GPT-4.1 vs Claude Sonnet 4.6, locked comparison page: input $2 vs $3 per 1M tokens, output $8 vs $15. Same shape, 20,000 requests a day.",
+      "2/ Each request is 4,000 input tokens and 800 output tokens, with a 50% cache hit. The derived monthly bills are $6,840 vs $11,160. GPT-4.1 saves 38.71%.",
+      "3/ The gap is the output rate, $8 vs $15 per million tokens. If quality is tied, stay on the $6,840 bill. Pay $11,160 only after an eval covers that 38.71% gap.",
+      "4/ Same locked numbers as the comparison page: https://alpha.19970128.xyz/compare/gpt-4-1-vs-claude-sonnet-4-6-coding-bill/"
+    ],
+    "devtoMarkdown": "## GPT-4.1 vs Claude Sonnet 4.6: a 38.71% Coding Bill Gap\n\nThis note uses only the locked figures from the published comparison. The decision is whether an eval pays back a more expensive output rate, not which model name sounds newer.\n\n### Verified snapshot\n\n| Metric | GPT-4.1 | Claude Sonnet 4.6 | Locked reading |\n| --- | --- | --- | --- |\n| Input rate | 2 USD/1M | 3 USD/1M | Sonnet input is higher |\n| Output rate | 8 USD/1M | 15 USD/1M | Output opens the monthly gap |\n| Derived month | 6840 USD/mo | 11160 USD/mo | GPT-4.1 saves 38.71% |\n| Scenario | 20,000 req/day | 20,000 req/day | 4,000 in / 800 out / 50% cache hit |\n\nSnapshot ids on the comparison page: `gpt-4.1` and `claude-sonnet-4-6`.\n\n### How to choose\n\n1. If quality is tied at 20,000 requests a day, stay on GPT-4.1 at 6840 USD/mo.\n2. Move to Sonnet 4.6 at 11160 USD/mo only after your own eval covers the 38.71% gap. The output rate is 15 USD/1M against 8 USD/1M.\n3. Do not reuse this percentage for a different daily volume. The scenario is locked at 4,000 input tokens, 800 output tokens, and a 50% cache hit.\n\nFull comparison: https://alpha.19970128.xyz/compare/gpt-4-1-vs-claude-sonnet-4-6-coding-bill/"
+  }
+}

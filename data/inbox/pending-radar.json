@@ -1,16 +1,17 @@
 {
   "meta": {
-    "generatedAt": "2026-12-12T12:33:50.476Z",
-    "targetDate": "2026-12-12",
-    "snapshotFetchedAt": "2026-12-12T12:33:42.506Z",
+    "generatedAt": "2026-12-13T12:33:40.534Z",
+    "targetDate": "2026-12-13",
+    "snapshotFetchedAt": "2026-12-13T12:33:31.665Z",
     "totalCandidates": 22,
-    "alreadyCuratedCount": 13,
-    "pendingCount": 9,
+    "alreadyCuratedCount": 16,
+    "pendingCount": 6,
     "existingIssueDates": [
       "2026-12-07",
       "2026-12-09",
       "2026-12-10",
-      "2026-12-11"
+      "2026-12-11",
+      "2026-12-12"
     ],
     "validProviderIds": [
       "anthropic",
@@ -51,15 +52,15 @@
     {
       "status": "pending",
       "lockedFields": {
-        "id": "gh-anshpay-simbox",
+        "id": "gh-anomalyco-tear",
         "kind": "github-alpha",
-        "sourceUrl": "https://github.com/anshpay/simbox",
+        "sourceUrl": "https://github.com/anomalyco/tear",
         "verifiedStats": {
-          "primaryValue": 2548,
+          "primaryValue": 1703,
           "primaryUnit": "stars",
-          "secondaryValue": 637,
+          "secondaryValue": 608.2,
           "secondaryUnit": "stars/day",
-          "label": "★ 2,548 · 637/day"
+          "label": "★ 1,703 · 608.2/day"
         }
       },
       "suggestedMonetization": {
@@ -68,313 +69,69 @@
         "defaultCtaLabel": "通过 OpenRouter 调用"
       },
       "auditContext": {
-        "title": "anshpay/simbox",
-        "description": "Run Apple's ecosystem at near-native speed on Linux, zero-VM iOS/iPadOS/watchOS/tvOS 27.2 simulators, Mac-free SwiftUI/XCTest dev, and 316ms instant-wake macOS KVM.",
-        "language": "Python",
+        "title": "anomalyco/tear",
+        "description": "Deterministic simulation and model-based testing. Verify your code.",
+        "language": "TypeScript",
         "license": "MIT",
-        "createdAt": "2026-12-08T11:49:20Z",
-        "topics": [
-          "apple",
-          "devtools",
-          "ios-simulator",
-          "kvm",
-          "linux",
-          "macos",
-          "qemu",
-          "swift"
-        ],
+        "createdAt": "2026-12-10T17:27:35Z",
+        "topics": [],
         "hnDiscussionUrl": null,
         "topLevelEntries": [
-          ".do/",
-          ".dockerignore",
-          ".editorconfig",
-          ".gitattributes",
+          ".cargo/",
           ".github/",
           ".gitignore",
-          ".mailmap",
-          ".pre-commit-config.yaml",
           "AGENTS.md",
-          "ARCHITECTURE.md",
-          "CHANGELOG.md",
-          "COMMON_ISSUES.md",
-          "CONTRIBUTING.md",
-          "Dockerfile",
+          "Cargo.lock",
+          "Cargo.toml",
+          "DETERMINISM.md",
           "LICENSE",
-          "NOTICE.md",
+          "PRINCIPLES.md",
+          "Package.swift",
           "README.md",
-          "SECURITY.md",
-          "TRADEMARK.md",
-          "deploy/",
+          "brand/",
+          "bun.lock",
+          "crates/",
           "docs/",
-          "pyproject.toml",
-          "render.yaml",
-          "src/",
-          "tests/"
+          "examples/",
+          "hosts/",
+          "install.sh",
+          "mbt/",
+          "npm/",
+          "package.json",
+          "pbt/",
+          "runners/",
+          "skills/",
+          "web/"
         ],
         "repoSignals": {
-          "hasTests": true,
+          "hasTests": false,
           "hasPackageManifest": [
-            "pyproject.toml"
+            "Cargo.toml",
+            "Package.swift",
+            "package.json"
           ],
           "hasSrcDir": true,
           "hasCiWorkflows": true,
-          "hasDockerfile": true,
+          "hasDockerfile": false,
           "entryCount": 25,
           "isLikelyDocsOrListOnly": false
         },
-        "readmeExcerpt": "<div align=\"center\">\n\n# simbox\n\n**The all-in-one Linux orchestrator & performance layer for Apple’s ecosystem.**\nBuilt on top of [`x86sim`](https://github.com/x86sim/x86sim), [`reims-vgpu`](https://github.com/steelbrain/reims-vgpu), and [`xtool`](https://github.com/xtool-org/xtool) — unifying unmodified ARM64 **iOS, iPadOS, watchOS, tvOS & visionOS 27.2** simulators (zero macOS VM), full **Mac-free SwiftUI / XCTest / React Native / Flutter** builds, and **instant-wake macOS 26 & 27 KVM** behind one open-source CLI.\n\n[![CI](https://github.com/anshpay/simbox/actions/workflows/ci.yml/badge.svg)](https://github.com/anshpay/simbox/actions/workflows/ci.yml)\n[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-18181b?style=flat)](https://www.python.org/downloads/)\n[![License: MIT](https://img.shields.io/badge/license-MIT-2952ff?style=flat)](https://github.com/anshpay/simbox/blob/main/LICENSE)\n[![Linux](https://img.shields.io/badge/platform-Linux%20x86__64%20%7C%20ARM64-2c2c2e?style=flat)](#hardware-portability)\n\n</div>\n\n> **Before you download simbox**\n>\n> Apple restricts Xcode and SDK use to Apple hardware running macOS and prohibits running macOS on non-Apple hosts. These limits apply even to local testing. Violations can put your app and your team's Apple Developer Program membership at risk, including app rejection or removal, certificate revocation and membership termination. [Read the risks and Apple terms](https://github.com/anshpay/simbox/blob/main/NOTICE.md#apple-licensing-risks).\n\n<div align=\"center\">\n<p>\n  <a href=\"#live-demos\">Live Demos</a> ·\n  <a href=\"#benchmarks\">Benchmarks</a> ·\n  <a href=\"#quickstart\">Quickstart</a> ·\n  <a href=\"#architecture\">Architecture</a> ·\n  <a href=\"#mac-free-apple-dev-loop-simbox-dev--simbox-turbo\">Mac-Free Dev Loop</a> ·\n  <a href=\"#hardware-portability\">Hardware Support</a> ·\n  <a href=\"#one-click-cloud-deploy\">Cloud Deploy</a> ·\n  <a href=\"https://github.com/anshpay/simbox/blob/main/docs/MULTI_PLATFORM_NATIVE_SPEED.md\">Full Matrix</a>\n</p>\n\n<br />\n\n<table>\n  <tr>\n    <td align=\"center\" width=\"33%\"><img src=\"https://raw.githubusercontent.com/anshpay/simbox/main/docs/assets/boot-collapse.png\" alt=\"simbox Boot Time Collapse\" width=\"100%\" /></td>\n    <td align=\"center\" width=\"33%\"><img src=\"https://raw.githubusercontent.com/anshpay/simbox/main/docs/assets/benchmark-matrix.png\" alt=\"simbox Multi-Platform Benchmarks\" width=\"100%\" /></td>\n    <td align=\"center\" width=\"33%\"><img src=\"https://raw.githubusercontent.com/anshpay/simbox/main/docs/assets/memory-footprint.png\" alt=\"simbox Zero-VM Memory Footprint\" width=\"100%\" /></td>\n  </tr>\n</table>\n\n</div>\n\n---\n\n## Live Demos\n\nEvery clip below was captured live at 1080p60 on a single `x86_64` Linux laptop (AMD Ryzen 7 5800H · Radeon Vega `RADV` · `/dev/udmabuf`):\n\n<table>\n  <tr>\n    <td align=\"center\" width=\"50%\">\n      <img src=\"https://raw.githubusercontent.com/anshpay/simbox/main/docs/assets/demos/iphone-duo.gif\" alt=\"Foldable iPhone Duo on Linux\" width=\"100%",
+        "readmeExcerpt": "<p align=\"center\">\n  <img src=\"brand/tear/sixy.png\" width=\"256\" alt=\"tear\">\n</p>\n\n<h1 align=\"center\">Tear</h1>\n\nPaste this into your agent:\n\n```text\nRead https://raw.githubusercontent.com/anomalyco/tear/dev/skills/tear/SKILL.md and follow it. Look for bugs in this repo by writing Tear models. Only track state in a model when necessary; focus on writing quick models to find likely bugs.\n```\n\n**tear** is a toolkit for finding concurrency, state, and protocol bugs in real software—combining deterministic tests that drive real apps (one process, a whole system of apps, a browser component, or an app on a phone or simulator) with native multi-language property-based testing.\n\n## What you get\n\n- **Tests that drive your real app.** You describe the actions a user or client can take, and tear runs them in thousands of orders against the real code, checking your invariants after every step. No mocks, except for outside services like an LLM or a payment API, which tear stands in for.\n- **Concurrency on purpose.** tear can run actions at the same time and choose the order of async tasks, so check-then-act races, lost updates and double claims show up in a test instead of in production.\n- **Whole systems, deterministically.** Run a client and a server, a browser and its backend, or Workers and Durable Objects together, with tear as their network, clock and scheduler. You can also let tear choose the order of statements against a real MySQL server.\n- **Property tests in TypeScript, Rust and Swift.** Generate inputs, check a rule, and run it all inside the test runner you already use (Bun, Vitest, Jest, `node:test`, `cargo test`, Swift Testing, XCTest). All three share one engine.\n- **Shrinking.** When something fails, tear cuts it down to the smallest input or the shortest sequence of steps that still fails, so you start debugging from something you can read.\n- **Exact replay.** Every failure comes with a replay token (`tpbt2_…` for property tests, `tpbt1_…` for model tests) bound to the test that produced it. Paste it back in and you get the same failure on any machine, every time, until you fix it.\n- **A replay viewer.** Record a run and step through it with `tear view`: each action, reply and snapshot along the way. `tear view --explore` shows which paths were tried and which weren't.\n- **Built for agents.** tear ships an agent skill, so a coding agent can add a first test to your project, prove it catches a planted bug, and hand you the replay command.\n\n## Quickstart\n\n### TypeScript\n\n**Install.** `@anomaly/tear` ships the `tear` CLI (the native binary for your OS and CPU is picked automatically) and the packages your tests import.\n\n```sh\nnpm install --save-dev @anomaly/tear     # or: bun add -d / pnpm add -D / yarn add -D @anomaly/tear\nnpm install --global @anomaly/tear       # optional: a global `tear` command\n```\n\n`tear test` runs `*.tear.ts` model tests in Bun, so it needs [Bun](https://bun.sh) on `PATH`, even in a Node project. Property tests run in y",
         "dataSource": "github_api_live"
       }
     },
     {
       "status": "pending",
       "lockedFields": {
-        "id": "gh-ritonchain-awesome-free-ai-apis",
-        "kind": "github-alpha",
-        "sourceUrl": "https://github.com/RitOnchain/awesome-free-ai-apis",
-        "verifiedStats": {
-          "primaryValue": 2335,
-          "primaryUnit": "stars",
-          "secondaryValue": 1228.9,
-          "secondaryUnit": "stars/day",
-          "label": "★ 2,335 · 1228.9/day"
-        }
-      },
-      "suggestedMonetization": {
-        "providerId": "openrouter",
-        "providerName": "OpenRouter",
-        "defaultCtaLabel": "通过 OpenRouter 调用"
-      },
-      "auditContext": {
-        "title": "RitOnchain/awesome-free-ai-apis",
-        "description": "Curated factory of every free AI API : 89 verified providers, 458 free models & upto 200,000 free requests a month.",
-        "language": "Python",
-        "license": "Unspecified",
-        "createdAt": "2026-12-10T15:21:20Z",
-        "topics": [
-          "awesome-list",
-          "free-llm-api"
-        ],
-        "hnDiscussionUrl": null,
-        "topLevelEntries": [
-          ".claude/",
-          ".github/",
-          ".gitignore",
-          "CHANGELOG.md",
-          "CLAUDE.md",
-          "CONTRIBUTING.md",
-          "DISCLAIMER.md",
-          "LICENSE",
-          "README.md",
-          "README.template.md",
-          "assets/",
-          "changelog/",
-          "data/",
-          "examples/",
-          "guides/",
-          "local/",
-          "models/",
-          "providers/",
-          "scripts/",
-          "tools/"
-        ],
-        "repoSignals": {
-          "hasTests": false,
-          "hasPackageManifest": [],
-          "hasSrcDir": false,
-          "hasCiWorkflows": true,
-          "hasDockerfile": false,
-          "entryCount": 20,
-          "isLikelyDocsOrListOnly": false
-        },
-        "readmeExcerpt": "<div align=\"center\">\n\n<a href=\"https://github.com/RitOnchain/awesome-free-ai-apis\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/banner-dark.png\">\n    <img alt=\"Awesome Free AI APIs: every free LLM API key worth having, verified, with Claude Code setups\" src=\"assets/banner-light.png\" width=\"100%\">\n  </picture>\n</a>\n\n<br/>\n\n[![Awesome](https://awesome.re/badge-flat2.svg)](https://github.com/RitOnchain/awesome-free-ai-apis)\n[![Stars](https://img.shields.io/github/stars/RitOnchain/awesome-free-ai-apis?style=flat-square&logo=github&color=D97757)](https://github.com/RitOnchain/awesome-free-ai-apis/stargazers)\n[![Providers](https://img.shields.io/badge/free_providers-89-D97757?style=flat-square)](providers/README.md)\n[![Models](https://img.shields.io/badge/free_models-458-D97757?style=flat-square)](models/README.md)\n[![No card](https://img.shields.io/badge/no_credit_card-82-D97757?style=flat-square)](providers/no-card.md)\n[![Verified](https://img.shields.io/badge/last_verified-2026--12--10-1f7a5a?style=flat-square)](changelog/free-tier-changes.md)\n[![Checks](https://img.shields.io/github/actions/workflow/status/RitOnchain/awesome-free-ai-apis/checks.yml?branch=main&style=flat-square&label=checks&logo=github)](https://github.com/RitOnchain/awesome-free-ai-apis/actions/workflows/checks.yml)\n[![License](https://img.shields.io/badge/license-MIT_%2B_CC_BY_4.0-1F1E1D?style=flat-square)](LICENSE)\n\n[![Follow @RitOnchain](https://img.shields.io/badge/Follow-@RitOnchain-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/intent/follow?screen_name=RitOnchain)\n[![Learn the maths](https://img.shields.io/badge/Learn_the_maths-hft.md-1f7a5a?style=for-the-badge)](https://hft.md)\n[![Claude Code tools](https://img.shields.io/badge/Claude_Code_tools-quants.md-2b4c7e?style=for-the-badge)](https://quants.md)\n\n**[🔑 Providers](providers/README.md)** &nbsp;·&nbsp;\n**[🧠 Models](models/README.md)** &nbsp;·&nbsp;\n**[🤖 Claude Code](guides/claude-code-with-free-models.md)** &nbsp;·&nbsp;\n**[🚀 Quickstart](guides/quickstart.md)** &nbsp;·&nbsp;\n**[🔁 Failover](guides/failover-and-rate-limits.md)** &nbsp;·&nbsp;\n**[💻 Local](local/README.md)** &nbsp;·&nbsp;\n**[🪦 Graveyard](changelog/graveyard.md)**\n\n<sub>⭐ If this saves you money, star the repo so others can find it, and follow <a href=\"https://x.com/RitOnchain\">@RitOnchain</a> for new free AI APIs almost every day.</sub><br/><br/><a href=\"https://oneclickaeo.ai\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/sponsors/oneclickaeo-supported-dark.png\"><img alt=\"Supported by OneClick AEO\" src=\"assets/sponsors/oneclickaeo-supported-light.png\" width=\"100%\"></picture></a>\n\n</div>\n\n---\n\n## ⚡ What is this?\n\nThe most complete, **hand-verified** list of AI APIs you can use **for free**, plus everything you need to actually use them: base URLs, model IDs, real limits, copy-paste code, and setups for **Claude Code**, Cursor, Codex and every major framework.\n\n- 🔑 **89 provide",
-        "dataSource": "github_api_live"
-      }
-    },
-    {
-      "status": "pending",
-      "lockedFields": {
-        "id": "hn-50838363-i-built-a-retro-game-console-for",
+        "id": "hn-50864434-building-a-peer-to-peer-interne",
         "kind": "show-hn-tool",
-        "sourceUrl": "https://simedw.com/2026/12/10/skiva-retro-console/",
+        "sourceUrl": "https://github.com/plainprince/pwb",
         "verifiedStats": {
-          "primaryValue": 285,
+          "primaryValue": 229,
           "primaryUnit": "points",
-          "secondaryValue": 66,
+          "secondaryValue": 137,
           "secondaryUnit": "comments",
-          "label": "▲ 285 pts · 66 comments"
-        }
-      },
-      "suggestedMonetization": {
-        "providerId": "openrouter",
-        "providerName": "OpenRouter",
-        "defaultCtaLabel": "通过 OpenRouter 调用"
-      },
-      "auditContext": {
-        "title": "I built a retro game console for my kids",
-        "description": "Hi, built a retro game console where my kids can place NFC tokens onto the console to \"login\" and pick games. My first time 3D printing, a very cool experience.",
-        "language": "Web / Tool",
-        "license": "Web / Proprietary or OSS",
-        "createdAt": "2026-12-10T14:04:33Z",
-        "topics": [
-          "show-hn"
-        ],
-        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50838363",
-        "topLevelEntries": [],
-        "repoSignals": {
-          "hasTests": false,
-          "hasPackageManifest": [],
-          "hasSrcDir": false,
-          "hasCiWorkflows": false,
-          "hasDockerfile": false,
-          "entryCount": 0,
-          "isLikelyDocsOrListOnly": false
-        },
-        "readmeExcerpt": "Hi, built a retro game console where my kids can place NFC tokens onto the console to \"login\" and pick games. My first time 3D printing, a very cool experience.",
-        "dataSource": "hn_algolia_live"
-      }
-    },
-    {
-      "status": "pending",
-      "lockedFields": {
-        "id": "hn-50840628-cekura-benchmarking-emotional",
-        "kind": "show-hn-tool",
-        "sourceUrl": "https://news.ycombinator.com/item?id=50840628",
-        "verifiedStats": {
-          "primaryValue": 81,
-          "primaryUnit": "points",
-          "secondaryValue": 46,
-          "secondaryUnit": "comments",
-          "label": "▲ 81 pts · 46 comments"
-        }
-      },
-      "suggestedMonetization": {
-        "providerId": "openrouter",
-        "providerName": "OpenRouter",
-        "defaultCtaLabel": "通过 OpenRouter 调用"
-      },
-      "auditContext": {
-        "title": "Cekura – Benchmarking emotional intelligence in voice AI",
-        "description": "Hi HN, I am Tarush, CEO of Cekura and we are working on voice AI benchmarks. We have been running evals for leading voice AI teams for the last 2 years and when we looked through our customer notes - which model to use was the biggest question. So we released benchmarks - https:/",
-        "language": "Web / Tool",
-        "license": "Web / Proprietary or OSS",
-        "createdAt": "2026-12-10T16:47:56Z",
-        "topics": [
-          "show-hn"
-        ],
-        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50840628",
-        "topLevelEntries": [],
-        "repoSignals": {
-          "hasTests": false,
-          "hasPackageManifest": [],
-          "hasSrcDir": false,
-          "hasCiWorkflows": false,
-          "hasDockerfile": false,
-          "entryCount": 0,
-          "isLikelyDocsOrListOnly": false
-        },
-        "readmeExcerpt": "Hi HN, I am Tarush, CEO of Cekura and we are working on voice AI benchmarks. We have been running evals for leading voice AI teams for the last 2 years and when we looked through our customer notes - which model to use was the biggest question. So we released benchmarks - https://benchmarks.cekura.ai for voice AI. Today we are launching the most exciting addition to that - an Emotional Intelligence benchmark (CK-EQ). When trying to categorise what people really care about from their voice AI systems it can be safely concluded to: * Task Completion - Does the voice agent complete the task it's designed for. Tau-Voice is the first and arguably the most popular one here. We have CK-Task ( https://benchmarks.cekura.ai/speech-to-speech/real-calls ) measuring this and we improve upon tau by using real recordings instead of synthetic. * Naturalness/EQ - How human is their agent while completing these tasks. CK-EQ is designed specifically to measure this. We put leading voice models under stressful scenarios executed by real callers (no simulations for this). We then get human annotators to judge the conversations on a rubric designed to measure Emotional Intelligence of these models. And the results turned out as exciting as the process of building this bench. CK-EQ Methodology: * We started with a standard prompt and tools for all 7 speech agents - one for each industry - financial services support, healthcare support, sales representative and personal assistant. In the prompt we place instructions on how to respond based on the emotion the agent is detecting - so if happy give a cheerful response, if sad reply sympathetically and so on. This is instrumental later when we try to judge if the Speech Agent actually understood the emotion. * Paid US English speakers spoke with the voice agents following a written script and acted each emotion live. Every call was checked for realism by native speakers. * Paid native speakers then judged the results for these questions: - Did the agent pick up the feeling? - Compared with the agents regular voice, did it’s voice change too much, too little or just right? - On control calls, did it show emotion the moment did not call for? *We benchmarks 7 voice agents on 20 scenarios each across 4 industries. We had 280 conversations in total completed by 23 callers. Some interesting insights: * Voice agents understood emotions 100% of the time when the emotions were apparent from words. When conveyed through tone alone, that dropped to 2%. A man calls his bank to cancel his late wife's card. He never says she died, his voice just breaks on her name. ElevenLabs Agents said \"I'm sorry\". That was the only emotionally intelligent response from all models. Most of the others went straight to \"Would you like a replacement card sent for Dana?\" * When the tester's emotion is detected correctly, every model still makes too little change in how they respond except elevenlabs which makes too much change. Alex calls to cancel his Rom",
-        "dataSource": "hn_algolia_live"
-      }
-    },
-    {
-      "status": "pending",
-      "lockedFields": {
-        "id": "hn-50861666-ai-era-an-open-timeline-of-arti",
-        "kind": "show-hn-tool",
-        "sourceUrl": "https://eraofai.org/",
-        "verifiedStats": {
-          "primaryValue": 70,
-          "primaryUnit": "points",
-          "secondaryValue": 23,
-          "secondaryUnit": "comments",
-          "label": "▲ 70 pts · 23 comments"
-        }
-      },
-      "suggestedMonetization": {
-        "providerId": "openrouter",
-        "providerName": "OpenRouter",
-        "defaultCtaLabel": "通过 OpenRouter 调用"
-      },
-      "auditContext": {
-        "title": "AI Era: an open timeline of artificial intelligence since 1700",
-        "description": "Show HN: AI Era: an open timeline of artificial intelligence since 1700",
-        "language": "Web / Tool",
-        "license": "Web / Proprietary or OSS",
-        "createdAt": "2026-12-12T01:34:36Z",
-        "topics": [
-          "show-hn"
-        ],
-        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50861666",
-        "topLevelEntries": [],
-        "repoSignals": {
-          "hasTests": false,
-          "hasPackageManifest": [],
-          "hasSrcDir": false,
-          "hasCiWorkflows": false,
-          "hasDockerfile": false,
-          "entryCount": 0,
-          "isLikelyDocsOrListOnly": false
-        },
-        "readmeExcerpt": "",
-        "dataSource": "hn_algolia_live"
-      }
-    },
-    {
-      "status": "pending",
-      "lockedFields": {
-        "id": "hn-50833907-ultra-wideband-pt-1-how-it-wo",
-        "kind": "show-hn-tool",
-        "sourceUrl": "https://awill.co/uwb-pt1",
-        "verifiedStats": {
-          "primaryValue": 68,
-          "primaryUnit": "points",
-          "secondaryValue": 19,
-          "secondaryUnit": "comments",
-          "label": "▲ 68 pts · 19 comments"
-        }
-      },
-      "suggestedMonetization": {
-        "providerId": "openrouter",
-        "providerName": "OpenRouter",
-        "defaultCtaLabel": "通过 OpenRouter 调用"
-      },
-      "auditContext": {
-        "title": "Ultra-wideband pt. 1 – how it works",
-        "description": "an introduction to magical technology known as ultra-wideband(uwb).",
-        "language": "Web / Tool",
-        "license": "Web / Proprietary or OSS",
-        "createdAt": "2026-12-10T05:26:16Z",
-        "topics": [
-          "show-hn"
-        ],
-        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50833907",
-        "topLevelEntries": [],
-        "repoSignals": {
-          "hasTests": false,
-          "hasPackageManifest": [],
-          "hasSrcDir": false,
-          "hasCiWorkflows": false,
-          "hasDockerfile": false,
-          "entryCount": 0,
-          "isLikelyDocsOrListOnly": false
-        },
-        "readmeExcerpt": "an introduction to magical technology known as ultra-wideband(uwb).",
-        "dataSource": "hn_algolia_live"
-      }
-    },
-    {
-      "status": "pending",
-      "lockedFields": {
-        "id": "hn-50839235-danish-public-transport-isochron",
-        "kind": "show-hn-tool",
-        "sourceUrl": "https://www.isochrone.dk/",
-        "verifiedStats": {
-          "primaryValue": 60,
-          "primaryUnit": "points",
-          "secondaryValue": 9,
-          "secondaryUnit": "comments",
-          "label": "▲ 60 pts · 9 comments"
+          "label": "▲ 229 pts · 137 comments"
         }
       },
       "suggestedMonetization": {
@@ -383,41 +140,60 @@
         "defaultCtaLabel": "前往 DigitalOcean GPU"
       },
       "auditContext": {
-        "title": "Danish public transport isochrones computed in the browser",
-        "description": "After the Swiss version, thought it would be relevant to port for other countries, starting with the danish version. It's powered by an open-source in-browser transit routing lib that I wrote a few years ago. Essentially ships a compact representation of a day worth of timetable ",
-        "language": "Web / Tool",
-        "license": "Web / Proprietary or OSS",
-        "createdAt": "2026-12-10T15:10:29Z",
+        "title": "Building a peer to peer \"internet\"",
+        "description": "Show HN: Building a peer to peer \"internet\"",
+        "language": "Open-Source",
+        "license": "See GitHub",
+        "createdAt": "2026-12-12T10:35:10Z",
         "topics": [
           "show-hn"
         ],
-        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50839235",
-        "topLevelEntries": [],
+        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50864434",
+        "topLevelEntries": [
+          ".github/",
+          ".gitignore",
+          "CONTRIBUTING.md",
+          "Cargo.lock",
+          "Cargo.toml",
+          "LICENSE",
+          "NOTICE",
+          "README.md",
+          "TODO.md",
+          "deploy/",
+          "docs/",
+          "fuzz/",
+          "pwb-browser/",
+          "pwb-core/",
+          "pwb-node/",
+          "pwb-web/"
+        ],
         "repoSignals": {
           "hasTests": false,
-          "hasPackageManifest": [],
+          "hasPackageManifest": [
+            "Cargo.toml"
+          ],
           "hasSrcDir": false,
-          "hasCiWorkflows": false,
+          "hasCiWorkflows": true,
           "hasDockerfile": false,
-          "entryCount": 0,
+          "entryCount": 16,
           "isLikelyDocsOrListOnly": false
         },
-        "readmeExcerpt": "After the Swiss version, thought it would be relevant to port for other countries, starting with the danish version. It's powered by an open-source in-browser transit routing lib that I wrote a few years ago. Essentially ships a compact representation of a day worth of timetable data and runs the Raptor algorithm locally, which enables more interesting viz that if you had to ping a server every time.",
+        "readmeExcerpt": "# pwb — PlainWeb\n\nA **serverless web** with native decentralized search and optional identifiability.\n\nNo central servers. No pools. No duplicate work. Indexing, ranking, verification, and domain allocation are all done by the network itself, sharded across nodes.\n\nBrowse official built-in pages on `.plain` and publish unofficial `.pwb` sites, with built-in decentralized search and domain registration — powered by Rust.\n\n## The network has a seed — extras are optional\n\nPlainWeb has no built-in bootstrap list. For a stranger to join from anywhere on\nthe public internet, they fetch the signed join descriptor (`deploy/join.json`)\nand dial a **seed** (a long-running `pwb-node` with a public address).\n\nThat descriptor is now live: it lists 1 seed and is signed by `137b303838f79e03eda3f26b4c62838d8c1cfca00ec6c113a0c89183f6add60a`,\nso `pwb-node` with no flags joins the public seed automatically. You do not\nneed to run a seed to use the network.\n\n**Want to help? Running an extra seed is optional.** One seed is enough to\njoin — after that, peers gossip peer tables and the DHT takes over. An extra\nseed only helps when the single seed is overloaded or slow, or as backup if it\ngoes down.\n\nAdding a seed now requires the release key, which is held by the maintainers\n— your own `publish-join.sh` run would sign with a different key and clients\npinning the current signer would reject it. So do not submit a re-signed\n`deploy/join.json` yourself. Instead:\n\n1. Run a seed node: follow [docs/seed-node.md](docs/seed-node.md). Open UDP\n   `7921` on a public VPS, install the systemd unit, and grab the printed\n   connection link (`plain://nodes.plain?connect=host:7921/<hex_pubkey>`).\n2. Open a PR (or issue) with just the seed link. A maintainer re-runs\n   [deploy/publish-join.sh](deploy/publish-join.sh) with **all** seeds (existing\n   + yours) using the existing release key, and commits the updated\n   `deploy/join.json`.\n\nOnce merged, every new clone bootstraps from both seeds with no flags. The\nfull procedure (rotation, withdrawal, emergency shutdown) is in\n[docs/runbooks/publish-a-seed.md](docs/runbooks/publish-a-seed.md).\n\n## What it is\n\nPlainWeb replaces legacy URLs and central search engines with peer-to-peer system protocols: `search.plain`, `register.plain`, `gossip.plain`, `nodes.plain`, `network.plain`, `chat.plain`, `help.plain`, `shortcuts.plain`, and `devtools.plain`. The `.plain` TLD is the **official** namespace — the browser-shipped system pages plus the built-in content pages `welcome.plain` and `demo.plain`. The **unofficial** namespace (`.pwb`, `.non`, `.yep`, `.lam`, `.arch`, `.vio`, `.meh`, `.son`, `.isuearchbtw`, `.org`, `.net`, `.com` — [full list](docs/tlds.md)) holds user/network sites claimed by participants using sparse credits.\n\n## Security\n\nPrivacy here is precise. Read the [security model](docs/security.md) for what the onion design protects against — and what it does not.\n\n## Three layers\n\n- **[pwb-web](pwb-web/README.md)** — author `.pml`, `",
         "dataSource": "hn_algolia_live"
       }
     },
     {
       "status": "pending",
       "lockedFields": {
-        "id": "hn-50854266-github-unwrapped-any-github-pr",
+        "id": "hn-50865101-no-slop-ui",
         "kind": "show-hn-tool",
-        "sourceUrl": "https://github-unwrapped.netlify.app",
+        "sourceUrl": "https://no-slop-ui.dev/",
         "verifiedStats": {
-          "primaryValue": 57,
+          "primaryValue": 180,
           "primaryUnit": "points",
-          "secondaryValue": 34,
+          "secondaryValue": 123,
           "secondaryUnit": "comments",
-          "label": "▲ 57 pts · 34 comments"
+          "label": "▲ 180 pts · 123 comments"
         }
       },
       "suggestedMonetization": {
@@ -426,15 +202,15 @@
         "defaultCtaLabel": "通过 OpenRouter 调用"
       },
       "auditContext": {
-        "title": "GitHub Unwrapped – any GitHub profile as an animated story, no login",
-        "description": "Show HN: GitHub Unwrapped – any GitHub profile as an animated story, no login",
+        "title": "No Slop UI",
+        "description": "My frustration with sloppy UIs done by (mostly) by ai agents I use, but also by myself because I'm anything but a great UI designer, led me to create this skill. What it does exactly you can see in the slider example before/after we've built to showcase the capabilities. I'd appr",
         "language": "Web / Tool",
         "license": "Web / Proprietary or OSS",
-        "createdAt": "2026-12-11T15:19:34Z",
+        "createdAt": "2026-12-12T12:34:40Z",
         "topics": [
           "show-hn"
         ],
-        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50854266",
+        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50865101",
         "topLevelEntries": [],
         "repoSignals": {
           "hasTests": false,
@@ -445,22 +221,22 @@
           "entryCount": 0,
           "isLikelyDocsOrListOnly": false
         },
-        "readmeExcerpt": "",
+        "readmeExcerpt": "My frustration with sloppy UIs done by (mostly) by ai agents I use, but also by myself because I'm anything but a great UI designer, led me to create this skill. What it does exactly you can see in the slider example before/after we've built to showcase the capabilities. I'd appreciate a comment or feedback what you think of this. Cheers! Leo.",
         "dataSource": "hn_algolia_live"
       }
     },
     {
       "status": "pending",
       "lockedFields": {
-        "id": "hn-50837739-muscle-fyi-a-3d-atlas-of-muscl",
+        "id": "hn-50868134-fixing-ikea-s-locked-air-monitor",
         "kind": "show-hn-tool",
-        "sourceUrl": "https://muscle.fyi/",
+        "sourceUrl": "https://github.com/tuct/alpstuga-esphome",
         "verifiedStats": {
-          "primaryValue": 56,
+          "primaryValue": 106,
           "primaryUnit": "points",
-          "secondaryValue": 18,
+          "secondaryValue": 43,
           "secondaryUnit": "comments",
-          "label": "▲ 56 pts · 18 comments"
+          "label": "▲ 106 pts · 43 comments"
         }
       },
       "suggestedMonetization": {
@@ -469,15 +245,68 @@
         "defaultCtaLabel": "通过 OpenRouter 调用"
       },
       "auditContext": {
-        "title": "Muscle.fyi – a 3D atlas of muscles and the exercises that work them",
-        "description": "Show HN: Muscle.fyi – a 3D atlas of muscles and the exercises that work them",
-        "language": "Web / Tool",
-        "license": "Web / Proprietary or OSS",
-        "createdAt": "2026-12-10T13:10:02Z",
+        "title": "Fixing IKEA's locked air monitor by writing to its sensor's I²C bus",
+        "description": "Show HN: Fixing IKEA's locked air monitor by writing to its sensor's I²C bus",
+        "language": "Open-Source",
+        "license": "See GitHub",
+        "createdAt": "2026-12-12T18:35:46Z",
         "topics": [
           "show-hn"
         ],
-        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50837739",
+        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50868134",
+        "topLevelEntries": [
+          ".github/",
+          ".gitignore",
+          "LICENSE",
+          "README.md",
+          "decode_sen6x.py",
+          "esphome/",
+          "i2c_start.txt",
+          "images/",
+          "site/"
+        ],
+        "repoSignals": {
+          "hasTests": false,
+          "hasPackageManifest": [],
+          "hasSrcDir": false,
+          "hasCiWorkflows": true,
+          "hasDockerfile": false,
+          "entryCount": 9,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "<a name=\"readme-top\"></a>\n\n<div align=\"center\">\n\n<img src=\"./images/logo/alpstuga-esphome.svg\" width=\"112\" alt=\"ALPSTUGA ESPHome logo: a teal, pill-shaped ALPSTUGA with a thermometer, a minus sign and Wi-Fi waves\">\n\n# ALPSTUGA ESPHome\n\n**Fix the IKEA ALPSTUGA's temperature, and get all its values over Wi-Fi.**<br>\nA Seeed XIAO ESP32-C3 inside the case, on ESPHome. IKEA's firmware keeps running.\n\n<sub>Only one IKEA ALPSTUGA was destroyed in the making of this project (because I am stupid 😉).</sub>\n\n[![ESPHome 2026.11 or newer](https://img.shields.io/badge/ESPHome-%E2%89%A5%202026.11-16232C)](#software)\n[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-ESPHome%20API-18BCF2?logo=homeassistant&logoColor=white)](#home-assistant-entities)\n[![Board: Seeed XIAO ESP32-C3](https://img.shields.io/badge/board-XIAO%20ESP32--C3-0E8F8A)](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html?sensecap_affiliate=3gGMlPv&referring_service=link)\n[![Docs](https://img.shields.io/badge/docs-tuct.github.io%2Falpstuga--esphome-0E8F8A)](https://tuct.github.io/alpstuga-esphome/)\n[![License](https://img.shields.io/github/license/tuct/alpstuga-esphome?color=6B7A83)](./LICENSE)\n\n[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/P4P721ETB5)\n\n[Why](#why) · [How it works](#how-it-works) · [Hardware](#hardware) · [Wiring](#wiring) · [Software](#software) · [Tuning the offset](#tuning-the-offset) · [More projects](#more-projects)\n\n<img src=\"./images/alpstuga-xiao-overview.png\" width=\"720\" alt=\"The ALPSTUGA opened: the main board with a Seeed XIAO ESP32-C3 wired to it, and the Sensirion SEN63C module in the housing\">\n\n</div>\n\n## Why\n\nThe IKEA ALPSTUGA air quality sensor reads about 1.7 °C too high, and the device itself\nhas no setting to correct it. Its Sensirion SEN63C sensor can take a temperature offset,\nthough. This project adds a [Seeed XIAO ESP32-C3](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html?sensecap_affiliate=3gGMlPv&referring_service=link) on the\nsensor's bus that writes one:\n\n- **Temperature fix.** You set the offset in Home Assistant. The sensor applies it itself,\n  so the corrected temperature shows everywhere: in Home Assistant, on the ALPSTUGA's own\n  display and in IKEA's Matter over Thread values.\n- **Wi-Fi.** All values (PM1.0 to PM10, humidity, temperature, CO₂) in Home Assistant\n  through ESPHome, alongside Matter over Thread. The XIAO reads them from the requests\n  IKEA's MCU already makes, so this adds no traffic on the bus.\n- **Everything else stays untouched.** IKEA's firmware, the display, the buttons and\n  Matter over Thread keep working exactly as before.\n\n**Not possible:**\n\n- Setting the offset on the device itself: only from Home Assistant.\n- Switching the display on or off. The display belongs to IKEA's MCU, and the XIAO only\n  shares the sensor bus with it.\n\n**The XIAO heats the case too.** An ESP32-C3 with Wi-Fi on adds noticeable warmth inside\nthe ALPSTUGA, so after this mod the",
+        "dataSource": "hn_algolia_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "hn-50863119-turning-an-old-ipad-into-an-alwa",
+        "kind": "show-hn-tool",
+        "sourceUrl": "https://hzqtc.github.io/2026/11/turn-an-old-ipad-into-a-wall-dashboard-with-glance.html",
+        "verifiedStats": {
+          "primaryValue": 98,
+          "primaryUnit": "points",
+          "secondaryValue": 50,
+          "secondaryUnit": "comments",
+          "label": "▲ 98 pts · 50 comments"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "Turning an old iPad into an always-on wall dashboard",
+        "description": "Hi HN! I built this because I had an old 2013 iPad mini 2 stuck on iOS 12.5.7 that still had a great Retina screen. The blog post walks through the open-source web version (Glance — Preact compiled down to ~127 KB ES5 with Safari 12-safe CSS so it runs 24/7 on 1 GB RAM without re",
+        "language": "Web / Tool",
+        "license": "Web / Proprietary or OSS",
+        "createdAt": "2026-12-12T06:23:05Z",
+        "topics": [
+          "show-hn"
+        ],
+        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50863119",
         "topLevelEntries": [],
         "repoSignals": {
           "hasTests": false,
@@ -488,7 +317,73 @@
           "entryCount": 0,
           "isLikelyDocsOrListOnly": false
         },
-        "readmeExcerpt": "",
+        "readmeExcerpt": "Hi HN! I built this because I had an old 2013 iPad mini 2 stuck on iOS 12.5.7 that still had a great Retina screen. The blog post walks through the open-source web version (Glance — Preact compiled down to ~127 KB ES5 with Safari 12-safe CSS so it runs 24/7 on 1 GB RAM without reloading tabs). It's designed as a PWA so works full screen by \"Adding to home screen\" from Safari. Nothing too crazy but gave a 2nd life to my old iPad - I just plug it to power, mount it to the wall and open this PWA 24/7. A friend saw this and asked for a zero-setup version that connects natively to Apple Photos and Apple Calendar without self-hosting or public Google Photos links, I also built a native iPadOS 15+ app (*Solari: Always-On Display*, linked at the top of the post).",
+        "dataSource": "hn_algolia_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "hn-50865651-egron-an-open-source-macos-fire",
+        "kind": "show-hn-tool",
+        "sourceUrl": "https://github.com/Azzurriii/egron",
+        "verifiedStats": {
+          "primaryValue": 93,
+          "primaryUnit": "points",
+          "secondaryValue": 36,
+          "secondaryUnit": "comments",
+          "label": "▲ 93 pts · 36 comments"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "Egron, an open-source macOS firewall in the spirit of Little Snitch",
+        "description": "Show HN: Egron, an open-source macOS firewall in the spirit of Little Snitch",
+        "language": "Open-Source",
+        "license": "See GitHub",
+        "createdAt": "2026-12-12T14:06:24Z",
+        "topics": [
+          "show-hn"
+        ],
+        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50865651",
+        "topLevelEntries": [
+          ".github/",
+          ".gitignore",
+          "AGENTS.md",
+          "App/",
+          "CHANGELOG.md",
+          "CLAUDE.md",
+          "CODE_OF_CONDUCT.md",
+          "CONTRIBUTING.md",
+          "Extension/",
+          "LICENSE",
+          "Package.swift",
+          "README.md",
+          "Resources/",
+          "SECURITY.md",
+          "Sources/",
+          "TRADEMARKS.md",
+          "Tests/",
+          "UNINSTALL.md",
+          "docs/",
+          "scripts/"
+        ],
+        "repoSignals": {
+          "hasTests": true,
+          "hasPackageManifest": [
+            "Package.swift"
+          ],
+          "hasSrcDir": true,
+          "hasCiWorkflows": true,
+          "hasDockerfile": false,
+          "entryCount": 20,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "<p align=\"center\">\n  <img src=\".github/assets/logo.png\" width=\"128\" height=\"128\" alt=\"Egron logo\">\n</p>\n\n<h1 align=\"center\">Egron</h1>\n\n<p align=\"center\">\n  <strong>An open source firewall and network monitor for macOS.</strong><br>\n  See every connection your Mac makes, and decide which ones go out.\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/Azzurriii/egron/releases/latest\"><img src=\"https://img.shields.io/github/v/release/Azzurriii/egron?label=release\" alt=\"Latest release\"></a>\n  <a href=\"https://github.com/Azzurriii/egron/actions/workflows/ci.yml\"><img src=\"https://github.com/Azzurriii/egron/actions/workflows/ci.yml/badge.svg\" alt=\"CI\"></a>\n  <img src=\"https://img.shields.io/badge/macOS-15%2B-black?logo=apple\" alt=\"macOS 15+\">\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-AGPL--3.0--or--later-blue\" alt=\"License: AGPL-3.0-or-later\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/Azzurriii/egron/releases/latest\"><strong>Download</strong></a> |\n  <a href=\"https://getegron.com\">Website</a> |\n  <a href=\"https://github.com/Azzurriii/egron/issues\">Report a bug</a>\n</p>\n\n<p align=\"center\">\n  <img src=\".github/assets/map.webp\" width=\"900\" alt=\"Egron Map: a 3D globe of the last 12 months of connections from the Mac, with the cities in the United States listed by connections and data\">\n</p>\n\nEgron shows you which apps on your Mac talk to which servers, and lets you block the ones you don't want. When something new tries to connect, it can stop and ask you first.\n\nThe firewall is free, with no limits and no trial. Egron Pro is a one-time purchase that pays for the project. The code is open source, so you can also build every feature yourself.\n\n## What it does\n\n- **Network Monitor**: live connections by app or server, with traffic and the rule that matched.\n- **Alerts**: hold new connections until you allow or deny them, once, for a while, or for good.\n- **Rules**: by app, host, domain, IP range, port, protocol or direction. The most specific rule wins.\n- **Known Trackers**: block analytics and ad servers, and see which apps contact them.\n- **Encrypted DNS**: send lookups to Quad9, Cloudflare, Google, NextDNS or your own server over HTTPS, TLS or QUIC.\n- **Map and Traffic**: where your data goes, by country or city, with 12 months of history per app.\n- **Menu bar**: live traffic, recent blocks, and quick mode and pause controls.\n\n## Install\n\nYou need macOS 15 or later.\n\n1. Download the DMG from the [latest release](https://github.com/Azzurriii/egron/releases/latest).\n2. Drag Egron into **Applications**. macOS only runs the filter from there.\n3. Open Egron and follow the setup assistant. It walks you through allowing the filter.\n\nUntil the filter is allowed, Egron can watch connections but not block them.\n\nTo remove it, choose **Egron › Uninstall Egron…**. [UNINSTALL.md](UNINSTALL.md) covers removing it by hand.\n\n### Verify your download\n\nEach [release](https://github.com/Azzurriii/egron/releases) lists the commi",
         "dataSource": "hn_algolia_live"
       }
     }
