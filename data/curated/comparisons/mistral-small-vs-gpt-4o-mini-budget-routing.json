@@ -1,0 +1,123 @@
+{
+  "slug": "mistral-small-vs-gpt-4o-mini-budget-routing",
+  "title": "Mistral Small 与 GPT-4o mini 轻量路由月账单对比",
+  "subtitle": "列表输入输出完全同价，6.49% 的差距只来自缓存读取单价不同",
+  "category": "llm-vs-llm",
+  "updatedAt": "2026-12-13",
+  "summary": "按 BerriAI/litellm 快照，Mistral Small 输入 $0.15/1M、输出 $0.60/1M（快照缓存读取 $0.015/1M），GPT-4o mini 输入 $0.15/1M、输出 $0.60/1M（快照缓存读取 $0.075/1M）。工单场景是每天 60,000 次请求、每次输入 1,400 tokens、输出 350 tokens、缓存命中 30%。派生月账单为 $653.94 对 $699.30，Mistral Small 相对更贵一侧节省 6.49%。",
+  "verdict": "不要按列表价宣布谁更便宜：两边输入都是 $0.15/1M，输出都是 $0.60/1M。每天 60,000 次、1,400 进 / 350 出、30% 缓存命中时，Mistral Small 是 $653.94，GPT-4o mini 是 $699.30，只差 6.49%，而且差额几乎全部来自缓存读取 $0.015 对 $0.075。预算路由可以默认 Mistral Small；如果调用链已经绑在 OpenAI 工具和账户上，这 6.49% 通常不够覆盖迁移。",
+  "primaryProviders": [
+    "mistral",
+    "openai"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "mistral_small_input_1m",
+      "label": "Mistral Small 输入单价",
+      "value": 0.15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "mistral-small",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "mistral_small_output_1m",
+      "label": "Mistral Small 输出单价",
+      "value": 0.6,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "mistral-small",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gpt4o_mini_input_1m",
+      "label": "GPT-4o mini 输入单价",
+      "value": 0.15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o-mini",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt4o_mini_output_1m",
+      "label": "GPT-4o mini 输出单价",
+      "value": 0.6,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o-mini",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "对比维度",
+      "Mistral Small",
+      "GPT-4o mini",
+      "差异与结论"
+    ],
+    "rows": [
+      [
+        "输入单价",
+        "$0.15 / 1M",
+        "$0.15 / 1M",
+        "两边列表输入都是 $0.15/1M"
+      ],
+      [
+        "输出单价",
+        "$0.60 / 1M",
+        "$0.60 / 1M",
+        "两边列表输出都是 $0.60/1M"
+      ],
+      [
+        "缓存读取",
+        "快照缓存读取 $0.015/1M",
+        "快照缓存读取 $0.075/1M",
+        "Mistral 缓存 $0.015，GPT-4o mini 缓存 $0.075"
+      ],
+      [
+        "工单月账单",
+        "$653.94 / 月",
+        "$699.30 / 月",
+        "Mistral Small 为 $653.94，节省 6.49%"
+      ],
+      [
+        "请求形状",
+        "每天 60,000 次",
+        "每天 60,000 次",
+        "1,400 进 / 350 出，缓存 30%"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "每天 60,000 次请求，每次输入 1,400 tokens、输出 350 tokens，缓存命中率 30%，月账单直接采用工单派生值。",
+    "highlights": [
+      "Mistral Small 在该形状下的派生月账单是 $653.94，列表输入 $0.15/1M，列表输出 $0.60/1M。",
+      "GPT-4o mini 在同一形状下的派生月账单是 $699.30，列表输入 $0.15/1M，列表输出 $0.60/1M。",
+      "列表价打平之后，40% 以外的缓存比例才会继续放大或缩小这 6.49%，本工单锁定的是 30% 命中。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "同价带里优先 Mistral Small",
+      "audience": "日请求已到 6 万次的轻量文本路由",
+      "reason": "列表单价与 GPT-4o mini 相同，但缓存读取是 $0.015 而不是 $0.075，所以这份工单的月账单是 $653.94，比 $699.30 低 6.49%。",
+      "providerId": "mistral"
+    },
+    {
+      "title": "账户已绑定就留在 GPT-4o mini",
+      "audience": "工具调用和账单都在 OpenAI 的团队",
+      "reason": "绝对差额只有几十美元量级的 6.49%。若迁移要改 SDK、评估集和密钥管理，保留 GPT-4o mini 的 $699.30 月账单更合理。",
+      "providerId": "openai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "列表价一样，为什么月账单还会不同？",
+      "answer": "因为派生账单会计入缓存读取。Mistral Small 的快照缓存价是 $0.015/1M，GPT-4o mini 是 $0.075/1M。在 30% 命中、每天 60,000 次、1,400 进 / 350 出的形状里，结果是 $653.94 对 $699.30。"
+    },
+    {
+      "question": "6.49% 算不算值得切换供应商？",
+      "answer": "只从这份账单看，Mistral Small 更低。若两边质量评估接近，而且你还没绑定 OpenAI 工具链，可以切。若评估集或合规账户已经在 OpenAI，这 6.49% 不是必须迁移的理由。"
+    }
+  ]
+}

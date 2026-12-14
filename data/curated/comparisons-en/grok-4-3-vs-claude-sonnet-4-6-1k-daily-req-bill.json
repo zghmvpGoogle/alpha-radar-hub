@@ -1,0 +1,130 @@
+{
+  "slug": "grok-4-3-vs-claude-sonnet-4-6-1k-daily-req-bill",
+  "lang": "en",
+  "title": "Grok 4.3 vs Claude Sonnet 4.6 at 1K Requests a Day",
+  "subtitle": "One thousand requests a day still show a 74.89% gap because Sonnet output is $15",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "summary": "Live BerriAI/litellm rates put Grok 4.3 at $1.25/1M input and $2.50/1M output (snapshot cache read $0.20/1M) and Claude Sonnet 4.6 at $3.00/1M input and $15.00/1M output (snapshot cache read $0.30/1M). The work order fixes 1,000 requests/day, 1,500 input tokens, 500 output tokens, and a 20% cache hit. Derived invoices are $84.30/mo and $335.70/mo; Grok 4.3 is $84.30/mo against $335.70/mo, a 74.89% reduction versus the higher invoice.",
+  "verdict": "At 1,000 requests/day, 1,500 input tokens, 500 output tokens, and a 20% cache hit, Grok 4.3 is $84.30/mo and Claude Sonnet 4.6 is $335.70/mo, a 74.89% savings. The absolute dollars are still small, so a Sonnet eval baseline can stay. The rate reason to switch the default is output at $2.50 versus $15.00, with input at $1.25 versus $3.00. Revisit the default before this shape is copied onto a 10K or 50K tier.",
+  "takeaways": [
+    "The 1K work order bills Grok 4.3 at $84.30/mo and Claude Sonnet 4.6 at $335.70/mo, a 74.89% savings.",
+    "Grok lists $1.25/1M input and $2.50/1M output against Sonnet at $3.00 and $15.00.",
+    "Cache reads are $0.20 on Grok and $0.30 on Sonnet, a smaller gap than the output rates."
+  ],
+  "primaryProviders": [
+    "xai",
+    "anthropic"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "grok_4_3_input_1m",
+      "label": "Grok 4.3 Input Rate",
+      "value": 1.25,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "grok-4-3",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "grok_4_3_output_1m",
+      "label": "Grok 4.3 Output Rate",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "grok-4-3",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_input_1m",
+      "label": "Claude Sonnet 4.6 Input Rate",
+      "value": 3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_output_1m",
+      "label": "Claude Sonnet 4.6 Output Rate",
+      "value": 15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Dimension",
+      "Grok 4.3",
+      "Claude Sonnet 4.6",
+      "What changes"
+    ],
+    "rows": [
+      [
+        "Input rate",
+        "$1.25 / 1M",
+        "$3.00 / 1M",
+        "Grok input $1.25 against Sonnet input $3.00"
+      ],
+      [
+        "Output rate",
+        "$2.50 / 1M",
+        "$15.00 / 1M",
+        "Grok output $2.50 against Sonnet output $15.00"
+      ],
+      [
+        "Cache read",
+        "snapshot cache read $0.20/1M",
+        "snapshot cache read $0.30/1M",
+        "Cache reads $0.20 versus $0.30"
+      ],
+      [
+        "Derived monthly bill",
+        "$84.30 / mo",
+        "$335.70 / mo",
+        "Grok 4.3 saves 74.89% versus $335.70"
+      ],
+      [
+        "Request shape",
+        "1,000 req/day",
+        "1,000 req/day",
+        "1,500 in / 500 out, 20% cache"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "1,000 requests per day, 1,500 input tokens and 500 output tokens each, 20% prompt-cache hit, using the work-order monthly totals.",
+    "highlights": [
+      "Grok 4.3 derives to $84.30/mo at list rates of $1.25/1M input and $2.50/1M output.",
+      "Claude Sonnet 4.6 derives to $335.70/mo at list rates of $3.00/1M input and $15.00/1M output.",
+      "At only 1,000 requests/day the absolute invoices are $84.30 and $335.70. The 74.89% ratio is already visible before the product reaches five figures of traffic."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Put the default 1K path on Grok 4.3",
+      "audience": "Early products comparing xAI and Anthropic",
+      "reason": "This shape is $84.30 versus $335.70. Output at $2.50/1M instead of $15.00/1M is the 74.89% reason, even at one thousand requests.",
+      "providerId": "xai"
+    },
+    {
+      "title": "Keep a Sonnet holdout for scoring",
+      "audience": "Teams with an existing Sonnet rubric",
+      "reason": "At 1,000 requests the Sonnet month is $335.70, which can fund a scored subset. It should not become the unmarked path once volume leaves this tier.",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is 74.89% meaningful when the bill is only $84.30?",
+      "answer": "The ratio is meaningful and the dollars are still small. Grok is $84.30 and Sonnet is $335.70 on this 1K shape. Use the ratio to decide the default before traffic grows, and use the dollars to decide whether a migration is urgent today."
+    },
+    {
+      "question": "Which rate creates most of the gap?",
+      "answer": "Output. Grok 4.3 is $2.50/1M and Claude Sonnet 4.6 is $15.00/1M. Input is $1.25 versus $3.00, and cache reads are $0.20 versus $0.30, both smaller contrasts on 500 output tokens."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "slug": "deepseek-r1-vs-openai-o4-mini-reasoning-cost-cards",
+  "date": "2026-12-13",
+  "title": "DeepSeek R1 与 o4-mini 推理账单套卡",
+  "subtitle": "锁定价：输入 0.28 对 1.1，月账单 402.57 对 3099.94 美元。",
+  "theme": "midnight-amber",
+  "sourceRefs": {
+    "comparisonSlugs": [
+      "deepseek-r1-vs-openai-o4-mini-reasoning-cost"
+    ],
+    "radarIds": []
+  },
+  "slides": [
+    {
+      "slideNumber": 1,
+      "kind": "cover",
+      "kicker": "ALPHA RADAR HUB · REASONING",
+      "headline": "R1 推理月账单少 87.01%",
+      "subheadline": "402.57 对 3099.94 美元",
+      "bullets": [
+        "DeepSeek R1 输入 0.28 USD/1M，输出 0.42 USD/1M",
+        "OpenAI o4-mini 输入 1.1 USD/1M，输出 4.4 USD/1M",
+        "派生月账单 402.57 对 3099.94 USD/mo"
+      ],
+      "footerNote": "对比页锁定价"
+    },
+    {
+      "slideNumber": 2,
+      "kind": "metric-battle",
+      "kicker": "SLIDE 02 · 单价",
+      "headline": "输入、输出、缓存三行原样",
+      "subheadline": "左列 R1，右列 o4-mini",
+      "metricRows": [
+        {
+          "label": "输入单价",
+          "leftValue": "0.28 USD/1M",
+          "rightValue": "1.1 USD/1M",
+          "highlight": "R1 更低"
+        },
+        {
+          "label": "输出单价",
+          "leftValue": "0.42 USD/1M",
+          "rightValue": "4.4 USD/1M",
+          "highlight": "差距在输出"
+        },
+        {
+          "label": "缓存读取",
+          "leftValue": "0.028 USD/1M",
+          "rightValue": "0.275 USD/1M",
+          "highlight": "原样缓存价"
+        },
+        {
+          "label": "派生月账单",
+          "leftValue": "402.57 USD/mo",
+          "rightValue": "3099.94 USD/mo",
+          "highlight": "省 87.01%"
+        }
+      ],
+      "footerNote": "四行锁死"
+    },
+    {
+      "slideNumber": 3,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 03 · 账单",
+      "headline": "月账单只引用派生结果",
+      "subheadline": "不把别的日调用量套进来",
+      "bullets": [
+        "R1 派生月账单是 402.57 USD/mo",
+        "o4-mini 派生月账单是 3099.94 USD/mo",
+        "工单写明的节省比例是 87.01%",
+        "缓存读取原样为 0.028 与 0.275"
+      ],
+      "footerNote": "87.01% 节省"
+    },
+    {
+      "slideNumber": 4,
+      "kind": "verdict-cta",
+      "kicker": "SLIDE 04 · 分界",
+      "headline": "推理主路径先看 R1 账单",
+      "subheadline": "o4-mini 留在必须使用的子集",
+      "bullets": [
+        "文本推理默认看 402.57 USD/mo 这一档",
+        "需要 o4-mini 的调用单独留在 4.4 USD/1M 输出",
+        "不要把 87.01% 说成质量差距"
+      ],
+      "footerNote": "R1 对 o4-mini"
+    }
+  ],
+  "monetizationProviderId": "deepseek",
+  "socialCopy": {
+    "xiaohongshuTitle": "R1 推理月账单省 87%",
+    "xiaohongshuBody": "DeepSeek R1 输入 0.28 USD/1M，输出 0.42 USD/1M，缓存读取 0.028。o4-mini 是 1.1、4.4 和 0.275。同一套派生月账单是 402.57 对 3099.94 美元，R1 少 87.01%。推理流量先按这张锁定价拆，不要另编日调用量。",
+    "wechatMarkdown": "## R1 与 o4-mini 的锁定价\n\nDeepSeek R1 输入 0.28 USD/1M，输出 0.42 USD/1M，缓存读取 0.028 USD/1M。OpenAI o4-mini 输入 1.1 USD/1M，输出 4.4 USD/1M，缓存读取 0.275 USD/1M。\n\n派生月账单是 402.57 USD/mo 对 3099.94 USD/mo，节省 87.01%。这组数字来自已发布对比页，不另算一版价格。",
+    "xThread": [
+      "DeepSeek R1 输入 0.28 USD/1M，输出 0.42 USD/1M。o4-mini 是 1.1 与 4.4。缓存读取原样是 0.028 对 0.275。",
+      "派生月账单：R1 为 402.57 USD/mo，o4-mini 为 3099.94 USD/mo。工单节省比例是 87.01%。",
+      "这张套卡只重复对比页锁定价。推理主路径先看 R1 的 402.57，o4-mini 留在必须使用的子集。"
+    ],
+    "devtoMarkdown": "DeepSeek R1 lists 0.28 USD per million input tokens and 0.42 output. OpenAI o4-mini lists 1.1 and 4.4. Cache reads in the locked rows are 0.028 and 0.275. The derived monthly invoices are 402.57 USD and 3099.94 USD, a 87.01% gap. This deck repeats those locked figures only."
+  }
+}

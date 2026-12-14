@@ -1,14 +1,15 @@
 {
   "meta": {
     "module": "module-6-prewarmed-audits",
-    "generatedAt": "2026-12-13T12:33:40.815Z",
-    "date": "2026-12-13",
+    "generatedAt": "2026-12-14T02:04:06.135Z",
+    "date": "2026-12-14",
     "radarSnapshotFetchedAt": "2026-12-13T12:33:31.665Z",
-    "totalCandidates": 39,
-    "pendingCount": 25,
-    "doneCount": 20,
+    "totalCandidates": 36,
+    "pendingCount": 22,
+    "doneCount": 21,
     "existingSlugs": [
       "alpha-radar-hub-seo-geo",
+      "anomalyco-tear-repo",
       "anshpay-simbox-repo",
       "atomsprout-vphone-windows-repo",
       "deepseek-com-seo-geo",
@@ -206,24 +207,6 @@
         "slug": "qwinkletee-fastsh-repo",
         "kind": "github-repo",
         "target": "QwinkleTee/fastsh"
-      }
-    },
-    {
-      "slug": "anomalyco-tear-repo",
-      "kind": "github-repo",
-      "target": "anomalyco/tear",
-      "suggestedTitle": "anomalyco/tear 高星开源项目防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "radar-candidates",
-      "radarCandidateId": "gh-anomalyco-tear",
-      "stars": 1703,
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/anomalyco-tear-repo.json",
-      "lockedFields": {
-        "slug": "anomalyco-tear-repo",
-        "kind": "github-repo",
-        "target": "anomalyco/tear"
       }
     },
     {
@@ -459,62 +442,6 @@
         "slug": "canaryfile-com-seo-geo",
         "kind": "seo-geo",
         "target": "https://canaryfile.com/"
-      }
-    },
-    {
-      "slug": "xikhar-pixelcore-repo",
-      "kind": "github-repo",
-      "target": "xikhar/pixelcore",
-      "suggestedTitle": "xikhar/pixelcore 开源黑马仓库防套壳预热审计档案",
-      "recommendedProviderId": "openrouter",
-      "source": "curated-radar",
-      "radarAnchor": {
-        "id": "gh-xikhar-pixelcore",
-        "wrapperRiskScore": 6,
-        "verdictTag": "watch-only",
-        "verifiedStats": {
-          "primaryValue": 2343,
-          "primaryUnit": "stars",
-          "secondaryValue": 360.5,
-          "secondaryUnit": "stars/day",
-          "label": "★ 2,343 · 360.5/day"
-        }
-      },
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/xikhar-pixelcore-repo.json",
-      "lockedFields": {
-        "slug": "xikhar-pixelcore-repo",
-        "kind": "github-repo",
-        "target": "xikhar/pixelcore"
-      }
-    },
-    {
-      "slug": "liebridunin1973-meshmuse-repo",
-      "kind": "github-repo",
-      "target": "liebridunin1973/meshmuse",
-      "suggestedTitle": "liebridunin1973/meshmuse 开源黑马仓库防套壳预热审计档案",
-      "recommendedProviderId": "openrouter",
-      "source": "curated-radar",
-      "radarAnchor": {
-        "id": "gh-liebridunin1973-meshmuse",
-        "wrapperRiskScore": 8,
-        "verdictTag": "wrapper-warning",
-        "verifiedStats": {
-          "primaryValue": 1424,
-          "primaryUnit": "stars",
-          "secondaryValue": 406.9,
-          "secondaryUnit": "stars/day",
-          "label": "★ 1,424 · 406.9/day"
-        }
-      },
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/liebridunin1973-meshmuse-repo.json",
-      "lockedFields": {
-        "slug": "liebridunin1973-meshmuse-repo",
-        "kind": "github-repo",
-        "target": "liebridunin1973/meshmuse"
       }
     }
   ]

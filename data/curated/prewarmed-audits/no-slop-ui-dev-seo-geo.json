@@ -1,0 +1,120 @@
+{
+  "slug": "no-slop-ui-dev-seo-geo",
+  "kind": "seo-geo",
+  "target": "https://no-slop-ui.dev/",
+  "title": "No Slop UI 官网 AI 搜索与 GEO 预热体检",
+  "updatedAt": "2026-12-13",
+  "overallScore": 65,
+  "grade": "C",
+  "summary": "https://no-slop-ui.dev/ 在 2026-12-14T02:05:12.095Z 返回 HTTP 200，最终地址 https://no-slop-ui.dev/。综合分 65，等级 C。分项是 llms.txt 0/30、AI 爬虫 20/20、结构化数据 15/20、技术 SEO 30/30。页面标题是 “No Slop UI | Frontend design skill for Claude Code and Codex”，描述长度 153，正文字数 440，JSON-LD 类型为 WebSite 与 WebPage。唯一高优先级问题是缺少 /llms.txt。GPTBot、ClaudeBot 等 6 个抽样爬虫均为 allowed。工单推荐供应商是 openrouter。",
+  "highlights": [
+    "综合分 65 / 等级 C：llms.txt 得 0 分，技术 SEO 得满 30 分",
+    "标题 “No Slop UI | Frontend design skill for Claude Code and Codex”，canonical 为 https://no-slop-ui.dev/，HTTP 200",
+    "robots 抽样 6 个 AI 爬虫全部 allowed，JSON-LD 有效 1 段，类型 WebSite、WebPage",
+    "补齐 /llms.txt 是当前唯一高优先级整改项，其余技术 SEO 信号已经齐"
+  ],
+  "recommendedProviderId": "openrouter",
+  "auditPayload": {
+    "targetUrl": "https://no-slop-ui.dev/",
+    "finalUrl": "https://no-slop-ui.dev/",
+    "httpStatus": 200,
+    "auditedAt": "2026-12-14T02:05:12.095Z",
+    "overallScore": 65,
+    "grade": "C",
+    "categoryScores": {
+      "llmsManifest": {
+        "score": 0,
+        "max": 30
+      },
+      "aiCrawlers": {
+        "score": 20,
+        "max": 20
+      },
+      "structuredData": {
+        "score": 15,
+        "max": 20
+      },
+      "technicalSeo": {
+        "score": 30,
+        "max": 30
+      }
+    },
+    "signals": {
+      "isHttps": true,
+      "title": "No Slop UI | Frontend design skill for Claude Code and Codex",
+      "titleLength": 60,
+      "description": "I turned the UI fixes I kept asking for into a free skill for Claude Code and Codex. Try the before and after slider or borrow a prompt for your own app.",
+      "descriptionLength": 153,
+      "canonical": "https://no-slop-ui.dev/",
+      "h1Count": 1,
+      "h1Text": "I’ve outsourced my nagging.",
+      "hasOpenGraph": true,
+      "hasOgImage": true,
+      "hasTwitterCard": true,
+      "wordCount": 440,
+      "llmsTxt": {
+        "present": false,
+        "bytes": 0,
+        "hasH1": false,
+        "hasBlockquote": false,
+        "h2Count": 0,
+        "describedLinkCount": 0,
+        "url": "https://no-slop-ui.dev/llms.txt"
+      },
+      "hasLlmsFull": false,
+      "robotsTxt": {
+        "present": true,
+        "hasSitemap": true,
+        "crawlerStatus": {
+          "GPTBot": "allowed",
+          "OAI-SearchBot": "allowed",
+          "ClaudeBot": "allowed",
+          "PerplexityBot": "allowed",
+          "Google-Extended": "allowed",
+          "CCBot": "allowed"
+        },
+        "allowedCount": 6,
+        "blockedCount": 0,
+        "url": "https://no-slop-ui.dev/robots.txt"
+      },
+      "jsonLd": {
+        "validCount": 1,
+        "invalidCount": 0,
+        "types": [
+          "WebSite",
+          "WebPage"
+        ]
+      }
+    },
+    "issues": [
+      {
+        "severity": "high",
+        "area": "llms.txt",
+        "message": "Missing /llms.txt manifest — AI search engines lack a curated citation index."
+      }
+    ]
+  },
+  "remediationTemplates": {
+    "llmsTxt": "# No Slop UI\n\n> I turned the UI fixes I kept asking for into a free skill for Claude Code and Codex. Try the before and after slider or borrow a prompt for your own app.\n\n## Core Pages\n- [Homepage](https://no-slop-ui.dev/): Primary product overview and entry point.\n- [Documentation & Pricing](https://no-slop-ui.dev/): Key features, API specs, and verified facts.\n\n## Machine-Readable Resources\n- [Sitemap](https://no-slop-ui.dev/sitemap.xml): Canonical index of all public URLs.\n- [Robots Policy](https://no-slop-ui.dev/robots.txt): Explicit crawler permissions for AI search engines.",
+    "robotsTxt": "User-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: CCBot\nAllow: /\n",
+    "auditorRobotsNote": "Already AI-crawler friendly.",
+    "metaTagsPatch": "title: No Slop UI — Verified AI Reference & Developer Guide\nmeta[name=\"description\"]: I turned the UI fixes I kept asking for into a free skill for Claude Code and Codex. Try the before and after slider or borrow a prompt for your own app.\nlink[rel=\"canonical\"]: https://no-slop-ui.dev/\nmeta[property=\"og:title\"]: No Slop UI\nmeta[property=\"og:url\"]: https://no-slop-ui.dev/",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "No Slop UI",
+          "url": "https://no-slop-ui.dev",
+          "description": "I turned the UI fixes I kept asking for into a free skill for Claude Code and Codex. Try the before and after slider or borrow a prompt for your own app."
+        },
+        {
+          "@type": "WebSite",
+          "name": "No Slop UI",
+          "url": "https://no-slop-ui.dev/",
+          "description": "I turned the UI fixes I kept asking for into a free skill for Claude Code and Codex. Try the before and after slider or borrow a prompt for your own app."
+        }
+      ]
+    }
+  }
+}

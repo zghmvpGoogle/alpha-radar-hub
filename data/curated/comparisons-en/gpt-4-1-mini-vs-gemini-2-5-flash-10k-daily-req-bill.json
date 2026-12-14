@@ -1,0 +1,130 @@
+{
+  "slug": "gpt-4-1-mini-vs-gemini-2-5-flash-10k-daily-req-bill",
+  "lang": "en",
+  "title": "GPT-4.1 mini vs Gemini 2.5 Flash at 10K Requests a Day",
+  "subtitle": "Flash is cheaper on input and cache, yet this 10K shape still leaves mini 19.86% lower",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "summary": "Live BerriAI/litellm rates put GPT-4.1 mini at $0.40/1M input and $1.60/1M output (snapshot cache read $0.10/1M) and Gemini 2.5 Flash at $0.30/1M input and $2.50/1M output (snapshot cache read $0.03/1M). The work order fixes 10,000 requests/day, 1,500 input tokens, 500 output tokens, and a 30% cache hit. Derived invoices are $379.50/mo and $473.55/mo; GPT-4.1 mini is $379.50/mo against $473.55/mo, a 19.86% reduction versus the higher invoice.",
+  "verdict": "Do not pick the winner from the input column alone. Gemini 2.5 Flash lists $0.30 input and $0.03 cache reads, both below GPT-4.1 mini at $0.40 and $0.10. At 10,000 requests/day, 1,500 in, 500 out, and 30% cache, mini still finishes at $379.50 against Flash at $473.55, a 19.86% savings, because output is $1.60 versus $2.50. Use mini when the answer is long enough to match this shape. Use Flash when prompts dominate and your stack already lives in Google.",
+  "takeaways": [
+    "At 10,000 requests/day the derived invoices are $379.50 for GPT-4.1 mini and $473.55 for Gemini 2.5 Flash, a 19.86% gap.",
+    "Flash wins the input rate ($0.30 vs $0.40) and the cache read ($0.03 vs $0.10), so a prompt-only workload can flip this result.",
+    "Mini wins this work order on output: $1.60/1M against Flash at $2.50/1M across 500 output tokens."
+  ],
+  "primaryProviders": [
+    "openai",
+    "google"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "gpt_4_1_mini_input_1m",
+      "label": "GPT-4.1 mini Input Rate",
+      "value": 0.4,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1-mini",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt_4_1_mini_output_1m",
+      "label": "GPT-4.1 mini Output Rate",
+      "value": 1.6,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1-mini",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gemini_2_5_flash_input_1m",
+      "label": "Gemini 2.5 Flash Input Rate",
+      "value": 0.3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gemini_2_5_flash_output_1m",
+      "label": "Gemini 2.5 Flash Output Rate",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Dimension",
+      "GPT-4.1 mini",
+      "Gemini 2.5 Flash",
+      "What changes"
+    ],
+    "rows": [
+      [
+        "Input rate",
+        "$0.40 / 1M",
+        "$0.30 / 1M",
+        "Flash input $0.30 beats mini input $0.40"
+      ],
+      [
+        "Output rate",
+        "$1.60 / 1M",
+        "$2.50 / 1M",
+        "Mini output $1.60 beats Flash output $2.50"
+      ],
+      [
+        "Cache read",
+        "snapshot cache read $0.10/1M",
+        "snapshot cache read $0.03/1M",
+        "Flash cache $0.03 is below mini cache $0.10"
+      ],
+      [
+        "Derived monthly bill",
+        "$379.50 / mo",
+        "$473.55 / mo",
+        "GPT-4.1 mini saves 19.86% versus $473.55"
+      ],
+      [
+        "Request shape",
+        "10,000 req/day",
+        "10,000 req/day",
+        "1,500 in / 500 out, 30% cache"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "10,000 requests per day, 1,500 input tokens and 500 output tokens each, 30% prompt-cache hit, using the work-order monthly totals.",
+    "highlights": [
+      "GPT-4.1 mini derives to $379.50/mo at list rates of $0.40/1M input and $1.60/1M output.",
+      "Gemini 2.5 Flash derives to $473.55/mo at list rates of $0.30/1M input and $2.50/1M output.",
+      "Input and cache favor Flash, but 500 output tokens at $2.50 versus $1.60 are enough for mini to win this exact shape by 19.86%."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Use GPT-4.1 mini for this answer length",
+      "audience": "Products with about 500 output tokens",
+      "reason": "The locked 10K shape bills mini at $379.50 and Flash at $473.55. The 19.86% gap comes from output at $1.60 versus $2.50, not from a cheaper input rate.",
+      "providerId": "openai"
+    },
+    {
+      "title": "Keep Flash when prompts dwarf answers",
+      "audience": "Google-stack retrieval and classification",
+      "reason": "Flash input is $0.30 and cache reads are $0.03. If your real shape is far below 500 output tokens, this 19.86% result stops being the right citation.",
+      "providerId": "google"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why does the higher input price still win?",
+      "answer": "GPT-4.1 mini input is $0.40 against Flash at $0.30, and its cache read is $0.10 against $0.03. The work order also sends 500 output tokens through $1.60 versus $2.50, which is why the month is $379.50 versus $473.55."
+    },
+    {
+      "question": "Is 19.86% large enough to migrate providers?",
+      "answer": "It is a real invoice gap on 10,000 requests/day, not a rounding error. Migrate if eval scores are tied and you are not already bound to Google billing. If the output tokens in production are much shorter, rerun the shape before switching."
+    }
+  ]
+}

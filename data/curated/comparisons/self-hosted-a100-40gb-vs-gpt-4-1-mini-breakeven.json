@@ -1,0 +1,123 @@
+{
+  "slug": "self-hosted-a100-40gb-vs-gpt-4-1-mini-breakeven",
+  "title": "单卡 A100 40GB 自建 32B 与 GPT-4.1 mini 回本点",
+  "subtitle": "Vast.ai 按需月租 $357.70，对照每百万 token $0.70 的混合 API 价，月回本点是 511 百万 tokens",
+  "category": "self-host-vs-api",
+  "updatedAt": "2026-12-13",
+  "summary": "Vast.ai A100 40GB 按需时租是 $0.49/小时，月租 $357.70，卡上显存 40GB。工单把 32B、并发 4 的显存需求记为 32GB，并用 1 张卡。GPT-4.1 mini 输入 $0.40/1M、输出 $1.60/1M，按 75% 输入加 25% 输出得到混合价 $0.70/1M。月回本点 511 百万 tokens，约每天 17.03 百万 tokens。",
+  "verdict": "回本线只回答 token 账单，不回答效果。混合价 $0.70/1M 乘到月租 $357.70，得到每月 511 百万 tokens，也就是每天 17.03 百万 tokens。稳定高于这条线，单卡 A100 40GB 的 $0.49/小时才在账单上低于 GPT-4.1 mini；低于这条线，API 更省，因为你不必为闲置的 40GB 卡付满 $357.70。运维、评测和故障时间都不在这 511 里面。",
+  "primaryProviders": [
+    "vastai",
+    "openai"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "a100_40gb_monthly",
+      "label": "1× A100 40GB 按需月成本",
+      "value": 357.7,
+      "unit": "USD/mo",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-40gb-on-demand",
+      "field": "monthlyPriceUsd"
+    },
+    {
+      "key": "a100_40gb_hourly",
+      "label": "1× A100 40GB 按需时租",
+      "value": 0.49,
+      "unit": "USD/hr",
+      "snapshotSource": "gpu",
+      "snapshotRefId": "vastai-a100-40gb-on-demand",
+      "field": "hourlyPriceUsd"
+    },
+    {
+      "key": "gpt41_mini_input_1m",
+      "label": "GPT-4.1 mini 输入单价",
+      "value": 0.4,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1-mini",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt41_mini_output_1m",
+      "label": "GPT-4.1 mini 输出单价",
+      "value": 1.6,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1-mini",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "对比维度",
+      "Vast.ai A100 40GB",
+      "GPT-4.1 mini",
+      "账单分界"
+    ],
+    "rows": [
+      [
+        "按需时租",
+        "$0.49 / 小时",
+        "按 token 计费",
+        "自建侧是固定时租，不是单价"
+      ],
+      [
+        "按需月租",
+        "$357.70 / 月",
+        "$0.70 / 1M 混合",
+        "月租除以混合价得到 511 百万 tokens"
+      ],
+      [
+        "显存",
+        "卡上 40GB",
+        "工单需求 32GB",
+        "1 张 40GB 卡覆盖 32B、并发 4 的 32GB 需求"
+      ],
+      [
+        "API 列表价",
+        "不按 token 拆分",
+        "输入 $0.40，输出 $1.60",
+        "75% 输入加 25% 输出等于 $0.70/1M"
+      ],
+      [
+        "日回本量",
+        "租满月才有比较意义",
+        "每天 17.03 百万 tokens",
+        "高于该量，自建 token 账单更低"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "1 张 Vast.ai A100 40GB 按需租用，服务 32B 模型、并发 4，对照 GPT-4.1 mini 的 75% 输入与 25% 输出混合单价。",
+    "highlights": [
+      "集群就是 1 张卡：时租 $0.49，月租 $357.70，与快照月价一致。",
+      "GPT-4.1 mini 混合价 $0.70/1M 来自输入 $0.40 的 75% 加输出 $1.60 的 25%，工单记为 $0.70。",
+      "月回本点 511 百万 tokens，折合每天 17.03 百万 tokens。低于它，API 账单更小。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "高于每天 17.03 百万 tokens 再租卡",
+      "audience": "token 量已经稳定的自建推理团队",
+      "reason": "只有月 token 超过 511 百万，Vast.ai 这张 $357.70 的 A100 40GB 才会在混合价 $0.70/1M 的对照里更便宜。",
+      "providerId": "vastai"
+    },
+    {
+      "title": "量不稳定时继续用 GPT-4.1 mini",
+      "audience": "流量还在爬坡的产品和内部工具",
+      "reason": "API 输入 $0.40、输出 $1.60，没有 $357.70 的空转月租。未到每天 17.03 百万 tokens 之前，账单停在 token 上更安全。",
+      "providerId": "openai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "511 百万 tokens 是怎么来的？",
+      "answer": "工单用月租 $357.70 除以混合价 $0.70/1M，得到 511 百万 tokens/月，再除以 30 得到每天 17.03 百万 tokens。混合价本身是输入 $0.40 的 75% 加输出 $1.60 的 25%。"
+    },
+    {
+      "question": "40GB 的卡为什么需求只写 32GB？",
+      "answer": "快照里的 Vast.ai A100 40GB 显存是 40GB。工单对 32B、并发 4 的需求是 32GB，所以 1 张卡足够，不必按两张卡把月租乘 2。"
+    }
+  ]
+}

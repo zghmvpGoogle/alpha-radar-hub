@@ -1,0 +1,123 @@
+{
+  "slug": "deepseek-chat-vs-claude-sonnet-4-6-50k-daily-req-bill",
+  "title": "DeepSeek V3 与 Claude Sonnet 4.6 日均 5 万次月账单",
+  "subtitle": "每天 5 万次、2000 进 600 出、35% 缓存命中，账单是 $953.40 对 $19,665.00",
+  "category": "llm-vs-llm",
+  "updatedAt": "2026-12-13",
+  "summary": "按 BerriAI/litellm 快照，DeepSeek V3 输入 $0.28/1M、输出 $0.42/1M（快照缓存读取 $0.028/1M），Claude Sonnet 4.6 输入 $3.00/1M、输出 $15.00/1M（快照缓存读取 $0.30/1M）。工单场景是每天 50,000 次请求、每次输入 2,000 tokens、输出 600 tokens、缓存命中 35%。派生月账单为 $953.40 对 $19,665.00，DeepSeek V3 相对更贵一侧节省 95.15%。",
+  "verdict": "每天 50,000 次、2,000 进 / 600 出、35% 缓存命中时，DeepSeek V3 是 $953.40，Claude Sonnet 4.6 是 $19,665.00，节省 95.15%。放量没有把比例拉平。若这 5 万次里只有一小段必须维持 Sonnet 的文风或工具轨迹，就把那一小段留在 Anthropic，其余文本不要按 $15.00/1M 输出整档支付。",
+  "primaryProviders": [
+    "deepseek",
+    "anthropic"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_chat_input_1m",
+      "label": "DeepSeek V3 (Chat) 输入单价",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_chat_output_1m",
+      "label": "DeepSeek V3 (Chat) 输出单价",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_input_1m",
+      "label": "Claude Sonnet 4.6 输入单价",
+      "value": 3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_output_1m",
+      "label": "Claude Sonnet 4.6 输出单价",
+      "value": 15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "对比维度",
+      "DeepSeek V3",
+      "Claude Sonnet 4.6",
+      "差异与结论"
+    ],
+    "rows": [
+      [
+        "输入单价",
+        "$0.28 / 1M",
+        "$3.00 / 1M",
+        "输入单价仍是 $0.28 对 $3.00"
+      ],
+      [
+        "输出单价",
+        "$0.42 / 1M",
+        "$15.00 / 1M",
+        "600 token 输出放大了 $0.42 对 $15.00"
+      ],
+      [
+        "缓存读取",
+        "快照缓存读取 $0.028/1M",
+        "快照缓存读取 $0.30/1M",
+        "35% 命中使用 $0.028 对 $0.30"
+      ],
+      [
+        "工单月账单",
+        "$953.40 / 月",
+        "$19,665.00 / 月",
+        "DeepSeek V3 为 $953.40，节省 95.15%"
+      ],
+      [
+        "请求形状",
+        "每天 50,000 次",
+        "每天 50,000 次",
+        "2,000 进 / 600 出，缓存 35%"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "每天 50,000 次请求，每次输入 2,000 tokens、输出 600 tokens，缓存命中率 35%，月账单直接采用工单派生值。",
+    "highlights": [
+      "DeepSeek V3 在该形状下的派生月账单是 $953.40，列表输入 $0.28/1M，列表输出 $0.42/1M。",
+      "Claude Sonnet 4.6 在同一形状下的派生月账单是 $19,665.00，列表输入 $3.00/1M，列表输出 $15.00/1M。",
+      "5 万次档的节省是 95.15%，和 1 万次档的 95.21% 几乎持平，绝对账单则变成 $953.40 对 $19,665.00。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "五万次文本默认 DeepSeek 账单",
+      "audience": "日请求五万的内容与抽取管道",
+      "reason": "派生月账单 $953.40，对照 Sonnet 的 $19,665.00，节省 95.15%。这个比例在更长的 600 token 输出下仍然成立。",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "Sonnet 只保留评测锁定的子集",
+      "audience": "文风或代理轨迹锁定在 Sonnet 的功能",
+      "reason": "整档 $19,665.00 来自全量 50,000 次都走输入 $3.00、输出 $15.00。子集越小，这张账单越不该被整档复制。",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "为什么 5 万次的节省比不是 1 万次乘 5？",
+      "answer": "因为形状不同。5 万次档是 2,000 进 / 600 出、35% 缓存，账单是 $953.40 对 $19,665.00。1 万次档是另一组 1,500 进 / 500 出、30% 缓存。两档都要单独引用。"
+    },
+    {
+      "question": "95.15% 和 95.21% 算不一致吗？",
+      "answer": "不算错误。它们对应不同的日调用量、提示长度和缓存命中。单价没变，所以比例接近；页面各自引用自己的派生月账单。"
+    }
+  ]
+}

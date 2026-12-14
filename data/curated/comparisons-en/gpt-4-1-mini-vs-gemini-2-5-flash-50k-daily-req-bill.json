@@ -1,0 +1,130 @@
+{
+  "slug": "gpt-4-1-mini-vs-gemini-2-5-flash-50k-daily-req-bill",
+  "lang": "en",
+  "title": "GPT-4.1 mini vs Gemini 2.5 Flash at 50K Requests a Day",
+  "subtitle": "A longer 2,000-in / 600-out day at 35% cache still keeps mini 18.89% under Flash",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "summary": "Live BerriAI/litellm rates put GPT-4.1 mini at $0.40/1M input and $1.60/1M output (snapshot cache read $0.10/1M) and Gemini 2.5 Flash at $0.30/1M input and $2.50/1M output (snapshot cache read $0.03/1M). The work order fixes 50,000 requests/day, 2,000 input tokens, 600 output tokens, and a 35% cache hit. Derived invoices are $2,325.00/mo and $2,866.50/mo; GPT-4.1 mini is $2,325.00/mo against $2,866.50/mo, a 18.89% reduction versus the higher invoice.",
+  "verdict": "At 50,000 requests/day, 2,000 input tokens, 600 output tokens, and a 35% cache hit, GPT-4.1 mini is $2,325.00/mo and Gemini 2.5 Flash is $2,866.50/mo. Mini saves 18.89%. The longer prompt does not hand the invoice to Flash, because 600 output tokens still run through $2.50 instead of $1.60. Treat Flash as the prompt-heavy alternative, and keep mini as the default for this answer length once the product is already at fifty thousand requests.",
+  "takeaways": [
+    "The 50K work order bills GPT-4.1 mini at $2,325.00/mo and Gemini 2.5 Flash at $2,866.50/mo, an 18.89% savings.",
+    "Flash still has the lower input rate at $0.30/1M and the lower cache read at $0.03/1M.",
+    "Mini keeps the lower output rate at $1.60/1M versus $2.50/1M, which decides this 600-token answer shape."
+  ],
+  "primaryProviders": [
+    "openai",
+    "google"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "gpt_4_1_mini_input_1m",
+      "label": "GPT-4.1 mini Input Rate",
+      "value": 0.4,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1-mini",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt_4_1_mini_output_1m",
+      "label": "GPT-4.1 mini Output Rate",
+      "value": 1.6,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1-mini",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gemini_2_5_flash_input_1m",
+      "label": "Gemini 2.5 Flash Input Rate",
+      "value": 0.3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gemini_2_5_flash_output_1m",
+      "label": "Gemini 2.5 Flash Output Rate",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Dimension",
+      "GPT-4.1 mini",
+      "Gemini 2.5 Flash",
+      "What changes"
+    ],
+    "rows": [
+      [
+        "Input rate",
+        "$0.40 / 1M",
+        "$0.30 / 1M",
+        "Flash remains cheaper on the $0.30 input rate"
+      ],
+      [
+        "Output rate",
+        "$1.60 / 1M",
+        "$2.50 / 1M",
+        "600 output tokens widen the $1.60 vs $2.50 gap in dollars"
+      ],
+      [
+        "Cache read",
+        "snapshot cache read $0.10/1M",
+        "snapshot cache read $0.03/1M",
+        "35% hit still uses $0.10 vs $0.03 cache reads"
+      ],
+      [
+        "Derived monthly bill",
+        "$2,325.00 / mo",
+        "$2,866.50 / mo",
+        "GPT-4.1 mini saves 18.89% versus $2,866.50"
+      ],
+      [
+        "Request shape",
+        "50,000 req/day",
+        "50,000 req/day",
+        "2,000 in / 600 out, 35% cache"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "50,000 requests per day, 2,000 input tokens and 600 output tokens each, 35% prompt-cache hit, using the work-order monthly totals.",
+    "highlights": [
+      "GPT-4.1 mini derives to $2,325.00/mo at list rates of $0.40/1M input and $1.60/1M output.",
+      "Gemini 2.5 Flash derives to $2,866.50/mo at list rates of $0.30/1M input and $2.50/1M output.",
+      "Moving from the 10K shape to this 50K shape trims the savings only slightly, from the other tier to 18.89%, while the invoices become $2,325.00 and $2,866.50."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Scale the 50K default on GPT-4.1 mini",
+      "audience": "Teams already at fifty thousand requests",
+      "reason": "This shape is $2,325.00 against $2,866.50. The 18.89% gap survives a 2,000-token prompt because output stays at $1.60/1M.",
+      "providerId": "openai"
+    },
+    {
+      "title": "Shift only prompt-heavy calls to Flash",
+      "audience": "Classification lanes with short answers",
+      "reason": "Flash is the cheaper input at $0.30 and the cheaper cache read at $0.03. Those columns matter when the call no longer looks like 600 output tokens.",
+      "providerId": "google"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Did the longer prompt let Flash catch up?",
+      "answer": "Not on this work order. The prompt is 2,000 tokens and the cache hit is 35%, but the derived invoices are still $2,325.00 for mini and $2,866.50 for Flash, an 18.89% gap."
+    },
+    {
+      "question": "Should I multiply the 10K invoice by five?",
+      "answer": "No. The 50K tier also changes the shape to 2,000 in, 600 out, and 35% cache. Cite $2,325.00 and $2,866.50 directly instead of scaling another tier."
+    }
+  ]
+}

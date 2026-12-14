@@ -1,0 +1,112 @@
+{
+  "slug": "skuza-oss-vodka-repo",
+  "kind": "github-repo",
+  "target": "skuza-oss/vodka",
+  "title": "skuza-oss/vodka 仓库防套壳预热审计",
+  "updatedAt": "2026-12-13",
+  "overallScore": 100,
+  "grade": "A+",
+  "summary": "skuza-oss/vodka 的 GitHub API 审计时间是 2026-12-14T02:05:08.252Z：8275 Stars（日均 1148.82 Stars/天）、836 Forks、1367 个开放 Issue，仓库年龄 7 天，最近推送 2026-12-14T01:22:46Z。主语言 HLSL，协议 GPL-3.0，顶层 19 项。hasSourceDir 为 true，hasBuildManifest 为 true，hasCiWorkflow 为 true，hasLicense 为 true，hasTests 为假，isDocsOnly 为 false。防套壳风险 1/10（hardcore-alpha），综合分 100（A+）。仓库自述：VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9 工单推荐供应商为 runpod。同一次 GPU 快照挂上的锚点是 Vast.ai RTX 3090 on-demand 0.19 USD/hr（138.7 USD/mo）；Vast.ai RTX 3090 spot 0.19 USD/hr（138.7 USD/mo）；Vast.ai A100 80GB spot 0.22 USD/hr（160.6 USD/mo）。这些显卡价格不是该仓库的硬件要求。",
+  "highlights": [
+    "防套壳风险 1/10（hardcore-alpha）：综合分 100，等级 A+，主语言 HLSL，协议 GPL-3.0",
+    "GitHub API 实时快照：8275 Stars，日均 1148.82，Forks 836，开放 Issue 1367，年龄 7 天",
+    "信号：hasSourceDir true，hasBuildManifest true，hasCiWorkflow true，hasLicense true，hasTests 为假",
+    "GPU 锚点不是运行要求：Vast.ai RTX 3090 on-demand 0.19 USD/hr（138.7 USD/mo）；Vast.ai RTX 3090 spot 0.19 USD/hr（138.7 USD/mo）；Vast.ai A100 80GB spot 0.22 USD/hr（160.6 USD/mo）"
+  ],
+  "recommendedProviderId": "runpod",
+  "auditPayload": {
+    "repo": "skuza-oss/vodka",
+    "sourceUrl": "https://github.com/skuza-oss/vodka",
+    "description": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
+    "auditedAt": "2026-12-14T02:05:08.252Z",
+    "overallScore": 100,
+    "wrapperRiskScore": 1,
+    "verdictTag": "hardcore-alpha",
+    "stats": {
+      "stars": 8275,
+      "forks": 836,
+      "openIssues": 1367,
+      "ageDays": 7,
+      "starsPerDay": 1148.82,
+      "pushedAt": "2026-12-14T01:22:46Z"
+    },
+    "signals": {
+      "hasSourceDir": true,
+      "hasTests": false,
+      "hasBuildManifest": true,
+      "hasCiWorkflow": true,
+      "hasLicense": true,
+      "isDocsOnly": false,
+      "primaryLanguage": "HLSL",
+      "license": "GPL-3.0",
+      "topLevelFilesCount": 19,
+      "topLevelSample": [
+        ".cargo",
+        ".github",
+        ".gitignore",
+        ".larp-root",
+        "CHANGELOG.md",
+        "Cargo.lock",
+        "Cargo.toml",
+        "LICENSE",
+        "README.md",
+        "apps",
+        "crates",
+        "docs",
+        "launcher",
+        "linux",
+        "rust-toolchain.toml",
+        "rustfmt.toml",
+        "scripts",
+        "shaders",
+        "third-party"
+      ]
+    },
+    "gpuRecommendations": [
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.19,
+        "monthlyPriceUsd": 138.7,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.19,
+        "monthlyPriceUsd": 138.7,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "A100 80GB",
+        "vramGb": 80,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.22,
+        "monthlyPriceUsd": 160.6,
+        "outboundUrl": "https://cloud.vast.ai/"
+      }
+    ]
+  },
+  "remediationTemplates": {
+    "llmsTxt": "skuza-oss/vodka is at https://github.com/skuza-oss/vodka. License GPL-3.0. Primary language HLSL. VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9\n",
+    "robotsTxt": "User-agent: GPTBot\nAllow: /\n",
+    "deployNote": "Ticket recommendedProviderId is runpod. GPU anchors are snapshot prices, not a hardware requirement for skuza-oss/vodka.",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "vodka",
+      "codeRepository": "https://github.com/skuza-oss/vodka",
+      "programmingLanguage": "HLSL",
+      "license": "GPL-3.0",
+      "description": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9"
+    }
+  }
+}

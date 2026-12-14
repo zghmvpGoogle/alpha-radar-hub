@@ -1,0 +1,123 @@
+{
+  "slug": "deepseek-v3-official-vs-fireworks-hosting-cost",
+  "title": "DeepSeek V3 官方 API 与 Fireworks 托管月账单对比",
+  "subtitle": "同一模型族、每天 3 万次请求，缓存字段是否为空决定了 73.91% 的账单差距",
+  "category": "llm-vs-llm",
+  "updatedAt": "2026-12-13",
+  "summary": "按 BerriAI/litellm 快照，DeepSeek 官方 输入 $0.28/1M、输出 $0.42/1M（快照缓存读取 $0.028/1M），Fireworks 托管 输入 $0.90/1M、输出 $0.90/1M（快照 cacheReadPer1M 为空，派生账单按输入单价计缓存读取）。工单场景是每天 30,000 次请求、每次输入 2,000 tokens、输出 600 tokens、缓存命中 40%。派生月账单为 $549.36 对 $2,106.00，DeepSeek 官方 相对更贵一侧节省 73.91%。",
+  "verdict": "分界线很具体：请求形状已经锁在每天 30,000 次、2,000 进 / 600 出、40% 缓存命中时，官方节点 $549.36 对 Fireworks $2,106.00。若团队只是按 token 付费、并且能直接接 DeepSeek 官方，官方账单低 73.91%。Fireworks 只在你已经把推理流量固定在该平台的配额、区域或账户体系里时才值得付这套溢价，不该用它来压低同一模型的 token 成本。",
+  "primaryProviders": [
+    "deepseek",
+    "fireworks"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_official_input_1m",
+      "label": "DeepSeek V3 (Chat) 输入单价",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_official_output_1m",
+      "label": "DeepSeek V3 (Chat) 输出单价",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "deepseek_fireworks_input_1m",
+      "label": "DeepSeek V3 (Fireworks) 输入单价",
+      "value": 0.9,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-v3-fireworks",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_fireworks_output_1m",
+      "label": "DeepSeek V3 (Fireworks) 输出单价",
+      "value": 0.9,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-v3-fireworks",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "对比维度",
+      "DeepSeek 官方",
+      "Fireworks 托管",
+      "差异与结论"
+    ],
+    "rows": [
+      [
+        "输入单价",
+        "$0.28 / 1M",
+        "$0.90 / 1M",
+        "官方输入是 Fireworks 的不到三分之一"
+      ],
+      [
+        "输出单价",
+        "$0.42 / 1M",
+        "$0.90 / 1M",
+        "官方输出 $0.42，Fireworks 输出与输入同为 $0.90"
+      ],
+      [
+        "缓存读取",
+        "快照缓存读取 $0.028/1M",
+        "快照 cacheReadPer1M 为空，派生账单按输入单价计缓存读取",
+        "官方有 $0.028 缓存价，Fireworks 快照没有缓存折扣"
+      ],
+      [
+        "工单月账单",
+        "$549.36 / 月",
+        "$2,106.00 / 月",
+        "DeepSeek 官方 为 $549.36，节省 73.91%"
+      ],
+      [
+        "请求形状",
+        "每天 30,000 次",
+        "每天 30,000 次",
+        "2,000 进 / 600 出，缓存 40%"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "每天 30,000 次请求，每次输入 2,000 tokens、输出 600 tokens，缓存命中率 40%，月账单直接采用工单派生值。",
+    "highlights": [
+      "DeepSeek 官方 在该形状下的派生月账单是 $549.36，列表输入 $0.28/1M，列表输出 $0.42/1M。",
+      "Fireworks 托管 在同一形状下的派生月账单是 $2,106.00，列表输入 $0.90/1M，列表输出 $0.90/1M。",
+      "两边都在卖 DeepSeek V3 对话能力，73.91% 的差距主要来自单价和 Fireworks 缺少 cacheReadPer1M，而不是另一套请求形状。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "按 token 成本走 DeepSeek 官方",
+      "audience": "已经能直接调用官方 API 的产品团队",
+      "reason": "在这份 3 万次/天的工单里，官方输入 $0.28、输出 $0.42，并带 $0.028 的缓存读取价，月账单 $549.36，比 Fireworks 少 73.91%。",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "仅在平台绑定下保留 Fireworks",
+      "audience": "推理流量已经落在 Fireworks 账户内的团队",
+      "reason": "Fireworks 列表价输入和输出都是 $0.90，且快照没有缓存单价，所以它不是便宜的 DeepSeek 入口，只适合作为已有托管平台的延续。",
+      "providerId": "fireworks"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "为什么同叫 DeepSeek V3，月账单仍差这么多？",
+      "answer": "快照里的官方输入是 $0.28/1M、输出是 $0.42/1M、缓存读取是 $0.028/1M。Fireworks 输入和输出都是 $0.90/1M，cacheReadPer1M 为空，派生公式因此不对缓存读取打折。同一形状下就是 $549.36 对 $2,106.00。"
+    },
+    {
+      "question": "这 73.91% 能不能套到别的日调用量？",
+      "answer": "不能直接套。工单只锁了每天 30,000 次、2,000 进 / 600 出、40% 缓存命中。换日调用量或缓存比例，月账单要按同一快照重算，不能把 $549.36 和 $2,106.00 线性外推成别的承诺。"
+    }
+  ]
+}

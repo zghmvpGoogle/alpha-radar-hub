@@ -1,0 +1,123 @@
+{
+  "slug": "deepseek-chat-vs-gemini-2-5-flash-1k-daily-req-bill",
+  "title": "DeepSeek V3 与 Gemini 2.5 Flash 日均 1 千次月账单",
+  "subtitle": "每天 1 千次的绝对差额不大，但 65.76% 仍来自输出单价 $0.42 对 $2.50",
+  "category": "llm-vs-llm",
+  "updatedAt": "2026-12-13",
+  "summary": "按 BerriAI/litellm 快照，DeepSeek V3 输入 $0.28/1M、输出 $0.42/1M（快照缓存读取 $0.028/1M），Gemini 2.5 Flash 输入 $0.30/1M、输出 $2.50/1M（快照缓存读取 $0.03/1M）。工单场景是每天 1,000 次请求、每次输入 1,500 tokens、输出 500 tokens、缓存命中 20%。派生月账单为 $16.63 对 $48.57，DeepSeek V3 相对更贵一侧节省 65.76%。",
+  "verdict": "每天 1,000 次、1,500 进 / 500 出、20% 缓存命中，DeepSeek V3 是 $16.63，Gemini 2.5 Flash 是 $48.57，节省 65.76%。输入几乎同价（$0.28 对 $0.30），缓存也接近（$0.028 对 $0.03），差距在输出 $0.42 对 $2.50。调用量还在 1 千次时，先按产品和区域选择；等日请求上到万次，再把这 65.76% 当成必须路由的理由。",
+  "primaryProviders": [
+    "deepseek",
+    "google"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_chat_input_1m",
+      "label": "DeepSeek V3 (Chat) 输入单价",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_chat_output_1m",
+      "label": "DeepSeek V3 (Chat) 输出单价",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gemini_2_5_flash_input_1m",
+      "label": "Gemini 2.5 Flash 输入单价",
+      "value": 0.3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gemini_2_5_flash_output_1m",
+      "label": "Gemini 2.5 Flash 输出单价",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-flash",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "对比维度",
+      "DeepSeek V3",
+      "Gemini 2.5 Flash",
+      "差异与结论"
+    ],
+    "rows": [
+      [
+        "输入单价",
+        "$0.28 / 1M",
+        "$0.30 / 1M",
+        "输入 $0.28 与 $0.30 几乎贴在一起"
+      ],
+      [
+        "输出单价",
+        "$0.42 / 1M",
+        "$2.50 / 1M",
+        "输出 $0.42 对 $2.50，是这 65.76% 的来源"
+      ],
+      [
+        "缓存读取",
+        "快照缓存读取 $0.028/1M",
+        "快照缓存读取 $0.03/1M",
+        "缓存读取 $0.028 对 $0.03，两边都便宜"
+      ],
+      [
+        "工单月账单",
+        "$16.63 / 月",
+        "$48.57 / 月",
+        "DeepSeek V3 为 $16.63，节省 65.76%"
+      ],
+      [
+        "请求形状",
+        "每天 1,000 次",
+        "每天 1,000 次",
+        "1,500 进 / 500 出，缓存 20%"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "每天 1,000 次请求，每次输入 1,500 tokens、输出 500 tokens，缓存命中率 20%，月账单直接采用工单派生值。",
+    "highlights": [
+      "DeepSeek V3 在该形状下的派生月账单是 $16.63，列表输入 $0.28/1M，列表输出 $0.42/1M。",
+      "Gemini 2.5 Flash 在同一形状下的派生月账单是 $48.57，列表输入 $0.30/1M，列表输出 $2.50/1M。",
+      "1 千次档的绝对账单只是 $16.63 对 $48.57。百分比 65.76% 真实，但每月多出来的美元远小于 1 万次档。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "只看账单就选 DeepSeek V3",
+      "audience": "日请求约一千且不绑定 Gemini 的团队",
+      "reason": "这一档是 $16.63 对 $48.57，节省 65.76%。输出单价 $0.42 低于 Flash 的 $2.50，输入则几乎相同。",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "已在 Gemini 工具链就先留 Flash",
+      "audience": "提示、文件和结算都在 Google 的小流量应用",
+      "reason": "绝对差额是 $48.57 减 $16.63 这一档的级别，不是万次账单。迁移成本若高于每月几十美元，可以继续用 Flash。",
+      "providerId": "google"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "65.76% 在 1 千次规模值得立刻迁移吗？",
+      "answer": "账单本身值得记下来：DeepSeek $16.63，Flash $48.57。但绝对额不大。若你还要改 SDK 和评测，可以等日请求离开 1 千次再迁；若切换成本很低，现在就按 DeepSeek 走文本主路径。"
+    },
+    {
+      "question": "输入都约 $0.30，为什么还差 65.76%？",
+      "answer": "因为输出不是同价。DeepSeek 输出 $0.42/1M，Gemini 2.5 Flash 输出 $2.50/1M。500 token 的回答在 20% 缓存假设下，把月账单拉开到 $16.63 对 $48.57。"
+    }
+  ]
+}

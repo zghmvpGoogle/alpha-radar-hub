@@ -1,0 +1,123 @@
+{
+  "slug": "deepseek-chat-vs-gpt-4o-10k-daily-req-bill",
+  "title": "DeepSeek V3 与 GPT-4o 日均 1 万次请求月账单",
+  "subtitle": "每天 1 万次、1500 进 500 出、30% 缓存命中，输出单价把账单拉开到 93.69%",
+  "category": "llm-vs-llm",
+  "updatedAt": "2026-12-13",
+  "summary": "按 BerriAI/litellm 快照，DeepSeek V3 输入 $0.28/1M、输出 $0.42/1M（快照缓存读取 $0.028/1M），GPT-4o 输入 $2.50/1M、输出 $10.00/1M（快照缓存读取 $1.25/1M）。工单场景是每天 10,000 次请求、每次输入 1,500 tokens、输出 500 tokens、缓存命中 30%。派生月账单为 $154.98 对 $2,456.25，DeepSeek V3 相对更贵一侧节省 93.69%。",
+  "verdict": "日均 10,000 次、1,500 进 / 500 出、30% 缓存命中时，DeepSeek V3 是 $154.98，GPT-4o 是 $2,456.25，节省 93.69%。分界线按模态而不是按热度：纯文本、结构化抽取和代码补全走 DeepSeek；图像、音频或必须留在 OpenAI 企业账户里的调用继续走 GPT-4o。不要把这一档的 $154.98 写成所有日调用量的统一报价。",
+  "primaryProviders": [
+    "deepseek",
+    "openai"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "deepseek_chat_input_1m",
+      "label": "DeepSeek V3 (Chat) 输入单价",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_chat_output_1m",
+      "label": "DeepSeek V3 (Chat) 输出单价",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gpt_4o_input_1m",
+      "label": "GPT-4o 输入单价",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt_4o_output_1m",
+      "label": "GPT-4o 输出单价",
+      "value": 10,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "对比维度",
+      "DeepSeek V3",
+      "GPT-4o",
+      "差异与结论"
+    ],
+    "rows": [
+      [
+        "输入单价",
+        "$0.28 / 1M",
+        "$2.50 / 1M",
+        "DeepSeek 输入 $0.28，GPT-4o 输入 $2.50"
+      ],
+      [
+        "输出单价",
+        "$0.42 / 1M",
+        "$10.00 / 1M",
+        "输出 $0.42 对 $10.00，是账单的主杠杆"
+      ],
+      [
+        "缓存读取",
+        "快照缓存读取 $0.028/1M",
+        "快照缓存读取 $1.25/1M",
+        "缓存读取 $0.028 对 $1.25"
+      ],
+      [
+        "工单月账单",
+        "$154.98 / 月",
+        "$2,456.25 / 月",
+        "DeepSeek V3 为 $154.98，节省 93.69%"
+      ],
+      [
+        "请求形状",
+        "每天 10,000 次",
+        "每天 10,000 次",
+        "1,500 进 / 500 出，缓存 30%"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "每天 10,000 次请求，每次输入 1,500 tokens、输出 500 tokens，缓存命中率 30%，月账单直接采用工单派生值。",
+    "highlights": [
+      "DeepSeek V3 在该形状下的派生月账单是 $154.98，列表输入 $0.28/1M，列表输出 $0.42/1M。",
+      "GPT-4o 在同一形状下的派生月账单是 $2,456.25，列表输入 $2.50/1M，列表输出 $10.00/1M。",
+      "这份长尾页只回答 1 万次/天这一档。输出 $10.00 对 $0.42，所以长回答场景的节省比例会停在 93.69% 这一量级。"
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "文本主路径放上 DeepSeek V3",
+      "audience": "日均约 1 万次文本请求的产品",
+      "reason": "这一档月账单是 $154.98，对照 GPT-4o 的 $2,456.25 节省 93.69%。输出单价 $0.42 对 $10.00 是差距的主体。",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "多模态和账户约束留 GPT-4o",
+      "audience": "需要视觉或既有 OpenAI 合同的团队",
+      "reason": "GPT-4o 输入 $2.50、输出 $10.00、缓存 $1.25，在这份形状里是 $2,456.25。它贵，但是多模态和现有账户的保留选项。",
+      "providerId": "openai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "1 万次这一档为什么不是把单价乘个大概？",
+      "answer": "工单已经给出派生结果：每天 10,000 次、1,500 进 / 500 出、30% 缓存命中，DeepSeek $154.98，GPT-4o $2,456.25，节省 93.69%。页面引用的是这组数，不是另算的一口价。"
+    },
+    {
+      "question": "输出更长时，节省比例会消失吗？",
+      "answer": "不会靠输出变长来消失。GPT-4o 输出是 $10.00/1M，DeepSeek 是 $0.42/1M。输出越多，绝对差额越大，93.69% 这个比例是当前 500 token 输出形状的结果。"
+    }
+  ]
+}

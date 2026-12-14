@@ -1,0 +1,130 @@
+{
+  "slug": "gpt-4-1-vs-claude-sonnet-4-6-200k-daily-req-bill",
+  "lang": "en",
+  "title": "GPT-4.1 vs Claude Sonnet 4.6 at 200K Requests per Day",
+  "subtitle": "Same 200,000-request day with 1,500 in, 450 out, and 40% cache: GPT-4.1 saves 40.81%",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "summary": "Live BerriAI/litellm rates put GPT-4.1 at $2.00/1M input and $8.00/1M output (snapshot cache read $0.50/1M) and Claude Sonnet 4.6 at $3.00/1M input and $15.00/1M output (snapshot cache read $0.30/1M). The work order fixes 200,000 requests/day, 1,500 input tokens, 450 output tokens, and a 40% cache hit. Derived invoices are $34,200.00/mo and $57,780.00/mo; GPT-4.1 is $34,200.00/mo against $57,780.00/mo, a 40.81% reduction versus the higher invoice.",
+  "verdict": "At 200,000 requests/day, 1,500 input tokens, 450 output tokens, and a 40% cache hit, GPT-4.1 is $34,200.00/mo and Claude Sonnet 4.6 is $57,780.00/mo, a 40.81% gap. Route the bulk text and coding-assist traffic to GPT-4.1. Keep Sonnet only for the slice your eval set still locks to Anthropic. A cheaper cache read on Sonnet does not offset a $15.00 output token at this shape.",
+  "takeaways": [
+    "The 200K-request work order prices GPT-4.1 at $34,200.00/mo and Claude Sonnet 4.6 at $57,780.00/mo, a 40.81% savings.",
+    "List output is $8.00/1M on GPT-4.1 and $15.00/1M on Sonnet 4.6, which dominates 450 output tokens per request.",
+    "Sonnet cache reads are $0.30/1M versus $0.50/1M on GPT-4.1, so the winner is not the model with the cheaper cache field."
+  ],
+  "primaryProviders": [
+    "openai",
+    "anthropic"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "gpt_4_1_input_1m",
+      "label": "GPT-4.1 Input Rate",
+      "value": 2,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt_4_1_output_1m",
+      "label": "GPT-4.1 Output Rate",
+      "value": 8,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_input_1m",
+      "label": "Claude Sonnet 4.6 Input Rate",
+      "value": 3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_output_1m",
+      "label": "Claude Sonnet 4.6 Output Rate",
+      "value": 15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Dimension",
+      "GPT-4.1",
+      "Claude Sonnet 4.6",
+      "What changes"
+    ],
+    "rows": [
+      [
+        "Input rate",
+        "$2.00 / 1M",
+        "$3.00 / 1M",
+        "GPT-4.1 input is $2.00 against Sonnet at $3.00"
+      ],
+      [
+        "Output rate",
+        "$8.00 / 1M",
+        "$15.00 / 1M",
+        "Output $8.00 vs $15.00 is the invoice lever"
+      ],
+      [
+        "Cache read",
+        "snapshot cache read $0.50/1M",
+        "snapshot cache read $0.30/1M",
+        "Cache reads are $0.50 vs $0.30"
+      ],
+      [
+        "Derived monthly bill",
+        "$34,200.00 / mo",
+        "$57,780.00 / mo",
+        "GPT-4.1 saves 40.81% versus $57,780.00"
+      ],
+      [
+        "Request shape",
+        "200,000 req/day",
+        "200,000 req/day",
+        "1,500 in / 450 out, 40% cache"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "200,000 requests per day, 1,500 input tokens and 450 output tokens each, 40% prompt-cache hit, using the work-order monthly totals.",
+    "highlights": [
+      "GPT-4.1 derives to $34,200.00/mo at list rates of $2.00/1M input and $8.00/1M output.",
+      "Claude Sonnet 4.6 derives to $57,780.00/mo at list rates of $3.00/1M input and $15.00/1M output.",
+      "Sonnet cache reads are cheaper at $0.30 than GPT-4.1 at $0.50, but the $15.00 output rate still produces the $57,780 invoice."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default the 200K path to GPT-4.1",
+      "audience": "High-volume coding and text products",
+      "reason": "This locked shape bills $34,200.00 against Sonnet at $57,780.00. Input is $2.00 and output is $8.00, which is the 40.81% side.",
+      "providerId": "openai"
+    },
+    {
+      "title": "Reserve Sonnet 4.6 for a scored subset",
+      "audience": "Teams with an Anthropic eval baseline",
+      "reason": "Paying $15.00/1M output across all 200,000 daily requests is what creates the $57,780.00 month. A smaller Sonnet slice keeps that rate off the default path.",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why does the cheaper cache model still lose?",
+      "answer": "Claude Sonnet 4.6 cache reads are $0.30/1M and GPT-4.1 cache reads are $0.50/1M. The work order still has 450 output tokens at $15.00 versus $8.00, so the derived invoices are $57,780.00 and $34,200.00."
+    },
+    {
+      "question": "Can this 40.81% be reused at 10K requests a day?",
+      "answer": "No. The 40.81% figure belongs to 200,000 requests/day, 1,500 in, 450 out, and a 40% cache hit. A different tier has its own derived invoice and should be cited from that work order."
+    }
+  ]
+}

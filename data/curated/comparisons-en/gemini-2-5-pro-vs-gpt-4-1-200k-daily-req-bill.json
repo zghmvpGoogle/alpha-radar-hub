@@ -1,0 +1,130 @@
+{
+  "slug": "gemini-2-5-pro-vs-gpt-4-1-200k-daily-req-bill",
+  "lang": "en",
+  "title": "Gemini 2.5 Pro vs GPT-4.1 at 200K Requests a Day",
+  "subtitle": "At 200,000 requests, 1,500 in, 450 out, and 40% cache, both invoices are $34,200",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "summary": "Live BerriAI/litellm rates put Gemini 2.5 Pro at $1.25/1M input and $10.00/1M output (snapshot cache read $0.125/1M) and GPT-4.1 at $2.00/1M input and $8.00/1M output (snapshot cache read $0.50/1M). The work order fixes 200,000 requests/day, 1,500 input tokens, 450 output tokens, and a 40% cache hit. Derived invoices are $34,200.00/mo and $34,200.00/mo; both sides land on $34,200.00/mo, so the savings figure is 0%.",
+  "verdict": "This 200,000-request tier is a true tie on the invoice: Gemini 2.5 Pro and GPT-4.1 both derive to $34,200.00/mo, so the savings figure is 0%. The shape is 1,500 input tokens, 450 output tokens, and a 40% cache hit. Pro remains cheaper per input token and per cache read. GPT-4.1 remains cheaper per output token. At a matched bill, pick the provider whose tools, latency region, and eval scores you already trust. Do not invent a price winner the work order does not show.",
+  "takeaways": [
+    "Both models derive to $34,200.00/mo at 200,000 requests/day, so the recorded savings are 0%.",
+    "The tie uses 1,500 input tokens, 450 output tokens, and a 40% cache hit, not a claim that list prices match.",
+    "Pro is still $1.25 input and $0.125 cache versus GPT-4.1 at $2.00 and $0.50, while GPT-4.1 output is $8.00 against $10.00."
+  ],
+  "primaryProviders": [
+    "google",
+    "openai"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "gemini_2_5_pro_input_1m",
+      "label": "Gemini 2.5 Pro Input Rate",
+      "value": 1.25,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-pro",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gemini_2_5_pro_output_1m",
+      "label": "Gemini 2.5 Pro Output Rate",
+      "value": 10,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-pro",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gpt_4_1_input_1m",
+      "label": "GPT-4.1 Input Rate",
+      "value": 2,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt_4_1_output_1m",
+      "label": "GPT-4.1 Output Rate",
+      "value": 8,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Dimension",
+      "Gemini 2.5 Pro",
+      "GPT-4.1",
+      "What changes"
+    ],
+    "rows": [
+      [
+        "Input rate",
+        "$1.25 / 1M",
+        "$2.00 / 1M",
+        "Pro input stays at $1.25 against $2.00"
+      ],
+      [
+        "Output rate",
+        "$10.00 / 1M",
+        "$8.00 / 1M",
+        "GPT-4.1 output stays at $8.00 against $10.00"
+      ],
+      [
+        "Cache read",
+        "snapshot cache read $0.125/1M",
+        "snapshot cache read $0.50/1M",
+        "40% hit uses Pro cache $0.125 and GPT-4.1 cache $0.50"
+      ],
+      [
+        "Derived monthly bill",
+        "$34,200.00 / mo",
+        "$34,200.00 / mo",
+        "Invoices match exactly"
+      ],
+      [
+        "Request shape",
+        "200,000 req/day",
+        "200,000 req/day",
+        "1,500 in / 450 out, 40% cache"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "200,000 requests per day, 1,500 input tokens and 450 output tokens each, 40% prompt-cache hit, using the work-order monthly totals.",
+    "highlights": [
+      "Gemini 2.5 Pro derives to $34,200.00/mo at list rates of $1.25/1M input and $10.00/1M output.",
+      "GPT-4.1 derives to $34,200.00/mo at list rates of $2.00/1M input and $8.00/1M output.",
+      "The savings field is 0% because both derived invoices are $34,200.00. List prices still differ; this shape is where they cancel."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Break the tie with evals, not a new price",
+      "audience": "Frontier routing at 200K requests",
+      "reason": "The work order sets both months at $34,200.00. Spending engineering time to chase a 0% price gap does not change the invoice.",
+      "providerId": "google"
+    },
+    {
+      "title": "Keep GPT-4.1 where output share will grow",
+      "audience": "Products about to lengthen answers",
+      "reason": "GPT-4.1 output is $8.00/1M against Pro at $10.00. If answers move well past 450 tokens, this exact tie stops being the right citation.",
+      "providerId": "openai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is a 0% savings figure a missing price?",
+      "answer": "No. Both derived invoices are $34,200.00. The savings formula is the gap between the higher and lower bill divided by the higher bill, which is zero when the bills match."
+    },
+    {
+      "question": "Do equal invoices mean the rate cards match?",
+      "answer": "No. Gemini 2.5 Pro is $1.25 input, $10.00 output, and $0.125 cache. GPT-4.1 is $2.00, $8.00, and $0.50. They meet only on this 1,500 / 450 / 40% shape at 200,000 requests/day."
+    }
+  ]
+}

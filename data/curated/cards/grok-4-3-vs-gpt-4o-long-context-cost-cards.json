@@ -1,0 +1,101 @@
+{
+  "slug": "grok-4-3-vs-gpt-4o-long-context-cost-cards",
+  "date": "2026-12-13",
+  "title": "Grok 4.3 与 GPT-4o 长上下文账单套卡",
+  "subtitle": "每天 1.5 万次、3000 进 700 出、35% 缓存，Grok 少 66.65%。",
+  "theme": "midnight-amber",
+  "sourceRefs": {
+    "comparisonSlugs": [
+      "grok-4-3-vs-gpt-4o-long-context-cost"
+    ],
+    "radarIds": []
+  },
+  "slides": [
+    {
+      "slideNumber": 1,
+      "kind": "cover",
+      "kicker": "ALPHA RADAR HUB · LONG CONTEXT",
+      "headline": "长上下文账单 Grok 少 66.65%",
+      "subheadline": "1978.88 对 5934.38 美元",
+      "bullets": [
+        "Grok 4.3 输入 1.25 USD/1M，输出 2.5 USD/1M",
+        "GPT-4o 输入 2.5 USD/1M，输出 10 USD/1M",
+        "每天 1.5 万次、35% 缓存命中"
+      ],
+      "footerNote": "对比页锁定价"
+    },
+    {
+      "slideNumber": 2,
+      "kind": "metric-battle",
+      "kicker": "SLIDE 02 · 长上下文",
+      "headline": "单价和月账单一次看清",
+      "subheadline": "左列 Grok 4.3，右列 GPT-4o",
+      "metricRows": [
+        {
+          "label": "输入单价",
+          "leftValue": "1.25 USD/1M",
+          "rightValue": "2.5 USD/1M",
+          "highlight": "GPT-4o 是 2 倍"
+        },
+        {
+          "label": "输出单价",
+          "leftValue": "2.5 USD/1M",
+          "rightValue": "10 USD/1M",
+          "highlight": "GPT-4o 是 4 倍"
+        },
+        {
+          "label": "场景月账单",
+          "leftValue": "1978.88 USD/mo",
+          "rightValue": "5934.38 USD/mo",
+          "highlight": "省 66.65%"
+        },
+        {
+          "label": "场景形状",
+          "leftValue": "3000 进 / 700 出",
+          "rightValue": "3000 进 / 700 出",
+          "highlight": "35% 缓存命中"
+        }
+      ],
+      "footerNote": "1.5 万次/天"
+    },
+    {
+      "slideNumber": 3,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 03 · 形状",
+      "headline": "两边共用同一组请求形状",
+      "subheadline": "长提示把输出价差放大",
+      "bullets": [
+        "每天 1.5 万次，不是别的调用档",
+        "每次 3000 个输入 token、700 个输出 token",
+        "缓存命中按 35% 计入派生账单",
+        "结果是 1978.88 对 5934.38 USD/mo"
+      ],
+      "footerNote": "3000 进 700 出"
+    },
+    {
+      "slideNumber": 4,
+      "kind": "verdict-cta",
+      "kicker": "SLIDE 04 · 分界",
+      "headline": "长回答默认先看 Grok 账单",
+      "subheadline": "GPT-4o 留在多模态子集",
+      "bullets": [
+        "输出 2.5 对 10，是 66.65% 的主体",
+        "1978.88 USD/mo 对 5934.38 USD/mo",
+        "不要把这组形状换成更短的提示再沿用比例"
+      ],
+      "footerNote": "省 66.65%"
+    }
+  ],
+  "monetizationProviderId": "xai",
+  "socialCopy": {
+    "xiaohongshuTitle": "Grok 长上下文省 66%",
+    "xiaohongshuBody": "Grok 4.3 输入 1.25 USD/1M，输出 2.5。GPT-4o 是 2.5 和 10。每天 1.5 万次、3000 进 / 700 出、35% 缓存命中，月账单 1978.88 对 5934.38 美元，Grok 少 66.65%。长上下文先按这组锁定价看。",
+    "wechatMarkdown": "## 长上下文不是把短提示的比例拿来用\n\n锁定价：Grok 4.3 输入 1.25 USD/1M、输出 2.5 USD/1M；GPT-4o 输入 2.5、输出 10。\n\n场景是每天 1.5 万次、3000 进 / 700 出、35% 缓存命中。派生月账单 1978.88 USD/mo 对 5934.38 USD/mo，Grok 节省 66.65%。",
+    "xThread": [
+      "Grok 4.3 输入 1.25 USD/1M，输出 2.5。GPT-4o 输入 2.5，输出 10。列表输出是 4 倍关系。",
+      "场景锁死：每天 1.5 万次，3000 进 / 700 出，35% 缓存命中。月账单 1978.88 对 5934.38 USD。",
+      "这一档 Grok 少 66.65%。套卡不另算价格，只重复已发布对比页的锁定价。"
+    ],
+    "devtoMarkdown": "Grok 4.3 lists 1.25 USD per million input tokens and 2.5 output. GPT-4o lists 2.5 and 10. The locked long-context shape is 15,000 requests per day, 3,000 in, 700 out, and a 35% cache hit. Derived invoices are 1978.88 USD and 5934.38 USD per month, a 66.65% gap."
+  }
+}

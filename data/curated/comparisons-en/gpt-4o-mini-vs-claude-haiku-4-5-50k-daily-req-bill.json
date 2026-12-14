@@ -1,0 +1,130 @@
+{
+  "slug": "gpt-4o-mini-vs-claude-haiku-4-5-50k-daily-req-bill",
+  "lang": "en",
+  "title": "GPT-4o mini vs Claude Haiku 4.5 at 50K Requests a Day",
+  "subtitle": "At fifty thousand longer requests the savings stay at 86.10% and the invoices jump",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "summary": "Live BerriAI/litellm rates put GPT-4o mini at $0.15/1M input and $0.60/1M output (snapshot cache read $0.075/1M) and Claude Haiku 4.5 at $1.00/1M input and $5.00/1M output (snapshot cache read $0.10/1M). The work order fixes 50,000 requests/day, 2,000 input tokens, 600 output tokens, and a 35% cache hit. Derived invoices are $911.25/mo and $6,555.00/mo; GPT-4o mini is $911.25/mo against $6,555.00/mo, a 86.1% reduction versus the higher invoice.",
+  "verdict": "At 50,000 requests/day, 2,000 input tokens, 600 output tokens, and a 35% cache hit, GPT-4o mini is $911.25/mo and Claude Haiku 4.5 is $6,555.00/mo, an 86.10% savings. Volume does not close a list-price gap this wide. If the Anthropic requirement covers the whole fifty thousand requests, budget $6,555.00. If it covers a feature flag, leave the rest on mini at $0.60/1M output.",
+  "takeaways": [
+    "The 50K tier derives to $911.25/mo for GPT-4o mini and $6,555.00/mo for Claude Haiku 4.5, saving 86.10%.",
+    "Rates are unchanged from the smaller tier: mini at $0.15/$0.60 and Haiku at $1.00/$5.00 per million.",
+    "A 35% cache hit and a 2,000-token prompt do not pull Haiku down to the mini invoice."
+  ],
+  "primaryProviders": [
+    "openai",
+    "anthropic"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "gpt_4o_mini_input_1m",
+      "label": "GPT-4o mini Input Rate",
+      "value": 0.15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o-mini",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt_4o_mini_output_1m",
+      "label": "GPT-4o mini Output Rate",
+      "value": 0.6,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o-mini",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "claude_haiku_4_5_input_1m",
+      "label": "Claude Haiku 4.5 Input Rate",
+      "value": 1,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-haiku-4-5",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_haiku_4_5_output_1m",
+      "label": "Claude Haiku 4.5 Output Rate",
+      "value": 5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-haiku-4-5",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Dimension",
+      "GPT-4o mini",
+      "Claude Haiku 4.5",
+      "What changes"
+    ],
+    "rows": [
+      [
+        "Input rate",
+        "$0.15 / 1M",
+        "$1.00 / 1M",
+        "The input ratio stays $0.15 versus $1.00"
+      ],
+      [
+        "Output rate",
+        "$0.60 / 1M",
+        "$5.00 / 1M",
+        "600 output tokens bill $0.60 versus $5.00"
+      ],
+      [
+        "Cache read",
+        "snapshot cache read $0.075/1M",
+        "snapshot cache read $0.10/1M",
+        "35% cache still uses $0.075 versus $0.10"
+      ],
+      [
+        "Derived monthly bill",
+        "$911.25 / mo",
+        "$6,555.00 / mo",
+        "GPT-4o mini saves 86.1% versus $6,555.00"
+      ],
+      [
+        "Request shape",
+        "50,000 req/day",
+        "50,000 req/day",
+        "2,000 in / 600 out, 35% cache"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "50,000 requests per day, 2,000 input tokens and 600 output tokens each, 35% prompt-cache hit, using the work-order monthly totals.",
+    "highlights": [
+      "GPT-4o mini derives to $911.25/mo at list rates of $0.15/1M input and $0.60/1M output.",
+      "Claude Haiku 4.5 derives to $6,555.00/mo at list rates of $1.00/1M input and $5.00/1M output.",
+      "The percentage barely moves versus the 10K tier, but the dollar invoices are now $911.25 and $6,555.00 because the day is five times larger and the prompt is longer."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Keep the 50K default on GPT-4o mini",
+      "audience": "Budget lanes at fifty thousand requests",
+      "reason": "This work order is $911.25 versus $6,555.00. That 86.10% gap is large enough that Haiku should not be the unmarked default.",
+      "providerId": "openai"
+    },
+    {
+      "title": "Pay Haiku only for the locked feature",
+      "audience": "Anthropic-only agent steps",
+      "reason": "Haiku output remains $5.00/1M. Applying it to every one of the 50,000 requests is what produces the $6,555.00 month.",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why is 86.10% almost the same as the 10K tier?",
+      "answer": "The list rates did not change. This tier uses a longer shape, 2,000 in and 600 out at 35% cache, so the invoices are $911.25 and $6,555.00 rather than a simple multiple of the 10K bills."
+    },
+    {
+      "question": "Is $6,555 a negotiated Haiku price?",
+      "answer": "No. It is the derived month from the public snapshot: $1.00/1M input, $5.00/1M output, and $0.10/1M cache reads, applied to this work-order shape."
+    }
+  ]
+}

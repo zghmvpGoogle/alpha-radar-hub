@@ -1,0 +1,113 @@
+{
+  "slug": "sai2fast-zword-repo",
+  "kind": "github-repo",
+  "target": "sai2fast/zword",
+  "title": "sai2fast/zword 仓库防套壳预热审计",
+  "updatedAt": "2026-12-13",
+  "overallScore": 100,
+  "grade": "A+",
+  "summary": "sai2fast/zword 的 GitHub API 审计时间是 2026-12-14T02:05:08.713Z：2812 Stars（日均 413.74 Stars/天）、353 Forks、17 个开放 Issue，仓库年龄 7 天，最近推送 2026-12-13T04:06:52Z。主语言 Rust，协议 Apache-2.0，顶层 29 项。hasSourceDir 为 true，hasBuildManifest 为 true，hasCiWorkflow 为 true，hasLicense 为 true，hasTests 为真，isDocsOnly 为 false。防套壳风险 1/10（hardcore-alpha），综合分 100（A+）。仓库自述：The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes. 工单推荐供应商为 runpod。同一次 GPU 快照挂上的锚点是 Vast.ai RTX 3090 on-demand 0.19 USD/hr（138.7 USD/mo）；Vast.ai RTX 3090 spot 0.19 USD/hr（138.7 USD/mo）；Vast.ai A100 80GB spot 0.22 USD/hr（160.6 USD/mo）。这些显卡价格不是该仓库的硬件要求。",
+  "highlights": [
+    "防套壳风险 1/10（hardcore-alpha）：综合分 100，等级 A+，主语言 Rust，协议 Apache-2.0",
+    "GitHub API 实时快照：2812 Stars，日均 413.74，Forks 353，开放 Issue 17，年龄 7 天",
+    "信号：hasSourceDir true，hasBuildManifest true，hasCiWorkflow true，hasLicense true，hasTests 为真",
+    "GPU 锚点不是运行要求：Vast.ai RTX 3090 on-demand 0.19 USD/hr（138.7 USD/mo）；Vast.ai RTX 3090 spot 0.19 USD/hr（138.7 USD/mo）；Vast.ai A100 80GB spot 0.22 USD/hr（160.6 USD/mo）"
+  ],
+  "recommendedProviderId": "runpod",
+  "auditPayload": {
+    "repo": "sai2fast/zword",
+    "sourceUrl": "https://github.com/sai2fast/zword",
+    "description": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.",
+    "auditedAt": "2026-12-14T02:05:08.713Z",
+    "overallScore": 100,
+    "wrapperRiskScore": 1,
+    "verdictTag": "hardcore-alpha",
+    "stats": {
+      "stars": 2812,
+      "forks": 353,
+      "openIssues": 17,
+      "ageDays": 7,
+      "starsPerDay": 413.74,
+      "pushedAt": "2026-12-13T04:06:52Z"
+    },
+    "signals": {
+      "hasSourceDir": true,
+      "hasTests": true,
+      "hasBuildManifest": true,
+      "hasCiWorkflow": true,
+      "hasLicense": true,
+      "isDocsOnly": false,
+      "primaryLanguage": "Rust",
+      "license": "Apache-2.0",
+      "topLevelFilesCount": 29,
+      "topLevelSample": [
+        ".cargo",
+        ".gitattributes",
+        ".github",
+        ".gitignore",
+        "CHANGELOG.md",
+        "Cargo.lock",
+        "Cargo.toml",
+        "LICENSE",
+        "README.md",
+        "SECURITY.md",
+        "assets",
+        "benchmarks",
+        "build-commit.txt",
+        "build.rs",
+        "deny.toml",
+        "docs",
+        "examples",
+        "flake.lock",
+        "flake.nix",
+        "fuzz-local"
+      ]
+    },
+    "gpuRecommendations": [
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.19,
+        "monthlyPriceUsd": 138.7,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.19,
+        "monthlyPriceUsd": 138.7,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "A100 80GB",
+        "vramGb": 80,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.22,
+        "monthlyPriceUsd": 160.6,
+        "outboundUrl": "https://cloud.vast.ai/"
+      }
+    ]
+  },
+  "remediationTemplates": {
+    "llmsTxt": "sai2fast/zword is at https://github.com/sai2fast/zword. License Apache-2.0. Primary language Rust. The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.\n",
+    "robotsTxt": "User-agent: GPTBot\nAllow: /\n",
+    "deployNote": "Ticket recommendedProviderId is runpod. GPU anchors are snapshot prices, not a hardware requirement for sai2fast/zword.",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "zword",
+      "codeRepository": "https://github.com/sai2fast/zword",
+      "programmingLanguage": "Rust",
+      "license": "Apache-2.0",
+      "description": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes."
+    }
+  }
+}

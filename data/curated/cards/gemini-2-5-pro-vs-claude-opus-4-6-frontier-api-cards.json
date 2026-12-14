@@ -1,0 +1,101 @@
+{
+  "slug": "gemini-2-5-pro-vs-claude-opus-4-6-frontier-api-cards",
+  "date": "2026-12-13",
+  "title": "Gemini 2.5 Pro 与 Claude Opus 4.6 账单套卡",
+  "subtitle": "每天 5,000 次、5000 进 1200 出、40% 缓存，Pro 少 65.22%。",
+  "theme": "editorial-slate",
+  "sourceRefs": {
+    "comparisonSlugs": [
+      "gemini-2-5-pro-vs-claude-opus-4-6-frontier-api"
+    ],
+    "radarIds": []
+  },
+  "slides": [
+    {
+      "slideNumber": 1,
+      "kind": "cover",
+      "kicker": "ALPHA RADAR HUB · FRONTIER",
+      "headline": "旗舰账单 Pro 少 65.22%",
+      "subheadline": "2400 对 6900 美元",
+      "bullets": [
+        "Gemini 2.5 Pro 输入 1.25 USD/1M，输出 10 USD/1M",
+        "Claude Opus 4.6 输入 5 USD/1M，输出 25 USD/1M",
+        "每天 5,000 次、40% 缓存命中"
+      ],
+      "footerNote": "对比页锁定价"
+    },
+    {
+      "slideNumber": 2,
+      "kind": "metric-battle",
+      "kicker": "SLIDE 02 · 旗舰单价",
+      "headline": "输入差 4 倍，输出差 2.5 倍",
+      "subheadline": "左列 Pro，右列 Opus 4.6",
+      "metricRows": [
+        {
+          "label": "输入单价",
+          "leftValue": "1.25 USD/1M",
+          "rightValue": "5 USD/1M",
+          "highlight": "Opus 是 4 倍"
+        },
+        {
+          "label": "输出单价",
+          "leftValue": "10 USD/1M",
+          "rightValue": "25 USD/1M",
+          "highlight": "Opus 是 2.5 倍"
+        },
+        {
+          "label": "场景月账单",
+          "leftValue": "2400 USD/mo",
+          "rightValue": "6900 USD/mo",
+          "highlight": "省 65.22%"
+        },
+        {
+          "label": "场景形状",
+          "leftValue": "5000 进 / 1200 出",
+          "rightValue": "5000 进 / 1200 出",
+          "highlight": "40% 缓存命中"
+        }
+      ],
+      "footerNote": "每天 5000 次"
+    },
+    {
+      "slideNumber": 3,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 03 · 长回答",
+      "headline": "旗舰也要先对上请求形状",
+      "subheadline": "长提示加长回答",
+      "bullets": [
+        "两边都是每天 5,000 次请求",
+        "每次 5000 个输入 token、1200 个输出 token",
+        "缓存命中按 40% 计入派生账单",
+        "结果是 2400 USD/mo 对 6900 USD/mo"
+      ],
+      "footerNote": "5000 进 1200 出"
+    },
+    {
+      "slideNumber": 4,
+      "kind": "verdict-cta",
+      "kicker": "SLIDE 04 · 分界",
+      "headline": "默认可替换流量先看 Pro",
+      "subheadline": "Opus 留在评测锁定的子集",
+      "bullets": [
+        "2400 对 6900，Pro 少 65.22%",
+        "Opus 输出是 25 USD/1M，不要整档默认",
+        "质量差异要另做评测，账单只说明价格"
+      ],
+      "footerNote": "省 65.22%"
+    }
+  ],
+  "monetizationProviderId": "google",
+  "socialCopy": {
+    "xiaohongshuTitle": "Pro 比 Opus 少 65%",
+    "xiaohongshuBody": "Gemini 2.5 Pro 输入 1.25 USD/1M，输出 10。Claude Opus 4.6 输入 5，输出 25。每天 5,000 次、5000 进 / 1200 出、40% 缓存命中，月账单 2400 对 6900 美元，Pro 少 65.22%。旗舰对比先看这组锁定价。",
+    "wechatMarkdown": "## 旗舰价也要落到同一形状\n\nGemini 2.5 Pro 输入 1.25 USD/1M，输出 10 USD/1M。Claude Opus 4.6 输入 5 USD/1M，输出 25 USD/1M。\n\n场景是每天 5,000 次、5000 进 / 1200 出、40% 缓存命中。派生月账单 2400 USD/mo 对 6900 USD/mo，Pro 节省 65.22%。",
+    "xThread": [
+      "Gemini 2.5 Pro 输入 1.25 USD/1M，输出 10。Claude Opus 4.6 输入 5，输出 25。输入是 4 倍，输出是 2.5 倍。",
+      "形状：每天 5,000 次，5000 进 / 1200 出，40% 缓存命中。月账单 2400 对 6900 USD。",
+      "Pro 少 65.22%。这是对比页锁定价，不是另一套现算的旗舰报价。"
+    ],
+    "devtoMarkdown": "Gemini 2.5 Pro lists 1.25 USD per million input tokens and 10 output. Claude Opus 4.6 lists 5 and 25. The locked frontier shape is 5,000 requests per day, 5,000 input tokens, 1,200 output tokens, and a 40% cache hit. Derived invoices are 2,400 USD and 6,900 USD per month, so Pro is 65.22% lower."
+  }
+}
