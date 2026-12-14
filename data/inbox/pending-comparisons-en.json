@@ -1,9 +1,9 @@
 {
   "meta": {
     "lang": "en",
-    "generatedAt": "2026-12-14T02:04:05.837Z",
-    "gpuSnapshotFetchedAt": "2026-12-14T02:04:05.638920Z",
-    "llmSnapshotFetchedAt": "2026-12-14T02:03:57.851Z",
+    "generatedAt": "2026-12-14T12:34:21.880Z",
+    "gpuSnapshotFetchedAt": "2026-12-14T12:34:12.687500Z",
+    "llmSnapshotFetchedAt": "2026-12-14T12:34:01.094Z",
     "totalCandidateCount": 370,
     "totalCandidatePoolSize": 370,
     "categoryCounts": {
@@ -11,9 +11,9 @@
       "llm-vs-llm": 280,
       "self-host-vs-api": 54
     },
-    "curatedCount": 55,
+    "curatedCount": 63,
     "staleRefreshCount": 0,
-    "totalPendingAvailable": 315,
+    "totalPendingAvailable": 307,
     "pendingInThisBatch": 12,
     "pendingLimitApplied": 12,
     "allowedSlugs": [
@@ -49,8 +49,8 @@
       "self-hosted-h200-141gb-vs-deepseek-r1-api-breakeven",
       "rtx-4000-ada-vs-rtx-4090-cloud-gpu-cost",
       "rtx-4000-ada-vs-a100-40gb-cloud-gpu-cost",
-      "rtx-4000-ada-vs-rtx-a6000-cloud-gpu-cost",
       "rtx-4000-ada-vs-l40s-cloud-gpu-cost",
+      "rtx-4000-ada-vs-rtx-a6000-cloud-gpu-cost",
       "rtx-4000-ada-vs-a100-80gb-cloud-gpu-cost",
       "rtx-4000-ada-vs-h100-80gb-cloud-gpu-cost",
       "rtx-4000-ada-vs-h200-141gb-cloud-gpu-cost",
@@ -66,11 +66,11 @@
       "a100-40gb-vs-l40s-cloud-gpu-cost",
       "a100-40gb-vs-h100-80gb-cloud-gpu-cost",
       "a100-40gb-vs-h200-141gb-cloud-gpu-cost",
+      "l40s-vs-h100-80gb-cloud-gpu-cost",
+      "l40s-vs-h200-141gb-cloud-gpu-cost",
       "rtx-a6000-vs-a100-80gb-cloud-gpu-cost",
       "rtx-a6000-vs-h100-80gb-cloud-gpu-cost",
       "rtx-a6000-vs-h200-141gb-cloud-gpu-cost",
-      "l40s-vs-h100-80gb-cloud-gpu-cost",
-      "l40s-vs-h200-141gb-cloud-gpu-cost",
       "a100-80gb-vs-h200-141gb-cloud-gpu-cost",
       "deepseek-chat-vs-gpt-4o-1k-daily-req-bill",
       "deepseek-chat-vs-gpt-4o-10k-daily-req-bill",
@@ -373,9 +373,9 @@
       "self-host-70b-c4-rtx-3090-vs-deepseek-chat-breakeven",
       "self-host-70b-c4-rtx-3090-vs-claude-sonnet-4-6-breakeven",
       "self-host-70b-c4-rtx-3090-vs-llama-3-3-70b-together-breakeven",
-      "self-host-70b-c16-a100-80gb-vs-deepseek-chat-breakeven",
-      "self-host-70b-c16-a100-80gb-vs-claude-sonnet-4-6-breakeven",
-      "self-host-70b-c16-a100-80gb-vs-llama-3-3-70b-together-breakeven",
+      "self-host-70b-c16-rtx-3090-vs-deepseek-chat-breakeven",
+      "self-host-70b-c16-rtx-3090-vs-claude-sonnet-4-6-breakeven",
+      "self-host-70b-c16-rtx-3090-vs-llama-3-3-70b-together-breakeven",
       "self-host-70b-c32-rtx-3090-vs-deepseek-chat-breakeven",
       "self-host-70b-c32-rtx-3090-vs-claude-sonnet-4-6-breakeven",
       "self-host-70b-c32-rtx-3090-vs-llama-3-3-70b-together-breakeven",
@@ -430,7 +430,7 @@
         {
           "key": "a100_80gb_ondemand_hourly",
           "label": "A100 80GB Lowest On-Demand Hourly",
-          "value": 0.56,
+          "value": 0.88,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-on-demand",
@@ -439,7 +439,7 @@
         {
           "key": "a100_80gb_ondemand_monthly",
           "label": "A100 80GB On-Demand Monthly (730h)",
-          "value": 408.8,
+          "value": 642.4,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-on-demand",
@@ -448,16 +448,16 @@
         {
           "key": "rtx4090_spot_hourly",
           "label": "RTX 4090 Lowest Spot Hourly",
-          "value": 0.29,
+          "value": 0.31,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-rtx-4090-spot",
+          "snapshotRefId": "runpod-rtx-4090-spot",
           "field": "hourlyPriceUsd"
         },
         {
           "key": "a100_80gb_spot_hourly",
           "label": "A100 80GB Lowest Spot Hourly",
-          "value": 0.22,
+          "value": 0.17,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-spot",
@@ -466,12 +466,12 @@
       ],
       "derivedCalculations": {
         "rtx4090MonthlyUsd": 277.4,
-        "a100_80gbMonthlyUsd": 408.8,
-        "costRatioBToA": 1.47,
+        "a100_80gbMonthlyUsd": 642.4,
+        "costRatioBToA": 2.32,
         "rtx4090UsdPerGbHour": 0.02,
         "a100_80gbUsdPerGbHour": 0.01,
         "sameVramComparison": false,
-        "rtx4090SpotSavingsPercent": 23.68
+        "rtx4090SpotSavingsPercent": 18.42
       },
       "lang": "en"
     },
@@ -546,7 +546,7 @@
         {
           "key": "a100_80gb_monthly",
           "label": "1× A100 80GB On-Demand Monthly (730h)",
-          "value": 408.8,
+          "value": 642.4,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-on-demand",
@@ -555,7 +555,7 @@
         {
           "key": "a100_80gb_hourly",
           "label": "1× A100 80GB On-Demand Hourly",
-          "value": 0.56,
+          "value": 0.88,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-on-demand",
@@ -584,12 +584,12 @@
         "modelSizeLabel": "70B",
         "concurrency": 4,
         "gpuCount": 1,
-        "clusterHourlyUsd": 0.56,
-        "clusterMonthlyUsd": 408.8,
+        "clusterHourlyUsd": 0.88,
+        "clusterMonthlyUsd": 642.4,
         "vramRequirementGb": 46.8,
         "blendedApiPer1M": 1.04,
-        "breakevenMonthlyMillionsTokens": 393.08,
-        "breakevenDailyMillionsTokens": 13.1
+        "breakevenMonthlyMillionsTokens": 617.69,
+        "breakevenDailyMillionsTokens": 20.59
       },
       "lang": "en"
     },
@@ -643,16 +643,16 @@
         {
           "key": "h100_spot_hourly",
           "label": "H100 80GB Lowest Spot Hourly",
-          "value": 0.89,
+          "value": 1.09,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "nebius-h100-80gb-spot",
+          "snapshotRefId": "gcp-h100-80gb-spot",
           "field": "hourlyPriceUsd"
         },
         {
           "key": "h200_spot_hourly",
           "label": "H200 141GB Lowest Spot Hourly",
-          "value": 1.41,
+          "value": 1.48,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-h200-141gb-spot",
@@ -666,7 +666,7 @@
         "h100UsdPerGbHour": 0.03,
         "h200UsdPerGbHour": 0.03,
         "sameVramComparison": false,
-        "h100SpotSavingsPercent": 60.27
+        "h100SpotSavingsPercent": 51.34
       },
       "lang": "en"
     },
@@ -684,7 +684,7 @@
         {
           "key": "rtx3090_ondemand_hourly",
           "label": "RTX 3090 Lowest On-Demand Hourly",
-          "value": 0.19,
+          "value": 0.21,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-rtx-3090-on-demand",
@@ -693,7 +693,7 @@
         {
           "key": "rtx3090_ondemand_monthly",
           "label": "RTX 3090 On-Demand Monthly (730h)",
-          "value": 138.7,
+          "value": 153.3,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-rtx-3090-on-demand",
@@ -720,7 +720,7 @@
         {
           "key": "rtx3090_spot_hourly",
           "label": "RTX 3090 Lowest Spot Hourly",
-          "value": 0.19,
+          "value": 0.21,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-rtx-3090-spot",
@@ -737,9 +737,9 @@
         }
       ],
       "derivedCalculations": {
-        "rtx3090MonthlyUsd": 138.7,
+        "rtx3090MonthlyUsd": 153.3,
         "l40sMonthlyUsd": 576.7,
-        "costRatioBToA": 4.16,
+        "costRatioBToA": 3.76,
         "rtx3090UsdPerGbHour": 0.01,
         "l40sUsdPerGbHour": 0.02,
         "sameVramComparison": false,
@@ -761,7 +761,7 @@
         {
           "key": "rtx3090_ondemand_hourly",
           "label": "RTX 3090 Lowest On-Demand Hourly",
-          "value": 0.19,
+          "value": 0.21,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-rtx-3090-on-demand",
@@ -770,7 +770,7 @@
         {
           "key": "rtx3090_ondemand_monthly",
           "label": "RTX 3090 On-Demand Monthly (730h)",
-          "value": 138.7,
+          "value": 153.3,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-rtx-3090-on-demand",
@@ -797,7 +797,7 @@
         {
           "key": "rtx3090_spot_hourly",
           "label": "RTX 3090 Lowest Spot Hourly",
-          "value": 0.19,
+          "value": 0.21,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-rtx-3090-spot",
@@ -806,17 +806,17 @@
         {
           "key": "rtx4090_spot_hourly",
           "label": "RTX 4090 Lowest Spot Hourly",
-          "value": 0.29,
+          "value": 0.31,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-rtx-4090-spot",
+          "snapshotRefId": "runpod-rtx-4090-spot",
           "field": "hourlyPriceUsd"
         }
       ],
       "derivedCalculations": {
-        "rtx3090MonthlyUsd": 138.7,
+        "rtx3090MonthlyUsd": 153.3,
         "rtx4090MonthlyUsd": 277.4,
-        "costRatioBToA": 2,
+        "costRatioBToA": 1.81,
         "rtx3090UsdPerGbHour": 0.01,
         "rtx4090UsdPerGbHour": 0.02,
         "sameVramComparison": true,
@@ -874,10 +874,10 @@
         {
           "key": "rtx4090_spot_hourly",
           "label": "RTX 4090 Lowest Spot Hourly",
-          "value": 0.29,
+          "value": 0.31,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-rtx-4090-spot",
+          "snapshotRefId": "runpod-rtx-4090-spot",
           "field": "hourlyPriceUsd"
         },
         {
@@ -897,7 +897,7 @@
         "rtx4090UsdPerGbHour": 0.02,
         "l40sUsdPerGbHour": 0.02,
         "sameVramComparison": false,
-        "rtx4090SpotSavingsPercent": 23.68
+        "rtx4090SpotSavingsPercent": 18.42
       },
       "lang": "en"
     },
@@ -915,7 +915,7 @@
         {
           "key": "a100_40gb_ondemand_hourly",
           "label": "A100 40GB Lowest On-Demand Hourly",
-          "value": 0.49,
+          "value": 0.73,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-40gb-on-demand",
@@ -924,7 +924,7 @@
         {
           "key": "a100_40gb_ondemand_monthly",
           "label": "A100 40GB On-Demand Monthly (730h)",
-          "value": 357.7,
+          "value": 532.9,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-40gb-on-demand",
@@ -933,7 +933,7 @@
         {
           "key": "a100_80gb_ondemand_hourly",
           "label": "A100 80GB Lowest On-Demand Hourly",
-          "value": 0.56,
+          "value": 0.88,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-on-demand",
@@ -942,7 +942,7 @@
         {
           "key": "a100_80gb_ondemand_monthly",
           "label": "A100 80GB On-Demand Monthly (730h)",
-          "value": 408.8,
+          "value": 642.4,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-on-demand",
@@ -951,7 +951,7 @@
         {
           "key": "a100_40gb_spot_hourly",
           "label": "A100 40GB Lowest Spot Hourly",
-          "value": 0.47,
+          "value": 0.54,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-40gb-spot",
@@ -960,7 +960,7 @@
         {
           "key": "a100_80gb_spot_hourly",
           "label": "A100 80GB Lowest Spot Hourly",
-          "value": 0.22,
+          "value": 0.17,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-spot",
@@ -968,13 +968,13 @@
         }
       ],
       "derivedCalculations": {
-        "a100_40gbMonthlyUsd": 357.7,
-        "a100_80gbMonthlyUsd": 408.8,
-        "costRatioBToA": 1.14,
-        "a100_40gbUsdPerGbHour": 0.01,
+        "a100_40gbMonthlyUsd": 532.9,
+        "a100_80gbMonthlyUsd": 642.4,
+        "costRatioBToA": 1.21,
+        "a100_40gbUsdPerGbHour": 0.02,
         "a100_80gbUsdPerGbHour": 0.01,
         "sameVramComparison": false,
-        "a100_40gbSpotSavingsPercent": 4.08
+        "a100_40gbSpotSavingsPercent": 26.03
       },
       "lang": "en"
     },
@@ -1010,7 +1010,7 @@
         {
           "key": "a100_80gb_ondemand_hourly",
           "label": "A100 80GB Lowest On-Demand Hourly",
-          "value": 0.56,
+          "value": 0.88,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-on-demand",
@@ -1019,7 +1019,7 @@
         {
           "key": "a100_80gb_ondemand_monthly",
           "label": "A100 80GB On-Demand Monthly (730h)",
-          "value": 408.8,
+          "value": 642.4,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-on-demand",
@@ -1037,7 +1037,7 @@
         {
           "key": "a100_80gb_spot_hourly",
           "label": "A100 80GB Lowest Spot Hourly",
-          "value": 0.22,
+          "value": 0.17,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-spot",
@@ -1046,8 +1046,8 @@
       ],
       "derivedCalculations": {
         "l40sMonthlyUsd": 576.7,
-        "a100_80gbMonthlyUsd": 408.8,
-        "costRatioBToA": 0.71,
+        "a100_80gbMonthlyUsd": 642.4,
+        "costRatioBToA": 1.11,
         "l40sUsdPerGbHour": 0.02,
         "a100_80gbUsdPerGbHour": 0.01,
         "sameVramComparison": false,
@@ -1062,26 +1062,26 @@
       "priority": 90,
       "targetTitleHint": "RTX A6000 vs L40S 48GB Workstation Cloud: Snapshot-Verified Cost & Engineering Breakdown",
       "primaryProviders": [
-        "vastai",
+        "verda",
         "tensordock"
       ],
       "verifiedMetrics": [
         {
           "key": "a6000_ondemand_hourly",
           "label": "RTX A6000 Lowest On-Demand Hourly",
-          "value": 0.64,
+          "value": 0.95,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-rtx-a6000-on-demand",
+          "snapshotRefId": "verda-rtx-a6000-on-demand",
           "field": "hourlyPriceUsd"
         },
         {
           "key": "a6000_ondemand_monthly",
           "label": "RTX A6000 On-Demand Monthly (730h)",
-          "value": 467.2,
+          "value": 693.5,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-rtx-a6000-on-demand",
+          "snapshotRefId": "verda-rtx-a6000-on-demand",
           "field": "monthlyPriceUsd"
         },
         {
@@ -1122,13 +1122,13 @@
         }
       ],
       "derivedCalculations": {
-        "a6000MonthlyUsd": 467.2,
+        "a6000MonthlyUsd": 693.5,
         "l40sMonthlyUsd": 576.7,
-        "costRatioBToA": 1.23,
-        "a6000UsdPerGbHour": 0.01,
+        "costRatioBToA": 0.83,
+        "a6000UsdPerGbHour": 0.02,
         "l40sUsdPerGbHour": 0.02,
         "sameVramComparison": true,
-        "a6000SpotSavingsPercent": 25
+        "a6000SpotSavingsPercent": 49.47
       },
       "lang": "en"
     },
@@ -1140,13 +1140,13 @@
       "targetTitleHint": "A100 80GB vs H100 80GB Training Roi: Snapshot-Verified Cost & Engineering Breakdown",
       "primaryProviders": [
         "vastai",
-        "nebius"
+        "gcp"
       ],
       "verifiedMetrics": [
         {
           "key": "a100_80gb_ondemand_hourly",
           "label": "A100 80GB Lowest On-Demand Hourly",
-          "value": 0.56,
+          "value": 0.88,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-on-demand",
@@ -1155,7 +1155,7 @@
         {
           "key": "a100_80gb_ondemand_monthly",
           "label": "A100 80GB On-Demand Monthly (730h)",
-          "value": 408.8,
+          "value": 642.4,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-on-demand",
@@ -1182,7 +1182,7 @@
         {
           "key": "a100_80gb_spot_hourly",
           "label": "A100 80GB Lowest Spot Hourly",
-          "value": 0.22,
+          "value": 0.17,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-80gb-spot",
@@ -1191,21 +1191,21 @@
         {
           "key": "h100_spot_hourly",
           "label": "H100 80GB Lowest Spot Hourly",
-          "value": 0.89,
+          "value": 1.09,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "nebius-h100-80gb-spot",
+          "snapshotRefId": "gcp-h100-80gb-spot",
           "field": "hourlyPriceUsd"
         }
       ],
       "derivedCalculations": {
-        "a100_80gbMonthlyUsd": 408.8,
+        "a100_80gbMonthlyUsd": 642.4,
         "h100MonthlyUsd": 1635.2,
-        "costRatioBToA": 4,
+        "costRatioBToA": 2.55,
         "a100_80gbUsdPerGbHour": 0.01,
         "h100UsdPerGbHour": 0.03,
         "sameVramComparison": true,
-        "a100_80gbSpotSavingsPercent": 60.71
+        "a100_80gbSpotSavingsPercent": 80.68
       },
       "lang": "en"
     },
@@ -1241,7 +1241,7 @@
         {
           "key": "rtx3090_ondemand_hourly",
           "label": "RTX 3090 Lowest On-Demand Hourly",
-          "value": 0.19,
+          "value": 0.21,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-rtx-3090-on-demand",
@@ -1250,7 +1250,7 @@
         {
           "key": "rtx3090_ondemand_monthly",
           "label": "RTX 3090 On-Demand Monthly (730h)",
-          "value": 138.7,
+          "value": 153.3,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-rtx-3090-on-demand",
@@ -1259,7 +1259,7 @@
         {
           "key": "rtx3090_spot_hourly",
           "label": "RTX 3090 Lowest Spot Hourly",
-          "value": 0.19,
+          "value": 0.21,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-rtx-3090-spot",
@@ -1268,8 +1268,8 @@
       ],
       "derivedCalculations": {
         "rtx4000adaMonthlyUsd": 211.7,
-        "rtx3090MonthlyUsd": 138.7,
-        "costRatioBToA": 0.66,
+        "rtx3090MonthlyUsd": 153.3,
+        "costRatioBToA": 0.72,
         "rtx4000adaUsdPerGbHour": 0.01,
         "rtx3090UsdPerGbHour": 0.01,
         "sameVramComparison": false
@@ -1283,32 +1283,32 @@
       "priority": 85,
       "targetTitleHint": "RTX A6000 vs A100 40GB Finetune Cost: Snapshot-Verified Cost & Engineering Breakdown",
       "primaryProviders": [
-        "vastai",
-        "runpod"
+        "verda",
+        "vastai"
       ],
       "verifiedMetrics": [
         {
           "key": "a6000_ondemand_hourly",
           "label": "RTX A6000 Lowest On-Demand Hourly",
-          "value": 0.64,
+          "value": 0.95,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-rtx-a6000-on-demand",
+          "snapshotRefId": "verda-rtx-a6000-on-demand",
           "field": "hourlyPriceUsd"
         },
         {
           "key": "a6000_ondemand_monthly",
           "label": "RTX A6000 On-Demand Monthly (730h)",
-          "value": 467.2,
+          "value": 693.5,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
-          "snapshotRefId": "vastai-rtx-a6000-on-demand",
+          "snapshotRefId": "verda-rtx-a6000-on-demand",
           "field": "monthlyPriceUsd"
         },
         {
           "key": "a100_40gb_ondemand_hourly",
           "label": "A100 40GB Lowest On-Demand Hourly",
-          "value": 0.49,
+          "value": 0.73,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-40gb-on-demand",
@@ -1317,7 +1317,7 @@
         {
           "key": "a100_40gb_ondemand_monthly",
           "label": "A100 40GB On-Demand Monthly (730h)",
-          "value": 357.7,
+          "value": 532.9,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-40gb-on-demand",
@@ -1335,7 +1335,7 @@
         {
           "key": "a100_40gb_spot_hourly",
           "label": "A100 40GB Lowest Spot Hourly",
-          "value": 0.47,
+          "value": 0.54,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-40gb-spot",
@@ -1343,13 +1343,13 @@
         }
       ],
       "derivedCalculations": {
-        "a6000MonthlyUsd": 467.2,
-        "a100_40gbMonthlyUsd": 357.7,
+        "a6000MonthlyUsd": 693.5,
+        "a100_40gbMonthlyUsd": 532.9,
         "costRatioBToA": 0.77,
-        "a6000UsdPerGbHour": 0.01,
-        "a100_40gbUsdPerGbHour": 0.01,
+        "a6000UsdPerGbHour": 0.02,
+        "a100_40gbUsdPerGbHour": 0.02,
         "sameVramComparison": false,
-        "a6000SpotSavingsPercent": 25
+        "a6000SpotSavingsPercent": 49.47
       },
       "lang": "en"
     },
@@ -2234,7 +2234,7 @@
         {
           "key": "a100_40gb_monthly",
           "label": "1× A100 40GB On-Demand Monthly (730h)",
-          "value": 357.7,
+          "value": 532.9,
           "unit": "USD/mo",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-40gb-on-demand",
@@ -2243,7 +2243,7 @@
         {
           "key": "a100_40gb_hourly",
           "label": "1× A100 40GB On-Demand Hourly",
-          "value": 0.49,
+          "value": 0.73,
           "unit": "USD/hr",
           "snapshotSource": "gpu",
           "snapshotRefId": "vastai-a100-40gb-on-demand",
@@ -2272,12 +2272,12 @@
         "modelSizeLabel": "32B",
         "concurrency": 4,
         "gpuCount": 1,
-        "clusterHourlyUsd": 0.49,
-        "clusterMonthlyUsd": 357.7,
+        "clusterHourlyUsd": 0.73,
+        "clusterMonthlyUsd": 532.9,
         "vramRequirementGb": 32,
         "blendedApiPer1M": 0.7,
-        "breakevenMonthlyMillionsTokens": 511,
-        "breakevenDailyMillionsTokens": 17.03
+        "breakevenMonthlyMillionsTokens": 761.29,
+        "breakevenDailyMillionsTokens": 25.38
       },
       "lang": "en"
     },
@@ -3654,6 +3654,63 @@
       "lang": "en"
     },
     {
+      "slug": "gpt-4-1-vs-claude-sonnet-4-6-200k-daily-req-bill",
+      "status": "curated",
+      "category": "llm-vs-llm",
+      "priority": 80,
+      "targetTitleHint": "GPT 4 1 vs Claude Sonnet 4 6 200K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "openai",
+        "anthropic"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "gpt_4_1_input_1m",
+          "label": "GPT-4.1 Input Rate",
+          "value": 2,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gpt-4.1",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "gpt_4_1_output_1m",
+          "label": "GPT-4.1 Output Rate",
+          "value": 8,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gpt-4.1",
+          "field": "outputPer1M"
+        },
+        {
+          "key": "claude_sonnet_4_6_input_1m",
+          "label": "Claude Sonnet 4.6 Input Rate",
+          "value": 3,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "claude-sonnet-4-6",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "claude_sonnet_4_6_output_1m",
+          "label": "Claude Sonnet 4.6 Output Rate",
+          "value": 15,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "claude-sonnet-4-6",
+          "field": "outputPer1M"
+        }
+      ],
+      "derivedCalculations": {
+        "dailyRequests": 200000,
+        "scenario": "200,000 req/day, 1500 in / 450 out tokens, 40% cache hit",
+        "gpt_4_1MonthlyUsd": 34200,
+        "claude_sonnet_4_6MonthlyUsd": 57780,
+        "savingsPercent": 40.81
+      },
+      "lang": "en"
+    },
+    {
       "slug": "gpt-4-1-mini-vs-gemini-2-5-flash-1k-daily-req-bill",
       "status": "curated",
       "category": "llm-vs-llm",
@@ -3707,6 +3764,234 @@
         "gpt_4_1_miniMonthlyUsd": 39.3,
         "gemini_2_5_flashMonthlyUsd": 48.57,
         "savingsPercent": 19.09
+      },
+      "lang": "en"
+    },
+    {
+      "slug": "gpt-4-1-mini-vs-gemini-2-5-flash-10k-daily-req-bill",
+      "status": "curated",
+      "category": "llm-vs-llm",
+      "priority": 80,
+      "targetTitleHint": "GPT 4 1 Mini vs Gemini 2 5 Flash 10K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "openai",
+        "google"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "gpt_4_1_mini_input_1m",
+          "label": "GPT-4.1 mini Input Rate",
+          "value": 0.4,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gpt-4.1-mini",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "gpt_4_1_mini_output_1m",
+          "label": "GPT-4.1 mini Output Rate",
+          "value": 1.6,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gpt-4.1-mini",
+          "field": "outputPer1M"
+        },
+        {
+          "key": "gemini_2_5_flash_input_1m",
+          "label": "Gemini 2.5 Flash Input Rate",
+          "value": 0.3,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gemini-2.5-flash",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "gemini_2_5_flash_output_1m",
+          "label": "Gemini 2.5 Flash Output Rate",
+          "value": 2.5,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gemini-2.5-flash",
+          "field": "outputPer1M"
+        }
+      ],
+      "derivedCalculations": {
+        "dailyRequests": 10000,
+        "scenario": "10,000 req/day, 1500 in / 500 out tokens, 30% cache hit",
+        "gpt_4_1_miniMonthlyUsd": 379.5,
+        "gemini_2_5_flashMonthlyUsd": 473.55,
+        "savingsPercent": 19.86
+      },
+      "lang": "en"
+    },
+    {
+      "slug": "gpt-4-1-mini-vs-gemini-2-5-flash-50k-daily-req-bill",
+      "status": "curated",
+      "category": "llm-vs-llm",
+      "priority": 80,
+      "targetTitleHint": "GPT 4 1 Mini vs Gemini 2 5 Flash 50K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "openai",
+        "google"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "gpt_4_1_mini_input_1m",
+          "label": "GPT-4.1 mini Input Rate",
+          "value": 0.4,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gpt-4.1-mini",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "gpt_4_1_mini_output_1m",
+          "label": "GPT-4.1 mini Output Rate",
+          "value": 1.6,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gpt-4.1-mini",
+          "field": "outputPer1M"
+        },
+        {
+          "key": "gemini_2_5_flash_input_1m",
+          "label": "Gemini 2.5 Flash Input Rate",
+          "value": 0.3,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gemini-2.5-flash",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "gemini_2_5_flash_output_1m",
+          "label": "Gemini 2.5 Flash Output Rate",
+          "value": 2.5,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gemini-2.5-flash",
+          "field": "outputPer1M"
+        }
+      ],
+      "derivedCalculations": {
+        "dailyRequests": 50000,
+        "scenario": "50,000 req/day, 2000 in / 600 out tokens, 35% cache hit",
+        "gpt_4_1_miniMonthlyUsd": 2325,
+        "gemini_2_5_flashMonthlyUsd": 2866.5,
+        "savingsPercent": 18.89
+      },
+      "lang": "en"
+    },
+    {
+      "slug": "gpt-4o-mini-vs-claude-haiku-4-5-10k-daily-req-bill",
+      "status": "curated",
+      "category": "llm-vs-llm",
+      "priority": 80,
+      "targetTitleHint": "GPT 4o Mini vs Claude Haiku 4 5 10K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "openai",
+        "anthropic"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "gpt_4o_mini_input_1m",
+          "label": "GPT-4o mini Input Rate",
+          "value": 0.15,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gpt-4o-mini",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "gpt_4o_mini_output_1m",
+          "label": "GPT-4o mini Output Rate",
+          "value": 0.6,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gpt-4o-mini",
+          "field": "outputPer1M"
+        },
+        {
+          "key": "claude_haiku_4_5_input_1m",
+          "label": "Claude Haiku 4.5 Input Rate",
+          "value": 1,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "claude-haiku-4-5",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "claude_haiku_4_5_output_1m",
+          "label": "Claude Haiku 4.5 Output Rate",
+          "value": 5,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "claude-haiku-4-5",
+          "field": "outputPer1M"
+        }
+      ],
+      "derivedCalculations": {
+        "dailyRequests": 10000,
+        "scenario": "10,000 req/day, 1500 in / 500 out tokens, 30% cache hit",
+        "gpt_4o_miniMonthlyUsd": 147.38,
+        "claude_haiku_4_5MonthlyUsd": 1078.5,
+        "savingsPercent": 86.33
+      },
+      "lang": "en"
+    },
+    {
+      "slug": "gpt-4o-mini-vs-claude-haiku-4-5-50k-daily-req-bill",
+      "status": "curated",
+      "category": "llm-vs-llm",
+      "priority": 80,
+      "targetTitleHint": "GPT 4o Mini vs Claude Haiku 4 5 50K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "openai",
+        "anthropic"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "gpt_4o_mini_input_1m",
+          "label": "GPT-4o mini Input Rate",
+          "value": 0.15,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gpt-4o-mini",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "gpt_4o_mini_output_1m",
+          "label": "GPT-4o mini Output Rate",
+          "value": 0.6,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gpt-4o-mini",
+          "field": "outputPer1M"
+        },
+        {
+          "key": "claude_haiku_4_5_input_1m",
+          "label": "Claude Haiku 4.5 Input Rate",
+          "value": 1,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "claude-haiku-4-5",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "claude_haiku_4_5_output_1m",
+          "label": "Claude Haiku 4.5 Output Rate",
+          "value": 5,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "claude-haiku-4-5",
+          "field": "outputPer1M"
+        }
+      ],
+      "derivedCalculations": {
+        "dailyRequests": 50000,
+        "scenario": "50,000 req/day, 2000 in / 600 out tokens, 35% cache hit",
+        "gpt_4o_miniMonthlyUsd": 911.25,
+        "claude_haiku_4_5MonthlyUsd": 6555,
+        "savingsPercent": 86.1
       },
       "lang": "en"
     },
@@ -3768,16 +4053,34 @@
       "lang": "en"
     },
     {
-      "slug": "gpt-4-1-vs-claude-sonnet-4-6-200k-daily-req-bill",
-      "status": "pending",
+      "slug": "gemini-2-5-pro-vs-gpt-4-1-10k-daily-req-bill",
+      "status": "curated",
       "category": "llm-vs-llm",
       "priority": 80,
-      "targetTitleHint": "GPT 4 1 vs Claude Sonnet 4 6 200K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
+      "targetTitleHint": "Gemini 2 5 Pro vs GPT 4 1 10K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
       "primaryProviders": [
-        "openai",
-        "anthropic"
+        "google",
+        "openai"
       ],
       "verifiedMetrics": [
+        {
+          "key": "gemini_2_5_pro_input_1m",
+          "label": "Gemini 2.5 Pro Input Rate",
+          "value": 1.25,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gemini-2.5-pro",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "gemini_2_5_pro_output_1m",
+          "label": "Gemini 2.5 Pro Output Rate",
+          "value": 10,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gemini-2.5-pro",
+          "field": "outputPer1M"
+        },
         {
           "key": "gpt_4_1_input_1m",
           "label": "GPT-4.1 Input Rate",
@@ -3794,6 +4097,102 @@
           "unit": "USD/1M",
           "snapshotSource": "llm",
           "snapshotRefId": "gpt-4.1",
+          "field": "outputPer1M"
+        }
+      ],
+      "derivedCalculations": {
+        "dailyRequests": 10000,
+        "scenario": "10,000 req/day, 1500 in / 500 out tokens, 30% cache hit",
+        "gemini_2_5_proMonthlyUsd": 1910.63,
+        "gpt_4_1MonthlyUsd": 1897.5,
+        "savingsPercent": 0.69
+      },
+      "lang": "en"
+    },
+    {
+      "slug": "gemini-2-5-pro-vs-gpt-4-1-200k-daily-req-bill",
+      "status": "curated",
+      "category": "llm-vs-llm",
+      "priority": 80,
+      "targetTitleHint": "Gemini 2 5 Pro vs GPT 4 1 200K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "google",
+        "openai"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "gemini_2_5_pro_input_1m",
+          "label": "Gemini 2.5 Pro Input Rate",
+          "value": 1.25,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gemini-2.5-pro",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "gemini_2_5_pro_output_1m",
+          "label": "Gemini 2.5 Pro Output Rate",
+          "value": 10,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gemini-2.5-pro",
+          "field": "outputPer1M"
+        },
+        {
+          "key": "gpt_4_1_input_1m",
+          "label": "GPT-4.1 Input Rate",
+          "value": 2,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gpt-4.1",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "gpt_4_1_output_1m",
+          "label": "GPT-4.1 Output Rate",
+          "value": 8,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gpt-4.1",
+          "field": "outputPer1M"
+        }
+      ],
+      "derivedCalculations": {
+        "dailyRequests": 200000,
+        "scenario": "200,000 req/day, 1500 in / 450 out tokens, 40% cache hit",
+        "gemini_2_5_proMonthlyUsd": 34200,
+        "gpt_4_1MonthlyUsd": 34200,
+        "savingsPercent": 0
+      },
+      "lang": "en"
+    },
+    {
+      "slug": "grok-4-3-vs-claude-sonnet-4-6-1k-daily-req-bill",
+      "status": "curated",
+      "category": "llm-vs-llm",
+      "priority": 80,
+      "targetTitleHint": "Grok 4 3 vs Claude Sonnet 4 6 1K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "xai",
+        "anthropic"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "grok_4_3_input_1m",
+          "label": "Grok 4.3 Input Rate",
+          "value": 1.25,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "grok-4-3",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "grok_4_3_output_1m",
+          "label": "Grok 4.3 Output Rate",
+          "value": 2.5,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "grok-4-3",
           "field": "outputPer1M"
         },
         {
@@ -3816,125 +4215,11 @@
         }
       ],
       "derivedCalculations": {
-        "dailyRequests": 200000,
-        "scenario": "200,000 req/day, 1500 in / 450 out tokens, 40% cache hit",
-        "gpt_4_1MonthlyUsd": 34200,
-        "claude_sonnet_4_6MonthlyUsd": 57780,
-        "savingsPercent": 40.81
-      },
-      "lang": "en"
-    },
-    {
-      "slug": "gpt-4-1-mini-vs-gemini-2-5-flash-10k-daily-req-bill",
-      "status": "pending",
-      "category": "llm-vs-llm",
-      "priority": 80,
-      "targetTitleHint": "GPT 4 1 Mini vs Gemini 2 5 Flash 10K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
-      "primaryProviders": [
-        "openai",
-        "google"
-      ],
-      "verifiedMetrics": [
-        {
-          "key": "gpt_4_1_mini_input_1m",
-          "label": "GPT-4.1 mini Input Rate",
-          "value": 0.4,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gpt-4.1-mini",
-          "field": "inputPer1M"
-        },
-        {
-          "key": "gpt_4_1_mini_output_1m",
-          "label": "GPT-4.1 mini Output Rate",
-          "value": 1.6,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gpt-4.1-mini",
-          "field": "outputPer1M"
-        },
-        {
-          "key": "gemini_2_5_flash_input_1m",
-          "label": "Gemini 2.5 Flash Input Rate",
-          "value": 0.3,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gemini-2.5-flash",
-          "field": "inputPer1M"
-        },
-        {
-          "key": "gemini_2_5_flash_output_1m",
-          "label": "Gemini 2.5 Flash Output Rate",
-          "value": 2.5,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gemini-2.5-flash",
-          "field": "outputPer1M"
-        }
-      ],
-      "derivedCalculations": {
-        "dailyRequests": 10000,
-        "scenario": "10,000 req/day, 1500 in / 500 out tokens, 30% cache hit",
-        "gpt_4_1_miniMonthlyUsd": 379.5,
-        "gemini_2_5_flashMonthlyUsd": 473.55,
-        "savingsPercent": 19.86
-      },
-      "lang": "en"
-    },
-    {
-      "slug": "gpt-4-1-mini-vs-gemini-2-5-flash-50k-daily-req-bill",
-      "status": "pending",
-      "category": "llm-vs-llm",
-      "priority": 80,
-      "targetTitleHint": "GPT 4 1 Mini vs Gemini 2 5 Flash 50K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
-      "primaryProviders": [
-        "openai",
-        "google"
-      ],
-      "verifiedMetrics": [
-        {
-          "key": "gpt_4_1_mini_input_1m",
-          "label": "GPT-4.1 mini Input Rate",
-          "value": 0.4,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gpt-4.1-mini",
-          "field": "inputPer1M"
-        },
-        {
-          "key": "gpt_4_1_mini_output_1m",
-          "label": "GPT-4.1 mini Output Rate",
-          "value": 1.6,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gpt-4.1-mini",
-          "field": "outputPer1M"
-        },
-        {
-          "key": "gemini_2_5_flash_input_1m",
-          "label": "Gemini 2.5 Flash Input Rate",
-          "value": 0.3,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gemini-2.5-flash",
-          "field": "inputPer1M"
-        },
-        {
-          "key": "gemini_2_5_flash_output_1m",
-          "label": "Gemini 2.5 Flash Output Rate",
-          "value": 2.5,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gemini-2.5-flash",
-          "field": "outputPer1M"
-        }
-      ],
-      "derivedCalculations": {
-        "dailyRequests": 50000,
-        "scenario": "50,000 req/day, 2000 in / 600 out tokens, 35% cache hit",
-        "gpt_4_1_miniMonthlyUsd": 2325,
-        "gemini_2_5_flashMonthlyUsd": 2866.5,
-        "savingsPercent": 18.89
+        "dailyRequests": 1000,
+        "scenario": "1,000 req/day, 1500 in / 500 out tokens, 20% cache hit",
+        "grok_4_3MonthlyUsd": 84.3,
+        "claude_sonnet_4_6MonthlyUsd": 335.7,
+        "savingsPercent": 74.89
       },
       "lang": "en"
     },
@@ -4053,120 +4338,6 @@
       "lang": "en"
     },
     {
-      "slug": "gpt-4o-mini-vs-claude-haiku-4-5-10k-daily-req-bill",
-      "status": "pending",
-      "category": "llm-vs-llm",
-      "priority": 80,
-      "targetTitleHint": "GPT 4o Mini vs Claude Haiku 4 5 10K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
-      "primaryProviders": [
-        "openai",
-        "anthropic"
-      ],
-      "verifiedMetrics": [
-        {
-          "key": "gpt_4o_mini_input_1m",
-          "label": "GPT-4o mini Input Rate",
-          "value": 0.15,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gpt-4o-mini",
-          "field": "inputPer1M"
-        },
-        {
-          "key": "gpt_4o_mini_output_1m",
-          "label": "GPT-4o mini Output Rate",
-          "value": 0.6,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gpt-4o-mini",
-          "field": "outputPer1M"
-        },
-        {
-          "key": "claude_haiku_4_5_input_1m",
-          "label": "Claude Haiku 4.5 Input Rate",
-          "value": 1,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "claude-haiku-4-5",
-          "field": "inputPer1M"
-        },
-        {
-          "key": "claude_haiku_4_5_output_1m",
-          "label": "Claude Haiku 4.5 Output Rate",
-          "value": 5,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "claude-haiku-4-5",
-          "field": "outputPer1M"
-        }
-      ],
-      "derivedCalculations": {
-        "dailyRequests": 10000,
-        "scenario": "10,000 req/day, 1500 in / 500 out tokens, 30% cache hit",
-        "gpt_4o_miniMonthlyUsd": 147.38,
-        "claude_haiku_4_5MonthlyUsd": 1078.5,
-        "savingsPercent": 86.33
-      },
-      "lang": "en"
-    },
-    {
-      "slug": "gpt-4o-mini-vs-claude-haiku-4-5-50k-daily-req-bill",
-      "status": "pending",
-      "category": "llm-vs-llm",
-      "priority": 80,
-      "targetTitleHint": "GPT 4o Mini vs Claude Haiku 4 5 50K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
-      "primaryProviders": [
-        "openai",
-        "anthropic"
-      ],
-      "verifiedMetrics": [
-        {
-          "key": "gpt_4o_mini_input_1m",
-          "label": "GPT-4o mini Input Rate",
-          "value": 0.15,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gpt-4o-mini",
-          "field": "inputPer1M"
-        },
-        {
-          "key": "gpt_4o_mini_output_1m",
-          "label": "GPT-4o mini Output Rate",
-          "value": 0.6,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gpt-4o-mini",
-          "field": "outputPer1M"
-        },
-        {
-          "key": "claude_haiku_4_5_input_1m",
-          "label": "Claude Haiku 4.5 Input Rate",
-          "value": 1,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "claude-haiku-4-5",
-          "field": "inputPer1M"
-        },
-        {
-          "key": "claude_haiku_4_5_output_1m",
-          "label": "Claude Haiku 4.5 Output Rate",
-          "value": 5,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "claude-haiku-4-5",
-          "field": "outputPer1M"
-        }
-      ],
-      "derivedCalculations": {
-        "dailyRequests": 50000,
-        "scenario": "50,000 req/day, 2000 in / 600 out tokens, 35% cache hit",
-        "gpt_4o_miniMonthlyUsd": 911.25,
-        "claude_haiku_4_5MonthlyUsd": 6555,
-        "savingsPercent": 86.1
-      },
-      "lang": "en"
-    },
-    {
       "slug": "gpt-4o-mini-vs-claude-haiku-4-5-200k-daily-req-bill",
       "status": "pending",
       "category": "llm-vs-llm",
@@ -4220,63 +4391,6 @@
         "gpt_4o_miniMonthlyUsd": 2700,
         "claude_haiku_4_5MonthlyUsd": 19260,
         "savingsPercent": 85.98
-      },
-      "lang": "en"
-    },
-    {
-      "slug": "gemini-2-5-pro-vs-gpt-4-1-10k-daily-req-bill",
-      "status": "pending",
-      "category": "llm-vs-llm",
-      "priority": 80,
-      "targetTitleHint": "Gemini 2 5 Pro vs GPT 4 1 10K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
-      "primaryProviders": [
-        "google",
-        "openai"
-      ],
-      "verifiedMetrics": [
-        {
-          "key": "gemini_2_5_pro_input_1m",
-          "label": "Gemini 2.5 Pro Input Rate",
-          "value": 1.25,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gemini-2.5-pro",
-          "field": "inputPer1M"
-        },
-        {
-          "key": "gemini_2_5_pro_output_1m",
-          "label": "Gemini 2.5 Pro Output Rate",
-          "value": 10,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gemini-2.5-pro",
-          "field": "outputPer1M"
-        },
-        {
-          "key": "gpt_4_1_input_1m",
-          "label": "GPT-4.1 Input Rate",
-          "value": 2,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gpt-4.1",
-          "field": "inputPer1M"
-        },
-        {
-          "key": "gpt_4_1_output_1m",
-          "label": "GPT-4.1 Output Rate",
-          "value": 8,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gpt-4.1",
-          "field": "outputPer1M"
-        }
-      ],
-      "derivedCalculations": {
-        "dailyRequests": 10000,
-        "scenario": "10,000 req/day, 1500 in / 500 out tokens, 30% cache hit",
-        "gemini_2_5_proMonthlyUsd": 1910.63,
-        "gpt_4_1MonthlyUsd": 1897.5,
-        "savingsPercent": 0.69
       },
       "lang": "en"
     },
@@ -4338,68 +4452,11 @@
       "lang": "en"
     },
     {
-      "slug": "gemini-2-5-pro-vs-gpt-4-1-200k-daily-req-bill",
+      "slug": "grok-4-3-vs-claude-sonnet-4-6-10k-daily-req-bill",
       "status": "pending",
       "category": "llm-vs-llm",
       "priority": 80,
-      "targetTitleHint": "Gemini 2 5 Pro vs GPT 4 1 200K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
-      "primaryProviders": [
-        "google",
-        "openai"
-      ],
-      "verifiedMetrics": [
-        {
-          "key": "gemini_2_5_pro_input_1m",
-          "label": "Gemini 2.5 Pro Input Rate",
-          "value": 1.25,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gemini-2.5-pro",
-          "field": "inputPer1M"
-        },
-        {
-          "key": "gemini_2_5_pro_output_1m",
-          "label": "Gemini 2.5 Pro Output Rate",
-          "value": 10,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gemini-2.5-pro",
-          "field": "outputPer1M"
-        },
-        {
-          "key": "gpt_4_1_input_1m",
-          "label": "GPT-4.1 Input Rate",
-          "value": 2,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gpt-4.1",
-          "field": "inputPer1M"
-        },
-        {
-          "key": "gpt_4_1_output_1m",
-          "label": "GPT-4.1 Output Rate",
-          "value": 8,
-          "unit": "USD/1M",
-          "snapshotSource": "llm",
-          "snapshotRefId": "gpt-4.1",
-          "field": "outputPer1M"
-        }
-      ],
-      "derivedCalculations": {
-        "dailyRequests": 200000,
-        "scenario": "200,000 req/day, 1500 in / 450 out tokens, 40% cache hit",
-        "gemini_2_5_proMonthlyUsd": 34200,
-        "gpt_4_1MonthlyUsd": 34200,
-        "savingsPercent": 0
-      },
-      "lang": "en"
-    },
-    {
-      "slug": "grok-4-3-vs-claude-sonnet-4-6-1k-daily-req-bill",
-      "status": "pending",
-      "category": "llm-vs-llm",
-      "priority": 80,
-      "targetTitleHint": "Grok 4 3 vs Claude Sonnet 4 6 1K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
+      "targetTitleHint": "Grok 4 3 vs Claude Sonnet 4 6 10K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
       "primaryProviders": [
         "xai",
         "anthropic"
@@ -4443,11 +4500,410 @@
         }
       ],
       "derivedCalculations": {
+        "dailyRequests": 10000,
+        "scenario": "10,000 req/day, 1500 in / 500 out tokens, 30% cache hit",
+        "grok_4_3MonthlyUsd": 795.75,
+        "claude_sonnet_4_6MonthlyUsd": 3235.5,
+        "savingsPercent": 75.41
+      },
+      "lang": "en"
+    },
+    {
+      "slug": "grok-4-3-vs-claude-sonnet-4-6-50k-daily-req-bill",
+      "status": "pending",
+      "category": "llm-vs-llm",
+      "priority": 80,
+      "targetTitleHint": "Grok 4 3 vs Claude Sonnet 4 6 50K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "xai",
+        "anthropic"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "grok_4_3_input_1m",
+          "label": "Grok 4.3 Input Rate",
+          "value": 1.25,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "grok-4-3",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "grok_4_3_output_1m",
+          "label": "Grok 4.3 Output Rate",
+          "value": 2.5,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "grok-4-3",
+          "field": "outputPer1M"
+        },
+        {
+          "key": "claude_sonnet_4_6_input_1m",
+          "label": "Claude Sonnet 4.6 Input Rate",
+          "value": 3,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "claude-sonnet-4-6",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "claude_sonnet_4_6_output_1m",
+          "label": "Claude Sonnet 4.6 Output Rate",
+          "value": 15,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "claude-sonnet-4-6",
+          "field": "outputPer1M"
+        }
+      ],
+      "derivedCalculations": {
+        "dailyRequests": 50000,
+        "scenario": "50,000 req/day, 2000 in / 600 out tokens, 35% cache hit",
+        "grok_4_3MonthlyUsd": 4897.5,
+        "claude_sonnet_4_6MonthlyUsd": 19665,
+        "savingsPercent": 75.1
+      },
+      "lang": "en"
+    },
+    {
+      "slug": "grok-4-3-vs-claude-sonnet-4-6-200k-daily-req-bill",
+      "status": "pending",
+      "category": "llm-vs-llm",
+      "priority": 80,
+      "targetTitleHint": "Grok 4 3 vs Claude Sonnet 4 6 200K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "xai",
+        "anthropic"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "grok_4_3_input_1m",
+          "label": "Grok 4.3 Input Rate",
+          "value": 1.25,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "grok-4-3",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "grok_4_3_output_1m",
+          "label": "Grok 4.3 Output Rate",
+          "value": 2.5,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "grok-4-3",
+          "field": "outputPer1M"
+        },
+        {
+          "key": "claude_sonnet_4_6_input_1m",
+          "label": "Claude Sonnet 4.6 Input Rate",
+          "value": 3,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "claude-sonnet-4-6",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "claude_sonnet_4_6_output_1m",
+          "label": "Claude Sonnet 4.6 Output Rate",
+          "value": 15,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "claude-sonnet-4-6",
+          "field": "outputPer1M"
+        }
+      ],
+      "derivedCalculations": {
+        "dailyRequests": 200000,
+        "scenario": "200,000 req/day, 1500 in / 450 out tokens, 40% cache hit",
+        "grok_4_3MonthlyUsd": 14220,
+        "claude_sonnet_4_6MonthlyUsd": 57780,
+        "savingsPercent": 75.39
+      },
+      "lang": "en"
+    },
+    {
+      "slug": "llama-3-3-70b-together-vs-deepseek-chat-1k-daily-req-bill",
+      "status": "pending",
+      "category": "llm-vs-llm",
+      "priority": 80,
+      "targetTitleHint": "Llama 3 3 70B Together vs Deepseek Chat 1K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "together",
+        "deepseek"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "llama_3_3_70b_together_input_1m",
+          "label": "Llama 3.3 70B (Together) Input Rate",
+          "value": 1.04,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "llama-3-3-70b-together",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "llama_3_3_70b_together_output_1m",
+          "label": "Llama 3.3 70B (Together) Output Rate",
+          "value": 1.04,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "llama-3-3-70b-together",
+          "field": "outputPer1M"
+        },
+        {
+          "key": "deepseek_chat_input_1m",
+          "label": "DeepSeek V3 (Chat) Input Rate",
+          "value": 0.28,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "deepseek-chat",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "deepseek_chat_output_1m",
+          "label": "DeepSeek V3 (Chat) Output Rate",
+          "value": 0.42,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "deepseek-chat",
+          "field": "outputPer1M"
+        }
+      ],
+      "derivedCalculations": {
         "dailyRequests": 1000,
         "scenario": "1,000 req/day, 1500 in / 500 out tokens, 20% cache hit",
-        "grok_4_3MonthlyUsd": 84.3,
-        "claude_sonnet_4_6MonthlyUsd": 335.7,
-        "savingsPercent": 74.89
+        "llama_3_3_70b_togetherMonthlyUsd": 62.4,
+        "deepseek_chatMonthlyUsd": 16.63,
+        "savingsPercent": 73.35
+      },
+      "lang": "en"
+    },
+    {
+      "slug": "llama-3-3-70b-together-vs-deepseek-chat-10k-daily-req-bill",
+      "status": "pending",
+      "category": "llm-vs-llm",
+      "priority": 80,
+      "targetTitleHint": "Llama 3 3 70B Together vs Deepseek Chat 10K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "together",
+        "deepseek"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "llama_3_3_70b_together_input_1m",
+          "label": "Llama 3.3 70B (Together) Input Rate",
+          "value": 1.04,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "llama-3-3-70b-together",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "llama_3_3_70b_together_output_1m",
+          "label": "Llama 3.3 70B (Together) Output Rate",
+          "value": 1.04,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "llama-3-3-70b-together",
+          "field": "outputPer1M"
+        },
+        {
+          "key": "deepseek_chat_input_1m",
+          "label": "DeepSeek V3 (Chat) Input Rate",
+          "value": 0.28,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "deepseek-chat",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "deepseek_chat_output_1m",
+          "label": "DeepSeek V3 (Chat) Output Rate",
+          "value": 0.42,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "deepseek-chat",
+          "field": "outputPer1M"
+        }
+      ],
+      "derivedCalculations": {
+        "dailyRequests": 10000,
+        "scenario": "10,000 req/day, 1500 in / 500 out tokens, 30% cache hit",
+        "llama_3_3_70b_togetherMonthlyUsd": 624,
+        "deepseek_chatMonthlyUsd": 154.98,
+        "savingsPercent": 75.16
+      },
+      "lang": "en"
+    },
+    {
+      "slug": "llama-3-3-70b-together-vs-deepseek-chat-50k-daily-req-bill",
+      "status": "pending",
+      "category": "llm-vs-llm",
+      "priority": 80,
+      "targetTitleHint": "Llama 3 3 70B Together vs Deepseek Chat 50K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "together",
+        "deepseek"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "llama_3_3_70b_together_input_1m",
+          "label": "Llama 3.3 70B (Together) Input Rate",
+          "value": 1.04,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "llama-3-3-70b-together",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "llama_3_3_70b_together_output_1m",
+          "label": "Llama 3.3 70B (Together) Output Rate",
+          "value": 1.04,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "llama-3-3-70b-together",
+          "field": "outputPer1M"
+        },
+        {
+          "key": "deepseek_chat_input_1m",
+          "label": "DeepSeek V3 (Chat) Input Rate",
+          "value": 0.28,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "deepseek-chat",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "deepseek_chat_output_1m",
+          "label": "DeepSeek V3 (Chat) Output Rate",
+          "value": 0.42,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "deepseek-chat",
+          "field": "outputPer1M"
+        }
+      ],
+      "derivedCalculations": {
+        "dailyRequests": 50000,
+        "scenario": "50,000 req/day, 2000 in / 600 out tokens, 35% cache hit",
+        "llama_3_3_70b_togetherMonthlyUsd": 4056,
+        "deepseek_chatMonthlyUsd": 953.4,
+        "savingsPercent": 76.49
+      },
+      "lang": "en"
+    },
+    {
+      "slug": "llama-3-3-70b-together-vs-deepseek-chat-200k-daily-req-bill",
+      "status": "pending",
+      "category": "llm-vs-llm",
+      "priority": 80,
+      "targetTitleHint": "Llama 3 3 70B Together vs Deepseek Chat 200K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "together",
+        "deepseek"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "llama_3_3_70b_together_input_1m",
+          "label": "Llama 3.3 70B (Together) Input Rate",
+          "value": 1.04,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "llama-3-3-70b-together",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "llama_3_3_70b_together_output_1m",
+          "label": "Llama 3.3 70B (Together) Output Rate",
+          "value": 1.04,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "llama-3-3-70b-together",
+          "field": "outputPer1M"
+        },
+        {
+          "key": "deepseek_chat_input_1m",
+          "label": "DeepSeek V3 (Chat) Input Rate",
+          "value": 0.28,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "deepseek-chat",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "deepseek_chat_output_1m",
+          "label": "DeepSeek V3 (Chat) Output Rate",
+          "value": 0.42,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "deepseek-chat",
+          "field": "outputPer1M"
+        }
+      ],
+      "derivedCalculations": {
+        "dailyRequests": 200000,
+        "scenario": "200,000 req/day, 1500 in / 450 out tokens, 40% cache hit",
+        "llama_3_3_70b_togetherMonthlyUsd": 12168,
+        "deepseek_chatMonthlyUsd": 2746.8,
+        "savingsPercent": 77.43
+      },
+      "lang": "en"
+    },
+    {
+      "slug": "qwen-2-5-72b-together-vs-gpt-4-1-mini-1k-daily-req-bill",
+      "status": "pending",
+      "category": "llm-vs-llm",
+      "priority": 80,
+      "targetTitleHint": "Qwen 2 5 72B Together vs GPT 4 1 Mini 1K Daily Req Bill: Snapshot-Verified Cost & Engineering Breakdown",
+      "primaryProviders": [
+        "together",
+        "openai"
+      ],
+      "verifiedMetrics": [
+        {
+          "key": "qwen_2_5_72b_together_input_1m",
+          "label": "Qwen 2.5 72B (Together) Input Rate",
+          "value": 1.2,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "qwen-2-5-72b-together",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "qwen_2_5_72b_together_output_1m",
+          "label": "Qwen 2.5 72B (Together) Output Rate",
+          "value": 1.2,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "qwen-2-5-72b-together",
+          "field": "outputPer1M"
+        },
+        {
+          "key": "gpt_4_1_mini_input_1m",
+          "label": "GPT-4.1 mini Input Rate",
+          "value": 0.4,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gpt-4.1-mini",
+          "field": "inputPer1M"
+        },
+        {
+          "key": "gpt_4_1_mini_output_1m",
+          "label": "GPT-4.1 mini Output Rate",
+          "value": 1.6,
+          "unit": "USD/1M",
+          "snapshotSource": "llm",
+          "snapshotRefId": "gpt-4.1-mini",
+          "field": "outputPer1M"
+        }
+      ],
+      "derivedCalculations": {
+        "dailyRequests": 1000,
+        "scenario": "1,000 req/day, 1500 in / 500 out tokens, 20% cache hit",
+        "qwen_2_5_72b_togetherMonthlyUsd": 72,
+        "gpt_4_1_miniMonthlyUsd": 39.3,
+        "savingsPercent": 45.42
       },
       "lang": "en"
     }

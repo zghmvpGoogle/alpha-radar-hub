@@ -1,0 +1,98 @@
+{
+  "slug": "ace-music-ace-music-v1-flash-repo",
+  "kind": "github-repo",
+  "target": "ACE-Music/ACE-Music-V1-Flash",
+  "title": "ACE-Music/ACE-Music-V1-Flash 仓库防套壳预热审计",
+  "updatedAt": "2026-12-14",
+  "overallScore": 92,
+  "grade": "A",
+  "summary": "ACE-Music/ACE-Music-V1-Flash 的雷达快照时间是 2026-12-14T12:34:12.795Z：2242 Stars（日均 679.4 Stars/天）、181 Forks、24 个开放 Issue，仓库年龄 3.3 天。主语言 Python，协议 Apache-2.0，顶层 16 项。hasSourceDir、hasBuildManifest、hasCiWorkflow、hasLicense 为真，hasTests 与 isDocsOnly 为假。防套壳风险 2/10（hardcore-alpha），综合分 92（A）。仓库自述：text to whole songs on your own computer, streamed faster than they play。工单推荐供应商为 runpod。同一次 GPU 快照挂上的锚点是 RunPod RTX 4090 spot 0.31 USD/hr（226.3 USD/mo），TensorDock RTX 4090 on-demand 0.38 USD/hr（277.4 USD/mo）。这些显卡价格不是该仓库写明的硬件要求。",
+  "highlights": [
+    "防套壳风险 2/10（hardcore-alpha）：综合分 92，等级 A，主语言 Python，协议 Apache-2.0，顶层 16 项",
+    "雷达快照：2242 Stars，日均 679.4，Forks 181，开放 Issue 24，年龄 3.3 天",
+    "信号：hasSourceDir、hasBuildManifest、hasCiWorkflow、hasLicense 为真，hasTests 与 isDocsOnly 为假",
+    "GPU 锚点不是硬件要求：RunPod RTX 4090 竞价 0.31 美元/时（226.3 美元/月）；TensorDock 按需 0.38 美元/时（277.4 美元/月）"
+  ],
+  "recommendedProviderId": "runpod",
+  "auditPayload": {
+    "repo": "ACE-Music/ACE-Music-V1-Flash",
+    "sourceUrl": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+    "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
+    "auditedAt": "2026-12-14T12:34:12.795Z",
+    "overallScore": 92,
+    "wrapperRiskScore": 2,
+    "verdictTag": "hardcore-alpha",
+    "stats": {
+      "stars": 2242,
+      "forks": 181,
+      "openIssues": 24,
+      "ageDays": 3.3,
+      "starsPerDay": 679.4
+    },
+    "signals": {
+      "hasSourceDir": true,
+      "hasTests": false,
+      "hasBuildManifest": true,
+      "hasCiWorkflow": true,
+      "hasLicense": true,
+      "isDocsOnly": false,
+      "primaryLanguage": "Python",
+      "license": "Apache-2.0",
+      "topLevelFilesCount": 16,
+      "topLevelSample": [
+        ".claude-plugin/",
+        ".gitattributes",
+        ".github/",
+        ".gitignore",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "Cargo.lock",
+        "Cargo.toml",
+        "LICENSE",
+        "README.md",
+        "acemusic/",
+        "docs/",
+        "pyproject.toml",
+        "skills/",
+        "src/",
+        "uv.lock"
+      ]
+    },
+    "gpuRecommendations": [
+      {
+        "gpuModel": "RTX 4090",
+        "vramGb": 24,
+        "provider": "runpod",
+        "providerName": "RunPod",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.31,
+        "monthlyPriceUsd": 226.3,
+        "outboundUrl": "https://www.runpod.io/console/gpu-cloud"
+      },
+      {
+        "gpuModel": "RTX 4090",
+        "vramGb": 24,
+        "provider": "tensordock",
+        "providerName": "TensorDock",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.38,
+        "monthlyPriceUsd": 277.4,
+        "outboundUrl": "https://marketplace.tensordock.com/"
+      }
+    ]
+  },
+  "remediationTemplates": {
+    "llmsTxt": "ACE-Music/ACE-Music-V1-Flash is at https://github.com/ACE-Music/ACE-Music-V1-Flash. License Apache-2.0. Primary language Python. Text to whole songs on your own computer, streamed faster than they play.\n",
+    "robotsTxt": "User-agent: GPTBot\nAllow: /\n",
+    "deployNote": "Ticket recommendedProviderId is runpod. GPU anchors are snapshot prices, not a hardware requirement for ACE-Music/ACE-Music-V1-Flash.",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "ACE-Music-V1-Flash",
+      "codeRepository": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "programmingLanguage": "Python",
+      "license": "Apache-2.0",
+      "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++."
+    }
+  }
+}

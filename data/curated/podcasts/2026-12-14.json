@@ -1,0 +1,89 @@
+{
+  "slug": "episode-2026-12-14",
+  "date": "2026-12-14",
+  "episodeNumber": 7,
+  "title": "五条新雷达：有目录的留下，只放说明的预警",
+  "subtitle": "ACE Music 记 2 分，blood 的编译器还没进仓库",
+  "summary": "这一期只谈今天新进入雷达的五条。ACE Music V1 Flash 是 2242 星、日增 679.4，顶层有源码和两份构建清单，记 2 分。blood 是 1711 星、日增 684.4，但编译器还没放进仓库，记 8 分。GPU 锚点来自同一份快照：RTX 4090 按需 0.38 美元、竞价 0.31 美元，A100 80GB 竞价 0.17 美元。模型侧 OpenRouter 上的 DeepSeek V4 Flash 是输入 0.09、输出 0.18 美元每百万 token。",
+  "featuredRadarIds": [
+    "gh-ace-music-ace-music-v1-flash",
+    "gh-shengshu-ai-vidu-s3",
+    "gh-facebookresearch-universal-brain",
+    "gh-anomalyco-blood",
+    "hn-50854572-a-logic-puzzle-game-where-you-gu"
+  ],
+  "monetizationProviderIds": [
+    "runpod",
+    "vastai",
+    "deepseek",
+    "openrouter"
+  ],
+  "dialogue": [
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "今天这期先把账和仓库拆开。GPU 快照里，RTX 4090 按需最便宜是 TensorDock 的 0.38 美元一小时，竞价是 RunPod 的 0.31。A100 80GB 按需 Vast.ai 0.88，竞价也是 Vast.ai 的 0.17。H100 80GB 按需 2.24，竞价 Google Cloud 1.09。H200 141GB 按需 RunPod 3.59，竞价 Vast.ai 1.48。L40S 按需 TensorDock 0.79，竞价 Nebius 0.75。这些是最低价锚点，不是某个仓库写明的硬件要求。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "开源这边我先报 ACE Music V1 Flash。快照是 2242 颗星，日增 679.4。顶层有 src、acemusic、Cargo.toml、pyproject.toml，还有持续集成。信号表 hasTests 为假，所以记 2 分，标签是硬核原创，不是满分。描述写的是循环 2B 语言模型、DiT 和音频解码器，在本机把整首歌流出来，覆盖 MLX、PyTorch 和 C++。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "音乐模型要不要租卡，看的是上面的小时价，不是星数。4090 竞价 0.31 美元和 A100 80GB 竞价 0.17 美元，是今天可以拿来比的两档。仓库自己没写显存门槛，我也不替它补一个。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "同一天冲得更猛的是 anomalyco 的 blood，1711 颗星，日增 684.4。顶层只有 .github、LICENSE、README 和 SECURITY 四项。文档列表信号为真，没有 src，没有测试，也没有构建清单。说明书写完整编译器下周才放源。我记 8 分，套壳预警。星它，不等于编译器已经在树里。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "API 单价也单独报。OpenRouter 上的 DeepSeek V4 Flash 是输入 0.09 美元每百万 token，输出 0.18，缓存读取 0.018。官方 DeepSeek V3 是 0.28 进、0.42 出。GPT-4o mini 是 0.15 进、0.6 出。Gemini 2.5 Flash 是 0.3 进、2.5 出。GPT-4o 是 2.5 进、10 出。Claude Sonnet 4.6 是 3 进、15 出。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "Vidu S3 我记 3 分。1682 颗星，日增 240.3。顶层有 engine、director、studio、scripts、configs，还有 pyproject.toml 和 requirements.txt。源码目录信号为真，测试目录和持续集成都没有，协议栏也没标明。它不是空文档，但还不能记成带测试的项目。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "所以本地视频仓库和云 API 不要混成一张账单。有 engine 目录，不代表你该按 Sonnet 的 15 美元输出价去估它。反过来，V4 Flash 的 0.09 和 0.18 再低，也替代不了去看仓库有没有测试。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "Universal Brain 也是 3 分。1586 颗星，日增 311。语言栏是 Jupyter Notebook，协议 MIT。顶层有 universal_brain、tutorials、paper、pyproject.toml 和持续集成。代码包不叫 src，源码目录信号为假，测试信号也是假。它说一套基础模型覆盖 EEG、MEG、iEEG、fMRI 和 fNIRS。我认这个包，但不预支测试分。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "最后一条不是仓库。Show HN 的 Lasergrid，131 分，74 条评论。玩法是用镜子、分光器和传送门把激光导到目标。快照条目数是 0，文件树是空的。我按观察名单记 6 分。讨论热度不能代替源码审计。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "对。网页游戏可以成立，但今天指不出测试目录或构建清单。它和 blood 不是同一种缺口。blood 是仓库在、编译器还没放。Lasergrid 是快照里根本没有文件树。两个都不要写成硬核原创。"
+    },
+    {
+      "speaker": "host_a",
+      "speakerName": "林远",
+      "text": "预算分界我收成三句。本机或租卡跑音乐、视频、脑信号，先看 4090 竞价 0.31 美元和 A100 80GB 竞价 0.17 美元，再决定要不要上 H100 的 2.24。文本对话如果只是抽取和补全，V4 Flash 的 0.09 和 0.18 是今天更低的一档。GPT-4o 的 10 美元输出和 Sonnet 的 15 美元输出，留在你必须用它们的调用上。"
+    },
+    {
+      "speaker": "host_b",
+      "speakerName": "苏岚",
+      "text": "五条里三条有真实目录，记 2 分或 3 分。blood 是 8 分预警，Lasergrid 是 6 分观察。星标和讨论分都来自今天的雷达快照，价格来自同一轮 GPU 和模型快照。下周如果 blood 把编译器放进仓库，再按新的文件树改分，不凭今天的说明预支。"
+    }
+  ],
+  "audio": {
+    "url": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/podcast-audio/episode-2026-12-14.mp3",
+    "bytes": 2010417,
+    "durationSeconds": 334,
+    "format": "audio/mpeg"
+  }
+}

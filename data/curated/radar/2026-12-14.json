@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-14",
+  "dailySummary": "本期快照 22 条里有 17 条已写入过往雷达，新工单只剩 5 条，全部留下。ACE-Music V1 Flash 2242 Star、日增 679.4，顶层有 src/、acemusic/、Cargo.toml 与 pyproject.toml，hasTests 为假，记 2 分。anomalyco/blood 1711 Star、日增 684.4，顶层只有 4 项且 README 写明编译器下周才放源，记 8 分套壳预警。Vidu S3 与 Universal Brain 都有构建清单但没有测试目录，各记 3 分。Lasergrid 的 entryCount 为 0，记 6 分观察。",
+  "entries": [
+    {
+      "id": "gh-ace-music-ace-music-v1-flash",
+      "kind": "github-alpha",
+      "title": "ACE-Music/ACE-Music-V1-Flash — 本机流式生成整首歌",
+      "sourceUrl": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "verifiedStats": {
+        "primaryValue": 2242,
+        "primaryUnit": "stars",
+        "secondaryValue": 679.4,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,242 · 679.4/day"
+      },
+      "wrapperRiskScore": 2,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "循环语言模型、DiT 和音频解码器同仓，顶层同时有 Python 与 Rust 构建清单。",
+      "codeAuditNotes": "顶层 16 项，isLikelyDocsOrListOnly 为假。树里有 src/、acemusic/、docs/、skills/、.claude-plugin/、.github/、Cargo.toml、Cargo.lock、pyproject.toml、uv.lock、AGENTS.md、CLAUDE.md 与 LICENSE。repoSignals 标出 hasSrcDir 与 hasCiWorkflows 为真，hasPackageManifest 含 Cargo.toml 与 pyproject.toml，hasTests 与 hasDockerfile 为假，entryCount 为 16。语言 Python，协议 Apache-2.0，创建于 2026-12-11。README 写明用循环 2B 语言模型、DiT 和音频解码器，在本机把整首歌以快于播放的速度流出来，并覆盖 MLX、PyTorch/vLLM 与 C++。没有顶层 tests/，所以记 2 分。",
+      "monetizationHook": {
+        "providerId": "runpod",
+        "ctaText": "去 RunPod 租卡",
+        "reason": "仓库目标是本机流式出歌。需要 GPU 时再租卡，星标本身不是显存账单。"
+      },
+      "tags": ["Music-Generation", "MLX", "Rust", "Python"]
+    },
+    {
+      "id": "gh-anomalyco-blood",
+      "kind": "github-alpha",
+      "title": "anomalyco/blood — 编译器源码尚未进仓库",
+      "sourceUrl": "https://github.com/anomalyco/blood",
+      "verifiedStats": {
+        "primaryValue": 1711,
+        "primaryUnit": "stars",
+        "secondaryValue": 684.4,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,711 · 684.4/day"
+      },
+      "wrapperRiskScore": 8,
+      "verdictTag": "wrapper-warning",
+      "oneLinePitch": "README 写明完整编译器下周才公开，当前顶层没有源码目录。",
+      "codeAuditNotes": "顶层只有 .github/、LICENSE、README.md、SECURITY.md 四项，entryCount 为 4。repoSignals 标出 isLikelyDocsOrListOnly 为真，hasSrcDir、hasTests、hasDockerfile 均为假，hasPackageManifest 为空，只有 hasCiWorkflows 为真。语言栏是 Unknown，协议 MIT，创建于 2026-12-12。README 写的是零 unsafe、类型化效应和自托管编译器，但紧接着说明完整编译器与标准库源码下周才放出，并让读者 Star 或 Watch Releases。现在能审计到的是文档和持续集成壳，不是编译器树，所以记 8 分套壳预警。",
+      "tags": ["Compiler", "Docs-Only", "Star-Bait", "MIT"]
+    },
+    {
+      "id": "gh-shengshu-ai-vidu-s3",
+      "kind": "github-alpha",
+      "title": "shengshu-ai/Vidu-S3 — 带 engine 与 studio 的视频仓库",
+      "sourceUrl": "https://github.com/shengshu-ai/Vidu-S3",
+      "verifiedStats": {
+        "primaryValue": 1682,
+        "primaryUnit": "stars",
+        "secondaryValue": 240.3,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,682 · 240.3/day"
+      },
+      "wrapperRiskScore": 3,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "实时交互、剪辑和代码驱动游戏的视频仓库，顶层有引擎和工作室目录。",
+      "codeAuditNotes": "顶层 14 项，isLikelyDocsOrListOnly 为假。树里有 engine/、director/、studio/、scripts/、configs/、assets/、.agents/、pyproject.toml、requirements.txt、LICENSE、NOTICE、THIRD_PARTY_NOTICES.md 与 README.md。repoSignals 标出 hasSrcDir 为真，hasPackageManifest 含 pyproject.toml 与 requirements.txt，hasTests、hasCiWorkflows、hasDockerfile 均为假，entryCount 为 14。语言 Python，协议栏未标明，创建于 2026-12-07。README 指向 arXiv 技术报告和 Hugging Face 权重，并写明仓库覆盖实时交互、剪辑和代码驱动游戏。有引擎目录，但没有测试目录和持续集成，所以记 3 分。",
+      "monetizationHook": {
+        "providerId": "runpod",
+        "ctaText": "去 RunPod 看 GPU",
+        "reason": "本地 engine 与 studio 要算力时再看租卡价，不要把星标当成推理报价。"
+      },
+      "tags": ["Video", "Python", "PyProject", "Engine"]
+    },
+    {
+      "id": "gh-facebookresearch-universal-brain",
+      "kind": "github-alpha",
+      "title": "facebookresearch/universal-brain — 五种脑信号的基础模型",
+      "sourceUrl": "https://github.com/facebookresearch/universal-brain",
+      "verifiedStats": {
+        "primaryValue": 1586,
+        "primaryUnit": "stars",
+        "secondaryValue": 311,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,586 · 311/day"
+      },
+      "wrapperRiskScore": 3,
+      "verdictTag": "hardcore-alpha",
+      "oneLinePitch": "一套基础模型覆盖 EEG、MEG、iEEG、fMRI 和 fNIRS，仓库里有模型包。",
+      "codeAuditNotes": "顶层 12 项，isLikelyDocsOrListOnly 为假。树里有 universal_brain/、tutorials/、paper/、assets/、pyproject.toml、.github/、.pre-commit-config.yaml、CODE_OF_CONDUCT.md、CONTRIBUTING.md、LICENSE 与 README.md。repoSignals 标出 hasPackageManifest 为 pyproject.toml，hasCiWorkflows 为真，hasTests、hasSrcDir、hasDockerfile 为假，entryCount 为 12。语言栏是 Jupyter Notebook，协议 MIT，创建于 2026-12-09。README 写明一个基础模型覆盖 EEG、MEG、iEEG、fMRI 和 fNIRS，并指向论文 PDF 与演示。代码在 universal_brain/ 而不是 src/，也没有测试目录，所以记 3 分。",
+      "monetizationHook": {
+        "providerId": "runpod",
+        "ctaText": "去 RunPod 租卡",
+        "reason": "基础模型包要跑教程或推理时再租 GPU，论文目录本身不产生小时价。"
+      },
+      "tags": ["Foundation-Model", "Neuroscience", "PyProject", "CI"]
+    },
+    {
+      "id": "hn-50854572-a-logic-puzzle-game-where-you-gu",
+      "kind": "show-hn-tool",
+      "title": "Lasergrid — 用镜子和传送门引导激光",
+      "sourceUrl": "https://lasergrid.app/?from=rd-hn2",
+      "verifiedStats": {
+        "primaryValue": 131,
+        "primaryUnit": "points",
+        "secondaryValue": 74,
+        "secondaryUnit": "comments",
+        "label": "▲ 131 pts · 74 comments"
+      },
+      "wrapperRiskScore": 6,
+      "verdictTag": "watch-only",
+      "oneLinePitch": "Show HN 上的激光谜题网页，快照没有可审计的文件树。",
+      "codeAuditNotes": "这是 show-hn-tool，不是 GitHub 仓库。topLevelEntries 为空，entryCount 为 0。repoSignals 里 hasTests、hasSrcDir、hasCiWorkflows、hasDockerfile 均为假，hasPackageManifest 为空，isLikelyDocsOrListOnly 为假。讨论帖是 https://news.ycombinator.com/item?id=50854572 ，创建于 2026-12-11。正文写的是用镜子、分光器、传送门和联动网格把激光导到目标，并有每日谜题。没有构建清单和测试目录可以核对，讨论热度不能代替源码审计，所以记 6 分观察，不记成套壳仓库，也不记成硬核原创。",
+      "tags": ["Show-HN", "Puzzle", "Web", "Watch-Only"]
+    }
+  ]
+}

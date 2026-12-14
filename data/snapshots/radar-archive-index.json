@@ -1,7 +1,7 @@
 {
   "meta": {
-    "updatedAt": "2026-12-13T12:33:31.665Z",
-    "totalIndexed": 65
+    "updatedAt": "2026-12-14T12:34:12.795Z",
+    "totalIndexed": 70
   },
   "candidates": [
     {
@@ -848,6 +848,71 @@
         "label": "▲ 93 pts · 36 comments"
       },
       "firstCapturedAt": "2026-12-13T12:33:31.665Z"
+    },
+    {
+      "id": "gh-ace-music-ace-music-v1-flash",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "verifiedStats": {
+        "primaryValue": 2242,
+        "primaryUnit": "stars",
+        "secondaryValue": 679.4,
+        "secondaryUnit": "stars/day",
+        "label": "★ 2,242 · 679.4/day"
+      },
+      "firstCapturedAt": "2026-12-14T12:34:12.795Z"
+    },
+    {
+      "id": "gh-anomalyco-blood",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/anomalyco/blood",
+      "verifiedStats": {
+        "primaryValue": 1711,
+        "primaryUnit": "stars",
+        "secondaryValue": 684.4,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,711 · 684.4/day"
+      },
+      "firstCapturedAt": "2026-12-14T12:34:12.795Z"
+    },
+    {
+      "id": "gh-shengshu-ai-vidu-s3",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/shengshu-ai/Vidu-S3",
+      "verifiedStats": {
+        "primaryValue": 1682,
+        "primaryUnit": "stars",
+        "secondaryValue": 240.3,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,682 · 240.3/day"
+      },
+      "firstCapturedAt": "2026-12-14T12:34:12.795Z"
+    },
+    {
+      "id": "gh-facebookresearch-universal-brain",
+      "kind": "github-alpha",
+      "sourceUrl": "https://github.com/facebookresearch/universal-brain",
+      "verifiedStats": {
+        "primaryValue": 1586,
+        "primaryUnit": "stars",
+        "secondaryValue": 311,
+        "secondaryUnit": "stars/day",
+        "label": "★ 1,586 · 311/day"
+      },
+      "firstCapturedAt": "2026-12-14T12:34:12.795Z"
+    },
+    {
+      "id": "hn-50854572-a-logic-puzzle-game-where-you-gu",
+      "kind": "show-hn-tool",
+      "sourceUrl": "https://lasergrid.app/?from=rd-hn2",
+      "verifiedStats": {
+        "primaryValue": 131,
+        "primaryUnit": "points",
+        "secondaryValue": 74,
+        "secondaryUnit": "comments",
+        "label": "▲ 131 pts · 74 comments"
+      },
+      "firstCapturedAt": "2026-12-14T12:34:12.795Z"
     }
   ]
 }

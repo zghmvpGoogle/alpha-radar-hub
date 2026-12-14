@@ -1,12 +1,12 @@
 {
   "meta": {
     "module": "module-6-prewarmed-audits",
-    "generatedAt": "2026-12-14T02:04:06.135Z",
+    "generatedAt": "2026-12-14T12:34:22.231Z",
     "date": "2026-12-14",
-    "radarSnapshotFetchedAt": "2026-12-13T12:33:31.665Z",
-    "totalCandidates": 36,
-    "pendingCount": 22,
-    "doneCount": 21,
+    "radarSnapshotFetchedAt": "2026-12-14T12:34:12.795Z",
+    "totalCandidates": 38,
+    "pendingCount": 23,
+    "doneCount": 24,
     "existingSlugs": [
       "alpha-radar-hub-seo-geo",
       "anomalyco-tear-repo",
@@ -21,11 +21,14 @@
       "larpcity-larp-repo",
       "minimax-ai-minimax-m4-repo",
       "mxhm11cr-wsm-repo",
+      "no-slop-ui-dev-seo-geo",
       "openai-mcpfs-repo",
       "openrouter-ai-seo-geo",
       "ritonchain-awesome-claude-trading-repo",
       "runpod-io-seo-geo",
+      "sai2fast-zword-repo",
       "sgl-project-sglang-repo",
+      "skuza-oss-vodka-repo",
       "tiann-idroid-repo",
       "vllm-project-vllm-repo",
       "wrong-nebula-sculta-repo"
@@ -66,24 +69,6 @@
   },
   "items": [
     {
-      "slug": "skuza-oss-vodka-repo",
-      "kind": "github-repo",
-      "target": "skuza-oss/vodka",
-      "suggestedTitle": "skuza-oss/vodka 高星开源项目防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "radar-candidates",
-      "radarCandidateId": "gh-skuza-oss-vodka",
-      "stars": 6945,
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/skuza-oss-vodka-repo.json",
-      "lockedFields": {
-        "slug": "skuza-oss-vodka-repo",
-        "kind": "github-repo",
-        "target": "skuza-oss/vodka"
-      }
-    },
-    {
       "slug": "51bodila-all-uncensored-ai-repo",
       "kind": "github-repo",
       "target": "51bodila/all-uncensored-ai",
@@ -91,7 +76,7 @@
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
       "radarCandidateId": "gh-51bodila-all-uncensored-ai",
-      "stars": 6048,
+      "stars": 6514,
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/51bodila-all-uncensored-ai-repo.json",
@@ -109,7 +94,7 @@
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
       "radarCandidateId": "gh-51bodila-quant-trading-math",
-      "stars": 3704,
+      "stars": 3857,
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/51bodila-quant-trading-math-repo.json",
@@ -120,24 +105,6 @@
       }
     },
     {
-      "slug": "qwenlm-qwen-svg-repo",
-      "kind": "github-repo",
-      "target": "QwenLM/Qwen-SVG",
-      "suggestedTitle": "QwenLM/Qwen-SVG 高星开源项目防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "radar-candidates",
-      "radarCandidateId": "gh-qwenlm-qwen-svg",
-      "stars": 3024,
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/qwenlm-qwen-svg-repo.json",
-      "lockedFields": {
-        "slug": "qwenlm-qwen-svg-repo",
-        "kind": "github-repo",
-        "target": "QwenLM/Qwen-SVG"
-      }
-    },
-    {
       "slug": "misakago-langcore-live2d-studio-repo",
       "kind": "github-repo",
       "target": "Misakago/langcore-live2d-studio",
@@ -145,7 +112,7 @@
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
       "radarCandidateId": "gh-misakago-langcore-live2d-studio",
-      "stars": 3021,
+      "stars": 3199,
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/misakago-langcore-live2d-studio-repo.json",
@@ -156,21 +123,21 @@
       }
     },
     {
-      "slug": "sai2fast-zword-repo",
+      "slug": "qwenlm-qwen-svg-repo",
       "kind": "github-repo",
-      "target": "sai2fast/zword",
-      "suggestedTitle": "sai2fast/zword 高星开源项目防套壳预热审计档案",
+      "target": "QwenLM/Qwen-SVG",
+      "suggestedTitle": "QwenLM/Qwen-SVG 高星开源项目防套壳预热审计档案",
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
-      "radarCandidateId": "gh-sai2fast-zword",
-      "stars": 2731,
+      "radarCandidateId": "gh-qwenlm-qwen-svg",
+      "stars": 3188,
       "status": "pending",
       "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/sai2fast-zword-repo.json",
+      "outputPath": "data/curated/prewarmed-audits/qwenlm-qwen-svg-repo.json",
       "lockedFields": {
-        "slug": "sai2fast-zword-repo",
+        "slug": "qwenlm-qwen-svg-repo",
         "kind": "github-repo",
-        "target": "sai2fast/zword"
+        "target": "QwenLM/Qwen-SVG"
       }
     },
     {
@@ -181,7 +148,7 @@
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
       "radarCandidateId": "gh-ritonchain-awesome-free-ai-apis",
-      "stars": 2648,
+      "stars": 2797,
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/ritonchain-awesome-free-ai-apis-repo.json",
@@ -192,38 +159,75 @@
       }
     },
     {
-      "slug": "qwinkletee-fastsh-repo",
+      "slug": "ace-music-ace-music-v1-flash-repo",
       "kind": "github-repo",
-      "target": "QwinkleTee/fastsh",
-      "suggestedTitle": "QwinkleTee/fastsh 高星开源项目防套壳预热审计档案",
+      "target": "ACE-Music/ACE-Music-V1-Flash",
+      "suggestedTitle": "ACE-Music/ACE-Music-V1-Flash 高星开源项目防套壳预热审计档案",
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
-      "radarCandidateId": "gh-qwinkletee-fastsh",
-      "stars": 2098,
+      "radarCandidateId": "gh-ace-music-ace-music-v1-flash",
+      "stars": 2242,
       "status": "pending",
       "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/qwinkletee-fastsh-repo.json",
+      "outputPath": "data/curated/prewarmed-audits/ace-music-ace-music-v1-flash-repo.json",
       "lockedFields": {
-        "slug": "qwinkletee-fastsh-repo",
+        "slug": "ace-music-ace-music-v1-flash-repo",
         "kind": "github-repo",
-        "target": "QwinkleTee/fastsh"
+        "target": "ACE-Music/ACE-Music-V1-Flash"
       }
     },
     {
-      "slug": "simedw-com-2026-12-seo-geo",
-      "kind": "seo-geo",
-      "target": "https://simedw.com/2026/12/10/skiva-retro-console/",
-      "suggestedTitle": "I built a retro game console for my kids 官网 AI-SEO 与 GEO 预热体检",
-      "recommendedProviderId": "openrouter",
+      "slug": "anomalyco-blood-repo",
+      "kind": "github-repo",
+      "target": "anomalyco/blood",
+      "suggestedTitle": "anomalyco/blood 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
       "source": "radar-candidates",
-      "radarCandidateId": "hn-50838363-i-built-a-retro-game-console-for",
+      "radarCandidateId": "gh-anomalyco-blood",
+      "stars": 1711,
       "status": "pending",
       "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/simedw-com-2026-12-seo-geo.json",
+      "outputPath": "data/curated/prewarmed-audits/anomalyco-blood-repo.json",
       "lockedFields": {
-        "slug": "simedw-com-2026-12-seo-geo",
-        "kind": "seo-geo",
-        "target": "https://simedw.com/2026/12/10/skiva-retro-console/"
+        "slug": "anomalyco-blood-repo",
+        "kind": "github-repo",
+        "target": "anomalyco/blood"
+      }
+    },
+    {
+      "slug": "shengshu-ai-vidu-s3-repo",
+      "kind": "github-repo",
+      "target": "shengshu-ai/Vidu-S3",
+      "suggestedTitle": "shengshu-ai/Vidu-S3 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-shengshu-ai-vidu-s3",
+      "stars": 1682,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/shengshu-ai-vidu-s3-repo.json",
+      "lockedFields": {
+        "slug": "shengshu-ai-vidu-s3-repo",
+        "kind": "github-repo",
+        "target": "shengshu-ai/Vidu-S3"
+      }
+    },
+    {
+      "slug": "facebookresearch-universal-brain-repo",
+      "kind": "github-repo",
+      "target": "facebookresearch/universal-brain",
+      "suggestedTitle": "facebookresearch/universal-brain 高星开源项目防套壳预热审计档案",
+      "recommendedProviderId": "runpod",
+      "source": "radar-candidates",
+      "radarCandidateId": "gh-facebookresearch-universal-brain",
+      "stars": 1586,
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/facebookresearch-universal-brain-repo.json",
+      "lockedFields": {
+        "slug": "facebookresearch-universal-brain-repo",
+        "kind": "github-repo",
+        "target": "facebookresearch/universal-brain"
       }
     },
     {
@@ -234,7 +238,7 @@
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
       "radarCandidateId": "hn-50864434-building-a-peer-to-peer-interne",
-      "stars": 229,
+      "stars": 234,
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/plainprince-pwb-repo.json",
@@ -245,37 +249,20 @@
       }
     },
     {
-      "slug": "no-slop-ui-dev-seo-geo",
+      "slug": "lasergrid-app-seo-geo",
       "kind": "seo-geo",
-      "target": "https://no-slop-ui.dev/",
-      "suggestedTitle": "No Slop UI 官网 AI-SEO 与 GEO 预热体检",
+      "target": "https://lasergrid.app/",
+      "suggestedTitle": "A logic puzzle game where you guide lasers with  官网 AI-SEO 与 GEO 预热体检",
       "recommendedProviderId": "openrouter",
       "source": "radar-candidates",
-      "radarCandidateId": "hn-50865101-no-slop-ui",
+      "radarCandidateId": "hn-50854572-a-logic-puzzle-game-where-you-gu",
       "status": "pending",
       "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/no-slop-ui-dev-seo-geo.json",
+      "outputPath": "data/curated/prewarmed-audits/lasergrid-app-seo-geo.json",
       "lockedFields": {
-        "slug": "no-slop-ui-dev-seo-geo",
+        "slug": "lasergrid-app-seo-geo",
         "kind": "seo-geo",
-        "target": "https://no-slop-ui.dev/"
-      }
-    },
-    {
-      "slug": "seg6-space-underlay-seo-geo",
-      "kind": "seo-geo",
-      "target": "https://seg6.space/underlay/",
-      "suggestedTitle": "Underlay, Arch Linux full screen on a Mac withou 官网 AI-SEO 与 GEO 预热体检",
-      "recommendedProviderId": "openrouter",
-      "source": "radar-candidates",
-      "radarCandidateId": "hn-50848651-underlay-arch-linux-full-screen",
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/seg6-space-underlay-seo-geo.json",
-      "lockedFields": {
-        "slug": "seg6-space-underlay-seo-geo",
-        "kind": "seo-geo",
-        "target": "https://seg6.space/underlay/"
+        "target": "https://lasergrid.app/"
       }
     },
     {
@@ -286,7 +273,7 @@
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
       "radarCandidateId": "hn-50868134-fixing-ikea-s-locked-air-monitor",
-      "stars": 106,
+      "stars": 129,
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/tuct-alpstuga-esphome-repo.json",
@@ -338,7 +325,7 @@
       "recommendedProviderId": "runpod",
       "source": "radar-candidates",
       "radarCandidateId": "hn-50865651-egron-an-open-source-macos-fire",
-      "stars": 93,
+      "stars": 98,
       "status": "pending",
       "existingUpdatedAt": null,
       "outputPath": "data/curated/prewarmed-audits/azzurriii-egron-repo.json",
@@ -346,6 +333,39 @@
         "slug": "azzurriii-egron-repo",
         "kind": "github-repo",
         "target": "Azzurriii/egron"
+      }
+    },
+    {
+      "slug": "github-unwrapped-netlify-app-seo-geo",
+      "kind": "seo-geo",
+      "target": "https://github-unwrapped.netlify.app/",
+      "suggestedTitle": "GitHub Unwrapped – any GitHub profile as an anim 官网 AI-SEO 与 GEO 预热体检",
+      "recommendedProviderId": "openrouter",
+      "source": "radar-candidates",
+      "radarCandidateId": "hn-50854266-github-unwrapped-any-github-pr",
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/github-unwrapped-netlify-app-seo-geo.json",
+      "lockedFields": {
+        "slug": "github-unwrapped-netlify-app-seo-geo",
+        "kind": "seo-geo",
+        "target": "https://github-unwrapped.netlify.app/"
+      }
+    },
+    {
+      "slug": "simedw-com-2026-12-seo-geo",
+      "kind": "seo-geo",
+      "target": "https://simedw.com/2026/12/10/skiva-retro-console/",
+      "suggestedTitle": "Skiva 复古游戏机 — 用 NFC 令牌给孩子选游戏的自制主机 官网 AI-SEO 与 GEO 预热体检",
+      "recommendedProviderId": "openrouter",
+      "source": "curated-radar",
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/simedw-com-2026-12-seo-geo.json",
+      "lockedFields": {
+        "slug": "simedw-com-2026-12-seo-geo",
+        "kind": "seo-geo",
+        "target": "https://simedw.com/2026/12/10/skiva-retro-console/"
       }
     },
     {
@@ -381,22 +401,6 @@
       }
     },
     {
-      "slug": "github-unwrapped-netlify-app-seo-geo",
-      "kind": "seo-geo",
-      "target": "https://github-unwrapped.netlify.app/",
-      "suggestedTitle": "GitHub Unwrapped — 把任意主页做成动画故事且无需登录 官网 AI-SEO 与 GEO 预热体检",
-      "recommendedProviderId": "openrouter",
-      "source": "curated-radar",
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/github-unwrapped-netlify-app-seo-geo.json",
-      "lockedFields": {
-        "slug": "github-unwrapped-netlify-app-seo-geo",
-        "kind": "seo-geo",
-        "target": "https://github-unwrapped.netlify.app/"
-      }
-    },
-    {
       "slug": "muscle-fyi-seo-geo",
       "kind": "seo-geo",
       "target": "https://muscle.fyi/",
@@ -426,6 +430,22 @@
         "slug": "superspl-at-scene-5a0f9818-seo-geo",
         "kind": "seo-geo",
         "target": "https://superspl.at/scene/5a0f9818/"
+      }
+    },
+    {
+      "slug": "seg6-space-underlay-seo-geo",
+      "kind": "seo-geo",
+      "target": "https://seg6.space/underlay/",
+      "suggestedTitle": "Underlay — 在 Mac 上全屏运行 Arch Linux 且不用双启动 官网 AI-SEO 与 GEO 预热体检",
+      "recommendedProviderId": "openrouter",
+      "source": "curated-radar",
+      "status": "pending",
+      "existingUpdatedAt": null,
+      "outputPath": "data/curated/prewarmed-audits/seg6-space-underlay-seo-geo.json",
+      "lockedFields": {
+        "slug": "seg6-space-underlay-seo-geo",
+        "kind": "seo-geo",
+        "target": "https://seg6.space/underlay/"
       }
     },
     {

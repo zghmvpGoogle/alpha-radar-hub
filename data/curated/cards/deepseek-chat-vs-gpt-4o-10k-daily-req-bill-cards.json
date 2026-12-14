@@ -1,0 +1,100 @@
+{
+  "slug": "deepseek-chat-vs-gpt-4o-10k-daily-req-bill-cards",
+  "date": "2026-12-14",
+  "title": "DeepSeek V3 与 GPT-4o 一万次月账单套卡",
+  "subtitle": "锁定价：输入 0.28 对 2.50，月账单 154.98 对 2456.25 美元。",
+  "theme": "midnight-amber",
+  "sourceRefs": {
+    "comparisonSlugs": ["deepseek-chat-vs-gpt-4o-10k-daily-req-bill"],
+    "radarIds": []
+  },
+  "slides": [
+    {
+      "slideNumber": 1,
+      "kind": "cover",
+      "kicker": "ALPHA RADAR HUB · BILLING",
+      "headline": "一万次请求月账单少 93.69%",
+      "subheadline": "154.98 对 2456.25 美元",
+      "bullets": [
+        "DeepSeek V3 输入 0.28 USD/1M，输出 0.42 USD/1M",
+        "GPT-4o 输入 2.50 USD/1M，输出 10.00 USD/1M",
+        "派生月账单 154.98 对 2456.25 USD/mo"
+      ],
+      "footerNote": "对比页锁定价"
+    },
+    {
+      "slideNumber": 2,
+      "kind": "metric-battle",
+      "kicker": "SLIDE 02 · 单价",
+      "headline": "输入、输出、缓存三行原样",
+      "subheadline": "左列 DeepSeek V3，右列 GPT-4o",
+      "metricRows": [
+        {
+          "label": "输入单价",
+          "leftValue": "0.28 USD/1M",
+          "rightValue": "2.50 USD/1M",
+          "highlight": "V3 更低"
+        },
+        {
+          "label": "输出单价",
+          "leftValue": "0.42 USD/1M",
+          "rightValue": "10.00 USD/1M",
+          "highlight": "差距在输出"
+        },
+        {
+          "label": "缓存读取",
+          "leftValue": "0.028 USD/1M",
+          "rightValue": "1.25 USD/1M",
+          "highlight": "原样缓存价"
+        },
+        {
+          "label": "派生月账单",
+          "leftValue": "154.98 USD/mo",
+          "rightValue": "2456.25 USD/mo",
+          "highlight": "省 93.69%"
+        }
+      ],
+      "footerNote": "四行锁死"
+    },
+    {
+      "slideNumber": 3,
+      "kind": "audit-breakdown",
+      "kicker": "SLIDE 03 · 账单",
+      "headline": "月账单只引用派生结果",
+      "subheadline": "不把别的日调用量套进来",
+      "bullets": [
+        "场景是每天 10,000 次，1500 进 / 500 出",
+        "缓存命中按工单写明的 30%",
+        "V3 派生月账单是 154.98 USD/mo",
+        "GPT-4o 派生月账单是 2456.25 USD/mo"
+      ],
+      "footerNote": "93.69% 节省"
+    },
+    {
+      "slideNumber": 4,
+      "kind": "verdict-cta",
+      "kicker": "SLIDE 04 · 分界",
+      "headline": "文本主路径先看 V3 账单",
+      "subheadline": "GPT-4o 留在必须使用的子集",
+      "bullets": [
+        "文本默认看 154.98 USD/mo 这一档",
+        "需要 GPT-4o 的调用单独留在 10.00 USD/1M 输出",
+        "不要把 93.69% 说成质量差距"
+      ],
+      "footerNote": "V3 对 GPT-4o"
+    }
+  ],
+  "monetizationProviderId": "deepseek",
+  "socialCopy": {
+    "xiaohongshuTitle": "一万次请求账单省九成",
+    "xiaohongshuBody": "同一张工单把每天 10,000 次、每次 1500 进和 500 出、30% 缓存命中锁死。DeepSeek V3 输入 0.28 美元每百万 token，输出 0.42，缓存读取 0.028。GPT-4o 是 2.50、10.00 和 1.25。派生月账单是 154.98 对 2456.25 美元，节省 93.69%。这张卡只重复已发布对比页，不另算一版价格。",
+    "wechatMarkdown": "## V3 与 GPT-4o 的锁定价\n\nDeepSeek V3 输入 0.28 USD/1M，输出 0.42 USD/1M，缓存读取 0.028 USD/1M。GPT-4o 输入 2.50 USD/1M，输出 10.00 USD/1M，缓存读取 1.25 USD/1M。\n\n工单场景是每天 10,000 次、1500 进 / 500 出、缓存命中 30%。派生月账单是 154.98 USD/mo 对 2456.25 USD/mo，节省 93.69%。这组数字来自已发布对比页，不另算一版价格。",
+    "xThread": [
+      "DeepSeek V3 输入 0.28 USD/1M，输出 0.42。GPT-4o 是 2.50 与 10.00。缓存读取原样是 0.028 对 1.25。",
+      "工单场景是每天 10000 次，1500 进、500 出，缓存命中 30%。派生月账单 154.98 对 2456.25 美元，节省 93.69%。",
+      "这张套卡只重复已发布对比页的锁定价。文本主路径先看 154.98 美元这一档，GPT-4o 留在必须使用的调用上。",
+      "不要把 93.69% 说成质量差距。数字只属于每天 10000 次、1500 进 500 出、30% 缓存命中这一张工单。"
+    ],
+    "devtoMarkdown": "The published comparison locks DeepSeek V3 at 0.28 USD per million input tokens and 0.42 output, against GPT-4o at 2.50 and 10.00. Cache reads in the locked rows are 0.028 and 1.25. At 10,000 requests a day, 1500 input tokens and 500 output tokens, with a 30 percent cache hit, the derived monthly invoices are 154.98 USD and 2456.25 USD, a 93.69 percent gap. This deck repeats those locked figures only."
+  }
+}

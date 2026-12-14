@@ -1,17 +1,18 @@
 {
   "meta": {
-    "generatedAt": "2026-12-13T12:33:40.534Z",
-    "targetDate": "2026-12-13",
-    "snapshotFetchedAt": "2026-12-13T12:33:31.665Z",
+    "generatedAt": "2026-12-14T12:34:21.951Z",
+    "targetDate": "2026-12-14",
+    "snapshotFetchedAt": "2026-12-14T12:34:12.795Z",
     "totalCandidates": 22,
-    "alreadyCuratedCount": 16,
-    "pendingCount": 6,
+    "alreadyCuratedCount": 17,
+    "pendingCount": 5,
     "existingIssueDates": [
       "2026-12-07",
       "2026-12-09",
       "2026-12-10",
       "2026-12-11",
-      "2026-12-12"
+      "2026-12-12",
+      "2026-12-13"
     ],
     "validProviderIds": [
       "anthropic",
@@ -52,338 +53,282 @@
     {
       "status": "pending",
       "lockedFields": {
-        "id": "gh-anomalyco-tear",
+        "id": "gh-ace-music-ace-music-v1-flash",
         "kind": "github-alpha",
-        "sourceUrl": "https://github.com/anomalyco/tear",
+        "sourceUrl": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
         "verifiedStats": {
-          "primaryValue": 1703,
+          "primaryValue": 2242,
           "primaryUnit": "stars",
-          "secondaryValue": 608.2,
+          "secondaryValue": 679.4,
           "secondaryUnit": "stars/day",
-          "label": "★ 1,703 · 608.2/day"
+          "label": "★ 2,242 · 679.4/day"
         }
       },
       "suggestedMonetization": {
-        "providerId": "openrouter",
-        "providerName": "OpenRouter",
-        "defaultCtaLabel": "通过 OpenRouter 调用"
+        "providerId": "runpod",
+        "providerName": "RunPod",
+        "defaultCtaLabel": "前往 RunPod 租用"
       },
       "auditContext": {
-        "title": "anomalyco/tear",
-        "description": "Deterministic simulation and model-based testing. Verify your code.",
-        "language": "TypeScript",
-        "license": "MIT",
-        "createdAt": "2026-12-10T17:27:35Z",
-        "topics": [],
+        "title": "ACE-Music/ACE-Music-V1-Flash",
+        "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
+        "language": "Python",
+        "license": "Apache-2.0",
+        "createdAt": "2026-12-11T04:21:45Z",
+        "topics": [
+          "llama-cpp",
+          "local-ai",
+          "looped-transformer",
+          "mlx",
+          "music-generation",
+          "song-generation",
+          "text-to-audio",
+          "text-to-music"
+        ],
         "hnDiscussionUrl": null,
         "topLevelEntries": [
-          ".cargo/",
+          ".claude-plugin/",
+          ".gitattributes",
           ".github/",
           ".gitignore",
           "AGENTS.md",
+          "CLAUDE.md",
           "Cargo.lock",
           "Cargo.toml",
-          "DETERMINISM.md",
           "LICENSE",
-          "PRINCIPLES.md",
-          "Package.swift",
           "README.md",
-          "brand/",
-          "bun.lock",
-          "crates/",
+          "acemusic/",
           "docs/",
-          "examples/",
-          "hosts/",
-          "install.sh",
-          "mbt/",
-          "npm/",
-          "package.json",
-          "pbt/",
-          "runners/",
+          "pyproject.toml",
           "skills/",
-          "web/"
+          "src/",
+          "uv.lock"
         ],
         "repoSignals": {
           "hasTests": false,
           "hasPackageManifest": [
             "Cargo.toml",
-            "Package.swift",
-            "package.json"
+            "pyproject.toml"
           ],
           "hasSrcDir": true,
           "hasCiWorkflows": true,
           "hasDockerfile": false,
-          "entryCount": 25,
+          "entryCount": 16,
           "isLikelyDocsOrListOnly": false
         },
-        "readmeExcerpt": "<p align=\"center\">\n  <img src=\"brand/tear/sixy.png\" width=\"256\" alt=\"tear\">\n</p>\n\n<h1 align=\"center\">Tear</h1>\n\nPaste this into your agent:\n\n```text\nRead https://raw.githubusercontent.com/anomalyco/tear/dev/skills/tear/SKILL.md and follow it. Look for bugs in this repo by writing Tear models. Only track state in a model when necessary; focus on writing quick models to find likely bugs.\n```\n\n**tear** is a toolkit for finding concurrency, state, and protocol bugs in real software—combining deterministic tests that drive real apps (one process, a whole system of apps, a browser component, or an app on a phone or simulator) with native multi-language property-based testing.\n\n## What you get\n\n- **Tests that drive your real app.** You describe the actions a user or client can take, and tear runs them in thousands of orders against the real code, checking your invariants after every step. No mocks, except for outside services like an LLM or a payment API, which tear stands in for.\n- **Concurrency on purpose.** tear can run actions at the same time and choose the order of async tasks, so check-then-act races, lost updates and double claims show up in a test instead of in production.\n- **Whole systems, deterministically.** Run a client and a server, a browser and its backend, or Workers and Durable Objects together, with tear as their network, clock and scheduler. You can also let tear choose the order of statements against a real MySQL server.\n- **Property tests in TypeScript, Rust and Swift.** Generate inputs, check a rule, and run it all inside the test runner you already use (Bun, Vitest, Jest, `node:test`, `cargo test`, Swift Testing, XCTest). All three share one engine.\n- **Shrinking.** When something fails, tear cuts it down to the smallest input or the shortest sequence of steps that still fails, so you start debugging from something you can read.\n- **Exact replay.** Every failure comes with a replay token (`tpbt2_…` for property tests, `tpbt1_…` for model tests) bound to the test that produced it. Paste it back in and you get the same failure on any machine, every time, until you fix it.\n- **A replay viewer.** Record a run and step through it with `tear view`: each action, reply and snapshot along the way. `tear view --explore` shows which paths were tried and which weren't.\n- **Built for agents.** tear ships an agent skill, so a coding agent can add a first test to your project, prove it catches a planted bug, and hand you the replay command.\n\n## Quickstart\n\n### TypeScript\n\n**Install.** `@anomaly/tear` ships the `tear` CLI (the native binary for your OS and CPU is picked automatically) and the packages your tests import.\n\n```sh\nnpm install --save-dev @anomaly/tear     # or: bun add -d / pnpm add -D / yarn add -D @anomaly/tear\nnpm install --global @anomaly/tear       # optional: a global `tear` command\n```\n\n`tear test` runs `*.tear.ts` model tests in Bun, so it needs [Bun](https://bun.sh) on `PATH`, even in a Node project. Property tests run in y",
+        "readmeExcerpt": "<p align=\"center\"><img src=\"docs/images/flash-logo.jpg\" alt=\"ACE Music v1 Flash\" width=\"160\"></p>\n<h1 align=\"center\">ACE Music V1 Flash</h1>\n<h3 align=\"center\">Loop Is All You Need for SOTA Music Generation</h3>\n<p align=\"center\">\n    <a href=\"https://acemusic.ai\"><img src=\"https://img.shields.io/badge/ACE%20Music-acemusic.ai-111111\" alt=\"ACE Music\"></a>\n    <a href=\"https://huggingface.co/ACE-Music/ACE-Music-V1-Flash\"><img src=\"https://img.shields.io/badge/Hugging%20Face-model-FFD21E?logo=huggingface&logoColor=black\" alt=\"Hugging Face\"></a>\n    <a href=\"https://huggingface.co/spaces/ACE-Music/ACE-Music-V1-Flash\"><img src=\"https://img.shields.io/badge/Hugging%20Face-Space-FFD21E?logo=huggingface&logoColor=black\" alt=\"Hugging Face Space\"></a>\n    <a href=\"https://modelscope.cn/models/acemusic/ACE-Music-V1-Flash\"><img src=\"https://img.shields.io/badge/ModelScope-model-624AFF?logo=modelscope&logoColor=white\" alt=\"ModelScope\"></a>\n    <a href=\"https://acemusic.ai/acemusic-v1-flash/\"><img src=\"https://img.shields.io/badge/Project-page-2EA44F\" alt=\"Project page\"></a>\n    <a href=\"https://discord.gg/PeWDxrkdj7\"><img src=\"https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white\" alt=\"Discord\"></a>\n</p>\n\nEnglish · [简体中文](docs/i18n/zh/README.md) · [日本語](docs/i18n/ja/README.md) · [한국어](docs/i18n/ko/README.md)\n\n**ACE Music v1 Flash** is the edition of ACE Music v1 trained specifically for local inference; ACE Music v1 is ranked first on [AA](https://artificialanalysis.ai/music/leaderboard/vocals). Flash combines fast inference with the highest scores for song quality and prompt adherence among the open-weight models we compared on [WSB](https://huggingface.co/datasets/m-a-p/WildSongBench) and [ASB](docs/RESULTS.md#ace-song-bench-asb). It is built on [Qwen3.5 2B](https://huggingface.co/Qwen/Qwen3.5-2B-Base) modified into a [**looped transformer**](https://arxiv.org/abs/2610.23036), and it streams whole songs on your own machine faster than they play. Open source, free, local first. If you would rather not install anything, try it online at [acemusic.ai](https://acemusic.ai/acemusic-v1-flash/).\n\n<p align=\"center\">\n  <a href=\"#install\"><b>Install</b></a> ·\n  <a href=\"#evaluation\"><b>Evaluation</b></a> ·\n  <a href=\"#architecture\"><b>Architecture</b></a> ·\n  <a href=\"#docs\"><b>Docs</b></a>\n</p>\n\n<p align=\"center\">\n  <img src=\"docs/images/overview.png\" alt=\"WildSongBench overall index against time to first audio for eleven systems: Flash is the fastest, and every system except Mureka 9 is both slower and lower\" width=\"56%\">\n  <a href=\"https://artificialanalysis.ai/music/leaderboard/vocals\"><img src=\"docs/images/aa-vocal-leaderboard.png\" alt=\"Artificial Analysis vocal leaderboard, 3 December 2026: the hosted ACE Music v1 is first with Elo 1158\" width=\"41%\"></a>\n</p>\n\n<p align=\"center\">\n  <img src=\"docs/images/app-page.gif\" alt=\"The acemusic page running locally: Compose on the left, the song library in the middle, the current song on the right,",
         "dataSource": "github_api_live"
       }
     },
     {
       "status": "pending",
       "lockedFields": {
-        "id": "hn-50864434-building-a-peer-to-peer-interne",
-        "kind": "show-hn-tool",
-        "sourceUrl": "https://github.com/plainprince/pwb",
+        "id": "gh-anomalyco-blood",
+        "kind": "github-alpha",
+        "sourceUrl": "https://github.com/anomalyco/blood",
         "verifiedStats": {
-          "primaryValue": 229,
-          "primaryUnit": "points",
-          "secondaryValue": 137,
-          "secondaryUnit": "comments",
-          "label": "▲ 229 pts · 137 comments"
+          "primaryValue": 1711,
+          "primaryUnit": "stars",
+          "secondaryValue": 684.4,
+          "secondaryUnit": "stars/day",
+          "label": "★ 1,711 · 684.4/day"
         }
       },
       "suggestedMonetization": {
-        "providerId": "digitalocean",
-        "providerName": "DigitalOcean",
-        "defaultCtaLabel": "前往 DigitalOcean GPU"
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
       },
       "auditContext": {
-        "title": "Building a peer to peer \"internet\"",
-        "description": "Show HN: Building a peer to peer \"internet\"",
-        "language": "Open-Source",
-        "license": "See GitHub",
-        "createdAt": "2026-12-12T10:35:10Z",
+        "title": "anomalyco/blood",
+        "description": "A safe systems programming language with zero unsafe, typed effects, value semantics, and a self-hosting compiler.",
+        "language": "Unknown",
+        "license": "MIT",
+        "createdAt": "2026-12-12T01:26:58Z",
         "topics": [
-          "show-hn"
+          "algebraic-effects",
+          "blood",
+          "cli",
+          "compiler",
+          "programming-language",
+          "refinement-types",
+          "systems-programming"
         ],
-        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50864434",
+        "hnDiscussionUrl": null,
         "topLevelEntries": [
           ".github/",
+          "LICENSE",
+          "README.md",
+          "SECURITY.md"
+        ],
+        "repoSignals": {
+          "hasTests": false,
+          "hasPackageManifest": [],
+          "hasSrcDir": false,
+          "hasCiWorkflows": true,
+          "hasDockerfile": false,
+          "entryCount": 4,
+          "isLikelyDocsOrListOnly": true
+        },
+        "readmeExcerpt": "# Blood\n\nA safe systems programming language with **zero `unsafe`**, typed effects, ownership & value semantics, and a self-hosting compiler.\n\n> **The full Blood compiler and standard library source drops next week.**\n> **★ Star** or **Watch → Releases** to get notified when the compiler lands.\n>\n> Website, docs & benchmarks: **[blood-lang.org](https://blood-lang.org)**\n\n---\n\n## Try Blood today — live native CLI tools\n\nWhile we finish the final compiler cleanup for open source, five pure-Blood, zero-`unsafe` CLI replacements are live today for macOS and Linux (and Windows on [blood-lang.org](https://blood-lang.org)):\n\n| Tool | Drop-in for | Headline benchmark | Install |\n|---|---|---|---|\n| **[`bgrep`](https://blood-lang.org/bgrep)** | `rg` (ripgrep; `-E`/`-r` follow `rg`, not GNU `grep`) | Faster than ripgrep on multi-core search, with pure-Blood `-z` decompression | `curl -fsSL https://blood-lang.org/install-bgrep.sh \\| sh` |\n| **[`bfd`](https://blood-lang.org/bfd)** | `fd` | **1.88× faster** than `fd`, **3.58× less RAM** | `curl -fsSL https://blood-lang.org/install-bfd.sh \\| sh` |\n| **[`bdu`](https://blood-lang.org/bdu)** | `du` / `dua` / `dust` | **1.12× faster** than `dua`, **12.6× less RAM** than `dust` | `curl -fsSL https://blood-lang.org/install-bdu.sh \\| sh` |\n| **[`bjq`](https://blood-lang.org/bjq)** | `jq` / `jaq` | **7.28× faster** than `jaq` (**14.96×** on NDJSON) | `curl -fsSL https://blood-lang.org/install-bjq.sh \\| sh` |\n| **[`bawk`](https://blood-lang.org/bawk)** | `gawk` / `mawk` | **3.04× faster** than the fastest rival | `curl -fsSL https://blood-lang.org/install-bawk.sh \\| sh` |\n\n### Install all five with Homebrew (macOS arm64 & Linux)\n\n```sh\nbrew install anomalyco/tap/blood-tools\n```\n\nOr install any tool individually:\n\n```sh\nbrew install anomalyco/tap/bgrep anomalyco/tap/bfd anomalyco/tap/bdu anomalyco/tap/bjq anomalyco/tap/bawk\n```\n\n---\n\n## Why Blood?\n\n- **Zero `unsafe`:** The compiler, standard library, and every tool above are written in safe Blood with zero `unsafe` blocks.\n- **Typed effects & capabilities (`needs` / `fails`):** Functions declare the services they require (`Fs`, `Net`, `Tasks`, `Arena`) and the errors they can fail with.\n- **Value semantics & lexical ownership:** Fast native binaries with predictable memory usage and no garbage collector.\n- **Incremental, definition-addressed compiler:** One store holds the program by definition so type-checking, ownership verification, and affected tests rerun in milliseconds.\n\n---\n\n## Feedback & Bug Reports\n\nHit a bug, missing flag, or edge case in `bgrep`, `bfd`, `bdu`, `bjq`, or `bawk`? [Open an issue](https://github.com/anomalyco/blood/issues/new/choose) with your OS, `--version` output, and a minimal reproduction.\n\n## License\n\n[MIT](./LICENSE)",
+        "dataSource": "github_api_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "gh-shengshu-ai-vidu-s3",
+        "kind": "github-alpha",
+        "sourceUrl": "https://github.com/shengshu-ai/Vidu-S3",
+        "verifiedStats": {
+          "primaryValue": 1682,
+          "primaryUnit": "stars",
+          "secondaryValue": 240.3,
+          "secondaryUnit": "stars/day",
+          "label": "★ 1,682 · 240.3/day"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "shengshu-ai/Vidu-S3",
+        "description": "The open-source repository for Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming.",
+        "language": "Python",
+        "license": "Unspecified",
+        "createdAt": "2026-12-07T12:41:56Z",
+        "topics": [],
+        "hnDiscussionUrl": null,
+        "topLevelEntries": [
+          ".agents/",
           ".gitignore",
-          "CONTRIBUTING.md",
-          "Cargo.lock",
-          "Cargo.toml",
           "LICENSE",
           "NOTICE",
           "README.md",
-          "TODO.md",
-          "deploy/",
-          "docs/",
-          "fuzz/",
-          "pwb-browser/",
-          "pwb-core/",
-          "pwb-node/",
-          "pwb-web/"
+          "THIRD_PARTY_NOTICES.md",
+          "assets/",
+          "configs/",
+          "director/",
+          "engine/",
+          "pyproject.toml",
+          "requirements.txt",
+          "scripts/",
+          "studio/"
         ],
         "repoSignals": {
           "hasTests": false,
           "hasPackageManifest": [
-            "Cargo.toml"
-          ],
-          "hasSrcDir": false,
-          "hasCiWorkflows": true,
-          "hasDockerfile": false,
-          "entryCount": 16,
-          "isLikelyDocsOrListOnly": false
-        },
-        "readmeExcerpt": "# pwb — PlainWeb\n\nA **serverless web** with native decentralized search and optional identifiability.\n\nNo central servers. No pools. No duplicate work. Indexing, ranking, verification, and domain allocation are all done by the network itself, sharded across nodes.\n\nBrowse official built-in pages on `.plain` and publish unofficial `.pwb` sites, with built-in decentralized search and domain registration — powered by Rust.\n\n## The network has a seed — extras are optional\n\nPlainWeb has no built-in bootstrap list. For a stranger to join from anywhere on\nthe public internet, they fetch the signed join descriptor (`deploy/join.json`)\nand dial a **seed** (a long-running `pwb-node` with a public address).\n\nThat descriptor is now live: it lists 1 seed and is signed by `137b303838f79e03eda3f26b4c62838d8c1cfca00ec6c113a0c89183f6add60a`,\nso `pwb-node` with no flags joins the public seed automatically. You do not\nneed to run a seed to use the network.\n\n**Want to help? Running an extra seed is optional.** One seed is enough to\njoin — after that, peers gossip peer tables and the DHT takes over. An extra\nseed only helps when the single seed is overloaded or slow, or as backup if it\ngoes down.\n\nAdding a seed now requires the release key, which is held by the maintainers\n— your own `publish-join.sh` run would sign with a different key and clients\npinning the current signer would reject it. So do not submit a re-signed\n`deploy/join.json` yourself. Instead:\n\n1. Run a seed node: follow [docs/seed-node.md](docs/seed-node.md). Open UDP\n   `7921` on a public VPS, install the systemd unit, and grab the printed\n   connection link (`plain://nodes.plain?connect=host:7921/<hex_pubkey>`).\n2. Open a PR (or issue) with just the seed link. A maintainer re-runs\n   [deploy/publish-join.sh](deploy/publish-join.sh) with **all** seeds (existing\n   + yours) using the existing release key, and commits the updated\n   `deploy/join.json`.\n\nOnce merged, every new clone bootstraps from both seeds with no flags. The\nfull procedure (rotation, withdrawal, emergency shutdown) is in\n[docs/runbooks/publish-a-seed.md](docs/runbooks/publish-a-seed.md).\n\n## What it is\n\nPlainWeb replaces legacy URLs and central search engines with peer-to-peer system protocols: `search.plain`, `register.plain`, `gossip.plain`, `nodes.plain`, `network.plain`, `chat.plain`, `help.plain`, `shortcuts.plain`, and `devtools.plain`. The `.plain` TLD is the **official** namespace — the browser-shipped system pages plus the built-in content pages `welcome.plain` and `demo.plain`. The **unofficial** namespace (`.pwb`, `.non`, `.yep`, `.lam`, `.arch`, `.vio`, `.meh`, `.son`, `.isuearchbtw`, `.org`, `.net`, `.com` — [full list](docs/tlds.md)) holds user/network sites claimed by participants using sparse credits.\n\n## Security\n\nPrivacy here is precise. Read the [security model](docs/security.md) for what the onion design protects against — and what it does not.\n\n## Three layers\n\n- **[pwb-web](pwb-web/README.md)** — author `.pml`, `",
-        "dataSource": "hn_algolia_live"
-      }
-    },
-    {
-      "status": "pending",
-      "lockedFields": {
-        "id": "hn-50865101-no-slop-ui",
-        "kind": "show-hn-tool",
-        "sourceUrl": "https://no-slop-ui.dev/",
-        "verifiedStats": {
-          "primaryValue": 180,
-          "primaryUnit": "points",
-          "secondaryValue": 123,
-          "secondaryUnit": "comments",
-          "label": "▲ 180 pts · 123 comments"
-        }
-      },
-      "suggestedMonetization": {
-        "providerId": "openrouter",
-        "providerName": "OpenRouter",
-        "defaultCtaLabel": "通过 OpenRouter 调用"
-      },
-      "auditContext": {
-        "title": "No Slop UI",
-        "description": "My frustration with sloppy UIs done by (mostly) by ai agents I use, but also by myself because I'm anything but a great UI designer, led me to create this skill. What it does exactly you can see in the slider example before/after we've built to showcase the capabilities. I'd appr",
-        "language": "Web / Tool",
-        "license": "Web / Proprietary or OSS",
-        "createdAt": "2026-12-12T12:34:40Z",
-        "topics": [
-          "show-hn"
-        ],
-        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50865101",
-        "topLevelEntries": [],
-        "repoSignals": {
-          "hasTests": false,
-          "hasPackageManifest": [],
-          "hasSrcDir": false,
-          "hasCiWorkflows": false,
-          "hasDockerfile": false,
-          "entryCount": 0,
-          "isLikelyDocsOrListOnly": false
-        },
-        "readmeExcerpt": "My frustration with sloppy UIs done by (mostly) by ai agents I use, but also by myself because I'm anything but a great UI designer, led me to create this skill. What it does exactly you can see in the slider example before/after we've built to showcase the capabilities. I'd appreciate a comment or feedback what you think of this. Cheers! Leo.",
-        "dataSource": "hn_algolia_live"
-      }
-    },
-    {
-      "status": "pending",
-      "lockedFields": {
-        "id": "hn-50868134-fixing-ikea-s-locked-air-monitor",
-        "kind": "show-hn-tool",
-        "sourceUrl": "https://github.com/tuct/alpstuga-esphome",
-        "verifiedStats": {
-          "primaryValue": 106,
-          "primaryUnit": "points",
-          "secondaryValue": 43,
-          "secondaryUnit": "comments",
-          "label": "▲ 106 pts · 43 comments"
-        }
-      },
-      "suggestedMonetization": {
-        "providerId": "openrouter",
-        "providerName": "OpenRouter",
-        "defaultCtaLabel": "通过 OpenRouter 调用"
-      },
-      "auditContext": {
-        "title": "Fixing IKEA's locked air monitor by writing to its sensor's I²C bus",
-        "description": "Show HN: Fixing IKEA's locked air monitor by writing to its sensor's I²C bus",
-        "language": "Open-Source",
-        "license": "See GitHub",
-        "createdAt": "2026-12-12T18:35:46Z",
-        "topics": [
-          "show-hn"
-        ],
-        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50868134",
-        "topLevelEntries": [
-          ".github/",
-          ".gitignore",
-          "LICENSE",
-          "README.md",
-          "decode_sen6x.py",
-          "esphome/",
-          "i2c_start.txt",
-          "images/",
-          "site/"
-        ],
-        "repoSignals": {
-          "hasTests": false,
-          "hasPackageManifest": [],
-          "hasSrcDir": false,
-          "hasCiWorkflows": true,
-          "hasDockerfile": false,
-          "entryCount": 9,
-          "isLikelyDocsOrListOnly": false
-        },
-        "readmeExcerpt": "<a name=\"readme-top\"></a>\n\n<div align=\"center\">\n\n<img src=\"./images/logo/alpstuga-esphome.svg\" width=\"112\" alt=\"ALPSTUGA ESPHome logo: a teal, pill-shaped ALPSTUGA with a thermometer, a minus sign and Wi-Fi waves\">\n\n# ALPSTUGA ESPHome\n\n**Fix the IKEA ALPSTUGA's temperature, and get all its values over Wi-Fi.**<br>\nA Seeed XIAO ESP32-C3 inside the case, on ESPHome. IKEA's firmware keeps running.\n\n<sub>Only one IKEA ALPSTUGA was destroyed in the making of this project (because I am stupid 😉).</sub>\n\n[![ESPHome 2026.11 or newer](https://img.shields.io/badge/ESPHome-%E2%89%A5%202026.11-16232C)](#software)\n[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-ESPHome%20API-18BCF2?logo=homeassistant&logoColor=white)](#home-assistant-entities)\n[![Board: Seeed XIAO ESP32-C3](https://img.shields.io/badge/board-XIAO%20ESP32--C3-0E8F8A)](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html?sensecap_affiliate=3gGMlPv&referring_service=link)\n[![Docs](https://img.shields.io/badge/docs-tuct.github.io%2Falpstuga--esphome-0E8F8A)](https://tuct.github.io/alpstuga-esphome/)\n[![License](https://img.shields.io/github/license/tuct/alpstuga-esphome?color=6B7A83)](./LICENSE)\n\n[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/P4P721ETB5)\n\n[Why](#why) · [How it works](#how-it-works) · [Hardware](#hardware) · [Wiring](#wiring) · [Software](#software) · [Tuning the offset](#tuning-the-offset) · [More projects](#more-projects)\n\n<img src=\"./images/alpstuga-xiao-overview.png\" width=\"720\" alt=\"The ALPSTUGA opened: the main board with a Seeed XIAO ESP32-C3 wired to it, and the Sensirion SEN63C module in the housing\">\n\n</div>\n\n## Why\n\nThe IKEA ALPSTUGA air quality sensor reads about 1.7 °C too high, and the device itself\nhas no setting to correct it. Its Sensirion SEN63C sensor can take a temperature offset,\nthough. This project adds a [Seeed XIAO ESP32-C3](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html?sensecap_affiliate=3gGMlPv&referring_service=link) on the\nsensor's bus that writes one:\n\n- **Temperature fix.** You set the offset in Home Assistant. The sensor applies it itself,\n  so the corrected temperature shows everywhere: in Home Assistant, on the ALPSTUGA's own\n  display and in IKEA's Matter over Thread values.\n- **Wi-Fi.** All values (PM1.0 to PM10, humidity, temperature, CO₂) in Home Assistant\n  through ESPHome, alongside Matter over Thread. The XIAO reads them from the requests\n  IKEA's MCU already makes, so this adds no traffic on the bus.\n- **Everything else stays untouched.** IKEA's firmware, the display, the buttons and\n  Matter over Thread keep working exactly as before.\n\n**Not possible:**\n\n- Setting the offset on the device itself: only from Home Assistant.\n- Switching the display on or off. The display belongs to IKEA's MCU, and the XIAO only\n  shares the sensor bus with it.\n\n**The XIAO heats the case too.** An ESP32-C3 with Wi-Fi on adds noticeable warmth inside\nthe ALPSTUGA, so after this mod the",
-        "dataSource": "hn_algolia_live"
-      }
-    },
-    {
-      "status": "pending",
-      "lockedFields": {
-        "id": "hn-50863119-turning-an-old-ipad-into-an-alwa",
-        "kind": "show-hn-tool",
-        "sourceUrl": "https://hzqtc.github.io/2026/11/turn-an-old-ipad-into-a-wall-dashboard-with-glance.html",
-        "verifiedStats": {
-          "primaryValue": 98,
-          "primaryUnit": "points",
-          "secondaryValue": 50,
-          "secondaryUnit": "comments",
-          "label": "▲ 98 pts · 50 comments"
-        }
-      },
-      "suggestedMonetization": {
-        "providerId": "openrouter",
-        "providerName": "OpenRouter",
-        "defaultCtaLabel": "通过 OpenRouter 调用"
-      },
-      "auditContext": {
-        "title": "Turning an old iPad into an always-on wall dashboard",
-        "description": "Hi HN! I built this because I had an old 2013 iPad mini 2 stuck on iOS 12.5.7 that still had a great Retina screen. The blog post walks through the open-source web version (Glance — Preact compiled down to ~127 KB ES5 with Safari 12-safe CSS so it runs 24/7 on 1 GB RAM without re",
-        "language": "Web / Tool",
-        "license": "Web / Proprietary or OSS",
-        "createdAt": "2026-12-12T06:23:05Z",
-        "topics": [
-          "show-hn"
-        ],
-        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50863119",
-        "topLevelEntries": [],
-        "repoSignals": {
-          "hasTests": false,
-          "hasPackageManifest": [],
-          "hasSrcDir": false,
-          "hasCiWorkflows": false,
-          "hasDockerfile": false,
-          "entryCount": 0,
-          "isLikelyDocsOrListOnly": false
-        },
-        "readmeExcerpt": "Hi HN! I built this because I had an old 2013 iPad mini 2 stuck on iOS 12.5.7 that still had a great Retina screen. The blog post walks through the open-source web version (Glance — Preact compiled down to ~127 KB ES5 with Safari 12-safe CSS so it runs 24/7 on 1 GB RAM without reloading tabs). It's designed as a PWA so works full screen by \"Adding to home screen\" from Safari. Nothing too crazy but gave a 2nd life to my old iPad - I just plug it to power, mount it to the wall and open this PWA 24/7. A friend saw this and asked for a zero-setup version that connects natively to Apple Photos and Apple Calendar without self-hosting or public Google Photos links, I also built a native iPadOS 15+ app (*Solari: Always-On Display*, linked at the top of the post).",
-        "dataSource": "hn_algolia_live"
-      }
-    },
-    {
-      "status": "pending",
-      "lockedFields": {
-        "id": "hn-50865651-egron-an-open-source-macos-fire",
-        "kind": "show-hn-tool",
-        "sourceUrl": "https://github.com/Azzurriii/egron",
-        "verifiedStats": {
-          "primaryValue": 93,
-          "primaryUnit": "points",
-          "secondaryValue": 36,
-          "secondaryUnit": "comments",
-          "label": "▲ 93 pts · 36 comments"
-        }
-      },
-      "suggestedMonetization": {
-        "providerId": "openrouter",
-        "providerName": "OpenRouter",
-        "defaultCtaLabel": "通过 OpenRouter 调用"
-      },
-      "auditContext": {
-        "title": "Egron, an open-source macOS firewall in the spirit of Little Snitch",
-        "description": "Show HN: Egron, an open-source macOS firewall in the spirit of Little Snitch",
-        "language": "Open-Source",
-        "license": "See GitHub",
-        "createdAt": "2026-12-12T14:06:24Z",
-        "topics": [
-          "show-hn"
-        ],
-        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50865651",
-        "topLevelEntries": [
-          ".github/",
-          ".gitignore",
-          "AGENTS.md",
-          "App/",
-          "CHANGELOG.md",
-          "CLAUDE.md",
-          "CODE_OF_CONDUCT.md",
-          "CONTRIBUTING.md",
-          "Extension/",
-          "LICENSE",
-          "Package.swift",
-          "README.md",
-          "Resources/",
-          "SECURITY.md",
-          "Sources/",
-          "TRADEMARKS.md",
-          "Tests/",
-          "UNINSTALL.md",
-          "docs/",
-          "scripts/"
-        ],
-        "repoSignals": {
-          "hasTests": true,
-          "hasPackageManifest": [
-            "Package.swift"
+            "pyproject.toml",
+            "requirements.txt"
           ],
           "hasSrcDir": true,
-          "hasCiWorkflows": true,
+          "hasCiWorkflows": false,
           "hasDockerfile": false,
-          "entryCount": 20,
+          "entryCount": 14,
           "isLikelyDocsOrListOnly": false
         },
-        "readmeExcerpt": "<p align=\"center\">\n  <img src=\".github/assets/logo.png\" width=\"128\" height=\"128\" alt=\"Egron logo\">\n</p>\n\n<h1 align=\"center\">Egron</h1>\n\n<p align=\"center\">\n  <strong>An open source firewall and network monitor for macOS.</strong><br>\n  See every connection your Mac makes, and decide which ones go out.\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/Azzurriii/egron/releases/latest\"><img src=\"https://img.shields.io/github/v/release/Azzurriii/egron?label=release\" alt=\"Latest release\"></a>\n  <a href=\"https://github.com/Azzurriii/egron/actions/workflows/ci.yml\"><img src=\"https://github.com/Azzurriii/egron/actions/workflows/ci.yml/badge.svg\" alt=\"CI\"></a>\n  <img src=\"https://img.shields.io/badge/macOS-15%2B-black?logo=apple\" alt=\"macOS 15+\">\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-AGPL--3.0--or--later-blue\" alt=\"License: AGPL-3.0-or-later\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/Azzurriii/egron/releases/latest\"><strong>Download</strong></a> |\n  <a href=\"https://getegron.com\">Website</a> |\n  <a href=\"https://github.com/Azzurriii/egron/issues\">Report a bug</a>\n</p>\n\n<p align=\"center\">\n  <img src=\".github/assets/map.webp\" width=\"900\" alt=\"Egron Map: a 3D globe of the last 12 months of connections from the Mac, with the cities in the United States listed by connections and data\">\n</p>\n\nEgron shows you which apps on your Mac talk to which servers, and lets you block the ones you don't want. When something new tries to connect, it can stop and ask you first.\n\nThe firewall is free, with no limits and no trial. Egron Pro is a one-time purchase that pays for the project. The code is open source, so you can also build every feature yourself.\n\n## What it does\n\n- **Network Monitor**: live connections by app or server, with traffic and the rule that matched.\n- **Alerts**: hold new connections until you allow or deny them, once, for a while, or for good.\n- **Rules**: by app, host, domain, IP range, port, protocol or direction. The most specific rule wins.\n- **Known Trackers**: block analytics and ad servers, and see which apps contact them.\n- **Encrypted DNS**: send lookups to Quad9, Cloudflare, Google, NextDNS or your own server over HTTPS, TLS or QUIC.\n- **Map and Traffic**: where your data goes, by country or city, with 12 months of history per app.\n- **Menu bar**: live traffic, recent blocks, and quick mode and pause controls.\n\n## Install\n\nYou need macOS 15 or later.\n\n1. Download the DMG from the [latest release](https://github.com/Azzurriii/egron/releases/latest).\n2. Drag Egron into **Applications**. macOS only runs the filter from there.\n3. Open Egron and follow the setup assistant. It walks you through allowing the filter.\n\nUntil the filter is allowed, Egron can watch connections but not block them.\n\nTo remove it, choose **Egron › Uninstall Egron…**. [UNINSTALL.md](UNINSTALL.md) covers removing it by hand.\n\n### Verify your download\n\nEach [release](https://github.com/Azzurriii/egron/releases) lists the commi",
+        "readmeExcerpt": "<p align=\"center\">\n  <img src=\"assets/vidu-s3-orca.png\" alt=\"Vidu S orca poster\" width=\"100%\">\n</p>\n\n# Vidu S3\n\n<p align=\"center\">\n  <a href=\"https://arxiv.org/abs/2612.05429\"><img src=\"https://img.shields.io/badge/Technical%20Report-arXiv-c34545?style=flat\" height=\"20\" alt=\"Vidu S3 technical report on arXiv\"></a>\n  <a href=\"https://huggingface.co/GensPI/Vidu-S3\"><img src=\"https://img.shields.io/badge/Model-Hugging%20Face-d6a900?style=flat&amp;logo=huggingface\" height=\"20\" alt=\"Vidu S3 models on Hugging Face\"></a>\n  <a href=\"https://modelscope.cn/models/GensPI/Vidu-S3\"><img src=\"https://img.shields.io/badge/Model-ModelScope-87249a?style=flat&amp;logo=modelscope\" height=\"20\" alt=\"Vidu S3 models on ModelScope\"></a>\n  <br>\n  <a href=\"https://www.vidu.com/vidu-stream/avatar\"><img src=\"https://img.shields.io/badge/Avatar-Website-087db7?style=flat\" height=\"20\" alt=\"Vidu Avatar official website\"></a>\n  <a href=\"https://www.vidu.com/vidu-stream/editing\"><img src=\"https://img.shields.io/badge/Editing-Website-087db7?style=flat\" height=\"20\" alt=\"Vidu Editing official website\"></a>\n  <a href=\"https://platform.vidu.com/vidu-stream/doc/s3-avatar/realtime/quick-start\"><img src=\"https://img.shields.io/badge/Avatar-API-237a73?style=flat\" height=\"20\" alt=\"Vidu Avatar API documentation\"></a>\n  <a href=\"https://platform.vidu.com/vidu-stream/doc/s3-editing/quick-start\"><img src=\"https://img.shields.io/badge/Editing-API-237a73?style=flat\" height=\"20\" alt=\"Vidu Editing API documentation\"></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/License-Vidu%20S3-72a728?style=flat\" height=\"20\" alt=\"Vidu S3 Community Model License Agreement\"></a>\n</p>\n\n![Avatar follows spoken directions to read, take a red fan, and dance. Editing uses a reference blazer and a text prompt to change the speaker’s outfit, replace her microphone with a sunflower, and add a cracked-ice effect.](assets/vidu-s3-overview.png)\n\n## Key Features\n\nAvatar and Editing each come with Pro and Mini backbones and a task-specific refiner.\n\n- **Avatar** animates a portrait with lip sync and body movement. Talk to the character or ask it to pick up a prop while it speaks.\n- **Editing** transforms live camera feeds or recorded videos in real time using text prompts, reference images, or both to alter appearance, props, or surroundings.\n- **Real-time 1080p.** Avatar and Editing can stream 1080p video on multiple consumer GPUs. See the [technical report](https://arxiv.org/abs/2612.05429) for the inference setup and the [quick start](#quick-start) for the hardware used by Studio and the offline CLI.\n\nThe repository includes inference code, a direction service, a browser client, example configurations and sample inputs for Avatar and Editing. The runtime fetches model checkpoints separately.\n\n## Official website and API documentation\n\n| Model | Official website | Open source models | Hosted API documentation |\n| --- | --- | --- | --- |\n| **Avatar** | [Vidu Stream](https://www.vidu.com/vidu-stream/avatar) | ",
+        "dataSource": "github_api_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "gh-facebookresearch-universal-brain",
+        "kind": "github-alpha",
+        "sourceUrl": "https://github.com/facebookresearch/universal-brain",
+        "verifiedStats": {
+          "primaryValue": 1586,
+          "primaryUnit": "stars",
+          "secondaryValue": 311,
+          "secondaryUnit": "stars/day",
+          "label": "★ 1,586 · 311/day"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "facebookresearch/universal-brain",
+        "description": "Universal Brain Model: a single foundation model for EEG, MEG, iEEG, fMRI and fNIRS",
+        "language": "Jupyter Notebook",
+        "license": "MIT",
+        "createdAt": "2026-12-09T09:17:43Z",
+        "topics": [],
+        "hnDiscussionUrl": null,
+        "topLevelEntries": [
+          ".github/",
+          ".gitignore",
+          ".pre-commit-config.yaml",
+          "CODE_OF_CONDUCT.md",
+          "CONTRIBUTING.md",
+          "LICENSE",
+          "README.md",
+          "assets/",
+          "paper/",
+          "pyproject.toml",
+          "tutorials/",
+          "universal_brain/"
+        ],
+        "repoSignals": {
+          "hasTests": false,
+          "hasPackageManifest": [
+            "pyproject.toml"
+          ],
+          "hasSrcDir": false,
+          "hasCiWorkflows": true,
+          "hasDockerfile": false,
+          "entryCount": 12,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "<div align=\"center\">\n\n# Universal Brain Model\n\n### One foundation model for EEG, MEG, iEEG, fMRI and fNIRS\n\n[![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b?style=flat-square)](https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf)\n[![Demo](https://img.shields.io/badge/Demo-aidemos.atmeta.com-1f6feb?style=flat-square)](https://aidemos.atmeta.com/universal-brain/)\n[![Weights](https://img.shields.io/badge/%F0%9F%A4%97_Weights-Hugging_Face-ffcc4d?style=flat-square)](https://huggingface.co/facebook/universal-brain-base)\n[![NeuralBench](https://img.shields.io/badge/Benchmark-NeuralBench-24292f?style=flat-square)](https://github.com/facebookresearch/neuroai/tree/main/neuralbench-repo)\n[![Tutorials: Open in Colab](https://img.shields.io/badge/Tutorials-Open_in_Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)](#tutorials)\n\n[![Python 3.12+](https://img.shields.io/badge/Python-3.12+-3776ab?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)\n[![PyTorch](https://img.shields.io/badge/PyTorch-ee4c2c?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)\n[![Code: MIT](https://img.shields.io/badge/Code-MIT-2ea44f?style=flat-square)](https://github.com/facebookresearch/universal-brain/blob/main/LICENSE)\n[![Weights: CC BY-NC 4.0](https://img.shields.io/badge/Weights-CC_BY--NC_4.0-lightgrey?style=flat-square)](https://creativecommons.org/licenses/by-nc/4.0/)\n[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json&style=flat-square)](https://github.com/astral-sh/ruff)\n\n<img src=\"https://raw.githubusercontent.com/facebookresearch/universal-brain/main/assets/hero_paper.webp\" alt=\"Universal Brain Model: one model for EEG, MEG, iEEG, fMRI and fNIRS, ranked first on each device's NeuralBench\" width=\"100%\">\n\n<sub>One model for every device: recordings of the human brain from EEG, MEG, iEEG, fMRI and fNIRS (pretraining hours per device) are cut into tokens that one model reads, then adapted to the 74 tasks of NeuralBench, grouped by domain. <b>Benchmark:</b> mean over each device's tasks of each model's score relative to the best model of the task, Universal Brain Model (black) against every other model (colour), and its rank.</sub>\n\n**[Demo](https://aidemos.atmeta.com/universal-brain/)** · **[Paper](https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf)** · **[Weights](https://huggingface.co/facebook/universal-brain-base)**\n\n[Tutorials](#tutorials) · [Installation](#installation) · [Quickstart](#embed-brain-recordings) · [NeuralBench](#evaluate-on-neuralbench) · [Pretraining](#pretraining) · [Citation](#citation)\n\n</div>\n\n## Highlights\n\n- **One model, five devices:** EEG, MEG, intracranial EEG, fMRI and fNIRS, each read through its own input layer.\n- **Pretrained on 113k hours** of recordings, by reconstructing masked brain signals and predicting the stimuli (text, speech",
+        "dataSource": "github_api_live"
+      }
+    },
+    {
+      "status": "pending",
+      "lockedFields": {
+        "id": "hn-50854572-a-logic-puzzle-game-where-you-gu",
+        "kind": "show-hn-tool",
+        "sourceUrl": "https://lasergrid.app/?from=rd-hn2",
+        "verifiedStats": {
+          "primaryValue": 131,
+          "primaryUnit": "points",
+          "secondaryValue": 74,
+          "secondaryUnit": "comments",
+          "label": "▲ 131 pts · 74 comments"
+        }
+      },
+      "suggestedMonetization": {
+        "providerId": "openrouter",
+        "providerName": "OpenRouter",
+        "defaultCtaLabel": "通过 OpenRouter 调用"
+      },
+      "auditContext": {
+        "title": "A logic puzzle game where you guide lasers with mirrors and portals",
+        "description": "The concept of the game is figuring out how to guide lasers to their objectives using mirrors and later other mechanics like beam splitters, portals, linked grids and more. The game has an added element of finding the solution that gets every star, which requires using all pieces",
+        "language": "Web / Tool",
+        "license": "Web / Proprietary or OSS",
+        "createdAt": "2026-12-11T15:41:03Z",
+        "topics": [
+          "show-hn"
+        ],
+        "hnDiscussionUrl": "https://news.ycombinator.com/item?id=50854572",
+        "topLevelEntries": [],
+        "repoSignals": {
+          "hasTests": false,
+          "hasPackageManifest": [],
+          "hasSrcDir": false,
+          "hasCiWorkflows": false,
+          "hasDockerfile": false,
+          "entryCount": 0,
+          "isLikelyDocsOrListOnly": false
+        },
+        "readmeExcerpt": "The concept of the game is figuring out how to guide lasers to their objectives using mirrors and later other mechanics like beam splitters, portals, linked grids and more. The game has an added element of finding the solution that gets every star, which requires using all pieces on the board, and there’s only one such solution per level. If the introduction levels are too slow for you, you can give the daily puzzles a try. The daily puzzles come with 3 modes: - Standard: a puzzle like the chapter levels, but with all mechanics allowed (excluding linked grids) - Speed: a challenge to see how fast you can solve the puzzle. Only a solution with every star stops the timer. See how you compare to other players that day - Hardcore: the laser device starts out disabled, but other pieces can still be rotated. The positions of the lasers are known, but you don’t know which of the four possible directions they're pointing. Only one direction is the correct one and will solve the puzzle with every star. Can you find it? Each chapter takes place in a different world, with its own artwork and music. As you play, you collect runes that will open a portal to the next world, with the goal of returning to your home world. Game development: The levels are created procedurally with a generator and filtered by a set of rules and conditions, the levels are picked by an agent judge panel and then finally reviewed by me before being put into the game. This was honestly the most challenging part. AI doesn’t understand well what “fun” and “challenging” means to a human, and these concepts are also hard to put into concrete metrics that you can measure. It took a lot of playtesting and iterations to get right. I’m still working on improving the game, so any feedback is appreciated! AI disclosure: the code is written with Claude Code, and I’ve used ChatGPT’s image generator for artwork. The sounds are created on Elevenlabs and the music with Google Flow Music.",
         "dataSource": "hn_algolia_live"
       }
     }

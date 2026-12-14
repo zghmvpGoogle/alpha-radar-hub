@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-14T02:04:05.671Z",
+    "updatedAt": "2026-12-14T12:34:12.717Z",
     "totalGpuRecords": 80,
     "totalLlmRecords": 23
   },
@@ -143,6 +143,12 @@
         "monthlyPriceUsd": 343.1,
         "vramGb": 40,
         "capturedAt": "2026-12-13T12:33:31.572019Z"
+      },
+      {
+        "hourlyPriceUsd": 0.54,
+        "monthlyPriceUsd": 394.2,
+        "vramGb": 40,
+        "capturedAt": "2026-12-14T12:34:12.687500Z"
       }
     ],
     "tensordock-rtx-4090-on-demand": [
@@ -407,6 +413,12 @@
         "monthlyPriceUsd": 1168,
         "vramGb": 48,
         "capturedAt": "2026-12-14T02:04:05.638920Z"
+      },
+      {
+        "hourlyPriceUsd": 0.78,
+        "monthlyPriceUsd": 569.4,
+        "vramGb": 48,
+        "capturedAt": "2026-12-14T12:34:12.687500Z"
       }
     ],
     "verda-rtx-a6000-spot": [
@@ -495,6 +507,12 @@
         "monthlyPriceUsd": 277.4,
         "vramGb": 40,
         "capturedAt": "2026-12-12T02:04:07.706547Z"
+      },
+      {
+        "hourlyPriceUsd": 0.73,
+        "monthlyPriceUsd": 532.9,
+        "vramGb": 40,
+        "capturedAt": "2026-12-14T12:34:12.687500Z"
       }
     ],
     "vastai-l40s-on-demand": [
@@ -563,6 +581,12 @@
         "monthlyPriceUsd": 1168,
         "vramGb": 48,
         "capturedAt": "2026-12-14T02:04:05.638920Z"
+      },
+      {
+        "hourlyPriceUsd": 1.07,
+        "monthlyPriceUsd": 781.1,
+        "vramGb": 48,
+        "capturedAt": "2026-12-14T12:34:12.687500Z"
       }
     ],
     "aws-l40s-spot": [
@@ -711,6 +735,12 @@
         "monthlyPriceUsd": 416.1,
         "vramGb": 80,
         "capturedAt": "2026-12-12T12:33:42.391730Z"
+      },
+      {
+        "hourlyPriceUsd": 0.17,
+        "monthlyPriceUsd": 124.1,
+        "vramGb": 80,
+        "capturedAt": "2026-12-14T12:34:12.687500Z"
       }
     ],
     "azure-a100-80gb-spot": [
@@ -833,6 +863,12 @@
         "monthlyPriceUsd": 459.9,
         "vramGb": 40,
         "capturedAt": "2026-12-14T02:04:05.638920Z"
+      },
+      {
+        "hourlyPriceUsd": 0.61,
+        "monthlyPriceUsd": 445.3,
+        "vramGb": 40,
+        "capturedAt": "2026-12-14T12:34:12.687500Z"
       }
     ],
     "nebius-l40s-spot": [
@@ -909,6 +945,12 @@
         "monthlyPriceUsd": 649.7,
         "vramGb": 80,
         "capturedAt": "2026-12-14T02:04:05.638920Z"
+      },
+      {
+        "hourlyPriceUsd": 2.15,
+        "monthlyPriceUsd": 1569.5,
+        "vramGb": 80,
+        "capturedAt": "2026-12-14T12:34:12.687500Z"
       }
     ],
     "nebius-h200-141gb-spot": [
@@ -995,6 +1037,12 @@
         "monthlyPriceUsd": 1095,
         "vramGb": 141,
         "capturedAt": "2026-12-14T02:04:05.638920Z"
+      },
+      {
+        "hourlyPriceUsd": 1.87,
+        "monthlyPriceUsd": 1365.1,
+        "vramGb": 141,
+        "capturedAt": "2026-12-14T12:34:12.687500Z"
       }
     ],
     "tensordock-l40s-on-demand": [
@@ -1201,6 +1249,12 @@
         "monthlyPriceUsd": 1189.9,
         "vramGb": 80,
         "capturedAt": "2026-12-13T12:33:31.572019Z"
+      },
+      {
+        "hourlyPriceUsd": 1.62,
+        "monthlyPriceUsd": 1182.6,
+        "vramGb": 80,
+        "capturedAt": "2026-12-14T12:34:12.687500Z"
       }
     ],
     "verda-a100-80gb-spot": [
@@ -1739,6 +1793,12 @@
         "monthlyPriceUsd": 2752.1,
         "vramGb": 141,
         "capturedAt": "2026-12-13T12:33:31.572019Z"
+      },
+      {
+        "hourlyPriceUsd": 3.88,
+        "monthlyPriceUsd": 2832.4,
+        "vramGb": 141,
+        "capturedAt": "2026-12-14T12:34:12.687500Z"
       }
     ],
     "gcp-h100-80gb-on-demand": [

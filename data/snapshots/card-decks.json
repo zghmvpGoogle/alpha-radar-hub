@@ -1,11 +1,11 @@
 {
   "meta": {
     "schemaVersion": "1.0",
-    "generatedAt": "2026-12-14T02:09:35.114Z",
+    "generatedAt": "2026-12-14T12:42:00.237Z",
     "repo": "zghmvpGoogle/alpha-radar-hub",
     "releaseTag": "social-card-decks",
     "releaseUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/tag/social-card-decks",
-    "deckCount": 15
+    "deckCount": 16
   },
   "decks": [
     {
@@ -19,7 +19,7 @@
       "zipFilename": "a100-40gb-vs-a100-80gb-cloud-pricing-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/a100-40gb-vs-a100-80gb-cloud-pricing-cards-cards.zip",
       "bytes": 3428512,
-      "sha256": "c3373f6f26996b0135d73f290e39831b2e75fa807a56d8032289c95b55867b49"
+      "sha256": "76295baf783d692af0a789659f496962ea8f4b06f607c5436e4797e50d4d4bc3"
     },
     {
       "slug": "a100-80gb-vs-h100-80gb-training-roi-cards",
@@ -32,7 +32,7 @@
       "zipFilename": "a100-80gb-vs-h100-80gb-training-roi-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/a100-80gb-vs-h100-80gb-training-roi-cards-cards.zip",
       "bytes": 3435678,
-      "sha256": "a54bb3e75c62352498f90e089c3f46b6e63c494184448d0d8f5f5e9c38f8bc25"
+      "sha256": "5759dba6bfc7bd4ccc1859cb9d0f968fc5be598020e9da65b16e68c39376a31c"
     },
     {
       "slug": "claude-haiku-4-5-vs-gpt-4o-mini-high-qps-cost-cards",
@@ -45,7 +45,7 @@
       "zipFilename": "claude-haiku-4-5-vs-gpt-4o-mini-high-qps-cost-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/claude-haiku-4-5-vs-gpt-4o-mini-high-qps-cost-cards-cards.zip",
       "bytes": 3487083,
-      "sha256": "adf760ae27bea290e7cebce08a23745a3bac02df7ea0cc6b1fc82d921708ed6c"
+      "sha256": "88b07c96d5e1edfdd45e6816143a056b4c7ff7553e4e05d12752cf51eabf2613"
     },
     {
       "slug": "claude-sonnet-vs-gemini-flash-production-bill-cards",
@@ -58,7 +58,20 @@
       "zipFilename": "claude-sonnet-vs-gemini-flash-production-bill-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/claude-sonnet-vs-gemini-flash-production-bill-cards-cards.zip",
       "bytes": 3402941,
-      "sha256": "980a7cc158544816a856d2520f81cdc3417ba41c85ee368480e7e8cc41a56ee8"
+      "sha256": "67d22e9d63d82151d3f603b6ad3bf269d3d7d70072fa4059ce8a0d2d640fb2dd"
+    },
+    {
+      "slug": "deepseek-chat-vs-gpt-4o-10k-daily-req-bill-cards",
+      "date": "2026-12-14",
+      "title": "DeepSeek V3 与 GPT-4o 一万次月账单套卡",
+      "theme": "midnight-amber",
+      "slideCount": 4,
+      "width": 1800,
+      "height": 2400,
+      "zipFilename": "deepseek-chat-vs-gpt-4o-10k-daily-req-bill-cards-cards.zip",
+      "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/deepseek-chat-vs-gpt-4o-10k-daily-req-bill-cards-cards.zip",
+      "bytes": 2704498,
+      "sha256": "83b1b3a1b68b71d5bfa38ce969ae7d1c1c229a10696795bd3d4ecff01c5b178a"
     },
     {
       "slug": "deepseek-r1-vs-openai-o4-mini-reasoning-cost-cards",
@@ -71,7 +84,7 @@
       "zipFilename": "deepseek-r1-vs-openai-o4-mini-reasoning-cost-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/deepseek-r1-vs-openai-o4-mini-reasoning-cost-cards-cards.zip",
       "bytes": 2690825,
-      "sha256": "430dde7544df0f33ee272a4e6b3b9a95fbbb4f29ef99e875057e62f8fd033baa"
+      "sha256": "2c420442446a2d898c487c66a0dc6a808b48a3b698f1162e5e1b6f1ac084f277"
     },
     {
       "slug": "deepseek-v3-vs-gpt4o-api-bill-cards",
@@ -84,7 +97,7 @@
       "zipFilename": "deepseek-v3-vs-gpt4o-api-bill-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/deepseek-v3-vs-gpt4o-api-bill-cards-cards.zip",
       "bytes": 3542245,
-      "sha256": "6882c174c8735b4b8bca26ac341d1ccab4f1edb3b24b4760c166951e012d8c26"
+      "sha256": "0e7e17b1a09aad1c07781317e524869c2de2bdc7f65f88dc7679c786da41966c"
     },
     {
       "slug": "gemini-2-5-pro-vs-claude-opus-4-6-frontier-api-cards",
@@ -97,7 +110,7 @@
       "zipFilename": "gemini-2-5-pro-vs-claude-opus-4-6-frontier-api-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/gemini-2-5-pro-vs-claude-opus-4-6-frontier-api-cards-cards.zip",
       "bytes": 2735389,
-      "sha256": "70140730805891df0229b1d5ff89569dd112ca4f3bc5ae2c14f23caa5761a04a"
+      "sha256": "28a2c6f532083524c952756ca527c09229b10a18d14bbae370708ce62df1e58a"
     },
     {
       "slug": "gpt-4-1-vs-claude-sonnet-4-6-coding-bill-cards",
@@ -110,7 +123,7 @@
       "zipFilename": "gpt-4-1-vs-claude-sonnet-4-6-coding-bill-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/gpt-4-1-vs-claude-sonnet-4-6-coding-bill-cards-cards.zip",
       "bytes": 3371952,
-      "sha256": "2651a86a847c30721263ddbbbb7e1262c2471e27596588e0f0b2ed8388ce1515"
+      "sha256": "44b9f5d064ea506dc8f5d9561e55b2a9e08188cb0b90ff009c9e3b1498aead72"
     },
     {
       "slug": "grok-4-3-vs-gpt-4o-long-context-cost-cards",
@@ -123,7 +136,7 @@
       "zipFilename": "grok-4-3-vs-gpt-4o-long-context-cost-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/grok-4-3-vs-gpt-4o-long-context-cost-cards-cards.zip",
       "bytes": 2701744,
-      "sha256": "cba783e11f9304b6453fff46341c47f00ed0c7602505bb82dc59344ed4a04639"
+      "sha256": "0e7bd3b1c491d4ad9ae2c258c5e1913663fc14444bcddfb75c37b02d8af08c12"
     },
     {
       "slug": "h100-80gb-vs-h200-141gb-cloud-training-cost-cards",
@@ -136,7 +149,7 @@
       "zipFilename": "h100-80gb-vs-h200-141gb-cloud-training-cost-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/h100-80gb-vs-h200-141gb-cloud-training-cost-cards-cards.zip",
       "bytes": 3525379,
-      "sha256": "bc1e6566f3984b0c2ba680561ca3a22cf6ccfcd011d346f6787b39e505afba8f"
+      "sha256": "029e1bd66261726296571e0d210c239c1910d21a4f68fc01958a2ea07733d32f"
     },
     {
       "slug": "l40s-48gb-vs-a100-80gb-vram-efficiency-cards",
@@ -149,7 +162,7 @@
       "zipFilename": "l40s-48gb-vs-a100-80gb-vram-efficiency-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/l40s-48gb-vs-a100-80gb-vram-efficiency-cards-cards.zip",
       "bytes": 3504468,
-      "sha256": "b51cb7c96f65671af12c9c4001a32153474c884d3bbf9cc0cfb8054998a05609"
+      "sha256": "98e7c6abda9aa03b15f25cbea5e836a7968fd0e8ec56b1b761c26e8ba0ac9d5b"
     },
     {
       "slug": "rtx-3090-vs-l40s-inference-budget-guide-cards",
@@ -162,7 +175,7 @@
       "zipFilename": "rtx-3090-vs-l40s-inference-budget-guide-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/rtx-3090-vs-l40s-inference-budget-guide-cards-cards.zip",
       "bytes": 3406090,
-      "sha256": "013a7662a906cc5efba162e9502cb21fb69c15c3d916bdf3bcc6f916d7fbe6df"
+      "sha256": "09895b990c94182fc5b002905e308eb0af6ece5dec5a46cb49a6486185124795"
     },
     {
       "slug": "rtx-3090-vs-rtx-4090-cloud-gpu-value-cards",
@@ -175,7 +188,7 @@
       "zipFilename": "rtx-3090-vs-rtx-4090-cloud-gpu-value-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/rtx-3090-vs-rtx-4090-cloud-gpu-value-cards-cards.zip",
       "bytes": 3446660,
-      "sha256": "d48dbae5007afcd019780ea06708047efee90572ad777504c95c1ce2111271e5"
+      "sha256": "d074b5c091ea8c9bb5e61cd6d6eebef5e4169118cc0d00a9db0a36146cafe8ca"
     },
     {
       "slug": "rtx-4090-vs-l40s-48gb-inference-cost-cards",
@@ -188,7 +201,7 @@
       "zipFilename": "rtx-4090-vs-l40s-48gb-inference-cost-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/rtx-4090-vs-l40s-48gb-inference-cost-cards-cards.zip",
       "bytes": 3422368,
-      "sha256": "1446dbbaafca72a02061d8ac10d3ceb0d5dd9932fa85551b0a29eed0f301f5af"
+      "sha256": "b9bc740f9c0eb87f7004ca7a09a661769dc96827285af128286bdf4126153e28"
     },
     {
       "slug": "rtx4090-vs-a100-and-rust-alpha-cards",
@@ -201,7 +214,7 @@
       "zipFilename": "rtx4090-vs-a100-and-rust-alpha-cards-cards.zip",
       "downloadUrl": "https://github.com/zghmvpGoogle/alpha-radar-hub/releases/download/social-card-decks/rtx4090-vs-a100-and-rust-alpha-cards-cards.zip",
       "bytes": 3579220,
-      "sha256": "0b4d259e9a474f2fed7c16605791dddf3e61f2fa29de204a0d51f24fe2f2f6ea"
+      "sha256": "3656de2d6c899d8549f407a2038f2645064fa3d78a12a9f58a0a599143dab919"
     }
   ]
 }

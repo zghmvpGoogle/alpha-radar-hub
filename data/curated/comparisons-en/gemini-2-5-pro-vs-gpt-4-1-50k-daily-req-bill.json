@@ -1,0 +1,96 @@
+{
+  "slug": "gemini-2-5-pro-vs-gpt-4-1-50k-daily-req-bill",
+  "lang": "en",
+  "title": "Gemini 2.5 Pro vs GPT-4.1 at 50,000 Requests a Day",
+  "subtitle": "2000 input tokens, 600 output tokens, and a 35 percent cache hit on this snapshot",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "summary": "On this LLM snapshot Gemini 2.5 Pro is $1.25 per 1M input tokens and $10 per 1M output tokens, with cache reads at $0.125 per 1M, a 1048576-token context window, and a 65536-token max output. Listed modalities are text, vision, audio, tools, and reasoning. GPT-4.1 is $2 per 1M input tokens and $8 per 1M output tokens, with cache reads at $0.5 per 1M, a 1047576-token context window, and a 32768-token max output. Listed modalities are text, vision, and tools. The work order runs 50,000 requests a day at 2000 input tokens and 600 output tokens with a 35 percent cache hit, and prices that month at $11568.75 for Gemini 2.5 Pro and $11625 for GPT-4.1, a 0.48 percent gap.",
+  "verdict": "This exact mix is a near tie, and Gemini 2.5 Pro is the slightly cheaper side at $11568.75 versus $11625. Input and cache reads favor Gemini at $1.25 and $0.125, while output favors GPT-4.1 at $8 against Gemini's $10. Do not treat 0.48 percent as a quality ranking. Keep audio and reasoning calls on Gemini 2.5 Pro, because those modalities are on its snapshot list and not on GPT-4.1. If a route is output-heavy enough that the $8 rate matters more than this mix, price that route on its own sheet instead of reusing 0.48 percent.",
+  "takeaways": [
+    "Gemini 2.5 Pro is $1.25 per 1M input tokens and $10 per 1M output tokens; GPT-4.1 is $2 and $8.",
+    "Cache reads are $0.125 per 1M for Gemini 2.5 Pro and $0.5 per 1M for GPT-4.1.",
+    "At 50,000 requests a day, 2000 in and 600 out, with a 35 percent cache hit, the derived bills are $11568.75 and $11625, a 0.48 percent gap."
+  ],
+  "primaryProviders": ["google", "openai"],
+  "verifiedMetrics": [
+    {
+      "key": "gemini_2_5_pro_input_1m",
+      "label": "Gemini 2.5 Pro Input Rate",
+      "value": 1.25,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-pro",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gemini_2_5_pro_output_1m",
+      "label": "Gemini 2.5 Pro Output Rate",
+      "value": 10,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gemini-2.5-pro",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gpt_4_1_input_1m",
+      "label": "GPT-4.1 Input Rate",
+      "value": 2,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt_4_1_output_1m",
+      "label": "GPT-4.1 Output Rate",
+      "value": 8,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": ["Metric", "Gemini 2.5 Pro", "GPT-4.1", "Engineering impact"],
+    "rows": [
+      ["Input rate", "$1.25 per 1M", "$2 per 1M", "Gemini input is lower on this snapshot"],
+      ["Output rate", "$10 per 1M", "$8 per 1M", "GPT-4.1 output is the cheaper of the two rates"],
+      ["Cache-read rate", "$0.125 per 1M", "$0.5 per 1M", "A 35 percent cache hit still favors Gemini"],
+      ["Context window", "1048576 tokens", "1047576 tokens", "Windows are close; do not round GPT-4.1 up to 1048576"],
+      ["Derived monthly bill", "$11568.75", "$11625", "Gemini is 0.48 percent lower on this exact mix"]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "50,000 requests a day, 2000 input tokens, 600 output tokens, 35 percent cache hit.",
+    "highlights": [
+      "The derived sheet prices Gemini 2.5 Pro at $11568.75 per month and GPT-4.1 at $11625 per month.",
+      "That 0.48 percent gap coexists with a cheaper Gemini input rate and a cheaper GPT-4.1 output rate."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Keep this mix on Gemini 2.5 Pro",
+      "audience": "Teams on this 50,000-request shape",
+      "reason": "The derived bill is $11568.75 against $11625. Cache reads are $0.125 per 1M, and the snapshot also lists audio and reasoning, which GPT-4.1 does not list.",
+      "providerId": "google"
+    },
+    {
+      "title": "Split output-heavy OpenAI routes",
+      "audience": "Routes that must stay on GPT-4.1",
+      "reason": "GPT-4.1 output is $8 per 1M against Gemini's $10, with vision and tools on the snapshot list. Price those calls apart from the 0.48 percent headline.",
+      "providerId": "openai"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does 0.48 percent mean the models are interchangeable?",
+      "answer": "No. It is the derived gap for 50,000 requests a day, 2000 input tokens, 600 output tokens, and a 35 percent cache hit. Gemini lists audio and reasoning; GPT-4.1 lists text, vision, and tools."
+    },
+    {
+      "question": "Which rate actually favors GPT-4.1?",
+      "answer": "The output rate. GPT-4.1 is $8 per 1M output tokens and Gemini 2.5 Pro is $10. Input still favors Gemini at $1.25 versus $2, which is why this particular mix stays at $11568.75 versus $11625."
+    }
+  ]
+}
