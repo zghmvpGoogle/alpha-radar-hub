@@ -1,13 +1,14 @@
 {
   "meta": {
     "module": "module-6-prewarmed-audits",
-    "generatedAt": "2026-12-14T12:34:22.231Z",
-    "date": "2026-12-14",
+    "generatedAt": "2026-12-15T03:31:34.777Z",
+    "date": "2026-12-15",
     "radarSnapshotFetchedAt": "2026-12-14T12:34:12.795Z",
-    "totalCandidates": 38,
-    "pendingCount": 23,
-    "doneCount": 24,
+    "totalCandidates": 34,
+    "pendingCount": 19,
+    "doneCount": 25,
     "existingSlugs": [
+      "ace-music-ace-music-v1-flash-repo",
       "alpha-radar-hub-seo-geo",
       "anomalyco-tear-repo",
       "anshpay-simbox-repo",
@@ -156,24 +157,6 @@
         "slug": "ritonchain-awesome-free-ai-apis-repo",
         "kind": "github-repo",
         "target": "RitOnchain/awesome-free-ai-apis"
-      }
-    },
-    {
-      "slug": "ace-music-ace-music-v1-flash-repo",
-      "kind": "github-repo",
-      "target": "ACE-Music/ACE-Music-V1-Flash",
-      "suggestedTitle": "ACE-Music/ACE-Music-V1-Flash 高星开源项目防套壳预热审计档案",
-      "recommendedProviderId": "runpod",
-      "source": "radar-candidates",
-      "radarCandidateId": "gh-ace-music-ace-music-v1-flash",
-      "stars": 2242,
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/ace-music-ace-music-v1-flash-repo.json",
-      "lockedFields": {
-        "slug": "ace-music-ace-music-v1-flash-repo",
-        "kind": "github-repo",
-        "target": "ACE-Music/ACE-Music-V1-Flash"
       }
     },
     {
@@ -414,54 +397,6 @@
         "slug": "muscle-fyi-seo-geo",
         "kind": "seo-geo",
         "target": "https://muscle.fyi/"
-      }
-    },
-    {
-      "slug": "superspl-at-scene-5a0f9818-seo-geo",
-      "kind": "seo-geo",
-      "target": "https://superspl.at/scene/5a0f9818/",
-      "suggestedTitle": "Blue Morpho 高斯溅射 — Show HN 上的 superspl.at 场景 官网 AI-SEO 与 GEO 预热体检",
-      "recommendedProviderId": "openrouter",
-      "source": "curated-radar",
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/superspl-at-scene-5a0f9818-seo-geo.json",
-      "lockedFields": {
-        "slug": "superspl-at-scene-5a0f9818-seo-geo",
-        "kind": "seo-geo",
-        "target": "https://superspl.at/scene/5a0f9818/"
-      }
-    },
-    {
-      "slug": "seg6-space-underlay-seo-geo",
-      "kind": "seo-geo",
-      "target": "https://seg6.space/underlay/",
-      "suggestedTitle": "Underlay — 在 Mac 上全屏运行 Arch Linux 且不用双启动 官网 AI-SEO 与 GEO 预热体检",
-      "recommendedProviderId": "openrouter",
-      "source": "curated-radar",
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/seg6-space-underlay-seo-geo.json",
-      "lockedFields": {
-        "slug": "seg6-space-underlay-seo-geo",
-        "kind": "seo-geo",
-        "target": "https://seg6.space/underlay/"
-      }
-    },
-    {
-      "slug": "canaryfile-com-seo-geo",
-      "kind": "seo-geo",
-      "target": "https://canaryfile.com/",
-      "suggestedTitle": "Canaryfile — 声称后量子端到端加密的文件发送页 官网 AI-SEO 与 GEO 预热体检",
-      "recommendedProviderId": "openrouter",
-      "source": "curated-radar",
-      "status": "pending",
-      "existingUpdatedAt": null,
-      "outputPath": "data/curated/prewarmed-audits/canaryfile-com-seo-geo.json",
-      "lockedFields": {
-        "slug": "canaryfile-com-seo-geo",
-        "kind": "seo-geo",
-        "target": "https://canaryfile.com/"
       }
     }
   ]

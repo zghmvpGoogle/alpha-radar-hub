@@ -1,0 +1,94 @@
+{
+  "slug": "qwenlm-qwen-svg-repo",
+  "kind": "github-repo",
+  "target": "QwenLM/Qwen-SVG",
+  "title": "QwenLM/Qwen-SVG 仓库防套壳预热审计",
+  "updatedAt": "2026-12-15",
+  "overallScore": 20,
+  "grade": "F",
+  "summary": "QwenLM/Qwen-SVG 的 GitHub API 审计时间是 2026-12-15T03:32:55.009Z：3270 Stars（日均 498.67 Stars/天）、137 Forks、8 个开放 Issue，仓库年龄 7 天，最近推送 2026-12-11T06:28:27Z。仓库描述为空。顶层只有 3 项：Qwen-SVG-tech-report.pdf、README.md、README.zh-CN.md。hasSourceDir 为 false，hasBuildManifest 为 false，hasCiWorkflow 为 false，hasLicense 为 false，hasTests 为 false，isDocsOnly 为 false（顶层 PDF 使纯文档判定不成立，目录里仍然没有源码、构建清单或测试）。无主语言，无许可证。防套壳风险 9/10（wrapper-warning），综合分 20（F）。工单推荐供应商为 runpod。同一次 GPU 快照挂上的锚点是 TensorDock RTX 3090 on-demand 0.22 USD/hr（160.6 USD/mo）；Vast.ai RTX 3090 spot 0.22 USD/hr（160.6 USD/mo）；Vast.ai RTX 3090 on-demand 0.23 USD/hr（167.9 USD/mo）。这些显卡价格不是该仓库的硬件要求。",
+  "highlights": [
+    "防套壳风险 9/10（wrapper-warning）：综合分 20，等级 F，无主语言、无许可证",
+    "GitHub API 实时快照：3270 Stars，日均 498.67，Forks 137，开放 Issue 8，年龄 7 天",
+    "顶层 3 项仅为技术报告 PDF 与两份 README；hasSourceDir、hasBuildManifest、hasCiWorkflow、hasTests 均为 false",
+    "GPU 锚点不是运行要求：TensorDock RTX 3090 on-demand 0.22 USD/hr（160.6 USD/mo）；Vast.ai RTX 3090 spot 0.22 USD/hr（160.6 USD/mo）；Vast.ai RTX 3090 on-demand 0.23 USD/hr（167.9 USD/mo）"
+  ],
+  "recommendedProviderId": "runpod",
+  "auditPayload": {
+    "repo": "QwenLM/Qwen-SVG",
+    "sourceUrl": "https://github.com/QwenLM/Qwen-SVG",
+    "description": "",
+    "auditedAt": "2026-12-15T03:32:55.009Z",
+    "overallScore": 20,
+    "wrapperRiskScore": 9,
+    "verdictTag": "wrapper-warning",
+    "stats": {
+      "stars": 3270,
+      "forks": 137,
+      "openIssues": 8,
+      "ageDays": 7,
+      "starsPerDay": 498.67,
+      "pushedAt": "2026-12-11T06:28:27Z"
+    },
+    "signals": {
+      "hasSourceDir": false,
+      "hasTests": false,
+      "hasBuildManifest": false,
+      "hasCiWorkflow": false,
+      "hasLicense": false,
+      "isDocsOnly": false,
+      "primaryLanguage": null,
+      "license": null,
+      "topLevelFilesCount": 3,
+      "topLevelSample": [
+        "Qwen-SVG-tech-report.pdf",
+        "README.md",
+        "README.zh-CN.md"
+      ]
+    },
+    "gpuRecommendations": [
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "tensordock",
+        "providerName": "TensorDock",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.22,
+        "monthlyPriceUsd": 160.6,
+        "outboundUrl": "https://marketplace.tensordock.com/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.22,
+        "monthlyPriceUsd": 160.6,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.23,
+        "monthlyPriceUsd": 167.9,
+        "outboundUrl": "https://cloud.vast.ai/"
+      }
+    ]
+  },
+  "remediationTemplates": {
+    "llmsTxt": "QwenLM/Qwen-SVG is at https://github.com/QwenLM/Qwen-SVG. The 2026-12-15 GitHub audit found no license and no primary language. Top-level entries are Qwen-SVG-tech-report.pdf, README.md, and README.zh-CN.md.\n",
+    "robotsTxt": "User-agent: GPTBot\nAllow: /\n",
+    "deployNote": "Ticket recommendedProviderId is runpod. GPU anchors are snapshot prices, not a hardware requirement for QwenLM/Qwen-SVG.",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "Qwen-SVG",
+      "codeRepository": "https://github.com/QwenLM/Qwen-SVG",
+      "description": "GitHub repository QwenLM/Qwen-SVG. The 2026-12-15 audit found no license, no primary language, and a top-level tree of a tech-report PDF plus two README files."
+    }
+  }
+}

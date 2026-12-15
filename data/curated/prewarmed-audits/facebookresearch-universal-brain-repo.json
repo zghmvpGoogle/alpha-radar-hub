@@ -1,0 +1,105 @@
+{
+  "slug": "facebookresearch-universal-brain-repo",
+  "kind": "github-repo",
+  "target": "facebookresearch/universal-brain",
+  "title": "facebookresearch/universal-brain 仓库防套壳预热审计",
+  "updatedAt": "2026-12-15",
+  "overallScore": 80,
+  "grade": "B",
+  "summary": "facebookresearch/universal-brain 的 GitHub API 审计时间是 2026-12-15T03:32:55.492Z：1639 Stars（日均 284.52 Stars/天）、231 Forks、33 个开放 Issue，仓库年龄 6 天，最近推送 2026-12-09T14:21:23Z。主语言 Jupyter Notebook，协议 MIT。仓库自述：Universal Brain Model: a single foundation model for EEG, MEG, iEEG, fMRI and fNIRS。顶层 12 项，含 universal_brain、pyproject.toml、.github、LICENSE、tutorials、paper。hasSourceDir 为 false（包目录名不在审计器源码目录白名单），hasTests 为 false，hasBuildManifest 为 true，hasCiWorkflow 为 true，hasLicense 为 true，isDocsOnly 为 false。防套壳风险 3/10（hardcore-alpha），综合分 80（B）。工单推荐供应商为 runpod。同一次 GPU 快照挂上的锚点是 TensorDock RTX 3090 on-demand 0.22 USD/hr（160.6 USD/mo）；Vast.ai RTX 3090 spot 0.22 USD/hr（160.6 USD/mo）；Vast.ai RTX 3090 on-demand 0.23 USD/hr（167.9 USD/mo）。这些显卡价格不是该仓库的硬件要求。",
+  "highlights": [
+    "防套壳风险 3/10（hardcore-alpha）：综合分 80，等级 B，主语言 Jupyter Notebook，协议 MIT",
+    "GitHub API 实时快照：1639 Stars，日均 284.52，Forks 231，开放 Issue 33，年龄 6 天",
+    "信号：hasBuildManifest true，hasCiWorkflow true，hasLicense true；hasSourceDir false，hasTests false，isDocsOnly false",
+    "GPU 锚点不是运行要求：TensorDock RTX 3090 on-demand 0.22 USD/hr（160.6 USD/mo）；Vast.ai RTX 3090 spot 0.22 USD/hr（160.6 USD/mo）；Vast.ai RTX 3090 on-demand 0.23 USD/hr（167.9 USD/mo）"
+  ],
+  "recommendedProviderId": "runpod",
+  "auditPayload": {
+    "repo": "facebookresearch/universal-brain",
+    "sourceUrl": "https://github.com/facebookresearch/universal-brain",
+    "description": "Universal Brain Model: a single foundation model for EEG, MEG, iEEG, fMRI and fNIRS",
+    "auditedAt": "2026-12-15T03:32:55.492Z",
+    "overallScore": 80,
+    "wrapperRiskScore": 3,
+    "verdictTag": "hardcore-alpha",
+    "stats": {
+      "stars": 1639,
+      "forks": 231,
+      "openIssues": 33,
+      "ageDays": 6,
+      "starsPerDay": 284.52,
+      "pushedAt": "2026-12-09T14:21:23Z"
+    },
+    "signals": {
+      "hasSourceDir": false,
+      "hasTests": false,
+      "hasBuildManifest": true,
+      "hasCiWorkflow": true,
+      "hasLicense": true,
+      "isDocsOnly": false,
+      "primaryLanguage": "Jupyter Notebook",
+      "license": "MIT",
+      "topLevelFilesCount": 12,
+      "topLevelSample": [
+        ".github",
+        ".gitignore",
+        ".pre-commit-config.yaml",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "LICENSE",
+        "README.md",
+        "assets",
+        "paper",
+        "pyproject.toml",
+        "tutorials",
+        "universal_brain"
+      ]
+    },
+    "gpuRecommendations": [
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "tensordock",
+        "providerName": "TensorDock",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.22,
+        "monthlyPriceUsd": 160.6,
+        "outboundUrl": "https://marketplace.tensordock.com/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "spot",
+        "hourlyPriceUsd": 0.22,
+        "monthlyPriceUsd": 160.6,
+        "outboundUrl": "https://cloud.vast.ai/"
+      },
+      {
+        "gpuModel": "RTX 3090",
+        "vramGb": 24,
+        "provider": "vastai",
+        "providerName": "Vast.ai",
+        "pricingType": "on-demand",
+        "hourlyPriceUsd": 0.23,
+        "monthlyPriceUsd": 167.9,
+        "outboundUrl": "https://cloud.vast.ai/"
+      }
+    ]
+  },
+  "remediationTemplates": {
+    "llmsTxt": "facebookresearch/universal-brain is at https://github.com/facebookresearch/universal-brain. License MIT. Primary language Jupyter Notebook. Universal Brain Model: a single foundation model for EEG, MEG, iEEG, fMRI and fNIRS.\n",
+    "robotsTxt": "User-agent: GPTBot\nAllow: /\n",
+    "deployNote": "Ticket recommendedProviderId is runpod. GPU anchors are snapshot prices, not a hardware requirement for facebookresearch/universal-brain.",
+    "jsonLdObject": {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "universal-brain",
+      "codeRepository": "https://github.com/facebookresearch/universal-brain",
+      "programmingLanguage": "Jupyter Notebook",
+      "license": "MIT",
+      "description": "Universal Brain Model: a single foundation model for EEG, MEG, iEEG, fMRI and fNIRS"
+    }
+  }
+}

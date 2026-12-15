@@ -1,0 +1,123 @@
+{
+  "slug": "llama-3-3-70b-together-vs-deepseek-chat-1k-daily-req-bill",
+  "lang": "en",
+  "title": "Llama 3.3 70B on Together vs DeepSeek V3 at 1,000 Requests a Day",
+  "subtitle": "Hosted open-weight rates against the official DeepSeek chat API at prototype volume",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-15",
+  "updatedAt": "2026-12-15",
+  "summary": "The locked snapshot prices Llama 3.3 70B on Together at $1.04 per 1M input tokens and $1.04 per 1M output tokens. DeepSeek V3 Chat is $0.28 per 1M input tokens and $0.42 per 1M output tokens. For 1,000 requests a day, 1500 input tokens and 500 output tokens, with a 20% cache hit over a 30-day month, the derived bills are $62.40 on Together and $16.63 on DeepSeek V3. DeepSeek is lower by $45.77, a 73.35% gap. Together has no separate cache-read rate in this snapshot, so cached input is still billed at $1.04 per 1M tokens. DeepSeek's snapshot cache-read rate is $0.028 per 1M tokens, and that rate is what the derivation applies to the cache-hit share.",
+  "verdict": "Use DeepSeek V3 Chat at the derived $16.63 monthly bill when this 1,000-request mix is representative and the eval set accepts that API. Stay on Llama 3.3 70B via Together at $62.40 when the workload must call that hosted checkpoint. The Together premium is $45.77, which is 73.35% of the Together bill. Locked rates are $1.04 / $1.04 per 1M tokens on Together and $0.28 / $0.42 per 1M tokens on DeepSeek V3. The 73.35% figure belongs to 1500 input tokens, 500 output tokens, and a 20% cache hit. Because Together has no cache-read field, that 20% hit does not discount the Llama input leg.",
+  "takeaways": [
+    "Llama 3.3 70B on Together is $1.04/1M input and $1.04/1M output; DeepSeek V3 Chat is $0.28/1M input and $0.42/1M output.",
+    "At 1,000 requests a day (1500 in / 500 out, 20% cache hit) the derived 30-day bills are $62.40 versus $16.63, a 73.35% gap.",
+    "Together has no cache-read rate in the snapshot, so cache hits stay at $1.04/1M. DeepSeek cache-read is $0.028/1M."
+  ],
+  "primaryProviders": [
+    "together",
+    "deepseek"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "llama_3_3_70b_together_input_1m",
+      "label": "Llama 3.3 70B (Together) Input Rate",
+      "value": 1.04,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "llama-3-3-70b-together",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "llama_3_3_70b_together_output_1m",
+      "label": "Llama 3.3 70B (Together) Output Rate",
+      "value": 1.04,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "llama-3-3-70b-together",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "deepseek_chat_input_1m",
+      "label": "DeepSeek V3 (Chat) Input Rate",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_chat_output_1m",
+      "label": "DeepSeek V3 (Chat) Output Rate",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "Llama 3.3 70B (Together)",
+      "DeepSeek V3 (Chat)",
+      "Engineering impact"
+    ],
+    "rows": [
+      [
+        "Input rate",
+        "$1.04 / 1M tokens",
+        "$0.28 / 1M tokens",
+        "DeepSeek fresh input is $0.76 per 1M tokens lower"
+      ],
+      [
+        "Output rate",
+        "$1.04 / 1M tokens",
+        "$0.42 / 1M tokens",
+        "Together bills output at the same rate as input"
+      ],
+      [
+        "Snapshot cache-read rate",
+        "$1.04 / 1M tokens (input fallback)",
+        "$0.028 / 1M tokens",
+        "Together has no cache-read field, so the 20% hit is undiscounted"
+      ],
+      [
+        "Derived 30-day bill",
+        "$62.40",
+        "$16.63",
+        "DeepSeek V3 is lower by $45.77, or 73.35%"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "1,000 requests a day, 1500 input tokens and 500 output tokens, 20% cache hit, 30-day month",
+    "highlights": [
+      "Llama 3.3 70B on Together is a flat $1.04 per 1M tokens for input and output, and the snapshot stores no separate cache-read price for that model.",
+      "DeepSeek V3 Chat derives to $16.63 against $62.40 on Together. The $45.77 gap is 73.35% on this 1,000-request mix, using a DeepSeek cache-read rate of $0.028 per 1M tokens."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Buy the DeepSeek chat bill",
+      "audience": "Official API buyers",
+      "reason": "On this 1,000-request mix DeepSeek V3 Chat derives to $16.63. That is $45.77 under hosted Llama 3.3 70B when the eval set accepts the DeepSeek API.",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "Pay Together to keep Llama 3.3",
+      "audience": "Open-weight API buyers",
+      "reason": "Together at $62.40 is the bill for calling Llama 3.3 70B on that host. The 73.35% premium includes an undiscounted cache hit, because the snapshot has no cache-read rate for this model.",
+      "providerId": "together"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the 20% cache hit discount the Together bill?",
+      "answer": "The snapshot has no cache-read rate for Llama 3.3 70B on Together, so the derivation bills cached input at the $1.04 input rate. DeepSeek V3 does have a cache-read rate, $0.028 per 1M tokens, and that rate is applied to 20% of its input tokens."
+    },
+    {
+      "question": "Is this a self-hosted GPU comparison?",
+      "answer": "This page compares two hosted APIs at 1,000 requests a day. The Together side is Llama 3.3 70B at $1.04 per 1M tokens each way. The DeepSeek side is the official chat API at $0.28 input and $0.42 output, deriving to $16.63 versus $62.40."
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "slug": "grok-4-3-vs-claude-sonnet-4-6-50k-daily-req-bill",
+  "lang": "en",
+  "title": "Grok 4.3 vs Claude Sonnet 4.6 at 50,000 Requests a Day",
+  "subtitle": "Locked rates for a 2,000-input and 600-output mix with a 35% cache hit",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-15",
+  "updatedAt": "2026-12-15",
+  "summary": "The locked snapshot prices Grok 4.3 at $1.25 per 1M input tokens and $2.50 per 1M output tokens. Claude Sonnet 4.6 is $3.00 per 1M input tokens and $15.00 per 1M output tokens. For 50,000 requests a day, 2000 input tokens and 600 output tokens, with a 35% cache hit over a 30-day month, the derived bills are $4,897.50 on Grok 4.3 and $19,665.00 on Claude Sonnet 4.6. Grok 4.3 is lower by $14,767.50, a 75.1% gap. The derivation applies snapshot cache-read rates of $0.20 per 1M tokens on Grok 4.3 and $0.30 per 1M tokens on Sonnet 4.6. Sonnet output is six times the Grok output rate on this snapshot, at $15.00 versus $2.50.",
+  "verdict": "Use Grok 4.3 at the derived $4,897.50 monthly bill when this 50,000-request mix is representative and the eval set accepts that model. Stay on Claude Sonnet 4.6 at $19,665.00 when the product needs that model's outputs. The premium is $14,767.50, which is 75.1% of the Sonnet bill. Locked rates are $1.25 / $2.50 per 1M tokens on Grok 4.3 and $3.00 / $15.00 per 1M tokens on Sonnet 4.6. The 75.1% figure belongs to 2000 input tokens, 600 output tokens, and a 35% cache hit.",
+  "takeaways": [
+    "Grok 4.3 is $1.25/1M input and $2.50/1M output; Claude Sonnet 4.6 is $3.00/1M input and $15.00/1M output.",
+    "At 50,000 requests a day (2000 in / 600 out, 35% cache hit) the derived 30-day bills are $4,897.50 versus $19,665.00, a 75.1% gap.",
+    "Snapshot cache-read rates in that derivation are $0.20/1M on Grok 4.3 and $0.30/1M on Claude Sonnet 4.6."
+  ],
+  "primaryProviders": [
+    "xai",
+    "anthropic"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "grok_4_3_input_1m",
+      "label": "Grok 4.3 Input Rate",
+      "value": 1.25,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "grok-4-3",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "grok_4_3_output_1m",
+      "label": "Grok 4.3 Output Rate",
+      "value": 2.5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "grok-4-3",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_input_1m",
+      "label": "Claude Sonnet 4.6 Input Rate",
+      "value": 3,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_sonnet_4_6_output_1m",
+      "label": "Claude Sonnet 4.6 Output Rate",
+      "value": 15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-sonnet-4-6",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "Grok 4.3",
+      "Claude Sonnet 4.6",
+      "Engineering impact"
+    ],
+    "rows": [
+      [
+        "Input rate",
+        "$1.25 / 1M tokens",
+        "$3.00 / 1M tokens",
+        "Sonnet fresh input is $1.75 per 1M tokens higher"
+      ],
+      [
+        "Output rate",
+        "$2.50 / 1M tokens",
+        "$15.00 / 1M tokens",
+        "Sonnet output is six times the Grok output rate"
+      ],
+      [
+        "Snapshot cache-read rate",
+        "$0.20 / 1M tokens",
+        "$0.30 / 1M tokens",
+        "Applied to 35% of the 2000 input tokens"
+      ],
+      [
+        "Derived 30-day bill",
+        "$4,897.50",
+        "$19,665.00",
+        "Grok 4.3 is lower by $14,767.50, or 75.1%"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "50,000 requests a day, 2000 input tokens and 600 output tokens, 35% cache hit, 30-day month",
+    "highlights": [
+      "Claude Sonnet 4.6 is higher on both legs: $3.00 versus $1.25 per 1M input tokens, and $15.00 versus $2.50 per 1M output tokens.",
+      "On the 50,000-request mix the derived bills are $4,897.50 and $19,665.00. The $14,767.50 gap equals the work-order savings of 75.1%."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default this mix to Grok 4.3",
+      "audience": "Batch inference owners",
+      "reason": "The locked 50,000-request mix derives to $4,897.50 on Grok 4.3. That is $14,767.50 under Claude Sonnet 4.6 when the eval set accepts Grok 4.3.",
+      "providerId": "xai"
+    },
+    {
+      "title": "Budget Sonnet as a quality tier",
+      "audience": "Coding-agent platforms",
+      "reason": "Claude Sonnet 4.6 at $19,665.00 is the bill when that model is required. The 75.1% premium is tied to 2000 input tokens, 600 output tokens, and a 35% cache hit.",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Which token mix produces the 75.1% savings figure?",
+      "answer": "The 75.1% figure is the derived gap between $19,665.00 and $4,897.50 for 50,000 requests a day, 2000 input tokens, 600 output tokens, and a 35% cache hit. Cache-read rates are $0.20 per 1M on Grok 4.3 and $0.30 per 1M on Sonnet 4.6."
+    },
+    {
+      "question": "Are both the input and output rates higher on Sonnet 4.6?",
+      "answer": "Yes. Claude Sonnet 4.6 is $3.00 per 1M input tokens and $15.00 per 1M output tokens. Grok 4.3 is $1.25 and $2.50 on those same fields. The output rate on Sonnet is six times the Grok output rate in this snapshot."
+    }
+  ]
+}

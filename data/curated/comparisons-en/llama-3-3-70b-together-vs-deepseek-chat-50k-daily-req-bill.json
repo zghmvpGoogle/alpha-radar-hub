@@ -1,0 +1,123 @@
+{
+  "slug": "llama-3-3-70b-together-vs-deepseek-chat-50k-daily-req-bill",
+  "lang": "en",
+  "title": "Llama 3.3 70B on Together vs DeepSeek V3 at 50,000 Requests a Day",
+  "subtitle": "A longer prompt mix where Together still has no cache-read discount",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-15",
+  "updatedAt": "2026-12-15",
+  "summary": "The locked snapshot prices Llama 3.3 70B on Together at $1.04 per 1M input tokens and $1.04 per 1M output tokens. DeepSeek V3 Chat is $0.28 per 1M input tokens and $0.42 per 1M output tokens. For 50,000 requests a day, 2000 input tokens and 600 output tokens, with a 35% cache hit over a 30-day month, the derived bills are $4,056.00 on Together and $953.40 on DeepSeek V3. DeepSeek is lower by $3,102.60, a 76.49% gap. Together still has no cache-read field, so the 35% cache hit does not cut the Llama unit price. DeepSeek's snapshot cache-read rate remains $0.028 per 1M tokens. The token shape also differs from the 1,000-request page, so 76.49% is the figure for this mix alone.",
+  "verdict": "Use DeepSeek V3 Chat at the derived $953.40 monthly bill when this 50,000-request mix is representative and the eval set accepts that API. Stay on Llama 3.3 70B via Together at $4,056.00 when the workload must call that hosted checkpoint. The Together premium is $3,102.60, which is 76.49% of the Together bill. Locked rates are $1.04 / $1.04 per 1M tokens on Together and $0.28 / $0.42 per 1M tokens on DeepSeek V3. The 76.49% figure belongs to 2000 input tokens, 600 output tokens, and a 35% cache hit. The 1,000-request page uses a different shape and a 20% cache hit, and its 73.35% result should stay on that page.",
+  "takeaways": [
+    "Llama 3.3 70B on Together is $1.04/1M input and $1.04/1M output; DeepSeek V3 Chat is $0.28/1M input and $0.42/1M output.",
+    "At 50,000 requests a day (2000 in / 600 out, 35% cache hit) the derived 30-day bills are $4,056.00 versus $953.40, a 76.49% gap.",
+    "The cash gap is $3,102.60. Together cache hits stay at $1.04/1M, while DeepSeek cache-read is $0.028/1M."
+  ],
+  "primaryProviders": [
+    "together",
+    "deepseek"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "llama_3_3_70b_together_input_1m",
+      "label": "Llama 3.3 70B (Together) Input Rate",
+      "value": 1.04,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "llama-3-3-70b-together",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "llama_3_3_70b_together_output_1m",
+      "label": "Llama 3.3 70B (Together) Output Rate",
+      "value": 1.04,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "llama-3-3-70b-together",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "deepseek_chat_input_1m",
+      "label": "DeepSeek V3 (Chat) Input Rate",
+      "value": 0.28,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "deepseek_chat_output_1m",
+      "label": "DeepSeek V3 (Chat) Output Rate",
+      "value": 0.42,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "deepseek-chat",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "Llama 3.3 70B (Together)",
+      "DeepSeek V3 (Chat)",
+      "Engineering impact"
+    ],
+    "rows": [
+      [
+        "Input rate",
+        "$1.04 / 1M tokens",
+        "$0.28 / 1M tokens",
+        "DeepSeek fresh input stays well under the Together rate"
+      ],
+      [
+        "Output rate",
+        "$1.04 / 1M tokens",
+        "$0.42 / 1M tokens",
+        "600 output tokens are billed at these rates"
+      ],
+      [
+        "Snapshot cache-read rate",
+        "$1.04 / 1M tokens (input fallback)",
+        "$0.028 / 1M tokens",
+        "A 35% hit discounts DeepSeek input and leaves Together unchanged"
+      ],
+      [
+        "Derived 30-day bill",
+        "$4,056.00",
+        "$953.40",
+        "DeepSeek V3 is lower by $3,102.60, or 76.49%"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "50,000 requests a day, 2000 input tokens and 600 output tokens, 35% cache hit, 30-day month",
+    "highlights": [
+      "At 50,000 requests a day the derived bills are $4,056.00 on Together and $953.40 on DeepSeek V3 Chat. The gap is $3,102.60, or 76.49%.",
+      "Raising the cache hit to 35% does not reduce the Together rate, because that model has no cache-read field. DeepSeek still applies $0.028 per 1M tokens to the cached share, on top of a longer 2000/600 token mix."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Route volume to DeepSeek V3",
+      "audience": "Batch inference owners",
+      "reason": "The locked 50,000-request mix derives to $953.40 on DeepSeek V3 Chat against $4,056.00 for Llama 3.3 70B on Together. That is the volume route when evals accept DeepSeek.",
+      "providerId": "deepseek"
+    },
+    {
+      "title": "Keep Together for the Llama checkpoint",
+      "audience": "Open-weight API buyers",
+      "reason": "Budget $4,056.00 when the product must call Llama 3.3 70B on Together. The 76.49% premium is for 2000 input tokens, 600 output tokens, and a cache hit that this host does not discount.",
+      "providerId": "together"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why is the savings 76.49% here and 73.35% at 1,000 requests?",
+      "answer": "The 1,000-request work order uses 1500 input tokens, 500 output tokens, and a 20% cache hit. This work order uses 2000 input tokens, 600 output tokens, and a 35% cache hit. Together still bills cache hits at $1.04, while DeepSeek applies $0.028. The derived result for this mix is 76.49%, from $4,056.00 versus $953.40."
+    },
+    {
+      "question": "What does a missing Together cache-read rate change?",
+      "answer": "The derivation falls back to the $1.04 input rate for cached Together tokens. DeepSeek V3 uses its own $0.028 cache-read rate. A higher cache-hit assumption therefore cuts only the DeepSeek input leg in this pair."
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "slug": "gpt-4o-mini-vs-claude-haiku-4-5-1k-daily-req-bill",
+  "lang": "en",
+  "title": "GPT-4o mini vs Claude Haiku 4.5 at 1,000 Requests a Day",
+  "subtitle": "Prototype-scale monthly bills from locked mini and Haiku token rates",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-15",
+  "updatedAt": "2026-12-15",
+  "summary": "The locked snapshot prices GPT-4o mini at $0.15 per 1M input tokens and $0.60 per 1M output tokens. Claude Haiku 4.5 is $1.00 per 1M input tokens and $5.00 per 1M output tokens. For 1,000 requests a day, 1500 input tokens and 500 output tokens, with a 20% cache hit over a 30-day month, the derived bills are $15.08 on GPT-4o mini and $111.90 on Claude Haiku 4.5. GPT-4o mini is lower by $96.82, an 86.52% gap. The derivation applies snapshot cache-read rates of $0.075 per 1M tokens on GPT-4o mini and $0.10 per 1M tokens on Claude Haiku 4.5. At this volume the percentage is large and the absolute premium is still under $100 a month.",
+  "verdict": "Use GPT-4o mini at the derived $15.08 monthly bill when this 1,000-request mix is representative and the eval set accepts that model. Stay on Claude Haiku 4.5 at $111.90 when its outputs are the ones the product can ship. The premium is $96.82 on this mix, which is 86.52% of the Haiku bill. Locked rates are $0.15 / $0.60 per 1M tokens on GPT-4o mini and $1.00 / $5.00 per 1M tokens on Haiku 4.5. Quote 86.52% only for 1500 input tokens, 500 output tokens, and a 20% cache hit.",
+  "takeaways": [
+    "GPT-4o mini is $0.15/1M input and $0.60/1M output; Claude Haiku 4.5 is $1.00/1M input and $5.00/1M output.",
+    "At 1,000 requests a day (1500 in / 500 out, 20% cache hit) the derived 30-day bills are $15.08 versus $111.90, an 86.52% gap.",
+    "The absolute premium is $96.82 a month. Snapshot cache-read rates are $0.075/1M on GPT-4o mini and $0.10/1M on Haiku 4.5."
+  ],
+  "primaryProviders": [
+    "openai",
+    "anthropic"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "gpt_4o_mini_input_1m",
+      "label": "GPT-4o mini Input Rate",
+      "value": 0.15,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o-mini",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt_4o_mini_output_1m",
+      "label": "GPT-4o mini Output Rate",
+      "value": 0.6,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4o-mini",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "claude_haiku_4_5_input_1m",
+      "label": "Claude Haiku 4.5 Input Rate",
+      "value": 1,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-haiku-4-5",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "claude_haiku_4_5_output_1m",
+      "label": "Claude Haiku 4.5 Output Rate",
+      "value": 5,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "claude-haiku-4-5",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "GPT-4o mini",
+      "Claude Haiku 4.5",
+      "Engineering impact"
+    ],
+    "rows": [
+      [
+        "Input rate",
+        "$0.15 / 1M tokens",
+        "$1.00 / 1M tokens",
+        "Haiku fresh input is $0.85 per 1M tokens higher"
+      ],
+      [
+        "Output rate",
+        "$0.60 / 1M tokens",
+        "$5.00 / 1M tokens",
+        "Haiku output is the larger unit-price gap"
+      ],
+      [
+        "Snapshot cache-read rate",
+        "$0.075 / 1M tokens",
+        "$0.10 / 1M tokens",
+        "Applied to 20% of input tokens in this mix"
+      ],
+      [
+        "Derived 30-day bill",
+        "$15.08",
+        "$111.90",
+        "GPT-4o mini is lower by $96.82, or 86.52%"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "1,000 requests a day, 1500 input tokens and 500 output tokens, 20% cache hit, 30-day month",
+    "highlights": [
+      "Both the input rate and the output rate are higher on Claude Haiku 4.5, at $1.00 and $5.00 per 1M tokens against $0.15 and $0.60.",
+      "The derived 30-day bills are $15.08 and $111.90. The $96.82 difference is 86.52% of the Haiku side on this 1,000-request mix."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Start prototypes on GPT-4o mini",
+      "audience": "Prototype API teams",
+      "reason": "This 1,000-request mix derives to $15.08 a month on GPT-4o mini. That is the default route while the product is still proving traffic and the eval set accepts the model.",
+      "providerId": "openai"
+    },
+    {
+      "title": "Buy Haiku where quality requires it",
+      "audience": "Quality-gated products",
+      "reason": "Claude Haiku 4.5 at $111.90 is a $96.82 premium on this mix, equal to 86.52%. Pay it when Haiku is the model that passes the shipping bar.",
+      "providerId": "anthropic"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is an 86.52% gap a large budget decision at 1,000 requests?",
+      "answer": "The percentage is 86.52% because the Haiku bill is $111.90 and the GPT-4o mini bill is $15.08. The cash difference is $96.82 over 30 days, so the prototype decision is about model fit as much as it is about rate."
+    },
+    {
+      "question": "Which cache rates does this 1,000-request bill use?",
+      "answer": "The derivation uses the snapshot cache-read rates of $0.075 per 1M tokens on GPT-4o mini and $0.10 per 1M tokens on Claude Haiku 4.5, applied to 20% of the 1500 input tokens. Output is billed entirely at $0.60 and $5.00."
+    }
+  ]
+}

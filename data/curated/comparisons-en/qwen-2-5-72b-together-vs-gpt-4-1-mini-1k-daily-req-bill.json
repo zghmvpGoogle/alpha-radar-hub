@@ -1,0 +1,123 @@
+{
+  "slug": "qwen-2-5-72b-together-vs-gpt-4-1-mini-1k-daily-req-bill",
+  "lang": "en",
+  "title": "Qwen 2.5 72B on Together vs GPT-4.1 mini at 1,000 Requests a Day",
+  "subtitle": "A flat hosted 72B rate against a mini model that actually discounts cache hits",
+  "category": "llm-vs-llm",
+  "publishedAt": "2026-12-15",
+  "updatedAt": "2026-12-15",
+  "summary": "The locked snapshot prices Qwen 2.5 72B on Together at $1.20 per 1M input tokens and $1.20 per 1M output tokens. GPT-4.1 mini is $0.40 per 1M input tokens and $1.60 per 1M output tokens. For 1,000 requests a day, 1500 input tokens and 500 output tokens, with a 20% cache hit over a 30-day month, the derived bills are $72.00 on Together and $39.30 on GPT-4.1 mini. GPT-4.1 mini is lower by $32.70, a 45.42% gap. Together has no separate cache-read rate, so the 20% cache hit is still billed at $1.20 per 1M tokens. GPT-4.1 mini's snapshot cache-read rate is $0.10 per 1M tokens. The gap is real and much smaller than the DeepSeek-versus-hosted-70B gaps on the same request shape.",
+  "verdict": "Use GPT-4.1 mini at the derived $39.30 monthly bill when this 1,000-request mix is representative and the eval set accepts that model. Stay on Qwen 2.5 72B via Together at $72.00 when the workload must call that hosted checkpoint. The Together premium is $32.70, which is 45.42% of the Together bill. Locked rates are $1.20 / $1.20 per 1M tokens on Together and $0.40 / $1.60 per 1M tokens on GPT-4.1 mini. The 45.42% figure belongs to 1500 input tokens, 500 output tokens, and a 20% cache hit. Qwen output is priced the same as Qwen input, while GPT-4.1 mini output is four times its own input rate, so a much longer completion can narrow this gap.",
+  "takeaways": [
+    "Qwen 2.5 72B on Together is $1.20/1M input and $1.20/1M output; GPT-4.1 mini is $0.40/1M input and $1.60/1M output.",
+    "At 1,000 requests a day (1500 in / 500 out, 20% cache hit) the derived 30-day bills are $72.00 versus $39.30, a 45.42% gap.",
+    "Together has no cache-read field, so cache hits stay at $1.20/1M. GPT-4.1 mini cache-read is $0.10/1M."
+  ],
+  "primaryProviders": [
+    "together",
+    "openai"
+  ],
+  "verifiedMetrics": [
+    {
+      "key": "qwen_2_5_72b_together_input_1m",
+      "label": "Qwen 2.5 72B (Together) Input Rate",
+      "value": 1.2,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "qwen-2-5-72b-together",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "qwen_2_5_72b_together_output_1m",
+      "label": "Qwen 2.5 72B (Together) Output Rate",
+      "value": 1.2,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "qwen-2-5-72b-together",
+      "field": "outputPer1M"
+    },
+    {
+      "key": "gpt_4_1_mini_input_1m",
+      "label": "GPT-4.1 mini Input Rate",
+      "value": 0.4,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1-mini",
+      "field": "inputPer1M"
+    },
+    {
+      "key": "gpt_4_1_mini_output_1m",
+      "label": "GPT-4.1 mini Output Rate",
+      "value": 1.6,
+      "unit": "USD/1M",
+      "snapshotSource": "llm",
+      "snapshotRefId": "gpt-4.1-mini",
+      "field": "outputPer1M"
+    }
+  ],
+  "comparisonTable": {
+    "columns": [
+      "Metric",
+      "Qwen 2.5 72B (Together)",
+      "GPT-4.1 mini",
+      "Engineering impact"
+    ],
+    "rows": [
+      [
+        "Input rate",
+        "$1.20 / 1M tokens",
+        "$0.40 / 1M tokens",
+        "GPT-4.1 mini fresh input is one third of the Together rate"
+      ],
+      [
+        "Output rate",
+        "$1.20 / 1M tokens",
+        "$1.60 / 1M tokens",
+        "Mini output is higher, and this mix emits 500 output tokens"
+      ],
+      [
+        "Snapshot cache-read rate",
+        "$1.20 / 1M tokens (input fallback)",
+        "$0.10 / 1M tokens",
+        "The 20% hit discounts mini input and leaves Qwen unchanged"
+      ],
+      [
+        "Derived 30-day bill",
+        "$72.00",
+        "$39.30",
+        "GPT-4.1 mini is lower by $32.70, or 45.42%"
+      ]
+    ]
+  },
+  "costBreakdown": {
+    "scenario": "1,000 requests a day, 1500 input tokens and 500 output tokens, 20% cache hit, 30-day month",
+    "highlights": [
+      "Qwen 2.5 72B on Together is a flat $1.20 per 1M tokens on input and output, with no cache-read field in the snapshot.",
+      "GPT-4.1 mini derives to $39.30 against $72.00. The $32.70 gap is 45.42% on this 1,000-request mix, after a $0.10 cache-read rate on 20% of mini input tokens."
+    ]
+  },
+  "recommendations": [
+    {
+      "title": "Default the prototype to mini",
+      "audience": "Small prototype teams",
+      "reason": "This 1,000-request mix derives to $39.30 on GPT-4.1 mini, which is $32.70 under Qwen 2.5 72B on Together. Use mini when the eval set accepts it.",
+      "providerId": "openai"
+    },
+    {
+      "title": "Pay Together to keep Qwen 2.5",
+      "audience": "Hosted open-weight teams",
+      "reason": "Budget $72.00 when the product must call Qwen 2.5 72B on Together. The 45.42% premium includes a cache hit billed at the full $1.20 input rate.",
+      "providerId": "together"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Why is the gap only 45.42% if Qwen input is three times higher?",
+      "answer": "Qwen 2.5 72B input is $1.20 per 1M tokens against $0.40, but Qwen output is $1.20 against $1.60 on GPT-4.1 mini. At 500 output tokens the higher mini output rate narrows the bill. The derived result is $72.00 versus $39.30, a 45.42% gap."
+    },
+    {
+      "question": "Does Together discount the 20% cache hit on Qwen 2.5 72B?",
+      "answer": "The snapshot has no cache-read rate for Qwen 2.5 72B on Together, so cached input stays at $1.20 per 1M tokens. GPT-4.1 mini uses a $0.10 cache-read rate on that same 20% share, and fresh output is still $1.60 per 1M tokens."
+    }
+  ]
+}
